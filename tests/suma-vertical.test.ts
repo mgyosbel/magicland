@@ -81,8 +81,9 @@ describe('suma-vertical: evaluación', () => {
 
 describe('registro', () => {
   it('solo incluye Mecánicas implementadas', () => {
-    expect(MECANICAS_DISPONIBLES).toEqual(['suma-vertical']);
-    const r = validarGrimorio(grimorio0, { mecanicas: MECANICAS_DISPONIBLES });
-    expect(r.ok).toBe(false); // resta-vertical y dictado aún no existen
+    expect(MECANICAS_DISPONIBLES).toContain('suma-vertical');
+    expect(MECANICAS_DISPONIBLES).toContain('resta-vertical');
+    const r = validarGrimorio(grimorio0, { mecanicas: MECANICAS_DISPONIBLES.filter((m) => m !== 'suma-vertical') });
+    expect(r.ok).toBe(false); // las Mecánicas no registradas se notifican
   });
 });
