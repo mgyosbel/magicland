@@ -1,0 +1,135 @@
+# MagicLand: El Club de la Varita — Documento de Requerimientos
+
+Este documento define los requerimientos funcionales, pedagógicos, de diseño RPG y de arquitectura modular para desarrollar **MagicLand: El Club de la Varita**, un juego educativo con estética de archipiélago mágico al estilo *MathLand* adaptado al nivel académico (7 años) y al estilo de aprendizaje de Ainoa.
+
+## 1. Visión del Producto y Principios Pedagógicos
+
+El objetivo del juego es consolidar los conocimientos trabajados durante el trimestre en Matemáticas, Lengua, Ciencias e Inglés dentro de una experiencia lúdica de rol (RPG), evitando la sensación de tarea repetitiva. Las notas de seguimiento del trimestre muestran que Ainoa responde con entusiasmo cuando existe una estructura clara pero flexible, disfruta del cálculo oral y pierde motivación si las sesiones se alargan o si los ejercicios repetitivos aparecen al inicio.
+
+Para responder a esa realidad, todo el diseño funcional debe regirse por cinco principios pedagógicos no negociables.
+
+| Principio | Traducción funcional en el juego | Propósito educativo |
+| :--- | :--- | :--- |
+| **Sesiones cortas sin fatiga** | Cada misión consta de 3 a 5 retos breves y se guarda automáticamente al terminar. | Mantener la atención alta y permitir jugar varios días seguidos sin cansancio. |
+| **Estructura con libertad** | El mapa muestra rutas claras y las Islas nunca se bloquean; la jugadora elige qué Isla o Habilidad entrenar cada día. Solo las Misiones cuyas Habilidades tienen Prerrequisitos sin Dominar aparecen selladas (ver ADR 0001). | Dar orden visual sin imponer rigidez ni aburrirla, respetando la progresión académica real. |
+| **Confianza protegida** | No existe pérdida de XP, Estrellas, vidas, Grado ni Habilidades Dominadas ante un error; el Cuervo Guía ofrece pistas. | Evitar el bloqueo emocional y fomentar el intento autónomo. |
+| **Repeticiones al final** | Los bloques de repaso o práctica repetitiva se ubican como desafío opcional al cierre de cada isla. | Impedir que la monotonía inicial frene su confianza al comenzar. |
+| **Soporte de Mates Orales** | Modos de audio y dictado rápido que pueden resolverse sin lápiz ni papel. | Aprovechar su fluidez natural en cálculo oral y dictado numérico. |
+
+## 2. Mecánicas RPG, Progresión y Recompensas
+
+El progreso académico se representa directamente como evolución de personaje. Al iniciar su partida, la jugadora personaliza a su **aprendiza del Club de la Varita** (acompañada de un cuervo guía y una bicicleta voladora) y accede a una ficha de personaje persistente.
+
+El sistema RPG se articula en cuatro componentes interconectados (los términos siguen `GLOSSARY.md`):
+
+1. **Experiencia (XP) y Nivel de Aprendiza:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiza, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
+2. **Doble moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, y las de Lengua y Ciencias otorgan **Estrellas Rojas**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
+3. **Árbol de Habilidades:** Cada Habilidad es una competencia académica real. Forman un grafo global de **Prerrequisitos** que puede cruzar materias y Grimorios (ver ADR 0001).
+4. **Tienda del Club:** Las Estrellas permiten adquirir Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios, y el **Jefe** de cada Isla otorga uno único no comprable.
+
+### Ciclo de vida de una Habilidad
+
+| Estado | Condición | Efecto |
+| :--- | :--- | :--- |
+| **Sellada** | Algún Prerrequisito no está Dominado. | Sus Misiones aparecen selladas en la Isla. |
+| **En Aprendizaje** | Todos sus Prerrequisitos están Dominados. | La Aprendiza la practica en Misiones. |
+| **Dominada** | Se alcanzó su Grado máximo (o el Modo Familia la marcó). | Entra en el **Libro de Hechizos** y desbloquea las Habilidades que dependen de ella. Es irreversible. |
+
+### Grados y Misiones adaptativas
+
+* Cada Habilidad define **Grados** de dificultad (por ejemplo, en sumas de 3 cifras: G1 sin llevadas, G2 una llevada, G3 dos llevadas, G4 llevadas con ceros intermedios).
+* Una **Misión** entrena una Habilidad principal con 3 a 5 Retos: uno de calentamiento por debajo del Grado actual, varios del Grado actual y un **Reto Sonda** del Grado superior. Puede incluir algún Reto de repaso de Habilidades ya Dominadas.
+* La Aprendiza sube de Grado al acertar de forma consistente en su Grado actual (por ejemplo, 4 de los últimos 5 Retos de ese Grado en al menos 2 Misiones). Los umbrales son configurables por Grimorio.
+* **Nunca se retrocede de Grado.** Si la Aprendiza tiene dificultades, la Misión añade más Retos de calentamiento.
+* Las Habilidades Dominadas reaparecen como repaso ligero dentro de otras Misiones y en el **Desafío de Repaso** opcional al cierre de cada Isla.
+* Cada Isla cierra con un **Jefe**: un Reto en Grado alto.
+
+La siguiente tabla detalla las Habilidades iniciales del Juego Base y su correspondencia con los poderes dentro del juego.
+
+| Rama | Habilidad | Poder en el juego | Mecánica asociada |
+| :--- | :--- | :--- | :--- |
+| **Mates** | *Escudo de Suma* | Bloquea hechizos traviesos. | Sumas de 3 cifras con y sin llevadas. |
+| **Mates** | *Rayo de Resta* | Despeja obstáculos del camino. | Restas de 3 cifras con y sin llevadas. |
+| **Mates** | *Tablas Mágicas I* | Carga la varita de energía. | Tablas del ×2 y ×3. |
+| **Mates** | *Multiplicación Mágica* | Multiplica el poder de la varita. | Algoritmo vertical de 2 cifras por 1 cifra. Prerrequisito: *Tablas Mágicas I*. |
+| **Mates** | *Oído de Mago* (Pasiva) | Abre cofres rúnicos sin lápiz al escuchar el *Eco del Mago*. | Dictado oral de números de 1 a 4 cifras. |
+| **Lengua** | *Pluma Precisa* | Corrige carteles encantados. | Sustantivos comunes en minúscula y ortografía. |
+| **Lengua** | *Onda Silábica* | Activa puentes de energía. | Conteo de sílabas y clasificación aguda, grave, esdrújula. |
+| **Lengua** | *Poción de Vocales* | Prepara elixires en calderos. | Diptongos e hiatos (vocales abiertas y cerradas). |
+| **Lengua** | *Hechizo del Reloj* | Ordena engranajes temporales. | Identificación de sujeto y verbo en Antes, Ahora o Después. |
+| **Ciencias** | *Toque de Hielo y Calor* | Transforma elementos del entorno. | Cambios de estado de la materia. |
+| **Ciencias** | *Brújula Estelar* | Orienta rutas nocturnas. | Tierra y Sol (365 días), solsticio, hibernación. |
+| **Ciencias** | *Farol de Luciérnaga* | Ilumina cuevas oscuras. | Reconocimiento de insectos y su entorno. |
+| **Inglés** | *Amuleto Traductor* | Desbloquea diálogos bilingües. | Interacciones breves en inglés sin presión. |
+
+## 3. Requerimientos Curriculares por Materia (Juego Base)
+
+El Juego Base cubre los contenidos del trimestre de invierno. Cada materia debe implementar mecánicas interactivas específicas y fieles al procedimiento escolar trabajado.
+
+### Matemáticas (La Isla de los Dinosaurios Numéricos)
+
+* **Sumas de tres cifras:** Interfaz vertical con casillas alineadas para unidades, decenas y centenas, incluyendo soporte visual opcional para anotar las llevadas.
+* **Restas de tres cifras:** Interfaz vertical con llevadas, permitiendo marcar la transformación en la columna siguiente cuando el minuendo es menor que el sustraendo.
+* **Tablas del ×2 y ×3:** Práctica breve de los productos necesarios como Prerrequisito de la multiplicación.
+* **Algoritmo de multiplicación (2 cifras × 1 cifra):** La operación debe presentarse en formato vertical paso a paso, exigiendo resolver primero las unidades, registrar la llevada si corresponde y calcular después las decenas. En el Juego Base los multiplicadores iniciales serán sencillos (como ×2 y ×3), reservando multiplicadores mayores (como ×7) para jefes o retos finales de isla.
+* **Dictado numérico (Mates Orales):** El *Eco del Mago* dicta números de 1 a 4 cifras (por ejemplo, 7, 18, 235, 492 o 1987) para que la jugadora los introduzca en un teclado numérico mágico. La respuesta es siempre por teclado (sin reconocimiento de voz).
+
+### Lengua / Español (El Bosque de las Luciérnagas)
+
+* **Sustantivos comunes y ortografía:** Retos de corrección de mayúsculas iniciales indebidas en sustantivos comunes (por ejemplo, *zapato, tejado, magia, cuervo, varita*) y dictados breves con vocabulario del club (*pertenecer, llena, irrompibles*).
+* **Sílabas y acentuación:** Clasificación de palabras de 2, 3 y 4 sílabas (como *ratón, árbol, edificio, rápido, dinosaurio*) según el número de sílabas y su categoría en **agudas, graves o esdrújulas**.
+* **Diptongos e hiatos:** Mecánica de clasificación de vocales **abiertas (A, E, O)** y **cerradas (U, I)** para distinguir **diptongos** (*huevo, después, edificio, dinosaurio, estudio*) de **hiatos** (*oído, río, leer, koala*).
+* **Sujeto y tiempos verbales:** Análisis guiado de oraciones para señalar el sujeto y clasificar la forma verbal en tres columnas temporales: **Antes** (pasado), **Ahora** (presente) y **Después** (futuro).
+
+### Ciencias (El Observatorio del Sol y el Hielo)
+
+* **Estados y cambios de la materia:** Simulaciones simples donde aplicar frío o calor convierte agua en hielo, derrite nieve o genera vapor.
+* **Astronomía y ciclo anual:** Preguntas visuales sobre la rotación y traslación de la Tierra alrededor del Sol en **365 días**, la llegada del **solsticio de invierno**, el fenómeno de **noches largas y días cortos** y el comportamiento de los animales que deben **hibernar**.
+* **Insectos y naturaleza:** Fichas interactivas breves sobre insectos como las **luciérnagas** que alumbran de noche.
+
+### Inglés (La Torre del Portal Inglés)
+
+* **Minijuego exploratorio opcional:** Diálogos cortos con audio y apoyo visual sobre saludos, objetos cotidianos y vocabulario de invierno, diseñados para despertar curiosidad e interés por el idioma sin penalizaciones.
+
+## 4. Arquitectura Modular y Sistema de Grimorios
+
+Para que el juego pueda crecer durante todo el curso a medida que Ainoa avance, el sistema separa estrictamente el **motor de juego** (reglas RPG, Mecánicas, interfaz, guardado y renderizado de Islas) de los **Grimorios** (paquetes de contenido). El Juego Base es el **Grimorio 0**. Plataforma: PWA con Phaser 3 + TypeScript (ver ADR 0002).
+
+Cada Grimorio es un módulo independiente cargado dinámicamente, que mantiene intacto el progreso del Perfil (Nivel, XP, Estrellas, Accesorios y estado de las Habilidades). El contenido se organiza **por Habilidad, no por materia**:
+
+| Campo del Grimorio | Tipo de dato | Función en el motor | Ejemplo de contenido |
+| :--- | :--- | :--- | :--- |
+| **id_grimorio** | Texto único | Identifica el Grimorio y evita duplicados. | `grim-01-tablas` |
+| **islas** | Lista | Islas que aporta: nombre, tema visual, Misiones, Desafío de Repaso, Jefe y su Accesorio único. Referencian Habilidades por `id`. | *El Archipiélago de las Tablas* |
+| **habilidades** | Lista | Cada Habilidad declara `id` global, materia, `prerrequisitos` (ids, incluso de otros Grimorios), tipo de Estrella, efecto narrativo y sus **Grados**. | `mates.multiplicacion-2x1` |
+| **grados** (por Habilidad) | Lista | Cada Grado configura una **Mecánica** del motor: parámetros de generador (Mates) o lista etiquetada de Retos (Lengua, Ciencias, Inglés). | G3: 2 cifras × 1 cifra, multiplicadores 4–9, con llevadas |
+| **umbrales** | Objeto opcional | Ajusta los criterios de subida de Grado. | 4 de 5 en 2 Misiones |
+| **accesorios** | Lista | Accesorios que se añaden a la Tienda del Club, con su precio en Estrellas. | Capa estelar azul |
+| **audio** | Lista opcional | Narración y diálogos pregrabados (Inglés). | Saludos de la Torre |
+
+Reglas del sistema:
+
+* **Mecánicas cerradas:** un Grimorio solo configura Mecánicas que ya existen en el motor. Una Mecánica nueva requiere una nueva versión del juego.
+* **Progreso por identificador:** el progreso pertenece al `id` de la Habilidad, no al Grimorio. Al reimportar un Grimorio actualizado se conserva el progreso; si un `id` desaparece, su progreso se conserva oculto.
+* **Prerrequisitos ausentes:** si una Habilidad depende de otra cuyo Grimorio no está cargado, permanece Sellada y el Modo Familia lo explica.
+
+El uso de **generadores paramétricos para Matemáticas** es un requerimiento clave: en lugar de almacenar listas fijas de operaciones, cada Grado declara el tipo de operación, el número de cifras, si admite llevadas y el rango de multiplicadores, permitiendo generar Retos infinitos.
+
+## 5. Requerimientos de Interfaz, Audio y Modo Familia
+
+La estética se inspira en *MathLand*: escenas 2D ilustradas en cartoon de trazo grueso y colores saturados, pero con una **paleta nocturna azul-violeta iluminada por luces cálidas** (luciérnagas, faroles, estrellas). Personajes animados (inicialmente con animaciones procedurales sobre ilustraciones estáticas), partículas y Retos integrados en la escena. Tipografía legible, botones grandes para pantalla táctil o ratón y retroalimentación sonora positiva al ganar Estrellas.
+
+* **Mapa:** la Aprendiza vuela en su Bicicleta Voladora hacia la Isla que toca (ruta animada, sin control libre). Dentro de cada Isla, un camino de Misiones con paradas (puertas, cofres, dinosaurios).
+* **Audio:** el *Eco del Mago* ensambla fragmentos de número pregrabados (consistentes y offline), con síntesis de voz del navegador como respaldo. Los diálogos de Inglés y la narración usan audio pregrabado.
+* **Perfiles:** varios Perfiles locales en el mismo dispositivo.
+* **Persistencia local:** el estado del Perfil (Habilidades y Grados, Estrellas, Accesorios, Grimorios activos) se guarda automáticamente tras cada Reto. Nada se pierde nunca; las Estrellas solo bajan al gastarlas en la Tienda.
+* **Modo Familia (Panel de Control Adulto):** Acceso discreto protegido mediante una operación matemática o pulsación prolongada, desde el cual los adultos pueden:
+  1. **Activar o desactivar Grimorios** según lo que Ainoa esté viendo en el colegio, manteniendo ocultas las Islas futuras para no abrumarla.
+  2. **Importar o pegar nuevos Grimorios** en formato estructurado sin modificar el código ni reiniciar la partida.
+  3. **Consultar el progreso** por Habilidad: estado, Grado actual y **Temas a Reforzar** (Habilidades En Aprendizaje con baja precisión sostenida), presentados como sugerencia.
+  4. **Marcar Habilidades como Dominadas** (y con ellas sus Prerrequisitos) cuando ya se dominan en el colegio. Nunca se puede bajar un Grado.
+  5. **Exportar e importar el Perfil** como copia de seguridad.
+
+## 6. Primer Entregable: Rebanada Vertical
+
+Una sola Isla (*La Isla de los Dinosaurios Numéricos*) con 2–3 Habilidades (*Escudo de Suma*, *Rayo de Resta*, *Oído de Mago*) con sus Grados, Misiones adaptativas, Jefe, Libro de Hechizos, guardado local y un Modo Familia básico. Su objetivo es validar el motor completo (Grimorio, Mecánicas, Grados, Prerrequisitos) con poco contenido y que Ainoa pueda probarlo pronto.
