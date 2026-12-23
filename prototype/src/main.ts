@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { ArchipelagoScene } from './scenes/ArchipelagoScene';
+import { BootScene } from './scenes/BootScene';
 import { CharactersScene } from './scenes/CharactersScene';
 import { IslandScene } from './scenes/IslandScene';
 import { RetoScene } from './scenes/RetoScene';
@@ -24,7 +25,6 @@ const SCENES: { key: SceneKey; label: string }[] = [
   { key: 'reto', label: '4 · Escena Reto' },
 ];
 
-// Read initial URL search params
 const params = new URLSearchParams(window.location.search);
 const initialScene = params.get('scene') as SceneKey | null;
 const initialVariant = params.get('variant')?.toUpperCase() as VariantKey | null;
@@ -46,7 +46,7 @@ const game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [ArchipelagoScene, CharactersScene, IslandScene, RetoScene],
+  scene: [BootScene, ArchipelagoScene, CharactersScene, IslandScene, RetoScene],
 });
 
 function syncUrl(): void {
@@ -86,7 +86,6 @@ function cycleVariant(delta: number): void {
   notifyProtoState(`Variante estética: ${VARIANTS[next].name}`);
 }
 
-// Build floating bottom prototype switcher bar
 const sceneButtonsEl = document.getElementById('scene-buttons')!;
 const variantLabelEl = document.getElementById('variant-label')!;
 const statePillEl = document.getElementById('proto-state-pill')!;
@@ -124,12 +123,4 @@ function renderBarState(): void {
 }
 
 onProtoStateChange(renderBarState);
-
-// Boot into requested initial scene once Phaser is ready
-game.events.once('ready', () => {
-  if (protoState.scene !== 'archipielago') {
-    goToScene(protoState.scene);
-  } else {
-    renderBarState();
-  }
-});
+renderBarState();
