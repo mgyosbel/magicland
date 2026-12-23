@@ -170,3 +170,15 @@ export class AlmacenGrimoriosIndexedDB implements AlmacenGrimorios {
     await promesa((await this.almacen('readwrite')).put(JSON.stringify(grimorio), id));
   }
 }
+
+/** Almacenes del dispositivo: IndexedDB si está disponible; si no, en memoria (el juego sigue, sin guardar). */
+export async function abrirAlmacenes(): Promise<{ almacen: AlmacenPerfiles; almacenGrimorios: AlmacenGrimorios }> {
+  try {
+    const almacen = new AlmacenIndexedDB();
+    await almacen.listar();
+    void solicitarPersistencia();
+    return { almacen, almacenGrimorios: new AlmacenGrimoriosIndexedDB() };
+  } catch {
+    return { almacen: new AlmacenEnMemoria(), almacenGrimorios: new AlmacenGrimoriosEnMemoria() };
+  }
+}

@@ -23,6 +23,7 @@ src/
   contenido/     esquema y validación de Grimorios; grimorios/*.json
   mecanicas/     una carpeta por Mecánica: generador.ts (puro) + escena.ts (Phaser)
   escenas/       escenas Phaser (Archipiélago, Isla, Misión, Libro de Hechizos, Tienda)
+  partida/       la Partida en curso (Perfil activo + Grimorios); recibe sus almacenes, sin Phaser
   persistencia/  guardado local del Perfil, exportar/importar
   familia/       Modo Familia (HTML, sin Phaser)
   audio/         Eco del Mago y audio pregrabado
@@ -30,7 +31,7 @@ src/
 
 ## Reglas
 
-- `domain/`, `contenido/` y los `generador.ts` **no importan Phaser** ni APIs del navegador. Son deterministas (reciben una semilla o un RNG) y tienen tests unitarios.
+- `domain/`, `contenido/`, `partida/` y los `generador.ts` **no importan Phaser** ni APIs del navegador. Son deterministas (reciben una semilla o un RNG) y tienen tests unitarios.
 - Toda Mecánica implementa el mismo contrato: generar un Reto para un Grado, presentarlo y evaluar la respuesta.
 - El motor nunca contiene contenido curricular: todo sale de un Grimorio.
 - Principios no negociables: no se pierde nunca XP, Estrellas, Grado ni Habilidades Dominadas; los errores solo generan pistas del Cuervo Guía.

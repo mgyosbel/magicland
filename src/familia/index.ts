@@ -1,4 +1,4 @@
-import type { Partida } from '../escenas/partida';
+import type { Partida } from '../partida';
 import { exportar, importar } from '../persistencia';
 import { preguntaPuerta, respuestaCorrecta } from './puerta';
 import { resumirProgreso, type ResumenHabilidad } from './resumen';

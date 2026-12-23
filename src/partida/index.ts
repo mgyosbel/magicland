@@ -5,15 +5,7 @@ import { crearPerfil, type Perfil } from '../domain/perfil';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
-import {
-  AlmacenEnMemoria,
-  AlmacenGrimoriosEnMemoria,
-  AlmacenGrimoriosIndexedDB,
-  AlmacenIndexedDB,
-  solicitarPersistencia,
-  type AlmacenGrimorios,
-  type AlmacenPerfiles,
-} from '../persistencia';
+import type { AlmacenGrimorios, AlmacenPerfiles } from '../persistencia';
 
 export interface GrimorioCargado {
   grimorio: Grimorio;
@@ -22,7 +14,29 @@ export interface GrimorioCargado {
   base: boolean;
 }
 
-/** Estado compartido entre escenas: contenido cargado y Perfil activo. */
+/** Lo que una Partida necesita del exterior; en el juego, IndexedDB; en los tests, almacenes en memoria. */
+export interface DependenciasPartida {
+  /** El Juego Base (Grimorio 0), ya validado. */
+  base: Grimorio;
+  almacen: AlmacenPerfiles;
+  almacenGrimorios: AlmacenGrimorios;
+  /** Id para un Perfil nuevo. */
+  nuevoId: () => string;
+  /** Fecha actual en ISO 8601. */
+  ahora: () => string;
+}
+
+/** Valida el Juego Base que va con el juego. */
+export function cargarGrimorioBase(): Grimorio {
+  const r = validarGrimorio(grimorio0, { mecanicas: MECANICAS_DISPONIBLES });
+  if (!r.ok) throw new Error(`Grimorio 0 inválido:\n${r.errores.join('\n')}`);
+  return r.grimorio;
+}
+
+/**
+ * La Partida en curso: el Perfil activo con sus Grimorios cargados. Todo cambio pasa por aquí y se guarda;
+ * nunca se pierde XP, Estrellas, Grado ni Habilidades Dominadas.
+ */
 export class Partida {
   private catalogoActual: Catalogo;
 
@@ -45,22 +59,7 @@ export class Partida {
     return this.catalogoActual;
   }
 
-  static async cargar(): Promise<Partida> {
-    const r = validarGrimorio(grimorio0, { mecanicas: MECANICAS_DISPONIBLES });
-    if (!r.ok) throw new Error(`Grimorio 0 inválido:\n${r.errores.join('\n')}`);
-    const base = r.grimorio;
-
-    let almacen: AlmacenPerfiles;
-    let almacenGrimorios: AlmacenGrimorios;
-    try {
-      almacen = new AlmacenIndexedDB();
-      await almacen.listar();
-      almacenGrimorios = new AlmacenGrimoriosIndexedDB();
-      void solicitarPersistencia();
-    } catch {
-      almacen = new AlmacenEnMemoria();
-      almacenGrimorios = new AlmacenGrimoriosEnMemoria();
-    }
+  static async abrir({ base, almacen, almacenGrimorios, nuevoId, ahora }: DependenciasPartida): Promise<Partida> {
     const importados: Grimorio[] = [];
     const guardados = await almacenGrimorios.listar().catch(() => [] as unknown[]);
     for (const datos of guardados) {
@@ -73,7 +72,7 @@ export class Partida {
     let perfil = ultimo ? await almacen.cargar(ultimo) : undefined;
     perfil ??= (await almacen.listar())[0];
     if (!perfil) {
-      perfil = { ...crearPerfil('Aprendiz', crypto.randomUUID(), new Date().toISOString()), grimoriosActivos: [base.id] };
+      perfil = { ...crearPerfil('Aprendiz', nuevoId(), ahora()), grimoriosActivos: [base.id] };
       await almacen.guardar(perfil);
     }
     await almacen.marcarUltimoUsado(perfil.id);

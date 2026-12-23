@@ -13,11 +13,11 @@ function archivos(dir: string): string[] {
 
 const esPuro = (ruta: string): boolean => {
   const rel = relative(SRC, ruta).replaceAll('\\', '/');
-  return rel.startsWith('domain/') || rel.startsWith('contenido/') || rel.endsWith('/generador.ts');
+  return rel.startsWith('domain/') || rel.startsWith('contenido/') || rel.startsWith('partida/') || rel.endsWith('/generador.ts');
 };
 
 describe('arquitectura', () => {
-  it('domain/, contenido/ y generador.ts no importan Phaser ni escenas', () => {
+  it('domain/, contenido/, partida/ y generador.ts no importan Phaser ni escenas', () => {
     const infractores = archivos(SRC)
       .filter(esPuro)
       .filter((ruta) => /from\s+['"](phaser|.*\/escenas\/.*)['"]/.test(readFileSync(ruta, 'utf8')))

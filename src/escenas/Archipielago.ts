@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { islasDelArchipielago, puntoDeVuelo, type IslaEnMapa, type Punto } from '../domain/archipielago';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { estiloTexto, sonar } from './ui/base';

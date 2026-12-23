@@ -11,7 +11,7 @@ import {
   type Apariencia,
 } from '../domain/perfil';
 import { ANCHO, ALTO, FUENTE, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { PAGINAS_PROLOGO } from '../contenido/prologo';
 import { cargarArte, type ClaveArte } from './recursos';
 import { AprendizVisual, cargarAprendiz, TONO_OJOS, TONO_PELO, TONO_PIEL } from './ui/AprendizVisual';

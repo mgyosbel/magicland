@@ -4,7 +4,7 @@ import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
 import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { cargarArte, type ClaveArte } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';

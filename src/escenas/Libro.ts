@@ -5,7 +5,7 @@ import { calcularEstados, crearArbol, type EstadoHabilidad } from '../domain/hab
 import { nombreAprendiz } from '../domain/perfil';
 import { nivelAprendiz } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { cargarArte } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
 

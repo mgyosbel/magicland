@@ -8,6 +8,10 @@ Juego educativo de rol en un archipiélago mágico donde una aprendiza consolida
 Una jugadora concreta con su propia partida guardada en el dispositivo; puede haber varios.
 _Avoid_: Usuario, cuenta
 
+**Partida**:
+El juego en curso en el dispositivo: el Perfil activo con sus Grimorios cargados; cada cambio se guarda sin perder nunca progreso.
+_Avoid_: Sesión (es otra cosa: ver Misión), estado global
+
 **Aprendiz**:
 El personaje personalizable de un Perfil, chica o chico, miembro del Club de la Varita. En pantalla se nombra según su Género ("Aprendiza" o "Aprendiz").
 _Avoid_: Avatar, héroe, jugador, Aprendiza (como término general)
