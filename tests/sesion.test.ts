@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { validarGrimorio, type Grimorio } from '../src/contenido';
-import { crearPerfil } from '../src/domain/perfil';
+import { crearPerfil, type Perfil } from '../src/domain/perfil';
 import {
+  disponibilidadJefe,
+  iniciarJefe,
+  iniciarRepaso,
   crearCatalogo,
   iniciarMision,
   misionTerminada,
@@ -54,5 +57,52 @@ describe('sesión de Misión', () => {
       eventos.push(...sesion.eventos);
     }
     expect(eventos[0]).toEqual({ tipo: 'subida', de: 1, a: 2 });
+  });
+});
+
+describe('Jefe y Desafío de Repaso', () => {
+  const isla = catalogo.isla('isla-dinosaurios')!;
+  const conSuma = (grado: number, dominada = false): Perfil => {
+    const p = crearPerfil('Ainoa', 'p1');
+    return { ...p, habilidades: { 'mates.suma-3-cifras': { dominada, grado } } };
+  };
+
+  it('el Jefe está cerrado hasta alcanzar su Grado', () => {
+    expect(disponibilidadJefe(catalogo, conSuma(2), isla)).toEqual({ tipo: 'cerrado', habilidad: 'Escudo de Suma', gradoNecesario: 4, gradoActual: 2 });
+    expect(iniciarJefe(catalogo, conSuma(2), 'isla-dinosaurios', crearRng(1)).ok).toBe(false);
+    expect(disponibilidadJefe(catalogo, conSuma(4), isla)).toEqual({ tipo: 'abierto' });
+  });
+
+  it('vencer al Jefe otorga su Accesorio único una sola vez', () => {
+    let perfil = conSuma(4);
+    const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));
+    if (!inicio.ok) throw new Error(inicio.motivo);
+    let sesion = inicio.sesion;
+    expect(sesion.plan.retos.every((r) => r.grado === 4)).toBe(true);
+    let n = 0;
+    while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, n++ !== 0));
+    const fin = terminarMision(perfil, sesion);
+    expect(fin.accesorio).toBe('capa-escamas-estelares');
+    expect(fin.perfil.tesoro.accesorios).toEqual(['capa-escamas-estelares']);
+    expect(disponibilidadJefe(catalogo, fin.perfil, isla)).toEqual({ tipo: 'vencido' });
+  });
+
+  it('sin suficientes aciertos el Jefe espera, sin perder nada', () => {
+    let perfil = conSuma(4);
+    const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));
+    if (!inicio.ok) throw new Error(inicio.motivo);
+    let sesion = inicio.sesion;
+    while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, false));
+    const fin = terminarMision(perfil, sesion);
+    expect(fin.accesorio).toBeUndefined();
+    expect(fin.perfil.tesoro.xp).toBeGreaterThan(0);
+  });
+
+  it('el Desafío de Repaso usa solo Habilidades Dominadas de la Isla', () => {
+    expect(iniciarRepaso(catalogo, conSuma(2), 'isla-dinosaurios', crearRng(1)).ok).toBe(false);
+    const inicio = iniciarRepaso(catalogo, conSuma(4, true), 'isla-dinosaurios', crearRng(1));
+    if (!inicio.ok) throw new Error(inicio.motivo);
+    expect(inicio.sesion.plan.retos).toHaveLength(5);
+    expect(inicio.sesion.plan.retos.every((r) => r.habilidad === 'mates.suma-3-cifras' && r.grado === 4 && r.tipo === 'repaso')).toBe(true);
   });
 });

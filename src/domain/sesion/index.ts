@@ -1,15 +1,23 @@
-import type { Grimorio, Habilidad, Mision } from '../../contenido/tipos';
+import type { Grimorio, Habilidad, Isla, Mision } from '../../contenido/tipos';
 import type { Rng } from '../../mecanicas/azar';
-import { registrarResultado, umbralesDe, type EventoGrado } from '../grados';
+import { gradoActual, registrarResultado, umbralesDe, type EventoGrado } from '../grados';
 import { crearArbol, estadoDe, libroDeHechizos } from '../habilidades';
-import { planificarMision, type PlanMision, type PlanReto } from '../misiones';
+import { planificarJefe, planificarMision, type PlanMision, type PlanReto } from '../misiones';
 import type { Perfil } from '../perfil';
-import { completarMision, recompensaMision, type Recompensa } from '../recompensas';
+import { completarMision, otorgarAccesorioDeJefe, recompensaMision, type Recompensa } from '../recompensas';
 
 /** Intentos con pista antes de que el Cuervo Guía muestre la solución. */
 export const INTENTOS_ANTES_DE_AYUDA = 3;
+/** Retos del Jefe que hay que resolver a la primera para vencerlo. */
+export const ACIERTOS_PARA_VENCER_JEFE = 2;
+/** Retos del Desafío de Repaso. */
+export const RETOS_REPASO = 5;
+
+export type TipoSesion = 'mision' | 'jefe' | 'repaso';
 
 export interface SesionMision {
+  tipo: TipoSesion;
+  isla?: Isla;
   mision: Mision;
   /** Identifica esta partida: repetir la misma Misión cuenta como otra Misión para subir de Grado. */
   partida: string;
@@ -27,6 +35,7 @@ export interface Catalogo {
   habilidad(id: string): Habilidad | undefined;
   grimorioDe(habilidadId: string): Grimorio | undefined;
   mision(id: string): Mision | undefined;
+  isla(id: string): Isla | undefined;
 }
 
 export function crearCatalogo(grimorios: readonly Grimorio[]): Catalogo {
@@ -35,6 +44,7 @@ export function crearCatalogo(grimorios: readonly Grimorio[]): Catalogo {
     habilidad: (id) => grimorios.flatMap((g) => g.habilidades).find((h) => h.id === id),
     grimorioDe: (id) => grimorios.find((g) => g.habilidades.some((h) => h.id === id)),
     mision: (id) => grimorios.flatMap((g) => g.islas.flatMap((i) => i.misiones)).find((m) => m.id === id),
+    isla: (id) => grimorios.flatMap((g) => g.islas).find((i) => i.id === id),
   };
 }
 
@@ -52,8 +62,63 @@ export function iniciarMision(catalogo: Catalogo, perfil: Perfil, misionId: stri
     .map((id) => catalogo.habilidad(id))
     .filter((h): h is Habilidad => !!h);
   const plan = planificarMision({ habilidad, progreso: perfil.habilidades, dominadasRepaso, rng });
+  return { ok: true, sesion: nuevaSesion('mision', mision, habilidad, plan, rng) };
+}
+
+function nuevaSesion(tipo: TipoSesion, mision: Mision, habilidad: Habilidad, plan: PlanMision, rng: Rng, isla?: Isla): SesionMision {
   const partida = `${mision.id}#${Math.floor(rng() * 36 ** 6).toString(36)}`;
-  return { ok: true, sesion: { mision, partida, habilidad, plan, indice: 0, aciertos: 0, eventos: [] } };
+  return { tipo, ...(isla ? { isla } : {}), mision, partida, habilidad, plan, indice: 0, aciertos: 0, eventos: [] };
+}
+
+export type DisponibilidadJefe =
+  | { tipo: 'abierto' }
+  | { tipo: 'vencido' }
+  | { tipo: 'cerrado'; habilidad: string; gradoNecesario: number; gradoActual: number };
+
+/** El Jefe se abre cuando su Habilidad alcanza el Grado del Jefe (o está Dominada). */
+export function disponibilidadJefe(catalogo: Catalogo, perfil: Perfil, isla: Isla): DisponibilidadJefe {
+  const { jefe } = isla;
+  if (perfil.tesoro.accesorios.includes(jefe.accesorio)) return { tipo: 'vencido' };
+  const p = perfil.habilidades[jefe.habilidad];
+  const actual = gradoActual(p);
+  if (p?.dominada || actual >= jefe.grado) return { tipo: 'abierto' };
+  return { tipo: 'cerrado', habilidad: catalogo.habilidad(jefe.habilidad)?.nombre ?? jefe.habilidad, gradoNecesario: jefe.grado, gradoActual: actual };
+}
+
+export function iniciarJefe(catalogo: Catalogo, perfil: Perfil, islaId: string, rng: Rng): InicioMision {
+  const isla = catalogo.isla(islaId);
+  if (!isla) return { ok: false, motivo: `No existe la Isla "${islaId}"` };
+  const habilidad = catalogo.habilidad(isla.jefe.habilidad);
+  if (!habilidad) return { ok: false, motivo: `Falta la Habilidad "${isla.jefe.habilidad}"` };
+  const d = disponibilidadJefe(catalogo, perfil, isla);
+  if (d.tipo === 'cerrado') return { ok: false, motivo: `El Jefe espera a que tu ${d.habilidad} llegue al Grado ${d.gradoNecesario}` };
+  const grado = Math.min(isla.jefe.grado, habilidad.grados.length);
+  const mision: Mision = { id: `${isla.id}/jefe`, nombre: isla.jefe.nombre, habilidad: habilidad.id, parada: 'puerta' };
+  return { ok: true, sesion: nuevaSesion('jefe', mision, habilidad, planificarJefe(habilidad.id, grado), rng, isla) };
+}
+
+/** Habilidades Dominadas que se entrenan en las Misiones de una Isla. */
+export function dominadasDeIsla(catalogo: Catalogo, perfil: Perfil, isla: Isla): Habilidad[] {
+  const ids = [...new Set(isla.misiones.map((m) => m.habilidad))];
+  return ids
+    .filter((id) => perfil.habilidades[id]?.dominada)
+    .map((id) => catalogo.habilidad(id))
+    .filter((h): h is Habilidad => !!h);
+}
+
+/** Desafío de Repaso: práctica opcional de las Habilidades ya Dominadas en la Isla, en su Grado máximo. */
+export function iniciarRepaso(catalogo: Catalogo, perfil: Perfil, islaId: string, rng: Rng): InicioMision {
+  const isla = catalogo.isla(islaId);
+  if (!isla) return { ok: false, motivo: `No existe la Isla "${islaId}"` };
+  const dominadas = dominadasDeIsla(catalogo, perfil, isla);
+  const primera = dominadas[0];
+  if (!primera) return { ok: false, motivo: 'Aún no has dominado ningún hechizo de esta Isla' };
+  const retos: PlanReto[] = Array.from({ length: RETOS_REPASO }, (_, i) => {
+    const h = dominadas[(i + Math.floor(rng() * dominadas.length)) % dominadas.length]!;
+    return { habilidad: h.id, grado: h.grados.length, tipo: 'repaso' };
+  });
+  const mision: Mision = { id: `${isla.id}/repaso`, nombre: 'Desafío de Repaso', habilidad: primera.id, parada: 'cofre' };
+  return { ok: true, sesion: nuevaSesion('repaso', mision, primera, { habilidad: primera.id, retos }, rng, isla) };
 }
 
 export function retoActual(sesion: SesionMision): PlanReto | undefined {
@@ -96,7 +161,20 @@ export function misionTerminada(sesion: SesionMision): boolean {
   return sesion.indice >= sesion.plan.retos.length;
 }
 
-export function terminarMision(perfil: Perfil, sesion: SesionMision): { perfil: Perfil; recompensa: Recompensa } {
+export interface FinMision {
+  perfil: Perfil;
+  recompensa: Recompensa;
+  /** Accesorio único ganado al vencer a un Jefe. */
+  accesorio?: string;
+}
+
+export function terminarMision(perfil: Perfil, sesion: SesionMision): FinMision {
   const recompensa = recompensaMision(sesion.habilidad.materia, sesion.aciertos);
-  return { perfil: { ...perfil, tesoro: completarMision(perfil.tesoro, sesion.habilidad.materia, sesion.aciertos) }, recompensa };
+  let tesoro = completarMision(perfil.tesoro, sesion.habilidad.materia, sesion.aciertos);
+  const jefe = sesion.tipo === 'jefe' ? sesion.isla?.jefe : undefined;
+  if (jefe && sesion.aciertos >= ACIERTOS_PARA_VENCER_JEFE && !tesoro.accesorios.includes(jefe.accesorio)) {
+    tesoro = otorgarAccesorioDeJefe(tesoro, jefe.accesorio);
+    return { perfil: { ...perfil, tesoro }, recompensa, accesorio: jefe.accesorio };
+  }
+  return { perfil: { ...perfil, tesoro }, recompensa };
 }

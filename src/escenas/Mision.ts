@@ -2,8 +2,11 @@ import Phaser from 'phaser';
 import type { EventoGrado } from '../domain/grados';
 import type { TipoReto } from '../domain/misiones';
 import {
+  ACIERTOS_PARA_VENCER_JEFE,
   INTENTOS_ANTES_DE_AYUDA,
+  iniciarJefe,
   iniciarMision,
+  iniciarRepaso,
   misionTerminada,
   registrarReto,
   retoActual,
@@ -20,7 +23,10 @@ import { Teclado } from './ui/Teclado';
 import { crearVistaReto, type VistaDeReto } from './vistas';
 
 export interface DatosMision {
-  mision: string;
+  /** Misión del mapa; o bien `jefe` / `repaso` con el id de la Isla. */
+  mision?: string;
+  jefe?: string;
+  repaso?: string;
   /** Escena a la que se vuelve al terminar. */
   volver?: { escena: string; datos?: object };
 }
@@ -64,7 +70,7 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoIsla', 'cuervo']);
+    cargarArte(this, ['fondoIsla', 'cuervo', 'puertaRunica']);
   }
 
   create(): void {
@@ -74,7 +80,12 @@ export class EscenaMision extends Phaser.Scene {
     this.cuervo = new CuervoGuia(this, 150, ALTO + 22);
 
     this.rng = crearRng(Date.now() >>> 0);
-    const inicio = iniciarMision(this.partida.catalogo, this.partida.perfil, this.datos.mision, this.rng);
+    const { catalogo, perfil } = this.partida;
+    const inicio = this.datos.jefe
+      ? iniciarJefe(catalogo, perfil, this.datos.jefe, this.rng)
+      : this.datos.repaso
+        ? iniciarRepaso(catalogo, perfil, this.datos.repaso, this.rng)
+        : iniciarMision(catalogo, perfil, this.datos.mision ?? '', this.rng);
     if (!inicio.ok) {
       this.cuervo.decir(`Esta Misión aún no está lista: ${inicio.motivo}.`, null);
       new Boton(this, ANCHO / 2, ALTO / 2, { ancho: 420, alto: 130, texto: 'Volver', alPulsar: () => this.volver() });
@@ -83,7 +94,9 @@ export class EscenaMision extends Phaser.Scene {
     this.sesion = inicio.sesion;
 
     this.add.text(60, 50, this.sesion.mision.nombre, estiloTexto(52, '#ffd45e')).setOrigin(0, 0.5);
-    this.add.text(60, 108, this.sesion.habilidad.nombre, estiloTexto(34)).setOrigin(0, 0.5).setAlpha(0.85);
+    const subtitulo = this.sesion.tipo === 'repaso' ? 'Hechizos de tu Libro' : this.sesion.habilidad.nombre;
+    this.add.text(60, 108, subtitulo, estiloTexto(34)).setOrigin(0, 0.5).setAlpha(0.85);
+    if (this.sesion.tipo === 'jefe') this.presentarJefe();
     this.crearOrbes();
     this.add.text(ANCHO - 60, 50, '✕', estiloTexto(60)).setOrigin(1, 0.5).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.volver());
 
@@ -94,6 +107,15 @@ export class EscenaMision extends Phaser.Scene {
     });
     this.teclado.on('limpiar', () => !this.bloqueado && this.vista?.limpiar());
     this.siguienteReto();
+  }
+
+  private presentarJefe(): void {
+    const puerta = this.add.image(1150, 180, 'puertaRunica').setOrigin(0.5, 1).setScale(0.55).setAlpha(0.9);
+    puerta.setPosition(1180, 1000).setDepth(0);
+    this.tweens.add({ targets: puerta, alpha: 0.6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.time.delayedCall(400, () =>
+      this.cuervo.decir(`¡El Guardián del Templo te reta! Resuelve ${ACIERTOS_PARA_VENCER_JEFE} hechizos a la primera para abrir la puerta.`, null),
+    );
   }
 
   private crearOrbes(): void {
@@ -138,7 +160,7 @@ export class EscenaMision extends Phaser.Scene {
     this.vista.setScale(0.85).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.pintarOrbe(this.sesion.indice, 'actual');
-    this.cuervo.decir(Phaser.Utils.Array.GetRandom(SALUDOS[reto.tipo]), null);
+    if (!(this.sesion.tipo === 'jefe' && this.sesion.indice === 0)) this.cuervo.decir(Phaser.Utils.Array.GetRandom(SALUDOS[reto.tipo]), null);
   }
 
   private lanzar(): void {
@@ -193,6 +215,24 @@ export class EscenaMision extends Phaser.Scene {
     this.tweens.add({ targets: cartel, scale: { from: 0.2, to: 1 }, duration: 500, ease: 'Back.out' });
     this.tweens.add({ targets: cartel, alpha: 0, y: cartel.y - 80, delay: 1800, duration: 600, onComplete: () => cartel.destroy() });
     this.celebrar(ANCHO / 2, ALTO / 2, 160);
+    if (evento.tipo === 'dominada') this.guardarEnLibro(nombre);
+  }
+
+  /** La Habilidad Dominada vuela como una página hacia el Libro de Hechizos. */
+  private guardarEnLibro(nombre: string): void {
+    const pagina = this.add.container(ANCHO / 2, ALTO / 2 + 140).setDepth(11);
+    pagina.add(panel(this, 0, 0, 520, 130, 0x6b3fa0));
+    pagina.add(this.add.text(0, 0, `✦ ${nombre}`, estiloTexto(48, '#ffd45e')).setOrigin(0.5));
+    const libro = this.add.text(ANCHO - 120, ALTO - 140, '📖', { fontSize: '120px' }).setOrigin(0.5).setDepth(11).setScale(0);
+    this.tweens.add({ targets: libro, scale: 1, duration: 400, ease: 'Back.out' });
+    this.tweens.add({
+      targets: pagina, x: libro.x, y: libro.y, scale: 0.1, angle: 20, delay: 900, duration: 900, ease: 'Cubic.in',
+      onComplete: () => {
+        pagina.destroy();
+        sonar(this, 'estrella');
+        this.tweens.add({ targets: libro, scale: 1.3, duration: 150, yoyo: true, onComplete: () => this.tweens.add({ targets: libro, alpha: 0, delay: 500, duration: 400 }) });
+      },
+    });
   }
 
   private celebrar(x: number = POS_OPERACION.x, y: number = POS_OPERACION.y + 200, cantidad = 70): void {
@@ -207,29 +247,40 @@ export class EscenaMision extends Phaser.Scene {
 
   private finalizar(): void {
     if (!misionTerminada(this.sesion)) return;
-    const { perfil, recompensa } = terminarMision(this.partida.perfil, this.sesion);
+    const { perfil, recompensa, accesorio } = terminarMision(this.partida.perfil, this.sesion);
     this.partida.guardar(perfil);
     this.teclado.setVisible(false);
-    this.cuervo.decir('¡Misión completada! Mira todo lo que has ganado.', 'acierto');
+    const esJefe = this.sesion.tipo === 'jefe';
+    const nombreAccesorio = accesorio && this.partida.catalogo.grimorios.flatMap((g) => g.accesorios).find((a) => a.id === accesorio)?.nombre;
+    this.cuervo.decir(
+      nombreAccesorio
+        ? `¡La puerta del templo se abre! Has ganado: ${nombreAccesorio}.`
+        : esJefe
+          ? '¡Qué valiente! El Guardián te espera para otra ronda cuando quieras.'
+          : '¡Misión completada! Mira todo lo que has ganado.',
+      'acierto',
+    );
 
-    const cx = ANCHO / 2 + 300;
+    const cx = ANCHO / 2 + 440;
     const cy = ALTO / 2 - 20;
     const contenido = this.add.container(cx, cy).setDepth(5);
-    contenido.add(panel(this, 0, 0, 900, 720));
-    contenido.add(this.add.text(0, -270, '¡Misión completada!', estiloTexto(80, '#ffd45e')).setOrigin(0.5));
+    contenido.add(panel(this, 0, 0, 820, 720));
+    const titulo = nombreAccesorio ? '¡Guardián vencido!' : esJefe ? '¡Buen combate!' : this.sesion.tipo === 'repaso' ? '¡Repaso completado!' : '¡Misión completada!';
+    contenido.add(this.add.text(0, -270, titulo, estiloTexto(80, '#ffd45e')).setOrigin(0.5));
     const total = this.sesion.plan.retos.length;
     const filas = [
       `★ ${this.sesion.aciertos} de ${total} a la primera`,
       `+${recompensa.xp} XP`,
       recompensa.azules ? `+${recompensa.azules} Estrellas Azules` : recompensa.rojas ? `+${recompensa.rojas} Estrellas Rojas` : '',
+      nombreAccesorio ? `🎁 ${nombreAccesorio}` : '',
     ].filter(Boolean);
     filas.forEach((f, i) => {
-      const t = this.add.text(0, -140 + i * 90, f, estiloTexto(56)).setOrigin(0.5).setAlpha(0);
+      const t = this.add.text(0, -150 + i * 85, f, estiloTexto(f.startsWith('🎁') ? 52 : 56, f.startsWith('🎁') ? '#ffd45e' : PALETA.texto)).setOrigin(0.5).setAlpha(0);
       contenido.add(t);
       this.tweens.add({ targets: t, alpha: 1, x: { from: -60, to: 0 }, delay: 300 + i * 350, duration: 350, ease: 'Back.out', onStart: () => sonar(this, 'estrella') });
     });
-    contenido.add(new Boton(this, -210, 250, { ancho: 380, alto: 130, texto: 'Otra vez', tamano: 56, color: 0x4b2f8f, alPulsar: () => this.scene.restart(this.datos) }));
-    contenido.add(new Boton(this, 210, 250, { ancho: 380, alto: 130, texto: 'Volver', tamano: 56, color: 0xe08a1e, alPulsar: () => this.volver() }));
+    contenido.add(new Boton(this, -190, 250, { ancho: 340, alto: 130, texto: 'Otra vez', tamano: 56, color: 0x4b2f8f, alPulsar: () => this.scene.restart(this.datos) }));
+    contenido.add(new Boton(this, 190, 250, { ancho: 340, alto: 130, texto: 'Volver', tamano: 56, color: 0xe08a1e, alPulsar: () => this.volver() }));
     contenido.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: contenido, scale: 1, alpha: 1, duration: 450, ease: 'Back.out' });
     this.celebrar(cx, cy, 120);
