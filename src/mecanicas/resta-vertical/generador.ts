@@ -14,7 +14,7 @@ export interface RetoResta {
   sustraendo: number;
   /** Cifras de la solución por columna, empezando por las unidades (siempre 3, con ceros a la izquierda). */
   columnas: number[];
-  /** Llevadas al estilo de compensación; solo mide la dificultad del Grado. */
+  /** Llevadas al estilo de compensación; solo mide la exigencia del Grado. */
   llevadas: number[];
   /**
    * Método del tachado: cifra que se escribe encima de cada cifra del minuendo

@@ -68,7 +68,7 @@ export class AlmacenIndexedDB implements AlmacenPerfiles {
     return this.db;
   }
 
-  private async tienda(nombre: string, modo: IDBTransactionMode): Promise<IDBObjectStore> {
+  private async almacen(nombre: string, modo: IDBTransactionMode): Promise<IDBObjectStore> {
     return (await this.abrir()).transaction(nombre, modo).objectStore(nombre);
   }
 
@@ -79,25 +79,25 @@ export class AlmacenIndexedDB implements AlmacenPerfiles {
   }
 
   async listar() {
-    const todos = await promesa((await this.tienda(PERFILES, 'readonly')).getAll());
+    const todos = await promesa((await this.almacen(PERFILES, 'readonly')).getAll());
     return todos.map((t) => this.leer(t)).filter((p): p is Perfil => !!p);
   }
   async cargar(id: string) {
-    return this.leer(await promesa((await this.tienda(PERFILES, 'readonly')).get(id)));
+    return this.leer(await promesa((await this.almacen(PERFILES, 'readonly')).get(id)));
   }
   async guardar(perfil: Perfil) {
-    await promesa((await this.tienda(PERFILES, 'readwrite')).put(serializar(perfil), perfil.id));
+    await promesa((await this.almacen(PERFILES, 'readwrite')).put(serializar(perfil), perfil.id));
   }
   async borrar(id: string) {
-    await promesa((await this.tienda(PERFILES, 'readwrite')).delete(id));
-    if ((await this.ultimoUsado()) === id) await promesa((await this.tienda(AJUSTES, 'readwrite')).delete(CLAVE_ULTIMO));
+    await promesa((await this.almacen(PERFILES, 'readwrite')).delete(id));
+    if ((await this.ultimoUsado()) === id) await promesa((await this.almacen(AJUSTES, 'readwrite')).delete(CLAVE_ULTIMO));
   }
   async ultimoUsado() {
-    const v = await promesa((await this.tienda(AJUSTES, 'readonly')).get(CLAVE_ULTIMO));
+    const v = await promesa((await this.almacen(AJUSTES, 'readonly')).get(CLAVE_ULTIMO));
     return typeof v === 'string' ? v : undefined;
   }
   async marcarUltimoUsado(id: string) {
-    await promesa((await this.tienda(AJUSTES, 'readwrite')).put(id, CLAVE_ULTIMO));
+    await promesa((await this.almacen(AJUSTES, 'readwrite')).put(id, CLAVE_ULTIMO));
   }
 }
 
@@ -146,7 +146,7 @@ export class AlmacenGrimoriosIndexedDB implements AlmacenGrimorios {
     private readonly fabrica: IDBFactory = indexedDB,
   ) {}
 
-  private async tienda(modo: IDBTransactionMode): Promise<IDBObjectStore> {
+  private async almacen(modo: IDBTransactionMode): Promise<IDBObjectStore> {
     this.db ??= new Promise((ok, mal) => {
       const req = this.fabrica.open(this.nombre, 1);
       req.onupgradeneeded = () => req.result.createObjectStore(GRIMORIOS);
@@ -157,7 +157,7 @@ export class AlmacenGrimoriosIndexedDB implements AlmacenGrimorios {
   }
 
   async listar() {
-    const todos = await promesa((await this.tienda('readonly')).getAll());
+    const todos = await promesa((await this.almacen('readonly')).getAll());
     return todos.flatMap((t) => {
       try {
         return typeof t === 'string' ? [JSON.parse(t) as unknown] : [];
@@ -167,6 +167,6 @@ export class AlmacenGrimoriosIndexedDB implements AlmacenGrimorios {
     });
   }
   async guardar(id: string, grimorio: unknown) {
-    await promesa((await this.tienda('readwrite')).put(JSON.stringify(grimorio), id));
+    await promesa((await this.almacen('readwrite')).put(JSON.stringify(grimorio), id));
   }
 }
