@@ -16,7 +16,7 @@ import {
 import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
-import { cargarArte, texturaChispa } from './recursos';
+import { cargarArte, cargarEco, texturaChispa } from './recursos';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
@@ -71,6 +71,7 @@ export class EscenaMision extends Phaser.Scene {
 
   preload(): void {
     cargarArte(this, ['fondoIsla', 'cuervo', 'puertaRunica']);
+    cargarEco(this);
   }
 
   create(): void {

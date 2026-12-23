@@ -8,17 +8,47 @@ export interface Dictable {
 }
 
 export class EcoDelMago {
+  private turno = 0;
+  private fuenteActual?: AudioBufferSourceNode;
+
   constructor(
     private readonly contexto: AudioContext,
     private readonly cargar: CargadorFragmentos,
     private readonly voz: SpeechSynthesis | undefined = globalThis.speechSynthesis,
   ) {}
 
-  /** Reproduce el número; la promesa se resuelve al terminar. */
+  /** Detiene cualquier locución en curso (pregrabada o sintética). */
+  callar(): void {
+    this.turno += 1;
+    const fuente = this.fuenteActual;
+    this.fuenteActual = undefined;
+    if (fuente) {
+      try {
+        fuente.stop?.();
+      } catch {
+        // Ya terminada.
+      }
+    }
+    this.voz?.cancel?.();
+  }
+
+  /** Reproduce el número; la promesa se resuelve al terminar o al ser interrumpida. */
   async decir({ texto, fragmentos }: Dictable): Promise<void> {
+    this.callar();
+    const turno = this.turno;
     const buffers = fragmentos.map((id) => this.cargar(id));
     if (buffers.every((b): b is AudioBuffer => b !== undefined)) {
-      for (const buffer of buffers) await this.reproducir(buffer);
+      if (this.contexto.state === 'suspended') {
+        try {
+          await this.contexto.resume?.();
+        } catch {
+          // AudioContext aún bloqueado por política del navegador.
+        }
+      }
+      for (const buffer of buffers) {
+        if (turno !== this.turno) return;
+        await this.reproducir(buffer);
+      }
       return;
     }
     await this.sintetizar(texto);
@@ -27,9 +57,13 @@ export class EcoDelMago {
   private reproducir(buffer: AudioBuffer): Promise<void> {
     return new Promise((resolve) => {
       const fuente = this.contexto.createBufferSource();
+      this.fuenteActual = fuente;
       fuente.buffer = buffer;
       fuente.connect(this.contexto.destination);
-      fuente.onended = () => resolve();
+      fuente.onended = () => {
+        if (this.fuenteActual === fuente) this.fuenteActual = undefined;
+        resolve();
+      };
       fuente.start();
     });
   }

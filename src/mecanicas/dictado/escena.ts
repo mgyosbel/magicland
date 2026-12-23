@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { EcoDelMago } from '../../audio/eco';
 import { PALETA } from '../../escenas/estilo';
+import { claveEco } from '../../escenas/recursos';
 import { Boton, estiloTexto, panel } from '../../escenas/ui/base';
 import type { VistaReto } from '../../escenas/ui/OperacionVertical';
 import type { Evaluacion } from '../contrato';
@@ -25,11 +26,16 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
     const boton = new Boton(escena, 0, -140, { ancho: 560, alto: 130, texto: '🔊 Escuchar otra vez', tamano: 52, color: 0x3f6bb0, alPulsar: () => this.escuchar() });
     this.add(boton);
 
-    if (this.voz) {
-      const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context;
-      this.eco = new EcoDelMago(contexto, () => undefined, this.voz);
+    const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context as AudioContext | undefined;
+    const cargar = (id: string): AudioBuffer | undefined => {
+      const buffer = escena.cache.audio.get(claveEco(id));
+      return typeof AudioBuffer !== 'undefined' && buffer instanceof AudioBuffer ? buffer : undefined;
+    };
+    const tienePregrabado = Boolean(contexto) && reto.fragmentos.every((id) => cargar(id) !== undefined);
+    if (tienePregrabado || this.voz) {
+      this.eco = new EcoDelMago(contexto!, cargar, this.voz);
     } else {
-      // Sin voz del navegador el Reto sigue siendo jugable: el número se lee en palabras.
+      // Sin audio pregrabado ni voz del navegador el Reto sigue siendo jugable: se lee en palabras.
       boton.setVisible(false);
       this.add(escena.add.text(0, -140, reto.texto, { ...estiloTexto(54), align: 'center', wordWrap: { width: 820 } }).setOrigin(0.5));
     }
@@ -41,12 +47,11 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
 
     escena.add.existing(this);
     escena.time.delayedCall(500, () => this.escuchar());
-    this.once(Phaser.GameObjects.Events.DESTROY, () => this.voz?.cancel());
+    this.once(Phaser.GameObjects.Events.DESTROY, () => this.eco?.callar());
   }
 
   private escuchar(): void {
     if (!this.eco || !this.active) return;
-    this.voz?.cancel();
     void this.eco.decir(this.reto);
   }
 

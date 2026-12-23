@@ -1,3 +1,5 @@
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { FRAGMENTOS, fragmentosDe, numeroATexto, textoDeFragmento } from '../src/audio/numeros';
@@ -37,6 +39,15 @@ describe('fragmentosDe', () => {
   it('usa un conjunto pequeño de fragmentos', () => {
     expect(FRAGMENTOS.length).toBeLessThan(60);
     expect(new Set(FRAGMENTOS.map((f) => f.id)).size).toBe(FRAGMENTOS.length);
+  });
+
+  it('tiene un archivo MP3 pregrabado por cada fragmento del Eco del Mago', () => {
+    const dir = join(import.meta.dirname, '..', 'public', 'audio', 'eco');
+    const archivos = readdirSync(dir).filter((f) => f.endsWith('.mp3')).sort();
+    expect(archivos).toEqual(FRAGMENTOS.map((f) => `${f.id}.mp3`).sort());
+    for (const archivo of archivos) {
+      expect(statSync(join(dir, archivo)).size).toBeGreaterThan(1000);
+    }
   });
 });
 
@@ -116,5 +127,30 @@ describe('EcoDelMago', () => {
     const eco = new EcoDelMago({} as AudioContext, () => undefined, voz);
     await eco.decir({ texto: 'cien', fragmentos: ['n-100'] });
     expect(dichos).toEqual(['cien']);
+  });
+
+  it('callar detiene una locución pregrabada en curso sin reproducir los fragmentos restantes', async () => {
+    const tocados: unknown[] = [];
+    let pendiente: { onended: () => void; stop: () => void } | undefined;
+    const contexto = {
+      destination: {},
+      createBufferSource() {
+        const f = {
+          buffer: null as unknown,
+          onended: () => {},
+          connect() {},
+          start() { tocados.push(f.buffer); pendiente = f; },
+          stop() { f.onended(); },
+        };
+        return f;
+      },
+    } as unknown as AudioContext;
+    const eco = new EcoDelMago(contexto, (id) => id as unknown as AudioBuffer, undefined);
+    const promesa = eco.decir({ texto: 'mil uno', fragmentos: ['mil', 'n-1'] });
+    expect(tocados).toEqual(['mil']);
+    eco.callar();
+    await promesa;
+    expect(tocados).toEqual(['mil']);
+    expect(pendiente).toBeDefined();
   });
 });
