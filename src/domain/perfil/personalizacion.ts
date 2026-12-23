@@ -24,10 +24,13 @@ export function esNombreValido(texto: string): boolean {
   return normalizarNombre(texto).length > 0;
 }
 
-/** Aplica la personalización elegida al Perfil. */
+/** Aplica la personalización elegida al Perfil; la primera vez queda pendiente hasta acabar el Prólogo. */
 export function personalizar(perfil: Perfil, nombre: string, apariencia: Apariencia): Perfil {
-  return {
-    ...perfil,
-    aprendiz: { ...perfil.aprendiz, nombre: normalizarNombre(nombre), apariencia: { ...apariencia }, porPersonalizar: false },
-  };
+  return { ...perfil, aprendiz: { ...perfil.aprendiz, nombre: normalizarNombre(nombre), apariencia: { ...apariencia } } };
+}
+
+/** Cierra el primer recorrido (Personalización y Prólogo): Arranque ya irá directo al Archipiélago. */
+export function completarPrimeraVez(perfil: Perfil): Perfil {
+  if (!perfil.aprendiz.porPersonalizar) return perfil;
+  return { ...perfil, aprendiz: { ...perfil.aprendiz, porPersonalizar: false } };
 }

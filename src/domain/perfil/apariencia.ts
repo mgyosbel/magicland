@@ -27,7 +27,7 @@ export interface Apariencia {
 export const APARIENCIA_INICIAL: Apariencia = {
   genero: 'chica',
   piel: 'piel-2',
-  peinado: 'suelto',
+  peinado: 'trenzas',
   colorPelo: 'castano',
   colorOjos: 'marron',
 };

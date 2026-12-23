@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
-import { resolverGenero } from '../domain/perfil';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
 import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
@@ -82,7 +81,7 @@ export class EscenaIsla extends Phaser.Scene {
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);
     const jugables = estados.filter((e) => e.tipo === 'jugable').length;
     this.cuervo.decir(
-      jugables > 0 ? resolverGenero('¡{Bienvenida|Bienvenido} a la Isla de los Dinosaurios! Toca una parada que brille.', this.partida.perfil.aprendiz.apariencia.genero) : '¡Has dominado todo lo que hay aquí!',
+      jugables > 0 ? '¡Te damos la bienvenida a la Isla de los Dinosaurios! Toca una parada que brille.' : '¡Has dominado todo lo que hay aquí!',
       null,
     );
     this.cameras.main.fadeIn(400, 11, 6, 32);
