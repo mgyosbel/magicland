@@ -1,0 +1,242 @@
+import Phaser from 'phaser';
+import type { EventoGrado } from '../domain/grados';
+import type { TipoReto } from '../domain/misiones';
+import {
+  INTENTOS_ANTES_DE_AYUDA,
+  iniciarMision,
+  misionTerminada,
+  registrarReto,
+  retoActual,
+  terminarMision,
+  type SesionMision,
+} from '../domain/sesion';
+import { crearRng, type Rng } from '../mecanicas/azar';
+import { ANCHO, ALTO, PALETA } from './estilo';
+import type { Partida } from './partida';
+import { cargarArte, texturaChispa } from './recursos';
+import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { CuervoGuia } from './ui/CuervoGuia';
+import { Teclado } from './ui/Teclado';
+import { crearVistaReto, type VistaDeReto } from './vistas';
+
+export interface DatosMision {
+  mision: string;
+  /** Escena a la que se vuelve al terminar. */
+  volver?: { escena: string; datos?: object };
+}
+
+const SALUDOS: Record<TipoReto, string[]> = {
+  calentamiento: ['¡Calentemos la varita!', 'Empecemos con uno suave.'],
+  actual: ['¡Tú puedes con este hechizo!', 'Concéntrate y lanza tu magia.', '¡Otro más, aprendiza!'],
+  sonda: ['¡Un reto de aprendiza mayor! Si no sale, no pasa nada.'],
+  repaso: ['¡Repasemos un hechizo de tu Libro!'],
+};
+const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante, aprendiza!'];
+const ELOGIOS_CON_PISTA = ['¡Bien hecho! Lo encontraste.', '¡Eso es! Paso a paso.', '¡Muy bien, no te rendiste!'];
+
+const POS_OPERACION = { x: 700, y: 528 } as const;
+
+/** Escena de Misión: encadena los Retos del plan, guarda tras cada uno y celebra al final. */
+export class EscenaMision extends Phaser.Scene {
+  private datos!: DatosMision;
+  private partida!: Partida;
+  private sesion!: SesionMision;
+  private rng!: Rng;
+  private vista?: VistaDeReto;
+  private teclado!: Teclado;
+  private cuervo!: CuervoGuia;
+  private orbes: Phaser.GameObjects.Container[] = [];
+  private intentos = 0;
+  private esperandoSeguir = false;
+  private bloqueado = false;
+
+  constructor() {
+    super('Mision');
+  }
+
+  init(datos: DatosMision): void {
+    this.datos = datos;
+    this.intentos = 0;
+    this.esperandoSeguir = false;
+    this.bloqueado = false;
+    this.orbes = [];
+    this.vista = undefined;
+  }
+
+  preload(): void {
+    cargarArte(this, ['fondoIsla', 'cuervo']);
+  }
+
+  create(): void {
+    this.partida = this.registry.get('partida') as Partida;
+    this.add.image(ANCHO / 2, ALTO / 2, 'fondoIsla').setDisplaySize(ANCHO, ALTO);
+    this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
+    this.cuervo = new CuervoGuia(this, 150, ALTO + 22);
+
+    this.rng = crearRng(Date.now() >>> 0);
+    const inicio = iniciarMision(this.partida.catalogo, this.partida.perfil, this.datos.mision, this.rng);
+    if (!inicio.ok) {
+      this.cuervo.decir(`Esta Misión aún no está lista: ${inicio.motivo}.`, null);
+      new Boton(this, ANCHO / 2, ALTO / 2, { ancho: 420, alto: 130, texto: 'Volver', alPulsar: () => this.volver() });
+      return;
+    }
+    this.sesion = inicio.sesion;
+
+    this.add.text(60, 50, this.sesion.mision.nombre, estiloTexto(52, '#ffd45e')).setOrigin(0, 0.5);
+    this.add.text(60, 108, this.sesion.habilidad.nombre, estiloTexto(34)).setOrigin(0, 0.5).setAlpha(0.85);
+    this.crearOrbes();
+    this.add.text(ANCHO - 60, 50, '✕', estiloTexto(60)).setOrigin(1, 0.5).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.volver());
+
+    this.teclado = new Teclado(this, 1560, 470, {
+      cifra: (n) => !this.bloqueado && this.vista?.cifra(n),
+      borrar: () => !this.bloqueado && this.vista?.borrar(),
+      lanzar: () => this.lanzar(),
+    });
+    this.teclado.on('limpiar', () => !this.bloqueado && this.vista?.limpiar());
+    this.siguienteReto();
+  }
+
+  private crearOrbes(): void {
+    const n = this.sesion.plan.retos.length;
+    this.sesion.plan.retos.forEach((reto, i) => {
+      const x = ANCHO / 2 + 140 + (i - (n - 1) / 2) * 110;
+      const fondo = this.add.circle(0, 0, 36, PALETA.contornoHex).setStrokeStyle(6, PALETA.luzCalida, 0.5);
+      const icono = this.add.text(0, -2, reto.tipo === 'sonda' ? '✦' : '', estiloTexto(40, '#ffd45e')).setOrigin(0.5);
+      this.orbes.push(this.add.container(x, 60, [fondo, icono]));
+    });
+  }
+
+  private pintarOrbe(i: number, estado: 'actual' | 'primera' | 'ayuda'): void {
+    const orbe = this.orbes[i];
+    if (!orbe) return;
+    const [fondo, icono] = orbe.list as [Phaser.GameObjects.Arc, Phaser.GameObjects.Text];
+    if (estado === 'actual') {
+      fondo.setStrokeStyle(8, PALETA.luzCalida, 1);
+      this.tweens.add({ targets: orbe, scale: 1.15, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      return;
+    }
+    this.tweens.killTweensOf(orbe);
+    orbe.setScale(1);
+    fondo.setFillStyle(estado === 'primera' ? 0xe0a21e : 0x6b5fa0).setStrokeStyle(6, PALETA.luzCalida, 1);
+    icono.setText('★').setColor(estado === 'primera' ? '#fff6dc' : '#d8d0ff');
+    this.tweens.add({ targets: orbe, scale: { from: 1.6, to: 1 }, duration: 400, ease: 'Back.out' });
+  }
+
+  private siguienteReto(): void {
+    this.vista?.destroy();
+    this.vista = undefined;
+    this.intentos = 0;
+    this.esperandoSeguir = false;
+    this.bloqueado = false;
+    this.teclado.textoLanzar('¡Lanzar! ✨');
+
+    const reto = retoActual(this.sesion);
+    if (!reto) return this.finalizar();
+    const habilidad = this.partida.catalogo.habilidad(reto.habilidad)!;
+    const grado = habilidad.grados[reto.grado - 1] ?? habilidad.grados[habilidad.grados.length - 1]!;
+    this.vista = crearVistaReto(this, POS_OPERACION.x, POS_OPERACION.y, grado, this.rng);
+    this.vista.setScale(0.85).setAlpha(0);
+    this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
+    this.pintarOrbe(this.sesion.indice, 'actual');
+    this.cuervo.decir(Phaser.Utils.Array.GetRandom(SALUDOS[reto.tipo]), null);
+  }
+
+  private lanzar(): void {
+    if (!this.vista || this.bloqueado) return;
+    if (this.esperandoSeguir) return this.completarReto(false);
+
+    const evaluacion = this.vista.comprobar();
+    if (evaluacion.correcta) {
+      const aLaPrimera = this.intentos === 0;
+      this.cuervo.decir(Phaser.Utils.Array.GetRandom(aLaPrimera ? ELOGIOS : ELOGIOS_CON_PISTA), 'acierto');
+      this.celebrar();
+      this.bloqueado = true;
+      this.time.delayedCall(1300, () => this.completarReto(aLaPrimera));
+      return;
+    }
+    this.intentos += 1;
+    if (this.intentos >= INTENTOS_ANTES_DE_AYUDA) {
+      this.vista.mostrarSolucion();
+      this.cuervo.decir('Mira, te enseño cómo se hace. ¡La próxima vez será tuya!');
+      this.esperandoSeguir = true;
+      this.teclado.textoLanzar('Seguir ➜', 0x3f8a6b);
+      return;
+    }
+    this.cuervo.decir(evaluacion.pista ?? '¡Casi! Prueba otra vez.');
+  }
+
+  private completarReto(aLaPrimera: boolean): void {
+    this.bloqueado = true;
+    const indice = this.sesion.indice;
+    const r = registrarReto(this.partida.catalogo, this.partida.perfil, this.sesion, aLaPrimera);
+    this.sesion = r.sesion;
+    this.partida.guardar(r.perfil);
+    this.pintarOrbe(indice, aLaPrimera ? 'primera' : 'ayuda');
+    if (r.evento.tipo !== 'ninguno') {
+      this.anunciar(r.evento);
+      this.time.delayedCall(2600, () => this.siguienteReto());
+    } else {
+      this.siguienteReto();
+    }
+  }
+
+  private anunciar(evento: EventoGrado): void {
+    const nombre = this.sesion.habilidad.nombre;
+    const texto =
+      evento.tipo === 'dominada'
+        ? `¡Has dominado el ${nombre}! Ya está en tu Libro de Hechizos.`
+        : evento.tipo === 'subida'
+          ? `¡Tu ${nombre} sube a Grado ${evento.a}!`
+          : '';
+    this.cuervo.decir(texto, 'acierto');
+    const cartel = this.add.text(ANCHO / 2, ALTO / 2, evento.tipo === 'dominada' ? '¡Dominado!' : `¡Grado ${evento.tipo === 'subida' ? evento.a : ''}!`, estiloTexto(160, '#ffd45e')).setOrigin(0.5).setDepth(10);
+    this.tweens.add({ targets: cartel, scale: { from: 0.2, to: 1 }, duration: 500, ease: 'Back.out' });
+    this.tweens.add({ targets: cartel, alpha: 0, y: cartel.y - 80, delay: 1800, duration: 600, onComplete: () => cartel.destroy() });
+    this.celebrar(ANCHO / 2, ALTO / 2, 160);
+  }
+
+  private celebrar(x: number = POS_OPERACION.x, y: number = POS_OPERACION.y + 200, cantidad = 70): void {
+    const emisor = this.add.particles(x, y, texturaChispa(this), {
+      speed: { min: 300, max: 900 }, angle: { min: 200, max: 340 }, gravityY: 900,
+      scale: { start: 1.4, end: 0 }, lifespan: 1200, tint: [0xffd45e, 0xffe9a8, 0xd8ff7a, 0xff9ad5],
+      blendMode: Phaser.BlendModes.ADD, emitting: false,
+    }).setDepth(9);
+    emisor.explode(cantidad);
+    this.time.delayedCall(1500, () => emisor.destroy());
+  }
+
+  private finalizar(): void {
+    if (!misionTerminada(this.sesion)) return;
+    const { perfil, recompensa } = terminarMision(this.partida.perfil, this.sesion);
+    this.partida.guardar(perfil);
+    this.teclado.setVisible(false);
+    this.cuervo.decir('¡Misión completada! Mira todo lo que has ganado.', 'acierto');
+
+    const cx = ANCHO / 2 + 300;
+    const cy = ALTO / 2 - 20;
+    const contenido = this.add.container(cx, cy).setDepth(5);
+    contenido.add(panel(this, 0, 0, 900, 720));
+    contenido.add(this.add.text(0, -270, '¡Misión completada!', estiloTexto(80, '#ffd45e')).setOrigin(0.5));
+    const total = this.sesion.plan.retos.length;
+    const filas = [
+      `★ ${this.sesion.aciertos} de ${total} a la primera`,
+      `+${recompensa.xp} XP`,
+      recompensa.azules ? `+${recompensa.azules} Estrellas Azules` : recompensa.rojas ? `+${recompensa.rojas} Estrellas Rojas` : '',
+    ].filter(Boolean);
+    filas.forEach((f, i) => {
+      const t = this.add.text(0, -140 + i * 90, f, estiloTexto(56)).setOrigin(0.5).setAlpha(0);
+      contenido.add(t);
+      this.tweens.add({ targets: t, alpha: 1, x: { from: -60, to: 0 }, delay: 300 + i * 350, duration: 350, ease: 'Back.out', onStart: () => sonar(this, 'estrella') });
+    });
+    contenido.add(new Boton(this, -210, 250, { ancho: 380, alto: 130, texto: 'Otra vez', tamano: 56, color: 0x4b2f8f, alPulsar: () => this.scene.restart(this.datos) }));
+    contenido.add(new Boton(this, 210, 250, { ancho: 380, alto: 130, texto: 'Volver', tamano: 56, color: 0xe08a1e, alPulsar: () => this.volver() }));
+    contenido.setScale(0.6).setAlpha(0);
+    this.tweens.add({ targets: contenido, scale: 1, alpha: 1, duration: 450, ease: 'Back.out' });
+    this.celebrar(cx, cy, 120);
+  }
+
+  private volver(): void {
+    const destino = this.datos.volver ?? { escena: 'Arranque' };
+    this.scene.start(destino.escena, destino.datos);
+  }
+}

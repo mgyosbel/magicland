@@ -3,34 +3,50 @@ import '@fontsource/baloo-2/800.css';
 import Phaser from 'phaser';
 import { registerSW } from 'virtual:pwa-register';
 import { Arranque } from './escenas/Arranque';
+import { EscenaMision } from './escenas/Mision';
+import { Partida } from './escenas/partida';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 
 registerSW({ immediate: true });
 
-async function iniciar(): Promise<void> {
-  await Promise.all([document.fonts.load('800 64px "Baloo 2"'), document.fonts.load('600 64px "Baloo 2"')]).catch(() => undefined);
+interface Destino {
+  escena: string;
+  datos?: object;
+}
 
-  const prueba = new URLSearchParams(location.search).get('prueba');
+/** Escena tras la pantalla de inicio, según la URL (útil para desarrollo). */
+function destinoInicial(parametros: URLSearchParams): Destino {
+  const prueba = parametros.get('prueba');
+  if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
+  return { escena: 'Mision', datos: { mision: parametros.get('mision') ?? 'dino-puente-suma' } };
+}
+
+async function iniciar(): Promise<void> {
+  const [partida] = await Promise.all([
+    Partida.cargar(),
+    document.fonts.load('800 64px "Baloo 2"').catch(() => undefined),
+    document.fonts.load('600 64px "Baloo 2"').catch(() => undefined),
+  ]);
+
+  const parametros = new URLSearchParams(location.search);
+  const destino = destinoInicial(parametros);
   const juego = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'juego',
     backgroundColor: PALETA.noche,
-    scale: {
-      mode: Phaser.Scale.FIT,
-      autoCenter: Phaser.Scale.CENTER_BOTH,
-      width: ANCHO,
-      height: ALTO,
-    },
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO, height: ALTO },
     input: { activePointers: 3 },
-    scene: [Arranque, PruebaMecanica],
+    scene: [Arranque, EscenaMision, PruebaMecanica],
   });
-  juego.registry.set('siguiente', prueba === 'suma' || prueba === 'resta' ? { escena: 'PruebaMecanica', datos: { tipo: prueba } } : null);
+  (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
+  juego.registry.set('partida', partida);
+  juego.registry.set('siguiente', destino);
   // ?directo salta la pantalla de inicio (útil para capturas; el audio queda bloqueado).
-  if (prueba && new URLSearchParams(location.search).has('directo')) {
+  if (parametros.has('directo')) {
     juego.events.once('ready', () => {
       juego.scene.stop('Arranque');
-      juego.scene.start('PruebaMecanica', { tipo: prueba });
+      juego.scene.start(destino.escena, destino.datos);
     });
   }
 }
