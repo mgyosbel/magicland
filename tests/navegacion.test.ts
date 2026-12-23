@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { ARCHIPIELAGO, destinoPedido, destinos, destinoTrasArranque, irA, siguiente } from '../src/escenas/navegacion';
+
+const url = (q: string) => new URLSearchParams(q);
+
+describe('destinoTrasArranque', () => {
+  it('un Perfil por personalizar pasa por Personalización, luego Prólogo y acaba en el Archipiélago', () => {
+    expect(destinoTrasArranque(true, null)).toEqual({
+      escena: 'Personalizacion',
+      datos: { despues: { escena: 'Prologo', datos: { despues: ARCHIPIELAGO } } },
+    });
+  });
+
+  it('un Perfil ya personalizado va directo al Archipiélago', () => {
+    expect(destinoTrasArranque(false, null)).toEqual(ARCHIPIELAGO);
+  });
+
+  it('un destino pedido en la URL manda aunque falte personalizar', () => {
+    const pedido = destinos.libro();
+    expect(destinoTrasArranque(true, pedido)).toBe(pedido);
+  });
+});
+
+describe('destinoPedido', () => {
+  it('sin parámetros no pide nada', () => {
+    expect(destinoPedido(url(''))).toBeNull();
+  });
+  it('traduce cada parámetro de prueba a su escena', () => {
+    expect(destinoPedido(url('?prueba=resta'))).toEqual({ escena: 'PruebaMecanica', datos: { tipo: 'resta' } });
+    expect(destinoPedido(url('?prueba=otra'))).toBeNull();
+    expect(destinoPedido(url('?personalizar'))?.escena).toBe('Personalizacion');
+    expect(destinoPedido(url('?prologo'))?.escena).toBe('Prologo');
+    expect(destinoPedido(url('?libro&directo'))?.escena).toBe('Libro');
+    expect(destinoPedido(url('?directo'))).toEqual(ARCHIPIELAGO);
+  });
+  it('una Misión pedida vuelve a su Isla', () => {
+    expect(destinoPedido(url('?mision=dino-cofre-eco'))).toEqual({
+      escena: 'Mision',
+      datos: { mision: 'dino-cofre-eco', volver: { escena: 'Isla', datos: {} } },
+    });
+  });
+});
+
+describe('volver', () => {
+  it('sin destino pedido, toda escena vuelve al Archipiélago', () => {
+    expect(siguiente(undefined)).toEqual(ARCHIPIELAGO);
+    expect(siguiente(destinos.isla('dinos'))).toEqual({ escena: 'Isla', datos: { isla: 'dinos' } });
+  });
+});
+
+describe('irA', () => {
+  it('arranca la escena con sus datos (vacíos si no hay)', () => {
+    const llamadas: unknown[] = [];
+    const escena = { scene: { start: (clave: string, datos?: object) => llamadas.push([clave, datos]) } };
+    irA(escena, destinos.libro(destinos.isla('dinos')));
+    irA(escena, { escena: 'Arranque' });
+    expect(llamadas).toEqual([
+      ['Libro', { volver: { escena: 'Isla', datos: { isla: 'dinos' } } }],
+      ['Arranque', {}],
+    ]);
+  });
+});

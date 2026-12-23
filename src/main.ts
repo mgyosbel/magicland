@@ -8,7 +8,7 @@ import { EscenaIsla } from './escenas/Isla';
 import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
 import { EscenaPersonalizacion } from './escenas/Personalizacion';
-import { ARCHIPIELAGO, destinoTrasArranque, type Destino } from './escenas/flujo';
+import { destinoPedido, destinoTrasArranque, irA } from './escenas/navegacion';
 import { cargarGrimorioBase, Partida } from './partida';
 import { abrirAlmacenes } from './persistencia';
 import { EscenaPrologo } from './escenas/Prologo';
@@ -16,19 +16,6 @@ import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 
 registerSW({ immediate: true });
-
-/** Escena pedida en la URL (útil para desarrollo); null si no se pide ninguna. */
-function destinoPedido(parametros: URLSearchParams): Destino | null {
-  const prueba = parametros.get('prueba');
-  if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
-  if (parametros.has('personalizar')) return { escena: 'Personalizacion', datos: {} };
-  if (parametros.has('prologo')) return { escena: 'Prologo', datos: {} };
-  if (parametros.has('libro')) return { escena: 'Libro', datos: {} };
-  const mision = parametros.get('mision');
-  if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
-  if (parametros.has('directo')) return ARCHIPIELAGO;
-  return null;
-}
 
 async function iniciar(): Promise<void> {
   const [partida] = await Promise.all([
@@ -56,7 +43,7 @@ async function iniciar(): Promise<void> {
   if (parametros.has('directo')) {
     juego.events.once('ready', () => {
       juego.scene.stop('Arranque');
-      juego.scene.start(destino.escena, destino.datos);
+      irA(juego, destino);
     });
   }
 }

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { destinos, irA } from './navegacion';
 import { islasDelArchipielago, puntoDeVuelo, type IslaEnMapa, type Punto } from '../domain/archipielago';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
@@ -112,7 +113,7 @@ export class EscenaArchipielago extends Phaser.Scene {
       onComplete: () => {
         estela.stop();
         this.cameras.main.fadeOut(400, 11, 6, 32);
-        this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Isla', { isla: m.isla.id }));
+        this.cameras.main.once('camerafadeoutcomplete', () => irA(this, destinos.isla(m.isla.id)));
       },
     });
   }

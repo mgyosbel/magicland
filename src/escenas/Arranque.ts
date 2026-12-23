@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { irA, type Destino } from './navegacion';
 import { ANCHO, ALTO, PALETA, FUENTE } from './estilo';
 
 /** Pantalla inicial: el toque desbloquea el audio del navegador. */
@@ -52,8 +53,8 @@ export class Arranque extends Phaser.Scene {
       void contexto?.resume();
       this.cameras.main.flash(400, 255, 233, 168);
       empezar.setText('¡Te damos la bienvenida!');
-      const siguiente = this.registry.get('siguiente') as { escena: string; datos?: object } | null;
-      if (siguiente) this.time.delayedCall(500, () => this.scene.start(siguiente.escena, siguiente.datos));
+      const siguiente = this.registry.get('siguiente') as Destino | null;
+      if (siguiente) this.time.delayedCall(500, () => irA(this, siguiente));
     });
   }
 

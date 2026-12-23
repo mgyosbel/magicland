@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { irA, siguiente, type DatosMision } from './navegacion';
 import type { EventoGrado } from '../domain/grados';
 import type { TipoReto } from '../domain/misiones';
 import {
@@ -22,14 +23,6 @@ import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
 import { crearVistaReto, type VistaDeReto } from './vistas';
 
-export interface DatosMision {
-  /** Misión del mapa; o bien `jefe` / `repaso` con el id de la Isla. */
-  mision?: string;
-  jefe?: string;
-  repaso?: string;
-  /** Escena a la que se vuelve al terminar. */
-  volver?: { escena: string; datos?: object };
-}
 
 const SALUDOS: Record<TipoReto, string[]> = {
   calentamiento: ['¡Calentemos la varita!', 'Empecemos con uno suave.'],
@@ -288,7 +281,6 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   private volver(): void {
-    const destino = this.datos.volver ?? { escena: 'Arranque' };
-    this.scene.start(destino.escena, destino.datos);
+    irA(this, siguiente(this.datos.volver));
   }
 }

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { DatosPruebaMecanica } from './navegacion';
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
 import type { Grado } from '../contenido';
 import { crearRng } from '../mecanicas/azar';
@@ -32,7 +33,7 @@ export class PruebaMecanica extends Phaser.Scene {
     super('PruebaMecanica');
   }
 
-  init(datos: { tipo?: Tipo }): void {
+  init(datos: DatosPruebaMecanica): void {
     this.tipo = datos.tipo ?? 'suma';
   }
 

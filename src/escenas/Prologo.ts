@@ -2,17 +2,13 @@ import Phaser from 'phaser';
 import { EcoDelMago } from '../audio/eco';
 import { locucionDePagina, locucionesDelPrologo, PAGINAS_PROLOGO, type PaginaPrologo } from '../contenido/prologo';
 import { completarPrimeraVez, resolverGenero, type Apariencia } from '../domain/perfil';
-import { ARCHIPIELAGO, type Destino } from './flujo';
+import { irA, siguiente, type DatosPrologo } from './navegacion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargadorDeAudio, cargarArte, cargarLocuciones, claveLocucion, texturaChispa, type ClaveArte } from './recursos';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel } from './ui/base';
 
-export interface DatosPrologo {
-  /** Adónde ir al terminar o saltar; por defecto, el Archipiélago. */
-  despues?: Destino;
-}
 
 const CARPETA_AUDIO = 'prologo';
 
@@ -138,10 +134,10 @@ export class EscenaPrologo extends Phaser.Scene {
     if (this.terminando) return;
     this.terminando = true;
     this.eco?.callar();
-    const destino = this.datos.despues ?? ARCHIPIELAGO;
+    const destino = siguiente(this.datos.despues);
     const partida = this.registry.get('partida') as Partida;
     if (partida.perfil.aprendiz.porPersonalizar) partida.guardar(completarPrimeraVez(partida.perfil));
     this.cameras.main.fadeOut(400);
-    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(destino.escena, destino.datos));
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => irA(this, destino));
   }
 }

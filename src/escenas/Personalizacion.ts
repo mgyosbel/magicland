@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { ARCHIPIELAGO, type Destino } from './flujo';
+import { irA, siguiente, type DatosPersonalizacion, type Destino } from './navegacion';
 import {
   APARIENCIA_INICIAL,
   elegirGenero,
@@ -34,7 +34,7 @@ const PASO = 150;
 export class EscenaPersonalizacion extends Phaser.Scene {
   private apariencia: Apariencia = APARIENCIA_INICIAL;
   private nombre = '';
-  private despues: Destino = ARCHIPIELAGO;
+  private despues: Destino = siguiente(undefined);
   /** Volver a personalizar un Perfil ya creado (el Espejo): sin paso de Género y con salida sin cambios. */
   private retoque = false;
   private vista?: AprendizVisual;
@@ -49,8 +49,8 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     super('Personalizacion');
   }
 
-  init(datos: { despues?: Destino }): void {
-    this.despues = datos.despues ?? ARCHIPIELAGO;
+  init(datos: DatosPersonalizacion): void {
+    this.despues = siguiente(datos.despues);
   }
 
   preload(): void {
@@ -152,7 +152,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     if (this.retoque) {
       new Boton(this, ANCHO - 640, ALTO - 95, {
         ancho: 300, alto: 110, texto: '← Volver', tamano: 44, color: 0xe08a1e,
-        alPulsar: () => this.scene.start(this.despues.escena, this.despues.datos),
+        alPulsar: () => irA(this, this.despues),
       });
     }
     this.actualizar();
@@ -263,6 +263,6 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     this.quitarCampo();
     const saludo = this.retoque ? `¡Qué bien te ves, ${this.nombre}!` : `¡Te damos la bienvenida, ${this.nombre}!`;
     this.add.text(ANCHO / 2 + 200, ALTO / 2, saludo, estiloTexto(90, '#ffd45e')).setOrigin(0.5).setDepth(5);
-    this.time.delayedCall(1200, () => this.scene.start(this.despues.escena, this.despues.datos));
+    this.time.delayedCall(1200, () => irA(this, this.despues));
   }
 }

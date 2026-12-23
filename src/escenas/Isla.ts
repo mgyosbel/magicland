@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { destinos, irA, type DatosIsla } from './navegacion';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
@@ -12,9 +13,6 @@ import { CuervoGuia } from './ui/CuervoGuia';
 import { crearMarcador } from './ui/Marcador';
 import { tieneVista } from './vistas';
 
-export interface DatosIsla {
-  isla?: string;
-}
 
 type EstadoParada =
   | { tipo: 'jugable'; grado: number }
@@ -176,7 +174,7 @@ export class EscenaIsla extends Phaser.Scene {
       onComplete: () => {
         this.cameras.main.fadeOut(350, 11, 6, 32);
         this.cameras.main.once('camerafadeoutcomplete', () =>
-          this.scene.start('Mision', { ...datos, volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),
+          irA(this, destinos.mision(datos, destinos.isla(this.isla.id))),
         );
       },
     });
@@ -225,11 +223,11 @@ export class EscenaIsla extends Phaser.Scene {
     const c = crearMarcador(this, this.partida.perfil.tesoro, titulo);
     c.add(new Boton(this, 150, 310, {
       ancho: 240, alto: 96, texto: '🚲 Volar', tamano: 40, color: 0x3f6fa0,
-      alPulsar: () => !this.viajando && this.scene.start('Archipielago'),
+      alPulsar: () => !this.viajando && irA(this, destinos.archipielago()),
     }));
     c.add(new Boton(this, 150, 190, {
       ancho: 240, alto: 96, texto: '📖 Libro', tamano: 40, color: 0x6b3fa0,
-      alPulsar: () => !this.viajando && this.scene.start('Libro', { volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),
+      alPulsar: () => !this.viajando && irA(this, destinos.libro(destinos.isla(this.isla.id))),
     }));
   }
 
