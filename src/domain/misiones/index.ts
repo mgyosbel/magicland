@@ -39,7 +39,8 @@ const maximoGrado = (h: Habilidad) => Math.max(1, h.grados.length);
 
 /**
  * Compone una Misión adaptativa: calentamiento(s) al Grado inferior (si existe), bloque actual
- * (con posible repaso, solo si deja al menos MIN_RETOS_ACTUALES) y sonda al final.
+ * y sonda al final. Sin refuerzo, a veces hay un repaso: sustituye a un Reto actual si quedan al
+ * menos MIN_RETOS_ACTUALES; si no, se añade como quinto Reto.
  */
 export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: EntradaPlanificacion): PlanMision {
   const p = progreso[habilidad.id];
@@ -57,10 +58,11 @@ export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: 
 
   const candidatas = dominadasRepaso.filter((h) => h.id !== id);
   const tiraRepaso = rng();
-  if (candidatas.length > 0 && bloque.length > MIN_RETOS_ACTUALES && tiraRepaso < PROBABILIDAD_REPASO) {
+  if (candidatas.length > 0 && !refuerzo && tiraRepaso < PROBABILIDAD_REPASO) {
     const r = elegir(rng, candidatas);
-    const pos = Math.floor(rng() * bloque.length);
-    bloque[pos] = { habilidad: r.id, grado: maximoGrado(r), tipo: 'repaso' };
+    const repaso: PlanReto = { habilidad: r.id, grado: maximoGrado(r), tipo: 'repaso' };
+    if (bloque.length > MIN_RETOS_ACTUALES) bloque[Math.floor(rng() * bloque.length)] = repaso;
+    else bloque.splice(Math.floor(rng() * (bloque.length + 1)), 0, repaso);
   }
   return { habilidad: id, retos: [...calentamientos, ...bloque, ...sonda] };
 }
