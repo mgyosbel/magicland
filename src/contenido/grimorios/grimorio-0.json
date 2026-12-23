@@ -10,10 +10,43 @@
       "efecto": "Bloquea los hechizos traviesos y levanta los puentes de piedra.",
       "prerrequisitos": [],
       "grados": [
-        { "numero": 1, "descripcion": "Sumas de 3 cifras sin llevadas", "mecanica": "suma-vertical", "parametros": { "cifras": 3, "llevadas": 0 } },
-        { "numero": 2, "descripcion": "Sumas con una llevada", "mecanica": "suma-vertical", "parametros": { "cifras": 3, "llevadas": 1 } },
-        { "numero": 3, "descripcion": "Sumas con dos llevadas", "mecanica": "suma-vertical", "parametros": { "cifras": 3, "llevadas": 2 } },
-        { "numero": 4, "descripcion": "Sumas con llevadas y ceros intermedios", "mecanica": "suma-vertical", "parametros": { "cifras": 3, "llevadas": 2, "ceroIntermedio": true } }
+        {
+          "numero": 1,
+          "descripcion": "Sumas de 3 cifras sin llevadas",
+          "mecanica": "suma-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 0
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Sumas con una llevada",
+          "mecanica": "suma-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 1
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Sumas con dos llevadas",
+          "mecanica": "suma-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 2
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "Sumas con llevadas y ceros intermedios",
+          "mecanica": "suma-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 2,
+            "ceroIntermedio": true
+          }
+        }
       ]
     },
     {
@@ -21,12 +54,47 @@
       "nombre": "Rayo de Resta",
       "materia": "mates",
       "efecto": "Despeja las rocas y lianas que bloquean el camino.",
-      "prerrequisitos": ["mates.suma-3-cifras"],
+      "prerrequisitos": [
+        "mates.suma-3-cifras"
+      ],
       "grados": [
-        { "numero": 1, "descripcion": "Restas de 3 cifras sin tachar", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 0 } },
-        { "numero": 2, "descripcion": "Restas tachando una cifra", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 1 } },
-        { "numero": 3, "descripcion": "Restas tachando dos cifras", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2 } },
-        { "numero": 4, "descripcion": "Restas tachando con un cero en medio", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2, "ceroIntermedio": true } }
+        {
+          "numero": 1,
+          "descripcion": "Restas de 3 cifras sin tachar",
+          "mecanica": "resta-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 0
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Restas tachando una cifra",
+          "mecanica": "resta-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 1
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Restas tachando dos cifras",
+          "mecanica": "resta-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 2
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "Restas tachando con un cero en medio",
+          "mecanica": "resta-vertical",
+          "parametros": {
+            "cifras": 3,
+            "llevadas": 2,
+            "ceroIntermedio": true
+          }
+        }
       ]
     },
     {
@@ -37,10 +105,43 @@
       "efecto": "Abre los cofres rúnicos escuchando al Eco del Mago, sin lápiz.",
       "prerrequisitos": [],
       "grados": [
-        { "numero": 1, "descripcion": "Números de 1 y 2 cifras", "mecanica": "dictado", "parametros": { "cifrasMin": 1, "cifrasMax": 2 } },
-        { "numero": 2, "descripcion": "Números de 3 cifras", "mecanica": "dictado", "parametros": { "cifrasMin": 3, "cifrasMax": 3 } },
-        { "numero": 3, "descripcion": "Números de 3 cifras con ceros", "mecanica": "dictado", "parametros": { "cifrasMin": 3, "cifrasMax": 3, "conCeros": true } },
-        { "numero": 4, "descripcion": "Números de 4 cifras", "mecanica": "dictado", "parametros": { "cifrasMin": 4, "cifrasMax": 4 } }
+        {
+          "numero": 1,
+          "descripcion": "Números de 1 y 2 cifras",
+          "mecanica": "dictado",
+          "parametros": {
+            "cifrasMin": 1,
+            "cifrasMax": 2
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Números de 3 cifras",
+          "mecanica": "dictado",
+          "parametros": {
+            "cifrasMin": 3,
+            "cifrasMax": 3
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Números de 3 cifras con ceros",
+          "mecanica": "dictado",
+          "parametros": {
+            "cifrasMin": 3,
+            "cifrasMax": 3,
+            "conCeros": true
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "Números de 4 cifras",
+          "mecanica": "dictado",
+          "parametros": {
+            "cifrasMin": 4,
+            "cifrasMax": 4
+          }
+        }
       ]
     }
   ],
@@ -48,26 +149,104 @@
     {
       "id": "isla-dinosaurios",
       "nombre": "La Isla de los Dinosaurios Numéricos",
-      "tema": { "colorPrincipal": "#3f8f5a", "colorAcento": "#ffd45e" },
+      "tema": {
+        "colorPrincipal": "#3f8f5a",
+        "colorAcento": "#ffd45e",
+        "fondo": "fondoIsla"
+      },
       "misiones": [
-        { "id": "dino-cofre-eco", "nombre": "El cofre que escucha", "habilidad": "mates.dictado-numeros", "parada": "cofre" },
-        { "id": "dino-puente-suma", "nombre": "El puente de piedra", "habilidad": "mates.suma-3-cifras", "parada": "puente" },
-        { "id": "dino-braquio", "nombre": "La linterna del braquiosaurio", "habilidad": "mates.suma-3-cifras", "parada": "dinosaurio" },
-        { "id": "dino-lianas-resta", "nombre": "Las lianas enredadas", "habilidad": "mates.resta-3-cifras", "parada": "puerta" },
-        { "id": "dino-triceratops", "nombre": "El triceratops perdido", "habilidad": "mates.resta-3-cifras", "parada": "dinosaurio" }
+        {
+          "id": "dino-cofre-eco",
+          "nombre": "El cofre que escucha",
+          "habilidad": "mates.dictado-numeros",
+          "parada": "cofre",
+          "posicion": {
+            "x": 0.095,
+            "y": 0.756
+          }
+        },
+        {
+          "id": "dino-puente-suma",
+          "nombre": "El puente de piedra",
+          "habilidad": "mates.suma-3-cifras",
+          "parada": "puente",
+          "posicion": {
+            "x": 0.359,
+            "y": 0.612
+          }
+        },
+        {
+          "id": "dino-lianas-resta",
+          "nombre": "Las lianas enredadas",
+          "habilidad": "mates.resta-3-cifras",
+          "parada": "puerta",
+          "posicion": {
+            "x": 0.745,
+            "y": 0.428
+          }
+        },
+        {
+          "id": "dino-braquio",
+          "nombre": "La linterna del braquiosaurio",
+          "habilidad": "mates.suma-3-cifras",
+          "parada": "dinosaurio",
+          "posicion": {
+            "x": 0.365,
+            "y": 0.445
+          }
+        },
+        {
+          "id": "dino-triceratops",
+          "nombre": "El triceratops perdido",
+          "habilidad": "mates.resta-3-cifras",
+          "parada": "dinosaurio",
+          "posicion": {
+            "x": 0.847,
+            "y": 0.534
+          }
+        }
       ],
       "jefe": {
         "nombre": "La Puerta del Templo Rúnico",
         "habilidad": "mates.suma-3-cifras",
         "grado": 4,
-        "accesorio": "capa-escamas-estelares"
+        "accesorio": "capa-escamas-estelares",
+        "posicion": {
+          "x": 0.865,
+          "y": 0.148
+        }
       }
     }
   ],
   "accesorios": [
-    { "id": "capa-escamas-estelares", "nombre": "Capa de Escamas Estelares", "ranura": "capa" },
-    { "id": "sombrero-luciernagas", "nombre": "Sombrero de Luciérnagas", "ranura": "sombrero", "precio": { "azules": 15 } },
-    { "id": "varita-ambar", "nombre": "Varita de Ámbar", "ranura": "varita", "precio": { "azules": 25 } },
-    { "id": "farol-bicicleta", "nombre": "Farol de la Bicicleta", "ranura": "bicicleta", "precio": { "rojas": 10 } }
+    {
+      "id": "capa-escamas-estelares",
+      "nombre": "Capa de Escamas Estelares",
+      "ranura": "capa"
+    },
+    {
+      "id": "sombrero-luciernagas",
+      "nombre": "Sombrero de Luciérnagas",
+      "ranura": "sombrero",
+      "precio": {
+        "azules": 15
+      }
+    },
+    {
+      "id": "varita-ambar",
+      "nombre": "Varita de Ámbar",
+      "ranura": "varita",
+      "precio": {
+        "azules": 25
+      }
+    },
+    {
+      "id": "farol-bicicleta",
+      "nombre": "Farol de la Bicicleta",
+      "ranura": "bicicleta",
+      "precio": {
+        "rojas": 10
+      }
+    }
   ]
 }

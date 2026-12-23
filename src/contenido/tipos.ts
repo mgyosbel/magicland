@@ -25,11 +25,18 @@ export interface Habilidad {
   grados: Grado[];
 }
 
+/** Posición relativa (0–1) sobre el fondo de la Isla. */
+export interface Posicion {
+  x: number;
+  y: number;
+}
+
 export interface Mision {
   id: string;
   nombre: string;
   habilidad: string;
   parada: Parada;
+  posicion?: Posicion;
 }
 
 export interface Jefe {
@@ -37,12 +44,13 @@ export interface Jefe {
   habilidad: string;
   grado: number;
   accesorio: string;
+  posicion?: Posicion;
 }
 
 export interface Isla {
   id: string;
   nombre: string;
-  tema: { colorPrincipal: string; colorAcento: string };
+  tema: { colorPrincipal: string; colorAcento: string; fondo?: string };
   misiones: Mision[];
   jefe: Jefe;
 }

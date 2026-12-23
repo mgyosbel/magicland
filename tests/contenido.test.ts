@@ -81,6 +81,15 @@ describe('validarGrimorio', () => {
     expect(valido(d).umbrales).toEqual({ aciertos: 3, ventana: 4, misionesMinimas: 1 });
   });
 
+  it('valida posiciones relativas de Misiones y Jefe', () => {
+    const g = valido(grimorio0);
+    expect(g.islas[0]?.misiones[0]?.posicion).toEqual({ x: 0.095, y: 0.756 });
+    const d = copia();
+    d.islas[0].misiones[0].posicion = { x: 1.5, y: 0.2 };
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual(['islas[0].misiones[0].posicion.x: debe ser un número entre 0 y 1 (proporción del fondo)']);
+  });
+
   it('distingue Accesorios con y sin precio', () => {
     const g = valido(grimorio0);
     expect(g.accesorios.find((a) => a.id === 'capa-escamas-estelares')?.precio).toBeUndefined();

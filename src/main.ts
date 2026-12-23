@@ -3,6 +3,7 @@ import '@fontsource/baloo-2/800.css';
 import Phaser from 'phaser';
 import { registerSW } from 'virtual:pwa-register';
 import { Arranque } from './escenas/Arranque';
+import { EscenaIsla } from './escenas/Isla';
 import { EscenaMision } from './escenas/Mision';
 import { Partida } from './escenas/partida';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
@@ -19,7 +20,9 @@ interface Destino {
 function destinoInicial(parametros: URLSearchParams): Destino {
   const prueba = parametros.get('prueba');
   if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
-  return { escena: 'Mision', datos: { mision: parametros.get('mision') ?? 'dino-puente-suma' } };
+  const mision = parametros.get('mision');
+  if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
+  return { escena: 'Isla', datos: {} };
 }
 
 async function iniciar(): Promise<void> {
@@ -37,7 +40,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO, height: ALTO },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaMision, PruebaMecanica],
+    scene: [Arranque, EscenaIsla, EscenaMision, PruebaMecanica],
   });
   (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
   juego.registry.set('partida', partida);
