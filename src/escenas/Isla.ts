@@ -6,6 +6,7 @@ import { nivelAprendiza } from '../domain/recompensas';
 import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
+import { instalarAccesoFamilia } from './ui/accesoFamilia';
 import { cargarArte, type ClaveArte } from './recursos';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
@@ -225,6 +226,7 @@ export class EscenaIsla extends Phaser.Scene {
     const c = this.add.container(0, 0).setDepth(40);
     c.add(panel(this, 330, 70, 600, 110));
     c.add(this.add.text(60, 70, this.isla.nombre, { ...estiloTexto(34, '#ffd45e'), wordWrap: { width: 560 } }).setOrigin(0, 0.5));
+    instalarAccesoFamilia(this, this.add.zone(330, 70, 600, 110).setDepth(41));
 
     c.add(panel(this, ANCHO - 330, 70, 600, 110));
     c.add(this.add.text(ANCHO - 600, 52, `Nivel ${nivel.nivel}`, estiloTexto(36)).setOrigin(0, 0.5));
