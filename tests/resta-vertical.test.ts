@@ -69,17 +69,37 @@ describe('resta-vertical: evaluación', () => {
     expect(restaVertical.evaluar(r, { columnas: [4, 1] }).correcta).toBe(true);
   });
 
-  it('señala la columna con la llevada olvidada', () => {
-    const e = restaVertical.evaluar(reto, { columnas: [5, 5, 2] });
-    expect(e.correcta).toBe(false);
-    expect(e.pista).toContain('decenas');
-    expect(e.pista).toContain('llevabas');
+  it('anota el método del tachado', () => {
+    expect(reto.anotaciones).toEqual([null, 1, 4]);
+    expect(reto.reciben).toEqual([true, true, false]);
   });
 
-  it('señala la columna donde hay que añadir 10', () => {
-    const e = restaVertical.evaluar(reto, { columnas: [5, 4, 2].map((c, i) => (i === 0 ? 3 : c)) });
-    expect(e.pista).toContain('unidades');
-    expect(e.pista).toContain('añade 10');
+  it('un 0 que presta se convierte en 9', () => {
+    const r = construir(304, 128); // 176
+    expect(r.columnas).toEqual([6, 7, 1]);
+    expect(r.anotaciones).toEqual([null, 9, 2]);
+    expect(r.reciben).toEqual([true, false, false]);
+    const e = restaVertical.evaluar(r, { columnas: [4, 7, 1] });
+    expect(e.pista).toContain('no puede prestar');
+    expect(e.pista).toContain('tacha el 3 de las centenas y escribe 2');
+    expect(restaVertical.evaluar(r, { columnas: [6, 8, 1] }).pista).toContain('el 0 se convirtió en 10');
+  });
+
+  it('recuerda la cifra tachada', () => {
+    const e = restaVertical.evaluar(reto, { columnas: [5, 4, 3] });
+    expect(e.pista).toBe('Recuerda: en las centenas tachaste el 5, ahora vale 4.');
+  });
+
+  it('explica qué tachar cuando arriba hay menos', () => {
+    const e = restaVertical.evaluar(reto, { columnas: [3, 4, 2] });
+    expect(e.pista).toBe('Arriba hay 3, que es menos que 8: tacha el 2 de las decenas y escribe 1. Así tienes 13 − 8.');
+  });
+
+  it('combina tachado y préstamo en la misma columna', () => {
+    const e = restaVertical.evaluar(reto, { columnas: [5, 5, 2] });
+    expect(e.pista).toBe(
+      'Recuerda: en las decenas tachaste el 2, ahora vale 1. Arriba hay 1, que es menos que 7: tacha el 5 de las centenas y escribe 4. Así tienes 11 − 7.',
+    );
   });
 
   it('señala una columna sin llevadas', () => {

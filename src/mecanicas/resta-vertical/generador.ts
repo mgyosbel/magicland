@@ -14,8 +14,15 @@ export interface RetoResta {
   sustraendo: number;
   /** Cifras de la solución por columna, empezando por las unidades (siempre 3, con ceros a la izquierda). */
   columnas: number[];
-  /** Llevada que entra en cada columna (la de unidades siempre es 0). */
+  /** Llevadas al estilo de compensación; solo mide la dificultad del Grado. */
   llevadas: number[];
+  /**
+   * Método del tachado: cifra que se escribe encima de cada cifra del minuendo
+   * tachada (su valor menos lo que presta), o null si no se tacha.
+   */
+  anotaciones: (number | null)[];
+  /** Columnas que reciben 10 porque arriba hay menos. */
+  reciben: boolean[];
 }
 
 export interface RespuestaResta {
@@ -86,7 +93,56 @@ export function construir(minuendo: number, sustraendo: number): RetoResta {
     x = Math.floor(x / 10);
     y = Math.floor(y / 10);
   }
-  return { minuendo, sustraendo, columnas, llevadas };
+  return { minuendo, sustraendo, columnas, llevadas, ...tachado(minuendo, sustraendo) };
+}
+
+const cifrasDe = (n: number) => Array.from({ length: CIFRAS }, (_, i) => Math.floor(n / 10 ** i) % 10);
+
+/** Aplica el método del tachado: quien presta se tacha y se anota con uno menos; un 0 que presta pasa a 9. */
+function tachado(minuendo: number, sustraendo: number): Pick<RetoResta, 'anotaciones' | 'reciben'> {
+  const arriba = cifrasDe(minuendo);
+  const abajo = cifrasDe(sustraendo);
+  const anotaciones: (number | null)[] = Array(CIFRAS).fill(null);
+  const reciben: boolean[] = Array(CIFRAS).fill(false);
+  for (let i = 0; i < CIFRAS; i++) {
+    if (arriba[i]! >= abajo[i]!) continue;
+    let j = i + 1;
+    while (arriba[j] === 0) j++;
+    arriba[j]! -= 1;
+    anotaciones[j] = arriba[j]!;
+    for (let k = j - 1; k > i; k--) {
+      arriba[k] = 9;
+      anotaciones[k] = 9;
+    }
+    arriba[i]! += 10;
+    reciben[i] = true;
+  }
+  return { anotaciones, reciben };
+}
+
+function pistaColumna(reto: RetoResta, i: number): string {
+  const arriba = cifrasDe(reto.minuendo);
+  const abajo = cifrasDe(reto.sustraendo);
+  const nombre = NOMBRES[i]!;
+  const anotada = reto.anotaciones[i];
+  const partes: string[] = [];
+  if (anotada !== null && anotada !== undefined) {
+    partes.push(
+      arriba[i] === 0
+        ? `En las ${nombre}, el 0 se convirtió en 10 y prestó uno: ahora vale 9.`
+        : `Recuerda: en las ${nombre} tachaste el ${arriba[i]}, ahora vale ${anotada}.`,
+    );
+  }
+  if (reto.reciben[i]) {
+    let j = i + 1;
+    while (arriba[j] === 0 && reto.anotaciones[j] === 9 && j < CIFRAS - 1) j++;
+    const vale = anotada ?? arriba[i]!;
+    const cadena = j > i + 1 ? ` (el 0 de las ${NOMBRES[i + 1]} no puede prestar)` : '';
+    partes.push(
+      `Arriba hay ${vale}, que es menos que ${abajo[i]}${cadena}: tacha el ${arriba[j]} de las ${NOMBRES[j]} y escribe ${reto.anotaciones[j]}. Así tienes ${vale + 10} − ${abajo[i]}.`,
+    );
+  }
+  return partes.length ? partes.join(' ') : `¡Casi! Resta otra vez las ${nombre} con calma.`;
 }
 
 function evaluar(reto: RetoResta, respuesta: RespuestaResta): Evaluacion {
@@ -94,12 +150,7 @@ function evaluar(reto: RetoResta, respuesta: RespuestaResta): Evaluacion {
   for (let i = 0; i < reto.columnas.length; i++) {
     const escrita = respuesta.columnas[i];
     if (escrita === reto.columnas[i] || (i >= significativas && (escrita ?? null) === null)) continue;
-    const nombre = NOMBRES[i]!;
-    if (reto.llevadas[i] === 1) return { correcta: false, pista: `Revisa las ${nombre}: ¿te llevabas una?` };
-    const siguiente = reto.llevadas[i + 1] === 1;
-    if (siguiente)
-      return { correcta: false, pista: `En las ${nombre} arriba hay menos: añade 10 y llévate una.` };
-    return { correcta: false, pista: `¡Casi! Resta otra vez las ${nombre} con calma.` };
+    return { correcta: false, pista: pistaColumna(reto, i) };
   }
   if (respuesta.columnas.slice(reto.columnas.length).some((c) => c !== null && c !== 0))
     return { correcta: false, pista: '¡Casi! Sobra alguna cifra a la izquierda.' };

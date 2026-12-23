@@ -8,6 +8,7 @@ export function crearVistaSuma(escena: Phaser.Scene, x: number, y: number, reto:
     operandos: reto.sumandos,
     columnas: 4,
     solucion: reto.columnas,
+    apoyo: 'llevadas',
     evaluar: (columnas) => sumaVertical.evaluar(reto, { columnas }),
   });
 }

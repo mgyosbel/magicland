@@ -8,6 +8,7 @@ export function crearVistaResta(escena: Phaser.Scene, x: number, y: number, reto
     operandos: [reto.minuendo, reto.sustraendo],
     columnas: 3,
     solucion: reto.columnas,
+    apoyo: 'tachado',
     evaluar: (columnas) => restaVertical.evaluar(reto, { columnas }),
   });
 }
