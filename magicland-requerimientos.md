@@ -18,11 +18,11 @@ Para responder a esa realidad, todo el diseño funcional debe regirse por cinco 
 
 ## 2. Mecánicas RPG, Progresión y Recompensas
 
-El progreso académico se representa directamente como evolución de personaje. Al iniciar su partida, la jugadora personaliza a su **aprendiza del Club de la Varita** (acompañada de un cuervo guía y una bicicleta voladora) y accede a una ficha de personaje persistente.
+El progreso académico se representa directamente como evolución de personaje. Al iniciar su partida, la jugadora elige el Género y la Apariencia de su **Aprendiz del Club de la Varita** (chica o chico) (acompañada de un cuervo guía y una bicicleta voladora) y accede a una ficha de personaje persistente. Después escucha el **Prólogo**, una historia ilustrada y narrada del Reino antes de su primer viaje.
 
 El sistema RPG se articula en cuatro componentes interconectados (los términos siguen `GLOSSARY.md`):
 
-1. **Experiencia (XP) y Nivel de Aprendiza:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiza, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
+1. **Experiencia (XP) y Nivel de Aprendiz:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiz, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
 2. **Doble moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, y las de Lengua y Ciencias otorgan **Estrellas Rojas**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
 3. **Árbol de Habilidades:** Cada Habilidad es una competencia académica real. Forman un grafo global de **Prerrequisitos** que puede cruzar materias y Grimorios (ver ADR 0001).
 4. **Tienda del Club:** Las Estrellas permiten adquirir Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios, y el **Jefe** de cada Isla otorga uno único no comprable.
@@ -32,14 +32,14 @@ El sistema RPG se articula en cuatro componentes interconectados (los términos 
 | Estado | Condición | Efecto |
 | :--- | :--- | :--- |
 | **Sellada** | Algún Prerrequisito no está Dominado. | Sus Misiones aparecen selladas en la Isla. |
-| **En Aprendizaje** | Todos sus Prerrequisitos están Dominados. | La Aprendiza la practica en Misiones. |
+| **En Aprendizaje** | Todos sus Prerrequisitos están Dominados. | El Aprendiz la practica en Misiones. |
 | **Dominada** | Se alcanzó su Grado máximo (o el Modo Familia la marcó). | Entra en el **Libro de Hechizos** y desbloquea las Habilidades que dependen de ella. Es irreversible. |
 
 ### Grados y Misiones adaptativas
 
 * Cada Habilidad define **Grados** de dificultad (por ejemplo, en sumas de 3 cifras: G1 sin llevadas, G2 una llevada, G3 dos llevadas, G4 llevadas con ceros intermedios).
 * Una **Misión** entrena una Habilidad principal con 3 a 5 Retos: uno de calentamiento por debajo del Grado actual, varios del Grado actual y un **Reto Sonda** del Grado superior. Puede incluir algún Reto de repaso de Habilidades ya Dominadas.
-* La Aprendiza sube de Grado al acertar de forma consistente en su Grado actual (por ejemplo, 4 de los últimos 5 Retos de ese Grado en al menos 2 Misiones). Los umbrales son configurables por Grimorio.
+* El Aprendiz sube de Grado al acertar de forma consistente en su Grado actual (por ejemplo, 4 de los últimos 5 Retos de ese Grado en al menos 2 Misiones). Los umbrales son configurables por Grimorio.
 * **Nunca se retrocede de Grado.** Si la Aprendiza tiene dificultades, la Misión añade más Retos de calentamiento.
 * Las Habilidades Dominadas reaparecen como repaso ligero dentro de otras Misiones y en el **Desafío de Repaso** opcional al cierre de cada Isla.
 * Cada Isla cierra con un **Jefe**: 3 Retos en Grado alto; se vence resolviendo al menos 2 a la primera.
@@ -128,7 +128,7 @@ El uso de **generadores paramétricos para Matemáticas** es un requerimiento cl
 
 La estética se inspira en *MathLand*: escenas 2D ilustradas en cartoon de trazo grueso y colores saturados, pero con una **paleta nocturna azul-violeta iluminada por luces cálidas** (luciérnagas, faroles, estrellas). Personajes animados (inicialmente con animaciones procedurales sobre ilustraciones estáticas), partículas y Retos integrados en la escena. Tipografía legible, botones grandes para pantalla táctil o ratón y retroalimentación sonora positiva al ganar Estrellas.
 
-* **Mapa:** la Aprendiza vuela en su Bicicleta Voladora hacia la Isla que toca (ruta animada, sin control libre). Dentro de cada Isla, un camino de Misiones con paradas (puertas, cofres, dinosaurios).
+* **Mapa:** el Aprendiz vuela en su Bicicleta Voladora hacia la Isla que toca (ruta animada, sin control libre). Dentro de cada Isla, un camino de Misiones con paradas (puertas, cofres, dinosaurios).
 * **Audio:** el *Eco del Mago* ensambla fragmentos de número pregrabados (consistentes y offline), con síntesis de voz del navegador como respaldo. Los diálogos de Inglés y la narración son Locuciones pregrabadas por Grimorio (ver ADR 0003).
 * **Perfiles:** varios Perfiles locales en el mismo dispositivo.
 * **Persistencia local:** el estado del Perfil (Habilidades y Grados, Estrellas, Accesorios, Grimorios activos) se guarda automáticamente tras cada Reto. Nada se pierde nunca; las Estrellas solo bajan al gastarlas en la Tienda.
