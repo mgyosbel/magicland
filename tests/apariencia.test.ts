@@ -48,11 +48,31 @@ describe('Perfil con Apariencia', () => {
     if (!r.ok) return;
     expect(r.perfil.version).toBe(VERSION_PERFIL);
     expect(r.perfil.aprendiz).toMatchObject({ nombre: 'Luna', porPersonalizar: true, accesoriosEquipados: { cabeza: 'gorro' } });
-    expect(r.perfil.aprendiz.apariencia).toMatchObject({ colorSombrero: 'rojo', colorCapa: 'verde' });
+    expect(r.perfil.aprendiz.apariencia).not.toHaveProperty('colorSombrero');
+    expect(r.perfil.aprendiz.apariencia).not.toHaveProperty('colorCapa');
     expect(esAparienciaValida(r.perfil.aprendiz.apariencia)).toBe(true);
     expect(r.perfil.tesoro.xp).toBe(120);
     expect(r.perfil.habilidades['mates.suma']?.dominada).toBe(true);
     expect('aprendiza' in r.perfil).toBe(false);
+  });
+  it('migra un Perfil v2: sombrero y capa salen de la Apariencia sin tocar lo elegido ni los Accesorios', () => {
+    const p = crearPerfil('Leo', 'id', undefined, { ...APARIENCIA_INICIAL, genero: 'chico', peinado: 'rizos' });
+    const v2 = {
+      ...p,
+      version: 2,
+      aprendiz: { ...p.aprendiz, apariencia: { ...p.aprendiz.apariencia, colorSombrero: 'morado', colorCapa: 'azul' }, accesoriosEquipados: { varita: 'varita-runica' } },
+      tesoro: { ...p.tesoro, accesorios: ['varita-runica'] },
+    };
+    const r = deserializar(JSON.stringify(v2));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.perfil.aprendiz.apariencia).toEqual({ ...APARIENCIA_INICIAL, genero: 'chico', peinado: 'rizos' });
+    expect(r.perfil.aprendiz.porPersonalizar).toBe(false);
+    expect(r.perfil.aprendiz.accesoriosEquipados).toEqual({ varita: 'varita-runica' });
+    expect(r.perfil.tesoro.accesorios).toEqual(['varita-runica']);
+  });
+  it('la Apariencia no incluye sombrero ni capa (son Accesorios)', () => {
+    expect(Object.keys(APARIENCIA_INICIAL).sort()).toEqual(['colorOjos', 'colorPelo', 'genero', 'peinado', 'piel']);
   });
   it('rechaza Apariencia con ids desconocidos', () => {
     const p = crearPerfil('Luna', 'id');

@@ -22,8 +22,6 @@ export interface Apariencia {
   peinado: Peinado;
   colorPelo: ColorPelo;
   colorOjos: ColorOjos;
-  colorSombrero: string;
-  colorCapa: string;
 }
 
 export const APARIENCIA_INICIAL: Apariencia = {
@@ -32,19 +30,13 @@ export const APARIENCIA_INICIAL: Apariencia = {
   peinado: 'suelto',
   colorPelo: 'castano',
   colorOjos: 'marron',
-  colorSombrero: 'morado',
-  colorCapa: 'azul',
 };
 
 export function esAparienciaValida(x: unknown): x is Apariencia {
   if (typeof x !== 'object' || x === null) return false;
   const a = x as Record<string, unknown>;
   const opciones = OPCIONES_APARIENCIA as Record<string, readonly string[]>;
-  return (
-    Object.keys(opciones).every((k) => opciones[k]!.includes(a[k] as string)) &&
-    typeof a.colorSombrero === 'string' &&
-    typeof a.colorCapa === 'string'
-  );
+  return Object.keys(opciones).every((k) => opciones[k]!.includes(a[k] as string));
 }
 
 /** Resuelve los marcadores `{femenino|masculino}` con el Género; el resto del texto queda igual. */
