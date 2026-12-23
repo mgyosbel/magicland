@@ -1,13 +1,15 @@
 import type Phaser from 'phaser';
 import type { Grado } from '../contenido';
 import type { Rng } from '../mecanicas/azar';
+import { dictado } from '../mecanicas/dictado/generador';
+import { crearVistaDictado, type VistaDictado } from '../mecanicas/dictado/escena';
 import { restaVertical } from '../mecanicas/resta-vertical/generador';
 import { crearVistaResta } from '../mecanicas/resta-vertical/escena';
 import { sumaVertical } from '../mecanicas/suma-vertical/generador';
 import { crearVistaSuma } from '../mecanicas/suma-vertical/escena';
 import type { OperacionVertical } from './ui/OperacionVertical';
 
-export type VistaDeReto = OperacionVertical;
+export type VistaDeReto = OperacionVertical | VistaDictado;
 
 type Fabrica = (escena: Phaser.Scene, x: number, y: number, parametros: Record<string, unknown>, rng: Rng) => VistaDeReto;
 
@@ -26,6 +28,7 @@ function con<P, R>(
 const VISTAS: Record<string, Fabrica> = {
   'suma-vertical': con(sumaVertical, crearVistaSuma),
   'resta-vertical': con(restaVertical, crearVistaResta),
+  dictado: con(dictado, crearVistaDictado),
 };
 
 export function tieneVista(mecanica: string): boolean {
