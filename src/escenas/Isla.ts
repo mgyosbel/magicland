@@ -3,10 +3,11 @@ import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
 import { nivelAprendiza } from '../domain/recompensas';
+import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
 import { cargarArte, type ClaveArte } from './recursos';
-import { estiloTexto, panel, sonar } from './ui/base';
+import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { tieneVista } from './vistas';
 
@@ -64,6 +65,7 @@ export class EscenaIsla extends Phaser.Scene {
 
     this.isla.misiones.forEach((m, i) => this.crearParada(m, estados[i]!, i));
     this.crearJefe();
+    this.crearRepaso();
 
     const ultima = this.registry.get(CLAVE_ULTIMA) as string | undefined;
     const inicio =
@@ -149,10 +151,14 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   private viajar(m: Mision): void {
+    this.registry.set(CLAVE_ULTIMA, m.id);
+    this.entrar(this.pos(m), { mision: m.id });
+  }
+
+  /** La Aprendiza salta hasta el punto y entra en la Misión (normal, Jefe o Repaso). */
+  private entrar({ x, y }: { x: number; y: number }, datos: { mision?: string; jefe?: string; repaso?: string }): void {
     this.viajando = true;
     sonar(this, 'acierto');
-    this.registry.set(CLAVE_ULTIMA, m.id);
-    const { x, y } = this.pos(m);
     const destino = { x: x - 70, y: y + 10 };
     const origen = { x: this.aprendiza.x, y: this.aprendiza.y };
     const arco = { t: 0 };
@@ -169,7 +175,7 @@ export class EscenaIsla extends Phaser.Scene {
       onComplete: () => {
         this.cameras.main.fadeOut(350, 11, 6, 32);
         this.cameras.main.once('camerafadeoutcomplete', () =>
-          this.scene.start('Mision', { mision: m.id, volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),
+          this.scene.start('Mision', { ...datos, volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),
         );
       },
     });
@@ -179,13 +185,37 @@ export class EscenaIsla extends Phaser.Scene {
     const { jefe } = this.isla;
     if (!jefe.posicion) return;
     const { x, y } = this.pos(jefe);
-    const halo = this.add.circle(x, y, 110, PALETA.luzCalida, 0.12).setDepth(1);
-    this.tweens.add({ targets: halo, scale: 1.25, alpha: 0.03, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const etiqueta = this.add.text(x, y + 120, `${jefe.nombre} 🔒`, estiloTexto(30)).setOrigin(0.5).setDepth(15).setAlpha(0.8);
-    etiqueta.setBackgroundColor('#1a0f3dcc').setPadding(18, 6, 18, 8);
+    const estado = disponibilidadJefe(this.partida.catalogo, this.partida.perfil, this.isla);
+    const abierto = estado.tipo === 'abierto';
+    const halo = this.add.circle(x, y, 110, abierto ? PALETA.luciernaga : PALETA.luzCalida, abierto ? 0.3 : 0.12).setDepth(1);
+    this.tweens.add({ targets: halo, scale: abierto ? 1.4 : 1.25, alpha: 0.03, duration: abierto ? 900 : 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const insignia = estado.tipo === 'vencido' ? ' ★' : abierto ? ' ⚔' : ' 🔒';
+    const etiqueta = this.add.text(x, y + 120, `${jefe.nombre}${insignia}`, estiloTexto(30, abierto ? '#d8ff7a' : PALETA.texto)).setOrigin(0.5).setDepth(15);
+    etiqueta.setBackgroundColor('#1a0f3dcc').setPadding(18, 6, 18, 8).setAlpha(abierto ? 1 : 0.85);
+    if (abierto) this.tweens.add({ targets: etiqueta, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+
     this.add.zone(x, y, 220, 260).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
-      const habilidad = this.partida.catalogo.habilidad(jefe.habilidad)?.nombre ?? '';
-      this.cuervo.decir(`El Guardián del Templo espera a quien domine el ${habilidad}. ¡Sigue practicando!`);
+      if (this.viajando) return;
+      if (estado.tipo === 'cerrado') {
+        this.cuervo.decir(`El Guardián del Templo espera a que tu ${estado.habilidad} llegue al Grado ${estado.gradoNecesario}. ¡Ahora estás en el ${estado.gradoActual}!`);
+      } else {
+        if (estado.tipo === 'vencido') this.cuervo.decir('¡Ya venciste al Guardián! Puedes volver a retarlo cuando quieras.', null);
+        this.entrar({ x, y: y + 60 }, { jefe: this.isla.id });
+      }
+    });
+  }
+
+  /** Desafío de Repaso: aparece cuando ya hay algún hechizo Dominado en la Isla. */
+  private crearRepaso(): void {
+    if (dominadasDeIsla(this.partida.catalogo, this.partida.perfil, this.isla).length === 0) return;
+    const x = 0.82 * ANCHO;
+    const y = 0.3 * ALTO;
+    const medallon = this.add.image(x, y, 'medallon').setDisplaySize(110, 110).setDepth(3);
+    this.tweens.add({ targets: medallon, angle: 360, duration: 8000, repeat: -1 });
+    const etiqueta = this.add.text(x, y + 82, 'Desafío de Repaso', estiloTexto(28)).setOrigin(0.5).setDepth(15);
+    etiqueta.setBackgroundColor('#1a0f3dcc').setPadding(16, 6, 16, 8);
+    this.add.zone(x, y, 180, 180).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
+      if (!this.viajando) this.entrar({ x, y }, { repaso: this.isla.id });
     });
   }
 
@@ -204,6 +234,10 @@ export class EscenaIsla extends Phaser.Scene {
     c.add(barra);
     c.add(this.add.text(ANCHO - 330, 70, `★ ${tesoro.azules}`, estiloTexto(44, '#7ab8ff')).setOrigin(0, 0.5));
     c.add(this.add.text(ANCHO - 170, 70, `★ ${tesoro.rojas}`, estiloTexto(44, '#ff7a8a')).setOrigin(0, 0.5));
+    c.add(new Boton(this, 150, 190, {
+      ancho: 240, alto: 96, texto: '📖 Libro', tamano: 40, color: 0x6b3fa0,
+      alPulsar: () => !this.viajando && this.scene.start('Libro', { volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),
+    }));
   }
 
   private luciernagas(): void {
