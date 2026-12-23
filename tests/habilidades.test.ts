@@ -12,6 +12,12 @@ import {
 
 const g0 = grimorio0 as Grimorio;
 
+// Copia del Grimorio 0 donde el Rayo de Resta exige el Escudo de Suma, para probar las Habilidades Selladas.
+const encadenado = {
+  ...g0,
+  habilidades: g0.habilidades.map((h) => (h.id === 'mates.resta-3-cifras' ? { ...h, prerrequisitos: ['mates.suma-3-cifras'] } : h)),
+} as Grimorio;
+
 function hab(id: string, prerrequisitos: string[] = []): Habilidad {
   return { id, nombre: id, materia: 'mates', efecto: '', prerrequisitos, grados: [] };
 }
@@ -21,7 +27,14 @@ function grimorio(id: string, habilidades: Habilidad[]): Grimorio {
 }
 
 describe('Árbol de Habilidades con el Grimorio 0', () => {
-  const arbol = crearArbol([g0]);
+  it('el Escudo de Suma y el Rayo de Resta se entrenan en paralelo', () => {
+    const estados = calcularEstados(crearArbol([g0]), {});
+    expect(estados.get('mates.resta-3-cifras')).toEqual({ estado: 'en-aprendizaje' });
+  });
+});
+
+describe('Árbol de Habilidades con prerrequisitos encadenados', () => {
+  const arbol = crearArbol([encadenado]);
 
   it('sin progreso: raíces En Aprendizaje, la resta Sellada', () => {
     const estados = calcularEstados(arbol, {});
