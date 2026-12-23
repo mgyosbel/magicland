@@ -1,0 +1,238 @@
+import {
+  MATERIAS,
+  PARADAS,
+  RANURAS,
+  type Accesorio,
+  type Grado,
+  type Grimorio,
+  type Habilidad,
+  type Isla,
+  type Jefe,
+  type Mision,
+  type Umbrales,
+} from './tipos';
+
+export type ResultadoValidacion =
+  | { ok: true; grimorio: Grimorio }
+  | { ok: false; errores: string[] };
+
+export interface OpcionesValidacion {
+  /** Mecánicas disponibles en el motor; si se indica, se rechazan las desconocidas. */
+  mecanicas?: readonly string[];
+}
+
+/** Valida un Grimorio recibido como JSON. Los errores están pensados para que los lea un adulto. */
+export function validarGrimorio(datos: unknown, opciones: OpcionesValidacion = {}): ResultadoValidacion {
+  const v = new Validador(opciones);
+  const grimorio = v.grimorio(datos);
+  return v.errores.length === 0 && grimorio ? { ok: true, grimorio } : { ok: false, errores: v.errores };
+}
+
+type Obj = Record<string, unknown>;
+
+class Validador {
+  readonly errores: string[] = [];
+  constructor(private readonly opciones: OpcionesValidacion) {}
+
+  private error(ruta: string, mensaje: string): void {
+    this.errores.push(ruta ? `${ruta}: ${mensaje}` : mensaje);
+  }
+
+  private objeto(valor: unknown, ruta: string): Obj | undefined {
+    if (typeof valor === 'object' && valor !== null && !Array.isArray(valor)) return valor as Obj;
+    this.error(ruta, 'debe ser un objeto');
+    return undefined;
+  }
+
+  private texto(o: Obj, campo: string, ruta: string): string {
+    const valor = o[campo];
+    if (typeof valor === 'string' && valor.trim() !== '') return valor;
+    this.error(`${ruta}.${campo}`, 'falta o no es un texto');
+    return '';
+  }
+
+  private entero(o: Obj, campo: string, ruta: string, minimo = 0): number {
+    const valor = o[campo];
+    if (typeof valor === 'number' && Number.isInteger(valor) && valor >= minimo) return valor;
+    this.error(`${ruta}.${campo}`, `debe ser un número entero mayor o igual que ${minimo}`);
+    return minimo;
+  }
+
+  private lista(o: Obj, campo: string, ruta: string): unknown[] {
+    const valor = o[campo];
+    if (Array.isArray(valor)) return valor;
+    this.error(`${ruta}.${campo}`, 'debe ser una lista');
+    return [];
+  }
+
+  private uno<T extends string>(o: Obj, campo: string, ruta: string, opciones: readonly T[]): T {
+    const valor = o[campo];
+    if (typeof valor === 'string' && (opciones as readonly string[]).includes(valor)) return valor as T;
+    this.error(`${ruta}.${campo}`, `debe ser uno de: ${opciones.join(', ')}`);
+    return opciones[0] as T;
+  }
+
+  private unicos(elementos: { id: string }[], ruta: string, que: string): void {
+    const vistos = new Set<string>();
+    for (const { id } of elementos) {
+      if (vistos.has(id)) this.error(ruta, `${que} "${id}" está repetido`);
+      vistos.add(id);
+    }
+  }
+
+  grimorio(datos: unknown): Grimorio | undefined {
+    const o = this.objeto(datos, 'grimorio');
+    if (!o) return undefined;
+    const r = 'grimorio';
+    const habilidades = this.lista(o, 'habilidades', r).map((h, i) => this.habilidad(h, `habilidades[${i}]`));
+    const accesorios = this.lista(o, 'accesorios', r).map((a, i) => this.accesorio(a, `accesorios[${i}]`));
+    const islas = this.lista(o, 'islas', r).map((x, i) => this.isla(x, `islas[${i}]`));
+    const grimorio: Grimorio = {
+      id: this.texto(o, 'id', r),
+      nombre: this.texto(o, 'nombre', r),
+      version: this.entero(o, 'version', r, 1),
+      habilidades: habilidades.filter((h): h is Habilidad => !!h),
+      accesorios: accesorios.filter((a): a is Accesorio => !!a),
+      islas: islas.filter((x): x is Isla => !!x),
+    };
+    if (o.umbrales !== undefined) grimorio.umbrales = this.umbrales(o.umbrales, 'umbrales');
+
+    this.unicos(grimorio.habilidades, 'habilidades', 'La Habilidad');
+    this.unicos(grimorio.accesorios, 'accesorios', 'El Accesorio');
+    this.unicos(grimorio.islas, 'islas', 'La Isla');
+    this.unicos(grimorio.islas.flatMap((x) => x.misiones), 'misiones', 'La Misión');
+    this.referencias(grimorio);
+    return grimorio;
+  }
+
+  private referencias(g: Grimorio): void {
+    const habilidades = new Map(g.habilidades.map((h) => [h.id, h]));
+    const accesorios = new Set(g.accesorios.map((a) => a.id));
+    g.islas.forEach((isla, i) => {
+      const { jefe } = isla;
+      if (!accesorios.has(jefe.accesorio)) {
+        this.error(`islas[${i}].jefe.accesorio`, `el Accesorio "${jefe.accesorio}" no existe en este Grimorio`);
+      }
+      const habilidad = habilidades.get(jefe.habilidad);
+      if (habilidad && !habilidad.grados.some((gr) => gr.numero === jefe.grado)) {
+        this.error(`islas[${i}].jefe.grado`, `la Habilidad "${habilidad.id}" no tiene Grado ${jefe.grado}`);
+      }
+    });
+  }
+
+  private habilidad(valor: unknown, ruta: string): Habilidad | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    const id = this.texto(o, 'id', ruta);
+    const prerrequisitos = this.lista(o, 'prerrequisitos', ruta).filter((p, i) => {
+      if (typeof p === 'string' && p !== '') return true;
+      this.error(`${ruta}.prerrequisitos[${i}]`, 'debe ser el id de una Habilidad');
+      return false;
+    }) as string[];
+    if (prerrequisitos.includes(id)) this.error(`${ruta}.prerrequisitos`, 'una Habilidad no puede ser su propio Prerrequisito');
+
+    const grados = this.lista(o, 'grados', ruta)
+      .map((g, i) => this.grado(g, `${ruta}.grados[${i}]`))
+      .filter((g): g is Grado => !!g);
+    if (grados.length === 0) this.error(`${ruta}.grados`, 'debe tener al menos un Grado');
+    grados.forEach((g, i) => {
+      if (g.numero !== i + 1) this.error(`${ruta}.grados[${i}].numero`, `los Grados deben numerarse 1, 2, 3… (se esperaba ${i + 1})`);
+    });
+
+    const habilidad: Habilidad = {
+      id,
+      nombre: this.texto(o, 'nombre', ruta),
+      materia: this.uno(o, 'materia', ruta, MATERIAS),
+      efecto: this.texto(o, 'efecto', ruta),
+      prerrequisitos,
+      grados,
+    };
+    if (o.pasiva !== undefined) habilidad.pasiva = o.pasiva === true;
+    return habilidad;
+  }
+
+  private grado(valor: unknown, ruta: string): Grado | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    const mecanica = this.texto(o, 'mecanica', ruta);
+    const { mecanicas } = this.opciones;
+    if (mecanica && mecanicas && !mecanicas.includes(mecanica)) {
+      this.error(`${ruta}.mecanica`, `el juego no conoce la Mecánica "${mecanica}" (disponibles: ${mecanicas.join(', ')})`);
+    }
+    return {
+      numero: this.entero(o, 'numero', ruta, 1),
+      descripcion: this.texto(o, 'descripcion', ruta),
+      mecanica,
+      parametros: this.objeto(o.parametros ?? {}, `${ruta}.parametros`) ?? {},
+    };
+  }
+
+  private isla(valor: unknown, ruta: string): Isla | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    const tema = this.objeto(o.tema, `${ruta}.tema`) ?? {};
+    const misiones = this.lista(o, 'misiones', ruta)
+      .map((m, i) => this.mision(m, `${ruta}.misiones[${i}]`))
+      .filter((m): m is Mision => !!m);
+    if (misiones.length === 0) this.error(`${ruta}.misiones`, 'una Isla necesita al menos una Misión');
+    return {
+      id: this.texto(o, 'id', ruta),
+      nombre: this.texto(o, 'nombre', ruta),
+      tema: {
+        colorPrincipal: this.texto(tema, 'colorPrincipal', `${ruta}.tema`),
+        colorAcento: this.texto(tema, 'colorAcento', `${ruta}.tema`),
+      },
+      misiones,
+      jefe: this.jefe(o.jefe, `${ruta}.jefe`),
+    };
+  }
+
+  private mision(valor: unknown, ruta: string): Mision | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    return {
+      id: this.texto(o, 'id', ruta),
+      nombre: this.texto(o, 'nombre', ruta),
+      habilidad: this.texto(o, 'habilidad', ruta),
+      parada: this.uno(o, 'parada', ruta, PARADAS),
+    };
+  }
+
+  private jefe(valor: unknown, ruta: string): Jefe {
+    const o = this.objeto(valor, ruta) ?? {};
+    return {
+      nombre: this.texto(o, 'nombre', ruta),
+      habilidad: this.texto(o, 'habilidad', ruta),
+      grado: this.entero(o, 'grado', ruta, 1),
+      accesorio: this.texto(o, 'accesorio', ruta),
+    };
+  }
+
+  private accesorio(valor: unknown, ruta: string): Accesorio | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    const accesorio: Accesorio = {
+      id: this.texto(o, 'id', ruta),
+      nombre: this.texto(o, 'nombre', ruta),
+      ranura: this.uno(o, 'ranura', ruta, RANURAS),
+    };
+    if (o.precio !== undefined) {
+      const p = this.objeto(o.precio, `${ruta}.precio`) ?? {};
+      accesorio.precio = {};
+      if (p.azules !== undefined) accesorio.precio.azules = this.entero(p, 'azules', `${ruta}.precio`);
+      if (p.rojas !== undefined) accesorio.precio.rojas = this.entero(p, 'rojas', `${ruta}.precio`);
+    }
+    return accesorio;
+  }
+
+  private umbrales(valor: unknown, ruta: string): Umbrales {
+    const o = this.objeto(valor, ruta) ?? {};
+    const u = {
+      aciertos: this.entero(o, 'aciertos', ruta, 1),
+      ventana: this.entero(o, 'ventana', ruta, 1),
+      misionesMinimas: this.entero(o, 'misionesMinimas', ruta, 1),
+    };
+    if (u.aciertos > u.ventana) this.error(`${ruta}.aciertos`, 'no puede ser mayor que la ventana');
+    return u;
+  }
+}
