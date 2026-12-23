@@ -20,6 +20,8 @@ export interface PlanMision {
 export const RETOS_POR_MISION = 4;
 export const MIN_RETOS_MISION = 3;
 export const MAX_RETOS_MISION = 5;
+/** Mínimo de Retos al Grado actual que un repaso debe respetar. */
+export const MIN_RETOS_ACTUALES = 2;
 /** Probabilidad de cambiar un Reto actual por uno de repaso. */
 export const PROBABILIDAD_REPASO = 1 / 3;
 /** Retos del combate contra un Jefe. */
@@ -35,7 +37,10 @@ export interface EntradaPlanificacion {
 
 const maximoGrado = (h: Habilidad) => Math.max(1, h.grados.length);
 
-/** Compone una Misión adaptativa: calentamiento(s), bloque actual (con posible repaso) y sonda al final. */
+/**
+ * Compone una Misión adaptativa: calentamiento(s) al Grado inferior (si existe), bloque actual
+ * (con posible repaso, solo si deja al menos MIN_RETOS_ACTUALES) y sonda al final.
+ */
 export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: EntradaPlanificacion): PlanMision {
   const p = progreso[habilidad.id];
   const maximo = maximoGrado(habilidad);
@@ -44,7 +49,7 @@ export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: 
   const id = habilidad.id;
   const reto = (g: number, tipo: TipoReto): PlanReto => ({ habilidad: id, grado: g, tipo });
 
-  const calentamientos = Array.from({ length: refuerzo ? 2 : 1 }, () => reto(Math.max(1, grado - 1), 'calentamiento'));
+  const calentamientos = grado > 1 ? Array.from({ length: refuerzo ? 2 : 1 }, () => reto(grado - 1, 'calentamiento')) : [];
   const sonda = !refuerzo && grado < maximo ? [reto(grado + 1, 'sonda')] : [];
   const bloque: PlanReto[] = Array.from({ length: RETOS_POR_MISION - calentamientos.length - sonda.length }, () =>
     reto(grado, 'actual'),
@@ -52,7 +57,7 @@ export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: 
 
   const candidatas = dominadasRepaso.filter((h) => h.id !== id);
   const tiraRepaso = rng();
-  if (candidatas.length > 0 && bloque.length > 1 && tiraRepaso < PROBABILIDAD_REPASO) {
+  if (candidatas.length > 0 && bloque.length > MIN_RETOS_ACTUALES && tiraRepaso < PROBABILIDAD_REPASO) {
     const r = elegir(rng, candidatas);
     const pos = Math.floor(rng() * bloque.length);
     bloque[pos] = { habilidad: r.id, grado: maximoGrado(r), tipo: 'repaso' };
