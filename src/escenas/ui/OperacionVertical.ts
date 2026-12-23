@@ -10,6 +10,8 @@ export interface DatosOperacionVertical {
   columnas: number;
   /** Solución por columna desde las unidades; se usa para señalar la columna a revisar. */
   solucion: number[];
+  /** Apoyo visual: casillas de llevadas (suma) o tachar cifras del minuendo (resta). */
+  apoyo: 'llevadas' | 'tachado';
   evaluar: (columnas: (number | null)[]) => Evaluacion;
 }
 
@@ -29,6 +31,9 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
   private readonly respuesta: (number | null)[];
   private readonly casillas: { fondo: Phaser.GameObjects.Graphics; texto: Phaser.GameObjects.Text }[] = [];
   private seleccion = 0;
+  /** Columna cuya anotación de tachado recibe el teclado, si la hay. */
+  private anotando: number | null = null;
+  private readonly anotaciones = new Map<number, { texto: Phaser.GameObjects.Text; fondo: Phaser.GameObjects.Graphics }>();
   private resuelta = false;
 
   constructor(escena: Phaser.Scene, x: number, y: number, private readonly d: DatosOperacionVertical) {
@@ -38,7 +43,8 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     this.add(panel(escena, -ANCHO_COL / 2, -40, ancho, 700));
 
     const [a, b] = d.operandos;
-    this.cifras(a, Y.a);
+    const cifrasA = this.cifras(a, Y.a);
+    if (d.apoyo === 'tachado') cifrasA.forEach((t, i) => this.hacerTachable(t, i));
     this.cifras(b, Y.b);
     this.add(escena.add.text(this.xCol(d.columnas), Y.b, d.operador, estiloTexto(130, '#ffd45e')).setOrigin(0.5));
     const linea = escena.add.graphics();
@@ -47,7 +53,7 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
 
     for (let i = 0; i < d.columnas; i++) {
       this.crearCasilla(i);
-      if (i > 0) this.crearLlevada(i);
+      if (i > 0 && d.apoyo === 'llevadas') this.crearLlevada(i);
     }
     this.seleccionar(0);
     escena.add.existing(this);
@@ -57,10 +63,57 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     return -(i - (this.d.columnas - 1) / 2) * ANCHO_COL;
   }
 
-  private cifras(n: number, y: number): void {
-    String(n).split('').reverse().forEach((c, i) => {
-      this.add(this.scene.add.text(this.xCol(i), y, c, estiloTexto(130)).setOrigin(0.5));
+  private cifras(n: number, y: number): Phaser.GameObjects.Text[] {
+    return String(n).split('').reverse().map((c, i) => {
+      const t = this.scene.add.text(this.xCol(i), y, c, estiloTexto(130)).setOrigin(0.5);
+      this.add(t);
+      return t;
     });
+  }
+
+  /** Método del tachado: tocar una cifra del minuendo la tacha y abre una casilla encima para anotar su nuevo valor. */
+  private hacerTachable(cifra: Phaser.GameObjects.Text, i: number): void {
+    const x = this.xCol(i);
+    const raya = this.scene.add.graphics({ x, y: Y.a }).setVisible(false);
+    raya.lineStyle(12, 0xff6b9a, 1).lineBetween(-46, 52, 46, -52);
+    const fondo = this.scene.add.graphics({ x, y: Y.llevada }).setVisible(false);
+    const texto = this.scene.add.text(x, Y.llevada, '', estiloTexto(80, '#ffd45e')).setOrigin(0.5);
+    const zonaCifra = this.scene.add.zone(x, Y.a, 140, 150).setInteractive({ useHandCursor: true });
+    const zonaNota = this.scene.add.zone(x, Y.llevada, 120, 120).setInteractive({ useHandCursor: true });
+    this.add([raya, fondo, texto, zonaCifra, zonaNota]);
+    this.anotaciones.set(i, { texto, fondo });
+
+    zonaCifra.on('pointerdown', () => {
+      if (this.resuelta) return;
+      const tachar = !raya.visible;
+      raya.setVisible(tachar);
+      fondo.setVisible(tachar);
+      cifra.setAlpha(tachar ? 0.55 : 1);
+      texto.setText('');
+      if (tachar) {
+        this.scene.tweens.add({ targets: raya, scaleX: { from: 0, to: 1 }, scaleY: { from: 0, to: 1 }, duration: 180, ease: 'Quad.out' });
+        this.anotar(i);
+      } else if (this.anotando === i) {
+        this.seleccionar(this.seleccion);
+      }
+    });
+    zonaNota.on('pointerdown', () => fondo.visible && !this.resuelta && this.anotar(i));
+  }
+
+  private anotar(i: number): void {
+    this.anotando = i;
+    this.casillas.forEach((_, j) => this.pintarCasilla(j, 'normal'));
+    this.pintarAnotaciones();
+  }
+
+  private pintarAnotaciones(): void {
+    for (const [i, { fondo }] of this.anotaciones) {
+      const activa = this.anotando === i;
+      fondo.clear();
+      if (activa) fondo.fillStyle(PALETA.luzCalida, 0.25).fillRoundedRect(-58, -58, 116, 116, 22);
+      fondo.fillStyle(0x1a0f3d, 1).fillRoundedRect(-48, -48, 96, 96, 18);
+      fondo.lineStyle(activa ? 7 : 4, PALETA.luzCalida, activa ? 1 : 0.6).strokeRoundedRect(-48, -48, 96, 96, 18);
+    }
   }
 
   private crearCasilla(i: number): void {
@@ -99,12 +152,22 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
 
   private seleccionar(i: number): void {
     if (this.resuelta) return;
+    this.anotando = null;
+    this.pintarAnotaciones();
     this.seleccion = Phaser.Math.Clamp(i, 0, this.d.columnas - 1);
     this.casillas.forEach((_, j) => this.pintarCasilla(j, j === this.seleccion ? 'activa' : 'normal'));
   }
 
   cifra(n: number): void {
     if (this.resuelta) return;
+    if (this.anotando !== null) {
+      const nota = this.anotaciones.get(this.anotando)?.texto;
+      nota?.setText(String(n));
+      if (nota) this.scene.tweens.add({ targets: nota, scale: { from: 1.5, to: 1 }, duration: 180, ease: 'Back.out' });
+      const libre = this.respuesta.findIndex((v) => v === null);
+      this.seleccionar(libre === -1 ? this.seleccion : libre);
+      return;
+    }
     const i = this.seleccion;
     this.respuesta[i] = n;
     const t = this.casillas[i]?.texto;
@@ -115,6 +178,10 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
 
   borrar(): void {
     if (this.resuelta) return;
+    if (this.anotando !== null) {
+      this.anotaciones.get(this.anotando)?.texto.setText('');
+      return;
+    }
     let i = this.seleccion;
     if (this.respuesta[i] === null && i > 0) i -= 1;
     this.respuesta[i] = null;

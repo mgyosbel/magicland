@@ -23,10 +23,10 @@
       "efecto": "Despeja las rocas y lianas que bloquean el camino.",
       "prerrequisitos": ["mates.suma-3-cifras"],
       "grados": [
-        { "numero": 1, "descripcion": "Restas de 3 cifras sin llevadas", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 0 } },
-        { "numero": 2, "descripcion": "Restas con una llevada", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 1 } },
-        { "numero": 3, "descripcion": "Restas con dos llevadas", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2 } },
-        { "numero": 4, "descripcion": "Restas con llevadas y ceros intermedios", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2, "ceroIntermedio": true } }
+        { "numero": 1, "descripcion": "Restas de 3 cifras sin tachar", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 0 } },
+        { "numero": 2, "descripcion": "Restas tachando una cifra", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 1 } },
+        { "numero": 3, "descripcion": "Restas tachando dos cifras", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2 } },
+        { "numero": 4, "descripcion": "Restas tachando con un cero en medio", "mecanica": "resta-vertical", "parametros": { "cifras": 3, "llevadas": 2, "ceroIntermedio": true } }
       ]
     },
     {
