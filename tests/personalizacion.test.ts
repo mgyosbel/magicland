@@ -16,6 +16,7 @@ describe('Género', () => {
     const a = elegirGenero({ ...APARIENCIA_INICIAL, piel: 'piel-4' }, 'chico');
     expect(a.genero).toBe('chico');
     expect(a.peinado).toBe(peinadoPorDefecto('chico'));
+    expect(peinadoPorDefecto('chico')).toBe('corto');
     expect(a.piel).toBe('piel-4');
     expect(peinadoPorDefecto('chica')).not.toBe(peinadoPorDefecto('chico'));
   });
