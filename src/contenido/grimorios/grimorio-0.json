@@ -54,9 +54,7 @@
       "nombre": "Rayo de Resta",
       "materia": "mates",
       "efecto": "Despeja las rocas y lianas que bloquean el camino.",
-      "prerrequisitos": [
-        "mates.suma-3-cifras"
-      ],
+      "prerrequisitos": [],
       "grados": [
         {
           "numero": 1,

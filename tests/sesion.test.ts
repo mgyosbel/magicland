@@ -18,10 +18,15 @@ import { crearRng } from '../src/mecanicas/azar';
 const r = validarGrimorio(grimorio0);
 if (!r.ok) throw new Error(r.errores.join('\n'));
 const catalogo = crearCatalogo([r.grimorio as Grimorio]);
+const g0 = r.grimorio as Grimorio;
+// Copia del Grimorio 0 donde el Rayo de Resta exige el Escudo de Suma, para probar las Habilidades Selladas.
+const catalogoEncadenado = crearCatalogo([
+  { ...g0, habilidades: g0.habilidades.map((h) => (h.id === 'mates.resta-3-cifras' ? { ...h, prerrequisitos: ['mates.suma-3-cifras'] } : h)) },
+]);
 
 describe('sesión de Misión', () => {
   it('no inicia Misiones de Habilidades Selladas', () => {
-    const inicio = iniciarMision(catalogo, crearPerfil('Ainoa', 'p1'), 'dino-lianas-resta', crearRng(1));
+    const inicio = iniciarMision(catalogoEncadenado, crearPerfil('Ainoa', 'p1'), 'dino-lianas-resta', crearRng(1));
     expect(inicio).toEqual({ ok: false, motivo: 'La Habilidad "Rayo de Resta" está Sellada' });
   });
 

@@ -10,6 +10,12 @@ import { MECANICAS_DISPONIBLES } from '../src/mecanicas/registro';
 import { AlmacenGrimoriosEnMemoria, AlmacenGrimoriosIndexedDB, type AlmacenGrimorios } from '../src/persistencia';
 
 const g0 = grimorio0 as Grimorio;
+
+// Copia del Grimorio 0 donde el Rayo de Resta exige el Escudo de Suma, para probar las Habilidades Selladas.
+const encadenado = {
+  ...g0,
+  habilidades: g0.habilidades.map((h) => (h.id === 'mates.resta-3-cifras' ? { ...h, prerrequisitos: ['mates.suma-3-cifras'] } : h)),
+} as Grimorio;
 const fallos = (mision: string, n: number) => Array.from({ length: n }, () => ({ grado: 1, correcta: false, misionId: mision }));
 
 function nuevoGrimorio(id = 'mates-extra', prerrequisitos = ['mates.resta-3-cifras']): Grimorio {
@@ -19,7 +25,7 @@ function nuevoGrimorio(id = 'mates-extra', prerrequisitos = ['mates.resta-3-cifr
 
 describe('Modo Familia: resumen de progreso', () => {
   it('muestra estado, Grado y precisión de cada Habilidad', () => {
-    const r = resumirProgreso([g0], {
+    const r = resumirProgreso([encadenado], {
       'mates.suma-3-cifras': { dominada: false, grado: 2, historial: [{ grado: 2, correcta: true, misionId: 'a' }, { grado: 2, correcta: false, misionId: 'b' }] },
     });
     const suma = r.find((h) => h.id === 'mates.suma-3-cifras')!;
