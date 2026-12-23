@@ -234,7 +234,7 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
     const archivo = el('input', { type: 'file', accept: '.json,application/json' });
     const descargar = () => {
       const blob = new Blob([exportar(partida.perfil)], { type: 'application/json' });
-      const enlace = el('a', { href: URL.createObjectURL(blob), download: `magicland-${partida.perfil.aprendiz.nombre}-${new Date().toISOString().slice(0, 10)}.json` });
+      const enlace = el('a', { href: URL.createObjectURL(blob), download: `magicland-${partida.aprendiz.nombre}-${new Date().toISOString().slice(0, 10)}.json` });
       enlace.click();
       setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
     };
@@ -290,7 +290,7 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
       ),
     );
     caja.replaceChildren(
-      el('div', { clase: 'cabecera' }, el('h1', {}, `Modo Familia · ${partida.perfil.aprendiz.nombre}`), botonCerrar()),
+      el('div', { clase: 'cabecera' }, el('h1', {}, `Modo Familia · ${partida.aprendiz.nombre}`), botonCerrar()),
       barra,
       contenido,
     );

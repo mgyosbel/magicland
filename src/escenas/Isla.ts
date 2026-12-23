@@ -73,7 +73,7 @@ export class EscenaIsla extends Phaser.Scene {
       this.isla.misiones.find((_, i) => estados[i]!.tipo === 'jugable') ??
       this.isla.misiones[0]!;
     const p = this.pos(inicio);
-    this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.perfil.aprendiz.apariencia, 165).setDepth(14);
+    this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.aprendiz.apariencia, 165).setDepth(14);
 
     this.crearMarcador();
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);

@@ -27,7 +27,7 @@ async function iniciar(): Promise<void> {
   ]);
 
   const parametros = new URLSearchParams(location.search);
-  const destino = destinoTrasArranque(partida.perfil.aprendiz.porPersonalizar, destinoPedido(parametros));
+  const destino = destinoTrasArranque(partida.aprendiz.porPersonalizar, destinoPedido(parametros));
   const juego = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'juego',

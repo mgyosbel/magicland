@@ -59,13 +59,13 @@ export class EscenaPrologo extends Phaser.Scene {
     this.tweens.add({ targets: pagina, alpha: 1, duration: 600 });
     this.pagina = pagina;
 
-    const { genero } = (this.registry.get('partida') as Partida).perfil.aprendiz.apariencia;
+    const { genero } = this.registry.get('partida') as Partida;
     const locucion = locucionDePagina(datos, genero);
     void this.eco?.decir({ texto: locucion.texto, idioma: 'es', fragmentos: [claveLocucion(locucion, CARPETA_AUDIO)] });
   }
 
   private construir(datos: PaginaPrologo): Phaser.GameObjects.Container {
-    const aprendiz = (this.registry.get('partida') as Partida).perfil.aprendiz;
+    const aprendiz = (this.registry.get('partida') as Partida).aprendiz;
     const c = this.add.container(0, 0);
     const fondo = this.add.image(ANCHO / 2, ALTO / 2, datos.arte).setDisplaySize(ANCHO * 1.04, ALTO * 1.04);
     c.add(fondo);
@@ -136,7 +136,7 @@ export class EscenaPrologo extends Phaser.Scene {
     this.eco?.callar();
     const destino = siguiente(this.datos.despues);
     const partida = this.registry.get('partida') as Partida;
-    if (partida.perfil.aprendiz.porPersonalizar) partida.guardar(completarPrimeraVez(partida.perfil));
+    if (partida.aprendiz.porPersonalizar) partida.guardar(completarPrimeraVez(partida.perfil));
     this.cameras.main.fadeOut(400);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => irA(this, destino));
   }

@@ -1,7 +1,7 @@
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
 import { validarGrimorio, type Grimorio } from '../contenido';
 import { crearArbol, marcarDominada } from '../domain/habilidades';
-import { crearPerfil, NOMBRE_PROVISIONAL, type Perfil } from '../domain/perfil';
+import { crearPerfil, NOMBRE_PROVISIONAL, type Aprendiz, type Genero, type Perfil } from '../domain/perfil';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
@@ -55,6 +55,15 @@ export class Partida {
   }
 
   /** Grimorios activos para el Perfil actual (las escenas lo leen en cada create()). */
+  get aprendiz(): Aprendiz {
+    return this.perfil.aprendiz;
+  }
+
+  /** Género del Aprendiz, para resolver los textos con marcador de género. */
+  get genero(): Genero {
+    return this.perfil.aprendiz.apariencia.genero;
+  }
+
   get catalogo(): Catalogo {
     return this.catalogoActual;
   }
