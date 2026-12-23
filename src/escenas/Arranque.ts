@@ -51,7 +51,7 @@ export class Arranque extends Phaser.Scene {
       const contexto = (this.sound as Phaser.Sound.WebAudioSoundManager).context;
       void contexto?.resume();
       this.cameras.main.flash(400, 255, 233, 168);
-      empezar.setText('¡Bienvenida, aprendiza!');
+      empezar.setText('¡Te damos la bienvenida!');
       const siguiente = this.registry.get('siguiente') as { escena: string; datos?: object } | null;
       if (siguiente) this.time.delayedCall(500, () => this.scene.start(siguiente.escena, siguiente.datos));
     });

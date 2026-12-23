@@ -15,7 +15,7 @@ import { Teclado } from './ui/Teclado';
 
 type Tipo = 'suma' | 'resta';
 
-const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante, aprendiza!'];
+const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
 /** Escena aislada para probar una Mecánica vertical: ?prueba=suma o ?prueba=resta. */
 export class PruebaMecanica extends Phaser.Scene {

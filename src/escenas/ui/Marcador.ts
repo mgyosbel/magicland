@@ -1,16 +1,16 @@
 import Phaser from 'phaser';
-import { nivelAprendiza, type Tesoro } from '../../domain/recompensas';
+import { nivelAprendiz, type Tesoro } from '../../domain/recompensas';
 import { ANCHO, PALETA } from '../estilo';
 import { instalarAccesoFamilia } from './accesoFamilia';
 import { estiloTexto, panel } from './base';
 
-/** Marcador superior: título de la escena (acceso a Modo Familia), nivel de la Aprendiza y Estrellas. */
+/** Marcador superior: título de la escena (acceso a Modo Familia), nivel del Aprendiz y Estrellas. */
 export function crearMarcador(
   escena: Phaser.Scene,
   tesoro: Tesoro,
   titulo: Phaser.GameObjects.Text,
 ): Phaser.GameObjects.Container {
-  const nivel = nivelAprendiza(tesoro.xp);
+  const nivel = nivelAprendiz(tesoro.xp);
   const c = escena.add.container(0, 0).setDepth(40);
   c.add(panel(escena, 330, 70, 600, 110));
   c.add(titulo.setOrigin(0, 0.5));

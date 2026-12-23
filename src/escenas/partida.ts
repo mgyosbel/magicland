@@ -73,7 +73,7 @@ export class Partida {
     let perfil = ultimo ? await almacen.cargar(ultimo) : undefined;
     perfil ??= (await almacen.listar())[0];
     if (!perfil) {
-      perfil = { ...crearPerfil('Aprendiza', crypto.randomUUID(), new Date().toISOString()), grimoriosActivos: [base.id] };
+      perfil = { ...crearPerfil('Aprendiz', crypto.randomUUID(), new Date().toISOString()), grimoriosActivos: [base.id] };
       await almacen.guardar(perfil);
     }
     await almacen.marcarUltimoUsado(perfil.id);

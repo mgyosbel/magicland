@@ -59,7 +59,7 @@ export function xpParaNivel(nivel: number): number {
   return (RECOMPENSA.xpPrimerNivel * n * (n + 1)) / 2;
 }
 
-export interface NivelAprendiza {
+export interface NivelAprendiz {
   nivel: number;
   xpEnNivel: number;
   xpParaSiguiente: number;
@@ -67,7 +67,7 @@ export interface NivelAprendiza {
   progreso: number;
 }
 
-export function nivelAprendiza(xp: number): NivelAprendiza {
+export function nivelAprendiz(xp: number): NivelAprendiz {
   const total = noNegativo(xp);
   let nivel = 1;
   while (xpParaNivel(nivel + 1) <= total) nivel++;
