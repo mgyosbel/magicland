@@ -45,4 +45,9 @@ export class Teclado extends Phaser.GameObjects.Container {
   habilitar(si: boolean): void {
     this.lanzar.habilitar(si);
   }
+
+  textoLanzar(texto: string, color = 0xe08a1e): void {
+    this.lanzar.etiqueta.setText(texto);
+    this.lanzar.pintar(color);
+  }
 }

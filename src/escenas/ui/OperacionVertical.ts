@@ -196,6 +196,23 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     this.seleccionar(0);
   }
 
+  /** El Cuervo Guía enseña la solución: se escribe columna a columna y el Reto queda cerrado. */
+  mostrarSolucion(): void {
+    this.anotando = null;
+    this.pintarAnotaciones();
+    this.resuelta = true;
+    const significativas = Math.max(1, this.d.solucion.reduce((n, v, i) => (v !== 0 ? i + 1 : n), 0));
+    this.casillas.forEach((c, i) => {
+      const v = this.d.solucion[i];
+      const visible = v !== undefined && i < significativas;
+      this.scene.time.delayedCall(i * 450, () => {
+        c.texto.setText(visible ? String(v) : '').setColor('#ffd45e');
+        this.pintarCasilla(i, 'bien');
+        this.scene.tweens.add({ targets: c.texto, scale: { from: 1.6, to: 1 }, duration: 260, ease: 'Back.out' });
+      });
+    });
+  }
+
   comprobar(): Evaluacion {
     const evaluacion = this.d.evaluar([...this.respuesta]);
     if (evaluacion.correcta) {
