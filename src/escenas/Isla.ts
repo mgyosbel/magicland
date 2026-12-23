@@ -7,6 +7,7 @@ import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
 import { cargarArte, type ClaveArte } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
+import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { crearMarcador } from './ui/Marcador';
 import { tieneVista } from './vistas';
@@ -34,7 +35,7 @@ const CLAVE_ULTIMA = 'ultimaMision';
 export class EscenaIsla extends Phaser.Scene {
   private partida!: Partida;
   private isla!: Isla;
-  private aprendiz!: Phaser.GameObjects.Image;
+  private aprendiz!: AprendizVisual;
   private cuervo!: CuervoGuia;
   private viajando = false;
 
@@ -47,7 +48,8 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoIsla', 'cuervo', 'aprendiza', 'braquiosaurio', 'triceratops', 'cofre', 'puertaRunica', 'puente', 'medallon']);
+    cargarArte(this, ['fondoIsla', 'cuervo', 'braquiosaurio', 'triceratops', 'cofre', 'puertaRunica', 'puente', 'medallon']);
+    cargarAprendiz(this);
   }
 
   create(datos: DatosIsla): void {
@@ -73,8 +75,7 @@ export class EscenaIsla extends Phaser.Scene {
       this.isla.misiones.find((_, i) => estados[i]!.tipo === 'jugable') ??
       this.isla.misiones[0]!;
     const p = this.pos(inicio);
-    this.aprendiz = this.add.image(p.x - 70, p.y + 10, 'aprendiza').setOrigin(0.5, 1).setDisplaySize(120, 158).setDepth(14);
-    this.tweens.add({ targets: this.aprendiz, scaleY: this.aprendiz.scaleY * 1.03, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.perfil.aprendiz.apariencia, 165).setDepth(14);
 
     this.crearMarcador();
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);
@@ -162,7 +163,7 @@ export class EscenaIsla extends Phaser.Scene {
     const destino = { x: x - 70, y: y + 10 };
     const origen = { x: this.aprendiz.x, y: this.aprendiz.y };
     const arco = { t: 0 };
-    this.aprendiz.setFlipX(destino.x < origen.x);
+    this.aprendiz.mirarIzquierda(destino.x < origen.x);
     this.tweens.add({
       targets: arco,
       t: 1,

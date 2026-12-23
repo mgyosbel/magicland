@@ -8,7 +8,6 @@ import type { Locucion } from '../contenido/tipos';
 export const ARTE = {
   fondoIsla: 'arte/fondo-isla-dinosaurios.webp',
   fondoArchipielago: 'arte/fondo-archipielago.webp',
-  aprendiza: 'arte/aprendiza.webp',
   cuervo: 'arte/cuervo.webp',
   braquiosaurio: 'arte/braquiosaurio.webp',
   triceratops: 'arte/triceratops.webp',

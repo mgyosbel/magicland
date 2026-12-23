@@ -3,6 +3,7 @@ import { islasDelArchipielago, puntoDeVuelo, type IslaEnMapa, type Punto } from 
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
 import { cargarArte, texturaChispa } from './recursos';
+import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { estiloTexto, sonar } from './ui/base';
 import { crearMarcador } from './ui/Marcador';
 
@@ -12,7 +13,7 @@ const ANCHO_BICI = 210;
 /** Mapa del Archipiélago: las Islas de los Grimorios activos y la Bicicleta Voladora. */
 export class EscenaArchipielago extends Phaser.Scene {
   private partida!: Partida;
-  private bici!: Phaser.GameObjects.Image;
+  private bici!: Phaser.GameObjects.Container;
   private volando = false;
 
   constructor() {
@@ -25,6 +26,7 @@ export class EscenaArchipielago extends Phaser.Scene {
 
   preload(): void {
     cargarArte(this, ['fondoArchipielago', 'bicicleta']);
+    cargarAprendiz(this);
   }
 
   create(): void {
@@ -39,8 +41,11 @@ export class EscenaArchipielago extends Phaser.Scene {
     const ultima = this.registry.get(CLAVE_ULTIMA_ISLA) as string | undefined;
     const inicio = islas.find((m) => m.isla.id === ultima);
     const p = inicio ? this.anclaBici(inicio) : { x: ANCHO * 0.5, y: ALTO * 0.88 };
-    this.bici = this.add.image(p.x, p.y, 'bicicleta').setDepth(20);
-    this.bici.setScale(ANCHO_BICI / this.bici.width);
+    // El Aprendiz va sentado en el sillín, por detrás del cuadro de la Bicicleta.
+    const bicicleta = this.add.image(0, 0, 'bicicleta');
+    bicicleta.setScale(ANCHO_BICI / bicicleta.width);
+    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.perfil.aprendiz.apariencia, 150);
+    this.bici = this.add.container(p.x, p.y, [aprendiz, bicicleta]).setDepth(20);
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.crearMarcador();
@@ -80,7 +85,7 @@ export class EscenaArchipielago extends Phaser.Scene {
 
     const origen = { x: this.bici.x, y: this.bici.y };
     const destino = this.anclaBici(m);
-    this.bici.setFlipX(destino.x < origen.x);
+    this.bici.scaleX = destino.x < origen.x ? -1 : 1;
     const estela = this.add.particles(0, 0, texturaChispa(this), {
       follow: this.bici,
       followOffset: { x: destino.x < origen.x ? 80 : -80, y: 30 },
