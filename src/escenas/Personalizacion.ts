@@ -35,6 +35,8 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   private apariencia: Apariencia = APARIENCIA_INICIAL;
   private nombre = '';
   private despues: Destino = { escena: 'Archipielago', datos: {} };
+  /** Volver a personalizar un Perfil ya creado (el Espejo): sin paso de Género y con salida sin cambios. */
+  private retoque = false;
   private vista?: AprendizVisual;
   private campo?: HTMLInputElement;
   private confirmar?: Boton;
@@ -58,11 +60,13 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   create(): void {
     const partida = this.registry.get('partida') as Partida;
     this.apariencia = { ...partida.perfil.aprendiz.apariencia };
-    this.nombre = partida.perfil.aprendiz.porPersonalizar ? '' : partida.perfil.aprendiz.nombre;
+    this.retoque = !partida.perfil.aprendiz.porPersonalizar;
+    this.nombre = this.retoque ? partida.perfil.aprendiz.nombre : '';
     this.add.image(ANCHO / 2, ALTO / 2, 'fondoArchipielago').setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, PALETA.nocheProfunda, 0.6);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.quitarCampo());
-    this.pasoGenero();
+    if (this.retoque) this.pasoApariencia();
+    else this.pasoGenero();
   }
 
   /** Primera elección: dos botones grandes con el Aprendiz de cada Género, sin texto. */
@@ -134,6 +138,12 @@ export class EscenaPersonalizacion extends Phaser.Scene {
       color: 0x3aa05a,
       alPulsar: () => this.terminar(),
     });
+    if (this.retoque) {
+      new Boton(this, ANCHO - 640, ALTO - 95, {
+        ancho: 300, alto: 110, texto: '← Volver', tamano: 44, color: 0xe08a1e,
+        alPulsar: () => this.scene.start(this.despues.escena, this.despues.datos),
+      });
+    }
     this.actualizar();
   }
 
@@ -239,7 +249,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     partida.guardar(personalizar(partida.perfil, this.nombre, this.apariencia));
     sonar(this, 'acierto');
     this.quitarCampo();
-    const saludo = resolverGenero(`¡Bienvenid{a|o}, ${this.nombre}!`, this.apariencia.genero);
+    const saludo = this.retoque ? `¡Qué bien te ves, ${this.nombre}!` : resolverGenero(`¡Bienvenid{a|o}, ${this.nombre}!`, this.apariencia.genero);
     this.add.text(ANCHO / 2 + 200, ALTO / 2, saludo, estiloTexto(90, '#ffd45e')).setOrigin(0.5).setDepth(5);
     this.time.delayedCall(1200, () => this.scene.start(this.despues.escena, this.despues.datos));
   }
