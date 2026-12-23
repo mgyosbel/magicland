@@ -8,18 +8,30 @@ Juego educativo de rol en un archipiélago mágico donde una aprendiza consolida
 Una jugadora concreta con su propia partida guardada en el dispositivo; puede haber varios.
 _Avoid_: Usuario, cuenta
 
-**Aprendiza**:
-El personaje personalizable de un Perfil, miembro del Club de la Varita.
-_Avoid_: Avatar, héroe, jugador
+**Aprendiz**:
+El personaje personalizable de un Perfil, chica o chico, miembro del Club de la Varita. En pantalla se nombra según su Género ("Aprendiza" o "Aprendiz").
+_Avoid_: Avatar, héroe, jugador, Aprendiza (como término general)
+
+**Género**:
+Si el Aprendiz es chica o chico; decide su cuerpo base y la forma gramatical de los textos, nunca el juego ni las recompensas.
+_Avoid_: Sexo
+
+**Apariencia**:
+Rasgos del Aprendiz elegidos gratis al crearlo (Género, tono de piel, peinado, color de pelo y de ojos); no incluye Accesorios.
+_Avoid_: Skin, aspecto
+
+**Prólogo**:
+Historia ilustrada y narrada del Reino que el Aprendiz escucha antes de su primer viaje.
+_Avoid_: Intro, tutorial, cinemática
 
 **Cuervo Guía**:
-Compañero de la Aprendiza que ofrece pistas amables y nunca reprende un error.
+Compañero del Aprendiz que ofrece pistas amables y nunca reprende un error.
 _Avoid_: Tutor, ayudante
 
 **Bicicleta Voladora**:
-Medio de transporte de la Aprendiza entre Islas y objeto personalizable con Accesorios.
+Medio de transporte del Aprendiz entre Islas y objeto personalizable con Accesorios.
 
-**Nivel de Aprendiza**:
+**Nivel de Aprendiz**:
 Medida motivacional del progreso general obtenida con XP; nunca bloquea contenido.
 _Avoid_: Rango
 
@@ -45,7 +57,7 @@ Estado de una Habilidad cuyos Prerrequisitos aún no están todos Dominados.
 _Avoid_: Bloqueada
 
 **En Aprendizaje**:
-Estado de una Habilidad desbloqueada que la Aprendiza está practicando.
+Estado de una Habilidad desbloqueada que el Aprendiz está practicando.
 _Avoid_: Desbloqueada, activa
 
 **Dominada**:
@@ -53,11 +65,11 @@ Estado de una Habilidad cuyo Grado máximo ha sido alcanzado; es irreversible.
 _Avoid_: Completada, aprendida
 
 **Grado**:
-Escalón de dificultad dentro de una Habilidad; la Aprendiza nunca retrocede de Grado.
+Escalón de dificultad dentro de una Habilidad; el Aprendiz nunca retrocede de Grado.
 _Avoid_: Nivel, dificultad
 
 **Libro de Hechizos**:
-El conjunto de Habilidades Dominadas de la Aprendiza.
+El conjunto de Habilidades Dominadas del Aprendiz.
 _Avoid_: Grimorio personal, inventario de habilidades
 
 **Tema a Reforzar**:
@@ -83,7 +95,7 @@ Un ejercicio individual dentro de una Misión, resuelto mediante una Mecánica.
 _Avoid_: Pregunta, ejercicio, problema
 
 **Reto Sonda**:
-Reto de un Grado superior al actual incluido en una Misión para medir si la Aprendiza está lista para subir.
+Reto de un Grado superior al actual incluido en una Misión para medir si el Aprendiz está listo para subir.
 
 **Desafío de Repaso**:
 Bloque opcional de práctica repetitiva al cierre de una Isla.
@@ -101,7 +113,7 @@ _Avoid_: Minijuego, tipo de ejercicio
 Habilidad pasiva de comprender números dictados sin lápiz.
 
 **Eco del Mago**:
-La voz del mundo que dicta números y dice Locuciones a la Aprendiza.
+La voz del mundo que dicta números y dice Locuciones al Aprendiz.
 
 **Locución**:
 Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego.
@@ -138,7 +150,8 @@ _Avoid_: Panel de padres, modo adulto, admin
 
 ## Relaciones
 
-- Un **Perfil** tiene exactamente una **Aprendiza**.
+- Un **Perfil** tiene exactamente un **Aprendiz**, con una **Apariencia** y Accesorios equipados.
+- Al crear un **Perfil** se elige la **Apariencia** y después se escucha el **Prólogo**.
 - Un **Grimorio** aporta una o más **Islas** y **Habilidades**; las Habilidades pueden tener **Prerrequisitos** de otros Grimorios.
 - Una **Isla** contiene **Misiones**, un **Desafío de Repaso** opcional y un **Jefe**.
 - Una **Misión** entrena una **Habilidad** principal en **Retos** de distintos **Grados**.
@@ -151,4 +164,5 @@ _Avoid_: Panel de padres, modo adulto, admin
 - "Expansión" y "Nuevo Grimorio" designaban lo mismo: el término canónico es **Grimorio**.
 - "Oído de Mago" y "Eco del Mago" no son sinónimos: la primera es la Habilidad, el segundo la voz del mundo.
 - "Encuentro del mapa" no es un concepto propio: es la representación visual de una **Misión**.
+- "Aprendiza" era el término del personaje cuando solo podía ser chica: el término canónico es **Aprendiz**; "Aprendiza" es solo la forma en pantalla cuando su Género es chica.
 - "Desbloquear" una Habilidad significa pasar a **En Aprendizaje**, no a **Dominada**.
