@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { FRAGMENTOS, fragmentosDe, numeroATexto, textoDeFragmento } from '../src/audio/numeros';
-import { EcoDelMago } from '../src/audio/eco';
+import { EcoDelMago, SOLAPE } from '../src/audio/eco';
 import { crearRng } from '../src/mecanicas/azar';
 import { construir, dictado } from '../src/mecanicas/dictado/generador';
 import { MECANICAS_DISPONIBLES } from '../src/mecanicas/registro';
@@ -36,8 +36,24 @@ describe('fragmentosDe', () => {
     expect([...usados].sort()).toEqual(FRAGMENTOS.map((f) => f.id).sort());
   });
 
-  it('usa un conjunto pequeño de fragmentos', () => {
-    expect(FRAGMENTOS.length).toBeLessThan(60);
+  it.each([
+    [7, ['n-7']], [35, ['n-35']], [99, ['n-99']], [100, ['n-100']], [101, ['n-100-sigue', 'n-1']],
+    [235, ['n-200-sigue', 'n-35']], [900, ['n-900']], [999, ['n-900-sigue', 'n-99']], [1000, ['n-1000']],
+    [1987, ['n-1000-sigue', 'n-900-sigue', 'n-87']], [2000, ['n-2-sigue', 'n-1000']],
+    [2024, ['n-2-sigue', 'n-1000-sigue', 'n-24']], [5300, ['n-5-sigue', 'n-1000-sigue', 'n-300']],
+    [9999, ['n-9-sigue', 'n-1000-sigue', 'n-900-sigue', 'n-99']],
+  ])('%i → %j', (n, ids) => expect(fragmentosDe(n)).toEqual(ids));
+
+  it('solo usa entonación de continuación cuando algo viene detrás', () => {
+    for (let n = 0; n <= 9999; n++) {
+      const ids = fragmentosDe(n);
+      expect(ids.at(-1)).not.toMatch(/-sigue$/);
+      ids.slice(0, -1).forEach((id) => expect(id).toMatch(/-sigue$/));
+    }
+  });
+
+  it('usa un conjunto acotado de fragmentos: 0–99 enteros más centenas y millares', () => {
+    expect(FRAGMENTOS.length).toBe(128);
     expect(new Set(FRAGMENTOS.map((f) => f.id)).size).toBe(FRAGMENTOS.length);
   });
 
@@ -99,19 +115,52 @@ describe('dictado', () => {
   });
 });
 
+interface FuenteFalsa {
+  buffer: { id: string; duration: number } | null;
+  onended: () => void;
+  inicio?: number;
+  parada: boolean;
+}
+
+/** AudioContext falso: registra cuándo se programa cada fuente; `terminar()` dispara el final de la última. */
+function contextoFalso(currentTime = 10) {
+  const fuentes: FuenteFalsa[] = [];
+  const contexto = {
+    currentTime,
+    destination: {},
+    createBufferSource() {
+      const f: FuenteFalsa & Record<string, unknown> = {
+        buffer: null,
+        onended: () => {},
+        parada: false,
+        connect() {},
+        start(cuando: number) { f.inicio = cuando; },
+        stop() { if (!f.parada) { f.parada = true; f.onended(); } },
+      };
+      fuentes.push(f);
+      return f;
+    },
+  } as unknown as AudioContext;
+  const terminar = () => fuentes.at(-1)?.onended();
+  return { contexto, fuentes, terminar };
+}
+
+const clip = (id: string, duration = 0.5) => ({ id, duration }) as unknown as AudioBuffer;
+
 describe('EcoDelMago', () => {
-  it('reproduce los fragmentos en orden si están todos', async () => {
-    const tocados: unknown[] = [];
-    const contexto = {
-      destination: {},
-      createBufferSource() {
-        const f = { buffer: null as unknown, onended: () => {}, connect() {}, start: () => { tocados.push(f.buffer); f.onended(); } };
-        return f;
-      },
-    } as unknown as AudioContext;
-    const eco = new EcoDelMago(contexto, (id) => id as unknown as AudioBuffer, undefined);
-    await eco.decir({ texto: 'ciento uno', fragmentos: ['n-ciento', 'n-1'] });
-    expect(tocados).toEqual(['n-ciento', 'n-1']);
+  it('programa los fragmentos seguidos, cada uno solapado un poco con el anterior', async () => {
+    const { contexto, fuentes, terminar } = contextoFalso(10);
+    const duraciones: Record<string, number> = { 'n-2-sigue': 0.3, 'n-1000-sigue': 0.25, 'n-24': 0.8 };
+    const eco = new EcoDelMago(contexto, (id) => clip(id, duraciones[id]), undefined);
+    const promesa = eco.decir({ texto: 'dos mil veinticuatro', fragmentos: fragmentosDe(2024) });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(fuentes.map((f) => f.buffer?.id)).toEqual(['n-2-sigue', 'n-1000-sigue', 'n-24']);
+    expect(fuentes[0]!.inicio).toBeCloseTo(10);
+    expect(fuentes[1]!.inicio).toBeCloseTo(10 + 0.3 - SOLAPE);
+    expect(fuentes[2]!.inicio).toBeCloseTo(10 + 0.3 + 0.25 - 2 * SOLAPE);
+    terminar();
+    expect(await promesa).toBe('pregrabada');
   });
 
   it('usa la voz sintética si falta un fragmento', async () => {
@@ -125,32 +174,19 @@ describe('EcoDelMago', () => {
       speak: (u: { text: string; onend: () => void }) => { dichos.push(u.text); u.onend(); },
     } as unknown as SpeechSynthesis;
     const eco = new EcoDelMago({} as AudioContext, () => undefined, voz);
-    await eco.decir({ texto: 'cien', fragmentos: ['n-100'] });
+    expect(await eco.decir({ texto: 'cien', fragmentos: ['n-100'] })).toBe('sintetica');
     expect(dichos).toEqual(['cien']);
   });
 
-  it('callar detiene una locución pregrabada en curso sin reproducir los fragmentos restantes', async () => {
-    const tocados: unknown[] = [];
-    let pendiente: { onended: () => void; stop: () => void } | undefined;
-    const contexto = {
-      destination: {},
-      createBufferSource() {
-        const f = {
-          buffer: null as unknown,
-          onended: () => {},
-          connect() {},
-          start() { tocados.push(f.buffer); pendiente = f; },
-          stop() { f.onended(); },
-        };
-        return f;
-      },
-    } as unknown as AudioContext;
-    const eco = new EcoDelMago(contexto, (id) => id as unknown as AudioBuffer, undefined);
-    const promesa = eco.decir({ texto: 'mil uno', fragmentos: ['mil', 'n-1'] });
-    expect(tocados).toEqual(['mil']);
+  it('callar detiene todos los fragmentos programados', async () => {
+    const { contexto, fuentes } = contextoFalso();
+    const eco = new EcoDelMago(contexto, (id) => clip(id), undefined);
+    const promesa = eco.decir({ texto: 'mil uno', fragmentos: ['n-1000-sigue', 'n-1'] });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(fuentes).toHaveLength(2);
     eco.callar();
     await promesa;
-    expect(tocados).toEqual(['mil']);
-    expect(pendiente).toBeDefined();
+    expect(fuentes.every((f) => f.parada)).toBe(true);
   });
 });

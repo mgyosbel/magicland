@@ -1,117 +1,96 @@
-"""Genera los 49 fragmentos de voz del Eco del Mago (0–9999) en MP3.
+"""Genera los 128 fragmentos de voz del Eco del Mago (0–9999) en MP3.
+
+- 0–99: un clip entero por número, con entonación final.
+- Centenas y "mil": un clip con entonación final (`n-300`) y otro de continuación (`n-300-sigue`).
+- 2–9 delante de "mil": solo continuación (`n-2-sigue`).
+
+La entonación de continuación se obtiene sintetizando una frase portadora ("trescientos cuarenta",
+"dos mil") y cortando la primera palabra en el límite que devuelve edge-tts (WordBoundary, calibrado con la
+energía del audio): así la
+voz la pronuncia sabiendo que algo viene detrás. Ver docs/adr/0003-voz-pregrabada-y-locuciones.md.
 
 Uso:
-  python3 scripts/audio/generar_eco.py [--voz es-ES-AlvaroNeural] [--velocidad -8%] [--salida public/audio/eco]
+  python3 scripts/audio/generar_eco.py [--voz es-ES-AlvaroNeural] [--salida public/audio/eco]
 
-Requiere `edge-tts` (pip install edge-tts) y `ffmpeg` en el PATH.
+Requiere `edge-tts` (pip install edge-tts) y `ffmpeg`/`ffprobe` en el PATH.
 """
 import argparse
 import asyncio
-import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
-import edge_tts
+from voz import comprobar_ffmpeg, en_paralelo, punto_de_corte, recortar_y_codificar, sintetizar
 
-# Mismos fragmentos que `FRAGMENTOS` en src/audio/numeros.ts (49 en total).
-# Para la conjunción "y" pasamos "y," al sintetizador: sin coma, las voces es-ES
-# la leen como el nombre de la letra ("i griega").
+# Mismos fragmentos que `FRAGMENTOS` en src/audio/numeros.ts (tests/dictado.test.ts comprueba los archivos).
 UNIDADES = [
     "cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve",
     "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve",
     "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete",
     "veintiocho", "veintinueve",
 ]
-DECENAS = ["treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"]
+DECENAS = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"]
 CENTENAS = [
-    "doscientos", "trescientos", "cuatrocientos", "quinientos",
+    "", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos",
     "seiscientos", "setecientos", "ochocientos", "novecientos",
 ]
+# Segunda palabra de la frase portadora: empieza por /k/ (oclusiva sorda), así el corte cae en silencio.
+DESPUES = "cuarenta"
 
-FRAGMENTOS: list[tuple[str, str]] = [
-    *[(f"n-{i}", texto) for i, texto in enumerate(UNIDADES)],
-    *[(f"n-{(i + 3) * 10}", texto) for i, texto in enumerate(DECENAS)],
-    ("y", "y,"),
-    ("n-100", "cien"),
-    ("n-ciento", "ciento"),
-    *[(f"n-{(i + 2) * 100}", texto) for i, texto in enumerate(CENTENAS)],
-    ("mil", "mil"),
+
+def menor_de_cien(n: int) -> str:
+    if n < 30:
+        return UNIDADES[n]
+    d = DECENAS[n // 10]
+    return d if n % 10 == 0 else f"{d} y {UNIDADES[n % 10]}"
+
+
+# (id, texto que se sintetiza, ¿cortar en la segunda palabra?)
+FRAGMENTOS: list[tuple[str, str, bool]] = [
+    *[(f"n-{n}", menor_de_cien(n), False) for n in range(100)],
+    ("n-100", "cien", False),
+    ("n-100-sigue", f"ciento {DESPUES}", True),
+    *[(f"n-{c * 100}", CENTENAS[c], False) for c in range(2, 10)],
+    *[(f"n-{c * 100}-sigue", f"{CENTENAS[c]} {DESPUES}", True) for c in range(2, 10)],
+    ("n-1000", "mil", False),
+    ("n-1000-sigue", f"mil {DESPUES}", True),
+    *[(f"n-{m}-sigue", f"{UNIDADES[m]} mil", True) for m in range(2, 10)],
 ]
 
 
-def recortar_y_codificar(crudo: Path, destino: Path) -> float:
-    """Elimina silencios largos, aplica fundidos suaves y codifica a MP3 mono ligero."""
-    filtro = (
-        "silenceremove=start_periods=1:start_duration=0:start_threshold=-42dB:detection=peak,"
-        "areverse,"
-        "silenceremove=start_periods=1:start_duration=0:start_threshold=-42dB:detection=peak,"
-        "areverse,"
-        "afade=t=in:d=0.008,"
-        "areverse,afade=t=in:d=0.015,areverse,"
-        "apad=pad_dur=0.04,"
-        "adelay=12:all=1"
-    )
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error", "-i", str(crudo),
-            "-af", filtro, "-ac", "1", "-ar", "24000", "-b:a", "64k", str(destino),
-        ],
-        check=True,
-    )
-    salida = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(destino)],
-        text=True,
-    )
-    return float(salida.strip())
+async def generar(voz: str, salida: Path, tmp: Path) -> list[tuple[str, float, int]]:
+    async def uno(fid: str, texto: str, portadora: bool):
+        crudo = tmp / f"{fid}.mp3"
+        palabras = await sintetizar(texto, voz, crudo)
+        hasta = punto_de_corte(crudo, palabras) if portadora else None
+        destino = salida / f"{fid}.mp3"
+        dur = recortar_y_codificar(crudo, destino, hasta)
+        return fid, dur, destino.stat().st_size
 
-
-async def sintetizar_todos(
-    voz: str, velocidad: str, directorio_crudo: Path, concurrencia: int = 4
-) -> list[tuple[str, Path]]:
-    semaforo = asyncio.Semaphore(concurrencia)
-    resultados: list[tuple[str, Path]] = []
-
-    async def uno(fid: str, texto: str) -> tuple[str, Path]:
-        crudo = directorio_crudo / f"{fid}.mp3"
-        async with semaforo:
-            for intento in range(3):
-                try:
-                    await edge_tts.Communicate(texto, voice=voz, rate=velocidad).save(str(crudo))
-                    return fid, crudo
-                except Exception:
-                    if intento == 2:
-                        raise
-                    await asyncio.sleep(1.0 * (intento + 1))
-        raise RuntimeError(f"No se pudo generar {fid}")
-
-    resultados = await asyncio.gather(*(uno(fid, texto) for fid, texto in FRAGMENTOS))
-    return list(resultados)
+    return await en_paralelo([uno(*f) for f in FRAGMENTOS])
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Genera los fragmentos de voz del Eco del Mago.")
     parser.add_argument("--voz", default="es-ES-AlvaroNeural", help="Voz de edge-tts (por defecto es-ES-AlvaroNeural)")
-    parser.add_argument("--velocidad", default="-8%", help="Ajuste de velocidad (por defecto -8%%)")
     parser.add_argument("--salida", default="public/audio/eco", help="Directorio de salida")
     args = parser.parse_args()
-
-    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
-        raise SystemExit("Se necesitan ffmpeg y ffprobe en el PATH.")
+    comprobar_ffmpeg()
 
     salida = Path(args.salida)
     salida.mkdir(parents=True, exist_ok=True)
+    ids = {fid for fid, _, _ in FRAGMENTOS}
+    for viejo in salida.glob("*.mp3"):
+        if viejo.stem not in ids:
+            viejo.unlink()
+            print(f"eliminado  {viejo.name}")
 
     with tempfile.TemporaryDirectory(prefix="magicland-eco-") as tmp:
-        crudos = asyncio.run(sintetizar_todos(args.voz, args.velocidad, Path(tmp)))
-        total_bytes = 0
-        for fid, crudo in crudos:
-            destino = salida / f"{fid}.mp3"
-            dur = recortar_y_codificar(crudo, destino)
-            tam = destino.stat().st_size
-            total_bytes += tam
-            print(f"{fid:10s}  {dur:5.2f}s  {tam:6d} B")
-        print(f"\nGenerados {len(crudos)} fragmentos en {salida} ({total_bytes / 1024:.1f} KiB).")
+        resultados = asyncio.run(generar(args.voz, salida, Path(tmp)))
+    total = 0
+    for fid, dur, tam in resultados:
+        total += tam
+        print(f"{fid:12s}  {dur:5.2f}s  {tam:6d} B")
+    print(f"\nGenerados {len(resultados)} fragmentos en {salida} ({total / 1024:.1f} KiB).")
 
 
 if __name__ == "__main__":
