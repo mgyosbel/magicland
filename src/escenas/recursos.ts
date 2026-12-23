@@ -12,6 +12,7 @@ export const ARTE = {
   puertaRunica: 'arte/puerta-runica.webp',
   puente: 'arte/puente.webp',
   medallon: 'arte/medallon.webp',
+  bicicleta: 'arte/bicicleta.webp',
 } as const;
 
 export type ClaveArte = keyof typeof ARTE;
