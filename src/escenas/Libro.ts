@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import type { Habilidad } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { calcularEstados, crearArbol, type EstadoHabilidad } from '../domain/habilidades';
+import { nombreAprendiz } from '../domain/perfil';
+import { nivelAprendiz } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
 import { cargarArte } from './recursos';
@@ -43,6 +45,9 @@ export class EscenaLibro extends Phaser.Scene {
     libro.fillStyle(0x000000, 0.18).fillRect(ANCHO / 2 - 14, 150, 28, ALTO - 210);
 
     this.add.text(ANCHO / 2, 66, '📖  Libro de Hechizos', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
+    const { aprendiz, tesoro } = partida.perfil;
+    const quien = aprendiz.porPersonalizar ? nombreAprendiz(aprendiz.apariencia.genero) : `${nombreAprendiz(aprendiz.apariencia.genero)} ${aprendiz.nombre}`;
+    this.add.text(ANCHO / 2, 112, `${quien} · Nivel ${nivelAprendiz(tesoro.xp).nivel}`, estiloTexto(30, PALETA.texto)).setOrigin(0.5);
 
     const arbol = crearArbol(partida.catalogo.grimorios);
     const estados = calcularEstados(arbol, partida.perfil.habilidades);

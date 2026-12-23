@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { Destino } from './flujo';
 import {
   APARIENCIA_INICIAL,
   elegirGenero,
@@ -33,6 +34,7 @@ const PASO = 150;
 export class EscenaPersonalizacion extends Phaser.Scene {
   private apariencia: Apariencia = APARIENCIA_INICIAL;
   private nombre = '';
+  private despues: Destino = { escena: 'Archipielago', datos: {} };
   private vista?: AprendizVisual;
   private campo?: HTMLInputElement;
   private confirmar?: Boton;
@@ -42,6 +44,10 @@ export class EscenaPersonalizacion extends Phaser.Scene {
 
   constructor() {
     super('Personalizacion');
+  }
+
+  init(datos: { despues?: Destino }): void {
+    this.despues = datos.despues ?? { escena: 'Archipielago', datos: {} };
   }
 
   preload(): void {
@@ -235,6 +241,6 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     this.quitarCampo();
     const saludo = resolverGenero(`¡Bienvenid{a|o}, ${this.nombre}!`, this.apariencia.genero);
     this.add.text(ANCHO / 2 + 200, ALTO / 2, saludo, estiloTexto(90, '#ffd45e')).setOrigin(0.5).setDepth(5);
-    this.time.delayedCall(1200, () => this.scene.start('Archipielago', {}));
+    this.time.delayedCall(1200, () => this.scene.start(this.despues.escena, this.despues.datos));
   }
 }
