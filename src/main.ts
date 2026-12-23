@@ -9,6 +9,7 @@ import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
 import { EscenaPersonalizacion } from './escenas/Personalizacion';
 import { Partida } from './escenas/partida';
+import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 
@@ -24,6 +25,7 @@ function destinoInicial(parametros: URLSearchParams): Destino {
   const prueba = parametros.get('prueba');
   if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
   if (parametros.has('personalizar')) return { escena: 'Personalizacion', datos: {} };
+  if (parametros.has('prologo')) return { escena: 'Prologo', datos: {} };
   if (parametros.has('libro')) return { escena: 'Libro', datos: {} };
   const mision = parametros.get('mision');
   if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
@@ -45,7 +47,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO, height: ALTO },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, PruebaMecanica],
+    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica],
   });
   (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
   juego.registry.set('partida', partida);
