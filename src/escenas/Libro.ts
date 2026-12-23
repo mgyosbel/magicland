@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { destinos, irA, siguiente, type DatosLibro } from './navegacion';
 import type { Habilidad } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { calcularEstados, crearArbol, type EstadoHabilidad } from '../domain/habilidades';
@@ -9,9 +10,6 @@ import type { Partida } from '../partida';
 import { cargarArte } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
 
-export interface DatosLibro {
-  volver?: { escena: string; datos?: object };
-}
 
 const ANCHO_CARTA = 760;
 const ALTO_CARTA = 230;
@@ -68,11 +66,11 @@ export class EscenaLibro extends Phaser.Scene {
     new Boton(this, 170, 66, { ancho: 240, alto: 100, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
     new Boton(this, ANCHO - 440, 66, {
       ancho: 250, alto: 100, texto: '🪞 Espejo', tamano: 40, color: 0x2a6a8e,
-      alPulsar: () => this.scene.start('Personalizacion', { despues: { escena: 'Libro', datos: this.datos } }),
+      alPulsar: () => irA(this, destinos.personalizacion({ escena: 'Libro', datos: this.datos })),
     });
     new Boton(this, ANCHO - 170, 66, {
       ancho: 260, alto: 100, texto: '🌙 Prólogo', tamano: 40, color: 0x4b2f8f,
-      alPulsar: () => this.scene.start('Prologo', { despues: { escena: 'Libro', datos: this.datos } }),
+      alPulsar: () => irA(this, destinos.prologo({ escena: 'Libro', datos: this.datos })),
     });
   }
 
@@ -136,7 +134,6 @@ export class EscenaLibro extends Phaser.Scene {
   }
 
   private volver(): void {
-    const destino = this.datos.volver ?? { escena: 'Isla' };
-    this.scene.start(destino.escena, destino.datos);
+    irA(this, siguiente(this.datos.volver));
   }
 }

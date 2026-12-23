@@ -1,0 +1,95 @@
+/**
+ * Navegación entre escenas: qué escenas hay, qué datos recibe cada una, adónde se vuelve,
+ * qué pide la URL y el recorrido de la primera vez. Sin Phaser: las escenas solo llaman a `irA`.
+ */
+
+export interface DatosIsla {
+  isla?: string;
+}
+
+export interface DatosMision {
+  /** Misión del mapa; o bien `jefe` / `repaso` con el id de la Isla. */
+  mision?: string;
+  jefe?: string;
+  repaso?: string;
+  /** Adónde se vuelve al terminar o salir. */
+  volver?: Destino;
+}
+
+export interface DatosLibro {
+  volver?: Destino;
+}
+
+export interface DatosPersonalizacion {
+  /** Adónde ir al confirmar (o al salir sin cambios desde el Espejo). */
+  despues?: Destino;
+}
+
+export interface DatosPrologo {
+  /** Adónde ir al terminar o saltar. */
+  despues?: Destino;
+}
+
+export interface DatosPruebaMecanica {
+  tipo?: 'suma' | 'resta';
+}
+
+export type Destino =
+  | { escena: 'Arranque'; datos?: Record<string, never> }
+  | { escena: 'Archipielago'; datos?: Record<string, never> }
+  | { escena: 'Isla'; datos?: DatosIsla }
+  | { escena: 'Mision'; datos: DatosMision }
+  | { escena: 'Libro'; datos?: DatosLibro }
+  | { escena: 'Personalizacion'; datos?: DatosPersonalizacion }
+  | { escena: 'Prologo'; datos?: DatosPrologo }
+  | { escena: 'PruebaMecanica'; datos?: DatosPruebaMecanica };
+
+export type NombreEscena = Destino['escena'];
+
+export const ARCHIPIELAGO: Destino = { escena: 'Archipielago', datos: {} };
+
+export const destinos = {
+  archipielago: (): Destino => ARCHIPIELAGO,
+  isla: (isla?: string): Destino => ({ escena: 'Isla', datos: isla ? { isla } : {} }),
+  mision: (datos: Omit<DatosMision, 'volver'>, volver?: Destino): Destino => ({ escena: 'Mision', datos: { ...datos, volver } }),
+  libro: (volver?: Destino): Destino => ({ escena: 'Libro', datos: { volver } }),
+  personalizacion: (despues?: Destino): Destino => ({ escena: 'Personalizacion', datos: { despues } }),
+  prologo: (despues?: Destino): Destino => ({ escena: 'Prologo', datos: { despues } }),
+};
+
+/** Adónde ir cuando una escena termina o se sale de ella: lo pedido o, si nada, el Archipiélago. */
+export function siguiente(pedido: Destino | undefined): Destino {
+  return pedido ?? ARCHIPIELAGO;
+}
+
+/** Escena pedida en la URL (útil para desarrollo); null si no se pide ninguna. */
+export function destinoPedido(parametros: URLSearchParams): Destino | null {
+  const prueba = parametros.get('prueba');
+  if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
+  if (parametros.has('personalizar')) return destinos.personalizacion();
+  if (parametros.has('prologo')) return destinos.prologo();
+  if (parametros.has('libro')) return destinos.libro();
+  const mision = parametros.get('mision');
+  if (mision) return destinos.mision({ mision }, destinos.isla());
+  if (parametros.has('directo')) return ARCHIPIELAGO;
+  return null;
+}
+
+/**
+ * Escena tras la pantalla de inicio. Un Perfil por personalizar pasa una vez por
+ * Personalización → Prólogo → Archipiélago; un destino pedido explícitamente en la URL manda.
+ */
+export function destinoTrasArranque(porPersonalizar: boolean, pedido: Destino | null): Destino {
+  if (pedido) return pedido;
+  if (!porPersonalizar) return ARCHIPIELAGO;
+  return destinos.personalizacion(destinos.prologo(ARCHIPIELAGO));
+}
+
+/** Lo mínimo de una escena de Phaser para navegar (evita importar Phaser aquí). */
+interface ConEscenas {
+  scene: { start(clave: string, datos?: object): unknown };
+}
+
+export function irA(escena: ConEscenas, destino: Destino): void {
+  escena.scene.start(destino.escena, destino.datos ?? {});
+}
