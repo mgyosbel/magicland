@@ -1,8 +1,19 @@
 import type { Grimorio, Habilidad } from '../../contenido/tipos';
 
-/** Progreso de una Habilidad. Ampliable (p. ej. con el Grado actual). */
+/** Resultado de un Reto registrado en el progreso de una Habilidad. */
+export interface ResultadoReto {
+  readonly grado: number;
+  readonly correcta: boolean;
+  readonly misionId: string;
+}
+
+/** Progreso de una Habilidad. `grado` (por defecto 1) e `historial` son opcionales por compatibilidad. */
 export interface ProgresoHabilidad {
   readonly dominada: boolean;
+  /** Grado actual (empieza en 1; nunca baja). */
+  readonly grado?: number;
+  /** Últimos resultados de Retos, del más antiguo al más reciente (acotado). */
+  readonly historial?: readonly ResultadoReto[];
 }
 
 /** Progreso por id de Habilidad. Una Habilidad sin entrada no está Dominada. */
