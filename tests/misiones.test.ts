@@ -13,10 +13,10 @@ const resta = hab('resta', 3);
 const tipos = (r: { tipo: string }[]) => r.map((x) => x.tipo);
 
 describe('planificarMision', () => {
-  it('grado 1: calentamiento en grado 1, sonda en grado 2', () => {
+  it('grado 1: sin Grado inferior no hay calentamiento; actuales y sonda en grado 2', () => {
     const plan = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [], rng: crearRng(1) });
     expect(plan.retos).toEqual([
-      { habilidad: 'suma', grado: 1, tipo: 'calentamiento' },
+      { habilidad: 'suma', grado: 1, tipo: 'actual' },
       { habilidad: 'suma', grado: 1, tipo: 'actual' },
       { habilidad: 'suma', grado: 1, tipo: 'actual' },
       { habilidad: 'suma', grado: 2, tipo: 'sonda' },
@@ -43,13 +43,28 @@ describe('planificarMision', () => {
       expect(plan.retos.length).toBeGreaterThanOrEqual(3);
       expect(plan.retos.length).toBeLessThanOrEqual(5);
       expect(plan.retos.some((r) => r.tipo === 'actual')).toBe(true);
-      expect(plan.retos[0]!.tipo).toBe('calentamiento');
       expect(plan.retos.at(-1)!.tipo).toBe('sonda');
       const r = plan.retos.find((x) => x.tipo === 'repaso');
       if (r) { repasos++; expect(r).toEqual({ habilidad: 'resta', grado: 3, tipo: 'repaso' }); }
     }
     expect(repasos).toBeGreaterThan(50);
     expect(repasos).toBeLessThan(150);
+  });
+  it('grado 1 con refuerzo: sin calentamientos, todo al Grado actual', () => {
+    const historial = [1, 2, 3, 4, 5, 6].map((i) => ({ grado: 1, correcta: false, misionId: `m${i % 2}` }));
+    const progreso: ProgresoHabilidades = { suma: { dominada: false, grado: 1, historial } };
+    const plan = planificarMision({ habilidad: suma, progreso, dominadasRepaso: [], rng: crearRng(1) });
+    expect(plan.retos).toEqual(Array(4).fill({ habilidad: 'suma', grado: 1, tipo: 'actual' }));
+  });
+  it('el repaso nunca deja menos de 2 Retos al Grado actual', () => {
+    const historial = [1, 2, 3, 4, 5, 6].map((i) => ({ grado: 2, correcta: false, misionId: `m${i % 2}` }));
+    const casos: ProgresoHabilidades[] = [{}, { suma: { dominada: false, grado: 2 } }, { suma: { dominada: false, grado: 4 } }, { suma: { dominada: false, grado: 2, historial } }];
+    for (const progreso of casos)
+      for (let s = 0; s < 100; s++) {
+        const plan = planificarMision({ habilidad: suma, progreso, dominadasRepaso: [resta], rng: crearRng(s) });
+        expect(plan.retos).toHaveLength(4);
+        expect(plan.retos.filter((r) => r.tipo === 'actual').length).toBeGreaterThanOrEqual(2);
+      }
   });
   it('es determinista por semilla', () => {
     const a = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [resta], rng: crearRng(7) });

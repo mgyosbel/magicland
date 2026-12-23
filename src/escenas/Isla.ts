@@ -2,14 +2,13 @@ import Phaser from 'phaser';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
-import { nivelAprendiza } from '../domain/recompensas';
 import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
-import { instalarAccesoFamilia } from './ui/accesoFamilia';
 import { cargarArte, type ClaveArte } from './recursos';
-import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { Boton, estiloTexto, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
+import { crearMarcador } from './ui/Marcador';
 import { tieneVista } from './vistas';
 
 export interface DatosIsla {
@@ -221,21 +220,8 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   private crearMarcador(): void {
-    const { tesoro } = this.partida.perfil;
-    const nivel = nivelAprendiza(tesoro.xp);
-    const c = this.add.container(0, 0).setDepth(40);
-    c.add(panel(this, 330, 70, 600, 110));
-    c.add(this.add.text(60, 70, this.isla.nombre, { ...estiloTexto(34, '#ffd45e'), wordWrap: { width: 560 } }).setOrigin(0, 0.5));
-    instalarAccesoFamilia(this, this.add.zone(330, 70, 600, 110).setDepth(41));
-
-    c.add(panel(this, ANCHO - 330, 70, 600, 110));
-    c.add(this.add.text(ANCHO - 600, 52, `Nivel ${nivel.nivel}`, estiloTexto(36)).setOrigin(0, 0.5));
-    const barra = this.add.graphics();
-    barra.fillStyle(PALETA.contornoHex, 1).fillRoundedRect(ANCHO - 600, 80, 240, 22, 11);
-    barra.fillStyle(PALETA.luciernaga, 1).fillRoundedRect(ANCHO - 600, 80, Math.max(22, 240 * nivel.progreso), 22, 11);
-    c.add(barra);
-    c.add(this.add.text(ANCHO - 330, 70, `★ ${tesoro.azules}`, estiloTexto(44, '#7ab8ff')).setOrigin(0, 0.5));
-    c.add(this.add.text(ANCHO - 170, 70, `★ ${tesoro.rojas}`, estiloTexto(44, '#ff7a8a')).setOrigin(0, 0.5));
+    const titulo = this.add.text(60, 70, this.isla.nombre, { ...estiloTexto(34, '#ffd45e'), wordWrap: { width: 560 } });
+    const c = crearMarcador(this, this.partida.perfil.tesoro, titulo);
     c.add(new Boton(this, 150, 310, {
       ancho: 240, alto: 96, texto: '🚲 Volar', tamano: 40, color: 0x3f6fa0,
       alPulsar: () => !this.viajando && this.scene.start('Archipielago'),

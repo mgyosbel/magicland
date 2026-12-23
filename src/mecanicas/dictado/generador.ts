@@ -1,5 +1,6 @@
 import { numeroATexto, fragmentosDe } from '../../audio/numeros';
 import { entero, type Rng } from '../azar';
+import { NOMBRES_COLUMNA as NOMBRES } from '../cifras';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
 export interface ParametrosDictado {
@@ -21,7 +22,6 @@ export interface RespuestaDictado {
   numero: number | null;
 }
 
-const NOMBRES = ['unidades', 'decenas', 'centenas', 'unidades de mil'];
 
 function leerParametros(p: Record<string, unknown>): ResultadoParametros<ParametrosDictado> {
   const errores: string[] = [];

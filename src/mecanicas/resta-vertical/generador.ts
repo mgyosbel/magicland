@@ -1,4 +1,5 @@
 import { elegir, type Rng } from '../azar';
+import { cifrasDe as cifrasEn, NOMBRES_COLUMNA as NOMBRES, valorDeCifras as valor } from '../cifras';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
 export interface ParametrosResta {
@@ -14,7 +15,7 @@ export interface RetoResta {
   sustraendo: number;
   /** Cifras de la solución por columna, empezando por las unidades (siempre 3, con ceros a la izquierda). */
   columnas: number[];
-  /** Llevadas al estilo de compensación; solo mide la dificultad del Grado. */
+  /** Llevadas al estilo de compensación; solo mide la exigencia del Grado. */
   llevadas: number[];
   /**
    * Método del tachado: cifra que se escribe encima de cada cifra del minuendo
@@ -30,7 +31,6 @@ export interface RespuestaResta {
   columnas: (number | null)[];
 }
 
-const NOMBRES = ['unidades', 'decenas', 'centenas'];
 const CIFRAS = 3;
 
 function leerParametros(p: Record<string, unknown>): ResultadoParametros<ParametrosResta> {
@@ -70,7 +70,6 @@ function generar(p: ParametrosResta, rng: Rng): RetoResta {
       }
     }
     if (!posible) continue;
-    const valor = (d: number[]) => d.reduceRight((acc, c) => acc * 10 + c, 0);
     if (valor(a) <= valor(b)) continue;
     return construir(valor(a), valor(b));
   }
@@ -96,7 +95,7 @@ export function construir(minuendo: number, sustraendo: number): RetoResta {
   return { minuendo, sustraendo, columnas, llevadas, ...tachado(minuendo, sustraendo) };
 }
 
-const cifrasDe = (n: number) => Array.from({ length: CIFRAS }, (_, i) => Math.floor(n / 10 ** i) % 10);
+const cifrasDe = (n: number) => cifrasEn(n, CIFRAS);
 
 /** Aplica el método del tachado: quien presta se tacha y se anota con uno menos; un 0 que presta pasa a 9. */
 function tachado(minuendo: number, sustraendo: number): Pick<RetoResta, 'anotaciones' | 'reciben'> {

@@ -54,7 +54,7 @@ export class EscenaMision extends Phaser.Scene {
   private orbes: Phaser.GameObjects.Container[] = [];
   private intentos = 0;
   private esperandoSeguir = false;
-  private bloqueado = false;
+  private esperando = false;
 
   constructor() {
     super('Mision');
@@ -64,7 +64,7 @@ export class EscenaMision extends Phaser.Scene {
     this.datos = datos;
     this.intentos = 0;
     this.esperandoSeguir = false;
-    this.bloqueado = false;
+    this.esperando = false;
     this.orbes = [];
     this.vista = undefined;
   }
@@ -102,11 +102,11 @@ export class EscenaMision extends Phaser.Scene {
     this.add.text(ANCHO - 60, 50, '✕', estiloTexto(60)).setOrigin(1, 0.5).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.volver());
 
     this.teclado = new Teclado(this, 1560, 470, {
-      cifra: (n) => !this.bloqueado && this.vista?.cifra(n),
-      borrar: () => !this.bloqueado && this.vista?.borrar(),
+      cifra: (n) => !this.esperando && this.vista?.cifra(n),
+      borrar: () => !this.esperando && this.vista?.borrar(),
       lanzar: () => this.lanzar(),
     });
-    this.teclado.on('limpiar', () => !this.bloqueado && this.vista?.limpiar());
+    this.teclado.on('limpiar', () => !this.esperando && this.vista?.limpiar());
     this.siguienteReto();
   }
 
@@ -150,7 +150,7 @@ export class EscenaMision extends Phaser.Scene {
     this.vista = undefined;
     this.intentos = 0;
     this.esperandoSeguir = false;
-    this.bloqueado = false;
+    this.esperando = false;
     this.teclado.textoLanzar('¡Lanzar! ✨');
 
     const reto = retoActual(this.sesion);
@@ -165,7 +165,7 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   private lanzar(): void {
-    if (!this.vista || this.bloqueado) return;
+    if (!this.vista || this.esperando) return;
     if (this.esperandoSeguir) return this.completarReto(false);
 
     const evaluacion = this.vista.comprobar();
@@ -173,7 +173,7 @@ export class EscenaMision extends Phaser.Scene {
       const aLaPrimera = this.intentos === 0;
       this.cuervo.decir(Phaser.Utils.Array.GetRandom(aLaPrimera ? ELOGIOS : ELOGIOS_CON_PISTA), 'acierto');
       this.celebrar();
-      this.bloqueado = true;
+      this.esperando = true;
       this.time.delayedCall(1300, () => this.completarReto(aLaPrimera));
       return;
     }
@@ -189,7 +189,7 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   private completarReto(aLaPrimera: boolean): void {
-    this.bloqueado = true;
+    this.esperando = true;
     const indice = this.sesion.indice;
     const r = registrarReto(this.partida.catalogo, this.partida.perfil, this.sesion, aLaPrimera);
     this.sesion = r.sesion;

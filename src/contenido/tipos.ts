@@ -7,7 +7,7 @@ export const RANURAS: readonly Ranura[] = ['varita', 'sombrero', 'capa', 'bicicl
 export type Parada = 'puerta' | 'cofre' | 'puente' | 'dinosaurio';
 export const PARADAS: readonly Parada[] = ['puerta', 'cofre', 'puente', 'dinosaurio'];
 
-/** Configuración de una Mecánica del motor para un escalón de dificultad. */
+/** Configuración de una Mecánica del motor para un Grado. */
 export interface Grado {
   numero: number;
   descripcion: string;
