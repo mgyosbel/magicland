@@ -6,7 +6,7 @@ export * from './apariencia';
 export * from './personalizacion';
 
 /** Versión actual del formato serializado del Perfil. */
-export const VERSION_PERFIL = 2;
+export const VERSION_PERFIL = 3;
 
 export interface Aprendiz {
   nombre: string;
@@ -61,6 +61,13 @@ const MIGRACIONES: Record<number, Migracion> = {
     const a = esObjeto(aprendiza) ? aprendiza : {};
     const previa = esObjeto(a.apariencia) ? a.apariencia : {};
     return { ...resto, aprendiz: { ...a, apariencia: { ...APARIENCIA_INICIAL, ...previa }, porPersonalizar: true } };
+  },
+  /** v2 → v3: sombrero y capa dejan la Apariencia; se visten con Accesorios (ADR 0004). */
+  2: (datos) => {
+    const a = esObjeto(datos.aprendiz) ? datos.aprendiz : undefined;
+    if (!a || !esObjeto(a.apariencia)) return datos;
+    const { colorSombrero: _s, colorCapa: _c, ...apariencia } = a.apariencia;
+    return { ...datos, aprendiz: { ...a, apariencia } };
   },
 };
 
