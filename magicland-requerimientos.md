@@ -42,7 +42,16 @@ El sistema RPG se articula en cuatro componentes interconectados (los términos 
 * La Aprendiza sube de Grado al acertar de forma consistente en su Grado actual (por ejemplo, 4 de los últimos 5 Retos de ese Grado en al menos 2 Misiones). Los umbrales son configurables por Grimorio.
 * **Nunca se retrocede de Grado.** Si la Aprendiza tiene dificultades, la Misión añade más Retos de calentamiento.
 * Las Habilidades Dominadas reaparecen como repaso ligero dentro de otras Misiones y en el **Desafío de Repaso** opcional al cierre de cada Isla.
-* Cada Isla cierra con un **Jefe**: un Reto en Grado alto.
+* Cada Isla cierra con un **Jefe**: 3 Retos en Grado alto; se vence resolviendo al menos 2 a la primera.
+
+#### Valores por defecto confirmados con la familia
+
+* **Retos por Misión:** 4. En Grado 1 no hay calentamiento (no existe Grado inferior) y se usa un Reto más del Grado actual. Un Reto de repaso solo sustituye a uno del Grado actual si quedan al menos 2 de ese Grado.
+* **Ayuda:** tras 3 intentos fallidos en un Reto se muestra la solución (con la explicación del Cuervo Guía).
+* **Reto Sonda:** es informativo; acertarlo no acelera la progresión (solo cuentan los Retos del Grado actual).
+* **Subir de Grado:** 4 aciertos en los últimos 5 Retos del Grado actual, repartidos en al menos 2 Misiones. Superar así el Grado máximo hace la Habilidad Dominada.
+* **Más calentamiento (Tema a Reforzar):** si en los últimos 6 Retos del Grado actual, de al menos 2 Misiones, se acierta menos de la mitad, la Misión lleva 2 calentamientos y no lleva Reto Sonda. El Grado nunca baja.
+* **Escudo de Suma y Rayo de Resta** se entrenan en paralelo: ninguna es Prerrequisito de la otra.
 
 La siguiente tabla detalla las Habilidades iniciales del Juego Base y su correspondencia con los poderes dentro del juego.
 
@@ -69,7 +78,7 @@ El Juego Base cubre los contenidos del trimestre de invierno. Cada materia debe 
 ### Matemáticas (La Isla de los Dinosaurios Numéricos)
 
 * **Sumas de tres cifras:** Interfaz vertical con casillas alineadas para unidades, decenas y centenas, incluyendo soporte visual opcional para anotar las llevadas.
-* **Restas de tres cifras:** Interfaz vertical con llevadas, permitiendo marcar la transformación en la columna siguiente cuando el minuendo es menor que el sustraendo.
+* **Restas de tres cifras:** Interfaz vertical con llevadas, permitiendo marcar la transformación en la columna siguiente cuando el minuendo es menor que el sustraendo. Se usa el **método del tachado**: la cifra que presta se tacha y se anota con uno menos; un 0 que presta pasa a 9.
 * **Tablas del ×2 y ×3:** Práctica breve de los productos necesarios como Prerrequisito de la multiplicación.
 * **Algoritmo de multiplicación (2 cifras × 1 cifra):** La operación debe presentarse en formato vertical paso a paso, exigiendo resolver primero las unidades, registrar la llevada si corresponde y calcular después las decenas. En el Juego Base los multiplicadores iniciales serán sencillos (como ×2 y ×3), reservando multiplicadores mayores (como ×7) para jefes o retos finales de isla.
 * **Dictado numérico (Mates Orales):** El *Eco del Mago* dicta números de 1 a 4 cifras (por ejemplo, 7, 18, 235, 492 o 1987) para que la jugadora los introduzca en un teclado numérico mágico. La respuesta es siempre por teclado (sin reconocimiento de voz).
