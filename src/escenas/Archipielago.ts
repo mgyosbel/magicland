@@ -45,7 +45,7 @@ export class EscenaArchipielago extends Phaser.Scene {
     // El Aprendiz va sentado en el sillín, por detrás del cuadro de la Bicicleta.
     const bicicleta = this.add.image(0, 0, 'bicicleta');
     bicicleta.setScale(ANCHO_BICI / bicicleta.width);
-    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.perfil.aprendiz.apariencia, 150);
+    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150);
     this.bici = this.add.container(p.x, p.y, [aprendiz, bicicleta]).setDepth(20);
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 

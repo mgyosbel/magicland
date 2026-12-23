@@ -33,6 +33,12 @@ describe('Partida.abrir', () => {
     expect((await d.almacen.listar()).map((p) => p.id)).toEqual(['perfil-1']);
   });
 
+  it('da acceso directo al Aprendiz y a su Género', async () => {
+    const partida = await Partida.abrir(deps());
+    expect(partida.aprendiz).toBe(partida.perfil.aprendiz);
+    expect(partida.genero).toBe(partida.perfil.aprendiz.apariencia.genero);
+  });
+
   it('abre el último Perfil usado con todo su progreso', async () => {
     const d = deps();
     const otro = { ...crearPerfil('Leo', 'leo'), grimoriosActivos: [base.id] };

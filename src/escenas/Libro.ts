@@ -44,7 +44,7 @@ export class EscenaLibro extends Phaser.Scene {
 
     this.add.text(ANCHO / 2, 66, '📖  Libro de Hechizos', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
     const { aprendiz, tesoro } = partida.perfil;
-    const titulo = nombreAprendiz(aprendiz.apariencia.genero);
+    const titulo = nombreAprendiz(partida.genero);
     const quien = aprendiz.porPersonalizar ? titulo : `${titulo} ${aprendiz.nombre}`;
     this.add.text(ANCHO / 2, 112, `${quien} · Nivel ${nivelAprendiz(tesoro.xp).nivel}`, estiloTexto(30, PALETA.texto)).setOrigin(0.5);
 

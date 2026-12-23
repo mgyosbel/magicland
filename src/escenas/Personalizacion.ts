@@ -27,6 +27,13 @@ const FILAS: { rasgo: Rasgo; etiqueta: string }[] = [
   { rasgo: 'colorOjos', etiqueta: 'Ojos' },
 ];
 
+/** Color de cada muestra; el peinado se muestra con su dibujo sobre un fondo neutro. */
+const TONOS_RASGO: Partial<Record<Rasgo, Record<string, number>>> = {
+  piel: TONO_PIEL,
+  colorPelo: TONO_PELO,
+  colorOjos: TONO_OJOS,
+};
+
 const RADIO = 58;
 const X_FILAS = 960;
 const PASO = 150;
@@ -64,10 +71,10 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     this.minis.clear();
     this.peinados.length = 0;
     for (const k of Object.keys(this.marcas)) delete this.marcas[k as Rasgo];
-    const partida = this.registry.get('partida') as Partida;
-    this.apariencia = { ...partida.perfil.aprendiz.apariencia };
-    this.retoque = !partida.perfil.aprendiz.porPersonalizar;
-    this.nombre = nombreParaEditar(partida.perfil.aprendiz);
+    const { aprendiz } = this.registry.get('partida') as Partida;
+    this.apariencia = { ...aprendiz.apariencia };
+    this.retoque = !aprendiz.porPersonalizar;
+    this.nombre = nombreParaEditar(aprendiz);
     this.add.image(ANCHO / 2, ALTO / 2, 'fondoArchipielago').setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, PALETA.nocheProfunda, 0.6);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.quitarCampo());
@@ -160,14 +167,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   }
 
   private muestra(rasgo: Rasgo, opcion: string, x: number, y: number): Phaser.GameObjects.Arc {
-    const relleno =
-      rasgo === 'piel'
-        ? TONO_PIEL[opcion as keyof typeof TONO_PIEL]
-        : rasgo === 'colorOjos'
-          ? TONO_OJOS[opcion as keyof typeof TONO_OJOS]
-          : rasgo === 'colorPelo'
-            ? TONO_PELO[opcion as keyof typeof TONO_PELO]
-            : 0x4b2f8f;
+    const relleno = (TONOS_RASGO[rasgo] as Record<string, number> | undefined)?.[opcion] ?? 0x4b2f8f;
     const circulo = this.add.circle(x, y, RADIO, relleno).setStrokeStyle(6, PALETA.contornoHex);
     if (rasgo === 'peinado') {
       const img = this.add.image(x, y, `aprendiz-pelo-${opcion}`).setTint(TONO_PELO[this.apariencia.colorPelo]);
