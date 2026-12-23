@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { FRAGMENTOS } from '../audio/numeros';
 
 /** Claves de textura → archivo en public/arte. */
 export const ARTE = {
@@ -20,6 +21,18 @@ export type ClaveArte = keyof typeof ARTE;
 export function cargarArte(escena: Phaser.Scene, claves: readonly ClaveArte[] = Object.keys(ARTE) as ClaveArte[]): void {
   for (const clave of claves) {
     if (!escena.textures.exists(clave)) escena.load.image(clave, ARTE[clave]);
+  }
+}
+
+/** Clave en la caché de audio de Phaser para un fragmento del Eco del Mago. */
+export const claveEco = (id: string): string => `eco:${id}`;
+
+/** Carga los fragmentos pregrabados del Eco del Mago (public/audio/eco/*.mp3). */
+export function cargarEco(escena: Phaser.Scene): void {
+  for (const { id } of FRAGMENTOS) {
+    if (!escena.cache.audio.exists(claveEco(id))) {
+      escena.load.audio(claveEco(id), `audio/eco/${id}.mp3`);
+    }
   }
 }
 
