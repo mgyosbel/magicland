@@ -46,7 +46,7 @@ El sistema RPG se articula en cuatro componentes interconectados (los términos 
 
 #### Valores por defecto confirmados con la familia
 
-* **Retos por Misión:** 4. En Grado 1 no hay calentamiento (no existe Grado inferior) y se usa un Reto más del Grado actual. Un Reto de repaso solo sustituye a uno del Grado actual si quedan al menos 2 de ese Grado.
+* **Retos por Misión:** 4. En Grado 1 no hay calentamiento (no existe Grado inferior) y se usa un Reto más del Grado actual. Un Reto de repaso sustituye a uno del Grado actual si quedan al menos 2 de ese Grado; si no (Grados intermedios), se añade como quinto Reto. Con refuerzo no hay repaso.
 * **Ayuda:** tras 3 intentos fallidos en un Reto se muestra la solución (con la explicación del Cuervo Guía).
 * **Reto Sonda:** es informativo; acertarlo no acelera la progresión (solo cuentan los Retos del Grado actual).
 * **Subir de Grado:** 4 aciertos en los últimos 5 Retos del Grado actual, repartidos en al menos 2 Misiones. Superar así el Grado máximo hace la Habilidad Dominada.

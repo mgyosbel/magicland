@@ -62,9 +62,31 @@ describe('planificarMision', () => {
     for (const progreso of casos)
       for (let s = 0; s < 100; s++) {
         const plan = planificarMision({ habilidad: suma, progreso, dominadasRepaso: [resta], rng: crearRng(s) });
-        expect(plan.retos).toHaveLength(4);
+        expect(plan.retos.length).toBeLessThanOrEqual(5);
         expect(plan.retos.filter((r) => r.tipo === 'actual').length).toBeGreaterThanOrEqual(2);
       }
+  });
+  it('grado intermedio: el repaso se añade como quinto Reto, sin quitar actuales ni sonda', () => {
+    let repasos = 0;
+    for (let s = 0; s < 300; s++) {
+      const plan = planificarMision({ habilidad: suma, progreso: { suma: { dominada: false, grado: 2 } }, dominadasRepaso: [resta], rng: crearRng(s) });
+      const sinRepaso = plan.retos.filter((r) => r.tipo !== 'repaso');
+      expect(tipos(sinRepaso)).toEqual(['calentamiento', 'actual', 'actual', 'sonda']);
+      if (plan.retos.length === 5) {
+        repasos++;
+        expect(plan.retos.at(-1)!.tipo).toBe('sonda');
+        expect(plan.retos.find((r) => r.tipo === 'repaso')).toEqual({ habilidad: 'resta', grado: 3, tipo: 'repaso' });
+      } else expect(plan.retos).toHaveLength(4);
+    }
+    expect(repasos).toBeGreaterThan(50);
+    expect(repasos).toBeLessThan(150);
+  });
+  it('con refuerzo no hay repaso: 4 Retos centrados en la Habilidad', () => {
+    const historial = [1, 2, 3, 4, 5, 6].map((i) => ({ grado: 2, correcta: false, misionId: `m${i % 2}` }));
+    for (let s = 0; s < 100; s++) {
+      const plan = planificarMision({ habilidad: suma, progreso: { suma: { dominada: false, grado: 2, historial } }, dominadasRepaso: [resta], rng: crearRng(s) });
+      expect(tipos(plan.retos)).toEqual(['calentamiento', 'calentamiento', 'actual', 'actual']);
+    }
   });
   it('es determinista por semilla', () => {
     const a = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [resta], rng: crearRng(7) });
