@@ -13,6 +13,8 @@ export const PALETA = {
   texto: '#fff6dc',
   contorno: '#1a0f3d',
   contornoHex: 0x1a0f3d,
+  estrellaAzul: '#7ab8ff',
+  estrellaRoja: '#ff7a8a',
 } as const;
 
 export const FUENTE = '"Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif';

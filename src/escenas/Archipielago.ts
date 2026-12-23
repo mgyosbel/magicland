@@ -1,11 +1,10 @@
 import Phaser from 'phaser';
 import { islasDelArchipielago, puntoDeVuelo, type IslaEnMapa, type Punto } from '../domain/archipielago';
-import { nivelAprendiza } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from './partida';
-import { instalarAccesoFamilia } from './ui/accesoFamilia';
 import { cargarArte, texturaChispa } from './recursos';
-import { estiloTexto, panel, sonar } from './ui/base';
+import { estiloTexto, sonar } from './ui/base';
+import { crearMarcador } from './ui/Marcador';
 
 const CLAVE_ULTIMA_ISLA = 'ultimaIsla';
 const ANCHO_BICI = 210;
@@ -114,21 +113,7 @@ export class EscenaArchipielago extends Phaser.Scene {
   }
 
   private crearMarcador(): void {
-    const { tesoro } = this.partida.perfil;
-    const nivel = nivelAprendiza(tesoro.xp);
-    const c = this.add.container(0, 0).setDepth(40);
-    c.add(panel(this, 330, 70, 600, 110));
-    c.add(this.add.text(60, 70, 'El Archipiélago', estiloTexto(40, '#ffd45e')).setOrigin(0, 0.5));
-    instalarAccesoFamilia(this, this.add.zone(330, 70, 600, 110).setDepth(41));
-
-    c.add(panel(this, ANCHO - 330, 70, 600, 110));
-    c.add(this.add.text(ANCHO - 600, 52, `Nivel ${nivel.nivel}`, estiloTexto(36)).setOrigin(0, 0.5));
-    const barra = this.add.graphics();
-    barra.fillStyle(PALETA.contornoHex, 1).fillRoundedRect(ANCHO - 600, 80, 240, 22, 11);
-    barra.fillStyle(PALETA.luciernaga, 1).fillRoundedRect(ANCHO - 600, 80, Math.max(22, 240 * nivel.progreso), 22, 11);
-    c.add(barra);
-    c.add(this.add.text(ANCHO - 330, 70, `★ ${tesoro.azules}`, estiloTexto(44, '#7ab8ff')).setOrigin(0, 0.5));
-    c.add(this.add.text(ANCHO - 170, 70, `★ ${tesoro.rojas}`, estiloTexto(44, '#ff7a8a')).setOrigin(0, 0.5));
+    crearMarcador(this, this.partida.perfil.tesoro, this.add.text(60, 70, 'El Archipiélago', estiloTexto(40, '#ffd45e')));
   }
 
   private luciernagas(): void {
