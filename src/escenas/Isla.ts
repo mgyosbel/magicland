@@ -236,6 +236,10 @@ export class EscenaIsla extends Phaser.Scene {
     c.add(barra);
     c.add(this.add.text(ANCHO - 330, 70, `★ ${tesoro.azules}`, estiloTexto(44, '#7ab8ff')).setOrigin(0, 0.5));
     c.add(this.add.text(ANCHO - 170, 70, `★ ${tesoro.rojas}`, estiloTexto(44, '#ff7a8a')).setOrigin(0, 0.5));
+    c.add(new Boton(this, 150, 310, {
+      ancho: 240, alto: 96, texto: '🚲 Volar', tamano: 40, color: 0x3f6fa0,
+      alPulsar: () => !this.viajando && this.scene.start('Archipielago'),
+    }));
     c.add(new Boton(this, 150, 190, {
       ancho: 240, alto: 96, texto: '📖 Libro', tamano: 40, color: 0x6b3fa0,
       alPulsar: () => !this.viajando && this.scene.start('Libro', { volver: { escena: 'Isla', datos: { isla: this.isla.id } } }),

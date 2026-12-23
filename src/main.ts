@@ -3,6 +3,7 @@ import '@fontsource/baloo-2/800.css';
 import Phaser from 'phaser';
 import { registerSW } from 'virtual:pwa-register';
 import { Arranque } from './escenas/Arranque';
+import { EscenaArchipielago } from './escenas/Archipielago';
 import { EscenaIsla } from './escenas/Isla';
 import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
@@ -24,7 +25,7 @@ function destinoInicial(parametros: URLSearchParams): Destino {
   if (parametros.has('libro')) return { escena: 'Libro', datos: {} };
   const mision = parametros.get('mision');
   if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
-  return { escena: 'Isla', datos: {} };
+  return { escena: 'Archipielago', datos: {} };
 }
 
 async function iniciar(): Promise<void> {
@@ -42,7 +43,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO, height: ALTO },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaIsla, EscenaMision, EscenaLibro, PruebaMecanica],
+    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, PruebaMecanica],
   });
   (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
   juego.registry.set('partida', partida);
