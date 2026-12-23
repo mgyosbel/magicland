@@ -101,7 +101,11 @@ _Avoid_: Minijuego, tipo de ejercicio
 Habilidad pasiva de comprender números dictados sin lápiz.
 
 **Eco del Mago**:
-La voz del mundo que dicta números a la Aprendiza.
+La voz del mundo que dicta números y dice Locuciones a la Aprendiza.
+
+**Locución**:
+Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego.
+_Avoid_: Audio, clip, frase, diálogo (como término técnico)
 
 ## Recompensas
 
@@ -139,6 +143,7 @@ _Avoid_: Panel de padres, modo adulto, admin
 - Una **Isla** contiene **Misiones**, un **Desafío de Repaso** opcional y un **Jefe**.
 - Una **Misión** entrena una **Habilidad** principal en **Retos** de distintos **Grados**.
 - Una **Habilidad** pasa de **Sellada** → **En Aprendizaje** → **Dominada**; al Dominarse entra en el **Libro de Hechizos**.
+- Un **Grimorio** declara las **Locuciones** que el **Eco del Mago** dice con audio pregrabado; las que no lo tienen se dicen con la voz del navegador.
 - Marcar una Habilidad como **Dominada** en el **Modo Familia** marca también sus Prerrequisitos.
 
 ## Ambigüedades resueltas

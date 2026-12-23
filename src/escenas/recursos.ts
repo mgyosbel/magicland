@@ -1,5 +1,8 @@
 import type Phaser from 'phaser';
+import { fragmentoDeLocucion, type CargadorFragmentos } from '../audio/eco';
 import { FRAGMENTOS } from '../audio/numeros';
+import { idLocucion } from '../contenido/locuciones';
+import type { Locucion } from '../contenido/tipos';
 
 /** Claves de textura → archivo en public/arte. */
 export const ARTE = {
@@ -34,6 +37,43 @@ export function cargarEco(escena: Phaser.Scene): void {
       escena.load.audio(claveEco(id), `audio/eco/${id}.mp3`);
     }
   }
+}
+
+const MANIFIESTO_LOCUCIONES = 'locuciones:manifiesto';
+
+interface ManifiestoLocuciones {
+  locuciones: Record<string, { idioma: string; texto: string }>;
+}
+
+/**
+ * Carga bajo demanda los clips pregrabados de estas Locuciones (public/audio/locuciones), solo los que
+ * figuran en el manifiesto. Las que no tengan clip se dirán con la voz del navegador. Llamar en `preload`.
+ */
+export function cargarLocuciones(escena: Phaser.Scene, locuciones: readonly Locucion[]): void {
+  if (locuciones.length === 0) return;
+  const encolar = (manifiesto: ManifiestoLocuciones | undefined): void => {
+    for (const locucion of locuciones) {
+      const id = idLocucion(locucion);
+      const clave = fragmentoDeLocucion(locucion);
+      if (manifiesto?.locuciones?.[id] && !escena.cache.audio.exists(clave)) {
+        escena.load.audio(clave, `audio/locuciones/${id}.mp3`);
+      }
+    }
+  };
+  if (escena.cache.json.exists(MANIFIESTO_LOCUCIONES)) {
+    encolar(escena.cache.json.get(MANIFIESTO_LOCUCIONES));
+    return;
+  }
+  escena.load.once(`filecomplete-json-${MANIFIESTO_LOCUCIONES}`, (_clave: string, _tipo: string, datos: ManifiestoLocuciones) => encolar(datos));
+  escena.load.json(MANIFIESTO_LOCUCIONES, 'audio/locuciones/manifest.json');
+}
+
+/** Cargador para el Eco del Mago: busca fragmentos de número y clips de Locuciones en la caché de audio. */
+export function cargadorDeAudio(escena: Phaser.Scene): CargadorFragmentos {
+  return (id) => {
+    const buffer = escena.cache.audio.get(id.startsWith('locucion:') ? id : claveEco(id));
+    return typeof AudioBuffer !== 'undefined' && buffer instanceof AudioBuffer ? buffer : undefined;
+  };
 }
 
 /** Textura circular suave para partículas, generada una sola vez. */

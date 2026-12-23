@@ -1,4 +1,5 @@
 import {
+  IDIOMAS,
   MATERIAS,
   PARADAS,
   RANURAS,
@@ -8,6 +9,7 @@ import {
   type Habilidad,
   type Isla,
   type Jefe,
+  type Locucion,
   type Mision,
   type Posicion,
   type Umbrales,
@@ -97,6 +99,11 @@ class Validador {
       islas: islas.filter((x): x is Isla => !!x),
     };
     if (o.umbrales !== undefined) grimorio.umbrales = this.umbrales(o.umbrales, 'umbrales');
+    if (o.audio !== undefined) {
+      grimorio.audio = this.lista(o, 'audio', r)
+        .map((l, i) => this.locucion(l, `audio[${i}]`))
+        .filter((l): l is Locucion => !!l);
+    }
 
     this.unicos(grimorio.habilidades, 'habilidades', 'La Habilidad');
     this.unicos(grimorio.accesorios, 'accesorios', 'El Accesorio');
@@ -240,6 +247,12 @@ class Validador {
       if (p.rojas !== undefined) accesorio.precio.rojas = this.entero(p, 'rojas', `${ruta}.precio`);
     }
     return accesorio;
+  }
+
+  private locucion(valor: unknown, ruta: string): Locucion | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    return { texto: this.texto(o, 'texto', ruta), idioma: this.uno(o, 'idioma', ruta, IDIOMAS) };
   }
 
   private umbrales(valor: unknown, ruta: string): Umbrales {
