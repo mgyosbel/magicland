@@ -1,4 +1,5 @@
 import { elegir, type Rng } from '../azar';
+import { NOMBRES_COLUMNA as NOMBRES, valorDeCifras as valor } from '../cifras';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
 export interface ParametrosSuma {
@@ -21,8 +22,6 @@ export interface RespuestaSuma {
   /** Cifras escritas por columna, empezando por las unidades. */
   columnas: (number | null)[];
 }
-
-const NOMBRES = ['unidades', 'decenas', 'centenas', 'unidades de mil'];
 
 function leerParametros(p: Record<string, unknown>): ResultadoParametros<ParametrosSuma> {
   const errores: string[] = [];
@@ -71,7 +70,6 @@ function generar(p: ParametrosSuma, rng: Rng): RetoSuma {
       }
     }
     if (!posible) continue;
-    const valor = (d: number[]) => d.reduceRight((acc, c) => acc * 10 + c, 0);
     return construir(valor(a), valor(b));
   }
   throw new Error(`suma-vertical: no se puede generar un Reto con ${JSON.stringify(p)}`);
