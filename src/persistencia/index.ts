@@ -119,3 +119,54 @@ export function exportar(perfil: Perfil): string {
 export function importar(texto: string): ResultadoDeserializar {
   return deserializar(texto);
 }
+
+/** Grimorios importados por la familia (el Juego Base no se guarda: va con el juego). */
+export interface AlmacenGrimorios {
+  listar(): Promise<unknown[]>;
+  guardar(id: string, grimorio: unknown): Promise<void>;
+}
+
+export class AlmacenGrimoriosEnMemoria implements AlmacenGrimorios {
+  private grimorios = new Map<string, string>();
+  async listar() {
+    return [...this.grimorios.values()].map((t) => JSON.parse(t) as unknown);
+  }
+  async guardar(id: string, grimorio: unknown) {
+    this.grimorios.set(id, JSON.stringify(grimorio));
+  }
+}
+
+const GRIMORIOS = 'grimorios';
+
+/** Grimorios en una base IndexedDB propia; se guardan como JSON y se revalidan al cargar. */
+export class AlmacenGrimoriosIndexedDB implements AlmacenGrimorios {
+  private db: Promise<IDBDatabase> | undefined;
+  constructor(
+    private readonly nombre = 'magicland-grimorios',
+    private readonly fabrica: IDBFactory = indexedDB,
+  ) {}
+
+  private async tienda(modo: IDBTransactionMode): Promise<IDBObjectStore> {
+    this.db ??= new Promise((ok, mal) => {
+      const req = this.fabrica.open(this.nombre, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(GRIMORIOS);
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => mal(req.error);
+    });
+    return (await this.db).transaction(GRIMORIOS, modo).objectStore(GRIMORIOS);
+  }
+
+  async listar() {
+    const todos = await promesa((await this.tienda('readonly')).getAll());
+    return todos.flatMap((t) => {
+      try {
+        return typeof t === 'string' ? [JSON.parse(t) as unknown] : [];
+      } catch {
+        return [];
+      }
+    });
+  }
+  async guardar(id: string, grimorio: unknown) {
+    await promesa((await this.tienda('readwrite')).put(JSON.stringify(grimorio), id));
+  }
+}
