@@ -4,7 +4,7 @@ import { locucionDePagina, locucionesDelPrologo, PAGINAS_PROLOGO, type PaginaPro
 import { completarPrimeraVez, resolverGenero, type Apariencia } from '../domain/perfil';
 import { ARCHIPIELAGO, type Destino } from './flujo';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { cargadorDeAudio, cargarArte, cargarLocuciones, claveLocucion, texturaChispa, type ClaveArte } from './recursos';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel } from './ui/base';

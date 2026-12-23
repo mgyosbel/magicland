@@ -15,7 +15,7 @@ import {
 } from '../domain/sesion';
 import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import type { Partida } from './partida';
+import type { Partida } from '../partida';
 import { cargarArte, cargarEco, texturaChispa } from './recursos';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';

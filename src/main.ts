@@ -9,7 +9,8 @@ import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
 import { EscenaPersonalizacion } from './escenas/Personalizacion';
 import { ARCHIPIELAGO, destinoTrasArranque, type Destino } from './escenas/flujo';
-import { Partida } from './escenas/partida';
+import { cargarGrimorioBase, Partida } from './partida';
+import { abrirAlmacenes } from './persistencia';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
@@ -31,7 +32,9 @@ function destinoPedido(parametros: URLSearchParams): Destino | null {
 
 async function iniciar(): Promise<void> {
   const [partida] = await Promise.all([
-    Partida.cargar(),
+    abrirAlmacenes().then((almacenes) =>
+      Partida.abrir({ ...almacenes, base: cargarGrimorioBase(), nuevoId: () => crypto.randomUUID(), ahora: () => new Date().toISOString() }),
+    ),
     document.fonts.load('800 64px "Baloo 2"').catch(() => undefined),
     document.fonts.load('600 64px "Baloo 2"').catch(() => undefined),
   ]);

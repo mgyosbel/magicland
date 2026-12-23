@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { abrirModoFamilia } from '../../familia';
-import type { Partida } from '../partida';
+import type { Partida } from '../../partida';
 
 /** Pulsación necesaria para abrir el Modo Familia (discreta para la niña). */
 export const PULSACION_FAMILIA_MS = 1500;
