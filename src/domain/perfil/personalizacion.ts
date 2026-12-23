@@ -4,7 +4,7 @@ import type { Apariencia, Genero, Peinado } from './apariencia';
 /** Máximo de letras del nombre del Aprendiz. */
 export const LIMITE_NOMBRE = 14;
 
-const PEINADO_POR_DEFECTO: Record<Genero, Peinado> = { chica: 'trenzas', chico: 'suelto' };
+const PEINADO_POR_DEFECTO: Record<Genero, Peinado> = { chica: 'trenzas', chico: 'corto' };
 
 export function peinadoPorDefecto(genero: Genero): Peinado {
   return PEINADO_POR_DEFECTO[genero];

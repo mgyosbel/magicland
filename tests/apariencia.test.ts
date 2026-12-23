@@ -6,7 +6,7 @@ describe('OPCIONES_APARIENCIA', () => {
   it('define los ids estables del contrato', () => {
     expect(OPCIONES_APARIENCIA.genero).toEqual(['chica', 'chico']);
     expect(OPCIONES_APARIENCIA.piel).toEqual(['piel-1', 'piel-2', 'piel-3', 'piel-4', 'piel-5']);
-    expect(OPCIONES_APARIENCIA.peinado).toEqual(['suelto', 'coleta', 'trenzas', 'rizos']);
+    expect(OPCIONES_APARIENCIA.peinado).toEqual(['corto', 'suelto', 'coleta', 'trenzas', 'rizos']);
     expect(OPCIONES_APARIENCIA.colorPelo).toEqual(['negro', 'castano-oscuro', 'castano', 'rubio', 'pelirrojo', 'lila']);
     expect(OPCIONES_APARIENCIA.colorOjos).toEqual(['marron', 'avellana', 'verde', 'azul']);
     expect(esAparienciaValida(APARIENCIA_INICIAL)).toBe(true);
@@ -73,6 +73,13 @@ describe('Perfil con Apariencia', () => {
   });
   it('la Apariencia no incluye sombrero ni capa (son Accesorios)', () => {
     expect(Object.keys(APARIENCIA_INICIAL).sort()).toEqual(['colorOjos', 'colorPelo', 'genero', 'peinado', 'piel']);
+  });
+  it('los Perfiles guardados con cualquiera de los peinados previos y con corto siguen siendo válidos', () => {
+    for (const peinado of ['corto', 'suelto', 'coleta', 'trenzas', 'rizos'] as const) {
+      const p = crearPerfil('Leo', 'id', undefined, { ...APARIENCIA_INICIAL, genero: 'chico', peinado });
+      const r = deserializar(JSON.stringify(p));
+      expect(r.ok).toBe(true);
+    }
   });
   it('rechaza Apariencia con ids desconocidos', () => {
     const p = crearPerfil('Luna', 'id');
