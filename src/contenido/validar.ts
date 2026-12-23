@@ -9,6 +9,7 @@ import {
   type Isla,
   type Jefe,
   type Mision,
+  type Posicion,
   type Umbrales,
 } from './tipos';
 
@@ -181,6 +182,7 @@ class Validador {
       tema: {
         colorPrincipal: this.texto(tema, 'colorPrincipal', `${ruta}.tema`),
         colorAcento: this.texto(tema, 'colorAcento', `${ruta}.tema`),
+        ...(typeof tema.fondo === 'string' ? { fondo: tema.fondo } : {}),
       },
       misiones,
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
@@ -190,22 +192,37 @@ class Validador {
   private mision(valor: unknown, ruta: string): Mision | undefined {
     const o = this.objeto(valor, ruta);
     if (!o) return undefined;
-    return {
+    const mision: Mision = {
       id: this.texto(o, 'id', ruta),
       nombre: this.texto(o, 'nombre', ruta),
       habilidad: this.texto(o, 'habilidad', ruta),
       parada: this.uno(o, 'parada', ruta, PARADAS),
     };
+    if (o.posicion !== undefined) mision.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
+    return mision;
+  }
+
+  private posicion(valor: unknown, ruta: string): Posicion {
+    const o = this.objeto(valor, ruta) ?? {};
+    const coord = (c: 'x' | 'y'): number => {
+      const v = o[c];
+      if (typeof v === 'number' && v >= 0 && v <= 1) return v;
+      this.error(`${ruta}.${c}`, 'debe ser un número entre 0 y 1 (proporción del fondo)');
+      return 0.5;
+    };
+    return { x: coord('x'), y: coord('y') };
   }
 
   private jefe(valor: unknown, ruta: string): Jefe {
     const o = this.objeto(valor, ruta) ?? {};
-    return {
+    const jefe: Jefe = {
       nombre: this.texto(o, 'nombre', ruta),
       habilidad: this.texto(o, 'habilidad', ruta),
       grado: this.entero(o, 'grado', ruta, 1),
       accesorio: this.texto(o, 'accesorio', ruta),
     };
+    if (o.posicion !== undefined) jefe.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
+    return jefe;
   }
 
   private accesorio(valor: unknown, ruta: string): Accesorio | undefined {
