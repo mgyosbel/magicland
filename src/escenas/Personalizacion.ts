@@ -13,7 +13,8 @@ import {
 } from '../domain/perfil';
 import { ANCHO, ALTO, FUENTE, PALETA } from './estilo';
 import type { Partida } from './partida';
-import { cargarArte } from './recursos';
+import { PAGINAS_PROLOGO } from '../contenido/prologo';
+import { cargarArte, type ClaveArte } from './recursos';
 import { AprendizVisual, cargarAprendiz, TONO_OJOS, TONO_PELO, TONO_PIEL } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 
@@ -38,6 +39,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   /** Volver a personalizar un Perfil ya creado (el Espejo): sin paso de Género y con salida sin cambios. */
   private retoque = false;
   private vista?: AprendizVisual;
+  private readonly minis = new Map<string, AprendizVisual>();
   private campo?: HTMLInputElement;
   private confirmar?: Boton;
   private readonly peinados: Phaser.GameObjects.Image[] = [];
@@ -58,6 +60,10 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   }
 
   create(): void {
+    this.vista = undefined;
+    this.minis.clear();
+    this.peinados.length = 0;
+    for (const k of Object.keys(this.marcas)) delete this.marcas[k as Rasgo];
     const partida = this.registry.get('partida') as Partida;
     this.apariencia = { ...partida.perfil.aprendiz.apariencia };
     this.retoque = !partida.perfil.aprendiz.porPersonalizar;
@@ -66,7 +72,12 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, PALETA.nocheProfunda, 0.6);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.quitarCampo());
     if (this.retoque) this.pasoApariencia();
-    else this.pasoGenero();
+    else {
+      this.pasoGenero();
+      // El Prólogo viene después: su arte se descarga mientras se personaliza.
+      cargarArte(this, [...PAGINAS_PROLOGO.map((p) => p.arte as ClaveArte), 'bicicleta']);
+      this.load.start();
+    }
   }
 
   /** Primera elección: dos botones grandes con el Aprendiz de cada Género, sin texto. */
@@ -102,6 +113,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
       const x = X_FILAS + i * 190;
       const fondo = this.add.circle(x, 130, 82, 0x4b2f8f).setStrokeStyle(6, PALETA.contornoHex);
       const mini = new AprendizVisual(this, x, 230, elegirGenero(this.apariencia, genero), 230);
+      this.minis.set(genero, mini);
       const mascara = this.make.graphics({}, false).fillCircle(x, 130, 78);
       mini.setMask(mascara.createGeometryMask());
       fondo.setInteractive({ useHandCursor: true }).on('pointerdown', () => {
@@ -167,6 +179,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
 
   private actualizar(): void {
     this.redibujarVista();
+    for (const [genero, mini] of this.minis) mini.aplicar({ ...this.apariencia, genero: genero as Apariencia['genero'] });
     for (const img of this.peinados) img.setTint(TONO_PELO[this.apariencia.colorPelo]);
     for (const rasgo of ['genero', ...FILAS.map((f) => f.rasgo)] as const) {
       const pos = this.posiciones[rasgo]?.get(this.apariencia[rasgo]);
@@ -179,8 +192,8 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   }
 
   private redibujarVista(): void {
-    this.vista?.destroy();
-    this.vista = new AprendizVisual(this, 400, 990, this.apariencia, 820);
+    if (this.vista) this.vista.aplicar(this.apariencia);
+    else this.vista = new AprendizVisual(this, 400, 990, this.apariencia, 820);
   }
 
   /** Campo HTML sobre el lienzo para usar el teclado del dispositivo. */

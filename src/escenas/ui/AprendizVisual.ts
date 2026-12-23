@@ -50,11 +50,28 @@ export function cargarAprendiz(escena: Phaser.Scene): void {
  */
 export class AprendizVisual extends Phaser.GameObjects.Container {
   private readonly figura: Phaser.GameObjects.Container;
-  private readonly ojos: Phaser.GameObjects.Graphics;
-  private readonly baseScaleY: number;
+  private ojos!: Phaser.GameObjects.Graphics;
+  private baseScaleY = 1;
+  private respiracion?: Phaser.Tweens.Tween;
+  private parpadeo?: Phaser.Time.TimerEvent;
+  private apariencia!: Apariencia;
 
-  constructor(escena: Phaser.Scene, x: number, y: number, apariencia: Apariencia, alto: number) {
+  constructor(escena: Phaser.Scene, x: number, y: number, apariencia: Apariencia, private readonly alto: number) {
     super(escena, x, y);
+    this.figura = escena.add.container(0, 0);
+    this.add(this.figura);
+    escena.add.existing(this);
+    this.aplicar(apariencia);
+    this.programarParpadeo();
+  }
+
+  /** Cambia la Apariencia sin crear un Aprendiz nuevo (barato: reutiliza tweens y temporizadores). */
+  aplicar(apariencia: Apariencia): this {
+    if (this.apariencia && JSON.stringify(this.apariencia) === JSON.stringify(apariencia)) return this;
+    this.apariencia = { ...apariencia };
+    const escena = this.scene;
+    const izquierda = this.figura.scaleX < 0;
+    this.figura.removeAll(true);
     const { genero } = apariencia;
     const a = ANCLAJES_CUERPO[genero];
     const pelo = ANCLAJES_PELO[apariencia.peinado];
@@ -81,17 +98,17 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
       this.ojos.fillStyle(0xffffff, 1).fillCircle(ox - r * 0.3, -r * 0.35, r * 0.38);
     }
 
-    const capas = pelo.detras
-      ? [ala, capaPelo, piel, cuerpo, sombrero, this.ojos]
-      : [ala, piel, cuerpo, capaPelo, sombrero, this.ojos];
-    this.figura = escena.add.container(0, 0, capas);
-    this.add(this.figura);
-    this.baseScaleY = alto / a.alto;
-    this.figura.setScale(this.baseScaleY);
-    escena.add.existing(this);
-
-    escena.tweens.add({ targets: this.figura, scaleY: this.baseScaleY * 1.02, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    this.programarParpadeo();
+    this.figura.add(
+      pelo.detras ? [ala, capaPelo, piel, cuerpo, sombrero, this.ojos] : [ala, piel, cuerpo, capaPelo, sombrero, this.ojos],
+    );
+    const escala = this.alto / a.alto;
+    if (escala !== this.baseScaleY || !this.respiracion) {
+      this.baseScaleY = escala;
+      this.respiracion?.remove();
+      this.figura.setScale(izquierda ? -escala : escala, escala);
+      this.respiracion = escena.tweens.add({ targets: this.figura, scaleY: escala * 1.02, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+    return this;
   }
 
   /** Mira hacia la izquierda (espejo) o la derecha. */
@@ -100,10 +117,18 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
     return this;
   }
 
+  override destroy(fromScene?: boolean): void {
+    this.respiracion?.remove();
+    this.parpadeo?.remove();
+    if (this.ojos) this.scene?.tweens.killTweensOf(this.ojos);
+    super.destroy(fromScene);
+  }
+
   private programarParpadeo(): void {
-    this.scene.time.delayedCall(Phaser.Math.Between(3000, 5000), () => {
+    this.parpadeo = this.scene.time.delayedCall(Phaser.Math.Between(3000, 5000), () => {
       if (!this.active) return;
-      this.scene.tweens.add({ targets: this.ojos, scaleY: 0.1, duration: 80, yoyo: true, onComplete: () => this.programarParpadeo() });
+      const ojos = this.ojos;
+      this.scene.tweens.add({ targets: ojos, scaleY: 0.1, duration: 80, yoyo: true, onComplete: () => this.active && this.programarParpadeo() });
     });
   }
 }
