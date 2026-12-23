@@ -12,6 +12,12 @@ export const ARTE = {
   braquiosaurio: 'arte/braquiosaurio.webp',
   triceratops: 'arte/triceratops.webp',
   cofre: 'arte/cofre.webp',
+  'prologo-1': 'arte/prologo-1.webp',
+  'prologo-2': 'arte/prologo-2.webp',
+  'prologo-3': 'arte/prologo-3.webp',
+  'prologo-4': 'arte/prologo-4.webp',
+  'prologo-5': 'arte/prologo-5.webp',
+  'prologo-6': 'arte/prologo-6.webp',
   puertaRunica: 'arte/puerta-runica.webp',
   puente: 'arte/puente.webp',
   medallon: 'arte/medallon.webp',
@@ -38,7 +44,6 @@ export function cargarEco(escena: Phaser.Scene): void {
   }
 }
 
-const MANIFIESTO_LOCUCIONES = 'locuciones:manifiesto';
 
 interface ManifiestoLocuciones {
   locuciones: Record<string, { idioma: string; texto: string }>;
@@ -48,14 +53,15 @@ interface ManifiestoLocuciones {
  * Carga bajo demanda los clips pregrabados de estas Locuciones (public/audio/locuciones), solo los que
  * figuran en el manifiesto. Las que no tengan clip se dirán con la voz del navegador. Llamar en `preload`.
  */
-export function cargarLocuciones(escena: Phaser.Scene, locuciones: readonly Locucion[]): void {
+export function cargarLocuciones(escena: Phaser.Scene, locuciones: readonly Locucion[], carpeta = 'locuciones'): void {
   if (locuciones.length === 0) return;
+  const MANIFIESTO_LOCUCIONES = `${carpeta}:manifiesto`;
   const encolar = (manifiesto: ManifiestoLocuciones | undefined): void => {
     for (const locucion of locuciones) {
       const id = idLocucion(locucion);
-      const clave = fragmentoDeLocucion(locucion);
+      const clave = claveLocucion(locucion, carpeta);
       if (manifiesto?.locuciones?.[id] && !escena.cache.audio.exists(clave)) {
-        escena.load.audio(clave, `audio/locuciones/${id}.mp3`);
+        escena.load.audio(clave, `audio/${carpeta}/${id}.mp3`);
       }
     }
   };
@@ -64,7 +70,12 @@ export function cargarLocuciones(escena: Phaser.Scene, locuciones: readonly Locu
     return;
   }
   escena.load.once(`filecomplete-json-${MANIFIESTO_LOCUCIONES}`, (_clave: string, _tipo: string, datos: ManifiestoLocuciones) => encolar(datos));
-  escena.load.json(MANIFIESTO_LOCUCIONES, 'audio/locuciones/manifest.json');
+  escena.load.json(MANIFIESTO_LOCUCIONES, `audio/${carpeta}/manifest.json`);
+}
+
+/** Clave en la caché de audio del clip de una Locución; las de otra carpeta (p. ej. el Prólogo) no chocan con las de los Grimorios. */
+export function claveLocucion(locucion: Locucion, carpeta = 'locuciones'): string {
+  return carpeta === 'locuciones' ? fragmentoDeLocucion(locucion) : `locucion:${carpeta}/${idLocucion(locucion)}`;
 }
 
 /** Cargador para el Eco del Mago: busca fragmentos de número y clips de Locuciones en la caché de audio. */

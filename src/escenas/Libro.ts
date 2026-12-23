@@ -60,6 +60,10 @@ export class EscenaLibro extends Phaser.Scene {
     this.pagina(PAGINAS.derecha, 'Aprendiendo', resto, estados, partida, '¡Lo has dominado todo!');
 
     new Boton(this, 170, 66, { ancho: 240, alto: 100, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
+    new Boton(this, ANCHO - 170, 66, {
+      ancho: 260, alto: 100, texto: '🌙 Prólogo', tamano: 40, color: 0x4b2f8f,
+      alPulsar: () => this.scene.start('Prologo', { volver: { escena: 'Libro', datos: this.datos } }),
+    });
   }
 
   private pagina(

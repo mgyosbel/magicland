@@ -2,6 +2,7 @@
 
 Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (hoy, la lista `audio`; igual que
 `locucionesDe` en src/contenido/locuciones.ts) y genera solo los clips que faltan.
+También narra el Prólogo (src/contenido/prologo.json) con la voz del narrador en public/audio/prologo.
 
 Uso:
   python3 scripts/audio/generar_locuciones.py [--grimorios 'src/contenido/grimorios/*.json']
@@ -26,6 +27,9 @@ from voz import comprobar_ffmpeg, en_paralelo, recortar_y_codificar, sintetizar
 # es: la misma voz que el Eco del Mago. en: voz masculina adulta, cálida y muy clara, que hace de
 # "el mismo mago hablando inglés"; una voz adulta modela mejor la pronunciación que una infantil.
 VOCES = {"es": "es-ES-AlvaroNeural", "en": "en-US-GuyNeural"}
+# Narrador del Prólogo: voz distinta del Eco del Mago.
+VOZ_NARRADOR = "es-ES-XimenaNeural"
+GENEROS = ("chica", "chico")
 
 
 def normalizar_texto(texto: str) -> str:
@@ -64,6 +68,21 @@ def locuciones_de(grimorio: dict) -> dict[str, dict]:
     return resultado
 
 
+def resolver_genero(texto: str, genero: str) -> str:
+    """Igual que `resolverGenero` en src/domain/perfil: `{femenino|masculino}`."""
+    return re.sub(r"\{([^{}|]*)\|([^{}|]*)\}", lambda m: m.group(1) if genero == "chica" else m.group(2), texto)
+
+
+def locuciones_del_prologo(prologo: dict) -> dict[str, dict]:
+    """Igual que `locucionesDelPrologo` en src/contenido/prologo.ts: un clip por Género solo si cambia el texto."""
+    resultado: dict[str, dict] = {}
+    for pagina in prologo["paginas"]:
+        for genero in GENEROS:
+            texto = normalizar_texto(resolver_genero(pagina["texto"], genero))
+            resultado.setdefault(id_locucion(texto, "es"), {"idioma": "es", "texto": texto})
+    return resultado
+
+
 def comprobar_ids(fixture: Path) -> None:
     casos = json.loads(fixture.read_text(encoding="utf-8"))
     fallos = [c for c in casos if id_locucion(c["texto"], c["idioma"]) != c["id"]]
@@ -74,10 +93,10 @@ def comprobar_ids(fixture: Path) -> None:
     print(f"{len(casos)} ids coinciden con TypeScript.")
 
 
-async def generar(pendientes: dict[str, dict], salida: Path, tmp: Path):
+async def generar(pendientes: dict[str, dict], salida: Path, tmp: Path, voz: str | None = None):
     async def uno(lid: str, l: dict):
         crudo = tmp / f"{lid}.mp3"
-        await sintetizar(l["texto"], VOCES[l["idioma"]], crudo)
+        await sintetizar(l["texto"], voz or VOCES[l["idioma"]], crudo)
         destino = salida / f"{lid}.mp3"
         return lid, recortar_y_codificar(crudo, destino), destino.stat().st_size
 
@@ -88,6 +107,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Pregraba las Locuciones de los Grimorios.")
     parser.add_argument("--grimorios", default="src/contenido/grimorios/*.json")
     parser.add_argument("--salida", default="public/audio/locuciones")
+    parser.add_argument("--prologo", default="src/contenido/prologo.json")
+    parser.add_argument("--salida-prologo", default="public/audio/prologo")
     parser.add_argument("--limpiar", action="store_true", help="Borra los clips huérfanos")
     parser.add_argument("--comprobar-ids", type=Path, help="Fixture JSON [{texto, idioma, id}] generado en TypeScript")
     args = parser.parse_args()
@@ -102,11 +123,16 @@ def main() -> None:
         for lid, l in locuciones_de(json.loads(Path(ruta).read_text(encoding="utf-8"))).items():
             locuciones.setdefault(lid, l)
 
-    salida = Path(args.salida)
+    sincronizar(locuciones, Path(args.salida), args.limpiar)
+    prologo = json.loads(Path(args.prologo).read_text(encoding="utf-8"))
+    sincronizar(locuciones_del_prologo(prologo), Path(args.salida_prologo), args.limpiar, VOZ_NARRADOR)
+
+
+def sincronizar(locuciones: dict[str, dict], salida: Path, limpiar: bool, voz: str | None = None) -> None:
     salida.mkdir(parents=True, exist_ok=True)
     for archivo in sorted(salida.glob("*.mp3")):
         if archivo.stem not in locuciones:
-            if args.limpiar:
+            if limpiar:
                 archivo.unlink()
                 print(f"eliminado  {archivo.name}")
             else:
@@ -114,7 +140,7 @@ def main() -> None:
 
     pendientes = {lid: l for lid, l in locuciones.items() if not (salida / f"{lid}.mp3").exists()}
     with tempfile.TemporaryDirectory(prefix="magicland-locuciones-") as tmp:
-        for lid, dur, tam in asyncio.run(generar(pendientes, salida, Path(tmp))):
+        for lid, dur, tam in asyncio.run(generar(pendientes, salida, Path(tmp), voz)):
             print(f"generado   {lid}  {dur:5.2f}s  {tam:6d} B")
 
     manifiesto = {"version": 1, "locuciones": dict(sorted(locuciones.items()))}

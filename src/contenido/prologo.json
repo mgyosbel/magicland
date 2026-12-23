@@ -1,0 +1,37 @@
+{
+  "paginas": [
+    {
+      "arte": "prologo-1",
+      "texto": "Muy alto en el cielo, más allá de las nubes de invierno, flotan unas islas mágicas: el Reino de los Saberes Mágicos.",
+      "animacion": "luciernagas"
+    },
+    {
+      "arte": "prologo-2",
+      "texto": "En el centro del Reino gira el Gran Reloj del Sol. Sus engranajes cuentan los días del año y cuidan que las estaciones lleguen a su hora.",
+      "animacion": "luciernagas"
+    },
+    {
+      "arte": "prologo-3",
+      "texto": "Pero un día, un Hechizo Travieso cruzó el cielo y lo desordenó todo: los números, las palabras, la naturaleza ¡y hasta los idiomas!",
+      "animacion": "chispas"
+    },
+    {
+      "arte": "prologo-4",
+      "texto": "Si nadie lo arregla antes de la noche más larga del año, el Reloj se parará y no habrá Fiesta del Solsticio.",
+      "animacion": "luciernagas"
+    },
+    {
+      "arte": "prologo-5",
+      "nombre": true,
+      "aprendiz": true,
+      "texto": "Por eso el Club de la Varita te ha {elegido a ti, nuestra nueva aprendiza|elegido a ti, nuestro nuevo aprendiz}. No irás {sola|solo}: el Cuervo Guía y la Bicicleta Voladora te acompañarán.",
+      "animacion": "luciernagas"
+    },
+    {
+      "arte": "prologo-6",
+      "texto": "¡Sube a la bicicleta! Nuestra primera parada es la Isla de los Dinosaurios Numéricos.",
+      "animacion": "bicicleta",
+      "aprendiz": true
+    }
+  ]
+}
