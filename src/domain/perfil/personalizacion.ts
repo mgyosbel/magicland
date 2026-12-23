@@ -1,0 +1,33 @@
+import type { Perfil } from '.';
+import type { Apariencia, Genero, Peinado } from './apariencia';
+
+/** Máximo de letras del nombre del Aprendiz. */
+export const LIMITE_NOMBRE = 14;
+
+const PEINADO_POR_DEFECTO: Record<Genero, Peinado> = { chica: 'trenzas', chico: 'suelto' };
+
+export function peinadoPorDefecto(genero: Genero): Peinado {
+  return PEINADO_POR_DEFECTO[genero];
+}
+
+/** Cambia el Género y pone el peinado por defecto de ese Género; el resto se conserva. */
+export function elegirGenero(apariencia: Apariencia, genero: Genero): Apariencia {
+  return { ...apariencia, genero, peinado: peinadoPorDefecto(genero) };
+}
+
+/** Quita espacios sobrantes y recorta al límite de letras. */
+export function normalizarNombre(texto: string): string {
+  return [...texto.replace(/\s+/g, ' ').trimStart()].slice(0, LIMITE_NOMBRE).join('').trimEnd();
+}
+
+export function esNombreValido(texto: string): boolean {
+  return normalizarNombre(texto).length > 0;
+}
+
+/** Aplica la personalización elegida al Perfil. */
+export function personalizar(perfil: Perfil, nombre: string, apariencia: Apariencia): Perfil {
+  return {
+    ...perfil,
+    aprendiz: { ...perfil.aprendiz, nombre: normalizarNombre(nombre), apariencia: { ...apariencia }, porPersonalizar: false },
+  };
+}
