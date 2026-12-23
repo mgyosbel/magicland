@@ -2,14 +2,14 @@ import Phaser from 'phaser';
 import { OPCIONES_APARIENCIA, type Apariencia, type ColorOjos, type ColorPelo, type Piel } from '../../domain/perfil';
 import { ANCLAJES_CUERPO, ANCLAJES_PELO } from './anclajesAprendiz';
 
-const TONO_PIEL: Record<Piel, number> = {
+export const TONO_PIEL: Record<Piel, number> = {
   'piel-1': 0xffe6d6,
   'piel-2': 0xf6cfae,
   'piel-3': 0xdca57c,
   'piel-4': 0xa8724c,
   'piel-5': 0x74492f,
 };
-const TONO_PELO: Record<ColorPelo, number> = {
+export const TONO_PELO: Record<ColorPelo, number> = {
   negro: 0x3b3346,
   'castano-oscuro': 0x6a4430,
   castano: 0x9c6a3e,
@@ -17,7 +17,7 @@ const TONO_PELO: Record<ColorPelo, number> = {
   pelirrojo: 0xe0703a,
   lila: 0xc39cf0,
 };
-const TONO_OJOS: Record<ColorOjos, number> = {
+export const TONO_OJOS: Record<ColorOjos, number> = {
   marron: 0x6b4128,
   avellana: 0x9a7a2e,
   verde: 0x3f8f4e,
