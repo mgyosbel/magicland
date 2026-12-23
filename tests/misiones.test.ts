@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest';
+import type { Habilidad } from '../src/contenido/tipos';
+import { crearRng } from '../src/mecanicas/azar';
+import { planificarJefe, planificarMision } from '../src/domain/misiones';
+import type { ProgresoHabilidades } from '../src/domain/habilidades';
+
+const hab = (id: string, n: number): Habilidad => ({
+  id, nombre: id, materia: 'mates', efecto: '', prerrequisitos: [],
+  grados: Array.from({ length: n }, (_, i) => ({ numero: i + 1, descripcion: '', mecanica: 'm', parametros: {} })),
+});
+const suma = hab('suma', 4);
+const resta = hab('resta', 3);
+const tipos = (r: { tipo: string }[]) => r.map((x) => x.tipo);
+
+describe('planificarMision', () => {
+  it('grado 1: calentamiento en grado 1, sonda en grado 2', () => {
+    const plan = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [], rng: crearRng(1) });
+    expect(plan.retos).toEqual([
+      { habilidad: 'suma', grado: 1, tipo: 'calentamiento' },
+      { habilidad: 'suma', grado: 1, tipo: 'actual' },
+      { habilidad: 'suma', grado: 1, tipo: 'actual' },
+      { habilidad: 'suma', grado: 2, tipo: 'sonda' },
+    ]);
+  });
+  it('grado intermedio: calentamiento en grado-1', () => {
+    const plan = planificarMision({ habilidad: suma, progreso: { suma: { dominada: false, grado: 3 } }, dominadasRepaso: [], rng: crearRng(1) });
+    expect(plan.retos.map((r) => r.grado)).toEqual([2, 3, 3, 4]);
+  });
+  it('grado máximo: sin sonda, actual extra', () => {
+    const plan = planificarMision({ habilidad: suma, progreso: { suma: { dominada: false, grado: 4 } }, dominadasRepaso: [], rng: crearRng(1) });
+    expect(tipos(plan.retos)).toEqual(['calentamiento', 'actual', 'actual', 'actual']);
+  });
+  it('refuerzo: 2 calentamientos y sin sonda', () => {
+    const historial = [1, 2, 3, 4, 5, 6].map((i) => ({ grado: 2, correcta: false, misionId: `m${i % 2}` }));
+    const progreso: ProgresoHabilidades = { suma: { dominada: false, grado: 2, historial } };
+    const plan = planificarMision({ habilidad: suma, progreso, dominadasRepaso: [], rng: crearRng(1) });
+    expect(tipos(plan.retos)).toEqual(['calentamiento', 'calentamiento', 'actual', 'actual']);
+  });
+  it('repaso a veces, al grado máximo de la Dominada; siempre queda un actual; entre 3 y 5', () => {
+    let repasos = 0;
+    for (let s = 0; s < 300; s++) {
+      const plan = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [resta], rng: crearRng(s) });
+      expect(plan.retos.length).toBeGreaterThanOrEqual(3);
+      expect(plan.retos.length).toBeLessThanOrEqual(5);
+      expect(plan.retos.some((r) => r.tipo === 'actual')).toBe(true);
+      expect(plan.retos[0]!.tipo).toBe('calentamiento');
+      expect(plan.retos.at(-1)!.tipo).toBe('sonda');
+      const r = plan.retos.find((x) => x.tipo === 'repaso');
+      if (r) { repasos++; expect(r).toEqual({ habilidad: 'resta', grado: 3, tipo: 'repaso' }); }
+    }
+    expect(repasos).toBeGreaterThan(50);
+    expect(repasos).toBeLessThan(150);
+  });
+  it('es determinista por semilla', () => {
+    const a = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [resta], rng: crearRng(7) });
+    const b = planificarMision({ habilidad: suma, progreso: {}, dominadasRepaso: [resta], rng: crearRng(7) });
+    expect(a).toEqual(b);
+  });
+});
+
+describe('planificarJefe', () => {
+  it('3 Retos actuales al grado del Jefe', () => {
+    expect(planificarJefe('suma', 3).retos).toEqual(Array(3).fill({ habilidad: 'suma', grado: 3, tipo: 'actual' }));
+  });
+});
