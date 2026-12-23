@@ -1,0 +1,17 @@
+export const ANCHO = 1920;
+export const ALTO = 1080;
+
+/** Paleta nocturna azul-violeta con luces cálidas. */
+export const PALETA = {
+  noche: '#120a2e',
+  nocheProfunda: 0x0b0620,
+  violeta: 0x2a1a5e,
+  violetaClaro: 0x4b2f8f,
+  luzCalida: 0xffd45e,
+  luzSuave: 0xffe9a8,
+  luciernaga: 0xd8ff7a,
+  texto: '#fff6dc',
+  contorno: '#1a0f3d',
+} as const;
+
+export const FUENTE = '"Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif';

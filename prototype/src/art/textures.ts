@@ -9,10 +9,10 @@ export function ensureSharedTextures(scene: Phaser.Scene): void {
     const g = scene.add.graphics();
     g.fillStyle(0xffffff, 0.14);
     g.fillCircle(24, 24, 22);
-    g.fillStyle(0xffffff, 0.35);
+    g.fillStyle(0xffffff, 0.36);
     g.fillCircle(24, 24, 13);
-    g.fillStyle(0xffffff, 0.95);
-    g.fillCircle(24, 24, 6);
+    g.fillStyle(0xffffff, 0.96);
+    g.fillCircle(24, 24, 5.5);
     g.generateTexture('glow-dot', 48, 48);
     g.destroy();
   }
@@ -37,9 +37,9 @@ export function ensureSharedTextures(scene: Phaser.Scene): void {
 
   if (!scene.textures.exists('soft-puff')) {
     const g = scene.add.graphics();
-    g.fillStyle(0xffffff, 0.45);
+    g.fillStyle(0xffffff, 0.42);
     g.fillCircle(24, 24, 20);
-    g.fillStyle(0xffffff, 0.75);
+    g.fillStyle(0xffffff, 0.72);
     g.fillCircle(20, 20, 12);
     g.generateTexture('soft-puff', 48, 48);
     g.destroy();
@@ -47,7 +47,55 @@ export function ensureSharedTextures(scene: Phaser.Scene): void {
 }
 
 /**
- * Draws the smooth nocturnal sky gradient + twinkling background stars + floating fireflies.
+ * Applies atmospheric lighting/color grading over illustrated backgrounds so
+ * switching aesthetic variants (A / B / C) noticeably adjusts mood while keeping real art crisp.
+ */
+export function applyVariantAtmosphere(
+  scene: Phaser.Scene,
+  theme: ThemePalette,
+  width = 1280,
+  height = 720
+): void {
+  if (theme.key === 'B') {
+    // Crepúsculo Vivo: brighter airy twilight wash (closer to vibrant MathLand daylight-dusk)
+    const wash = scene.add.rectangle(width / 2, height / 2, width, height, 0x6c66d9, 0.14);
+    wash.setBlendMode(Phaser.BlendModes.ADD).setDepth(45);
+  } else if (theme.key === 'C') {
+    // Noche Estelar Profunda: richer nocturnal shadow + crisp midnight edge depth
+    const shade = scene.add.rectangle(width / 2, height / 2, width, height, 0x0b0a26, 0.22);
+    shade.setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(45);
+  }
+}
+
+/**
+ * Adds gentle ambient fireflies and soft twinkling stars over any illustrated backdrop.
+ */
+export function addAmbientFireflies(
+  scene: Phaser.Scene,
+  theme: ThemePalette,
+  width = 1280,
+  height = 720,
+  depth = 42
+): Phaser.GameObjects.Particles.ParticleEmitter {
+  const emitter = scene.add.particles(0, 0, 'glow-dot', {
+    x: { min: 40, max: width - 40 },
+    y: { min: 70, max: height - 60 },
+    lifespan: { min: 4200, max: 7200 },
+    speedX: { min: -14, max: 14 },
+    speedY: { min: -15, max: 8 },
+    scale: { start: 0.18, end: 0.04 },
+    alpha: { start: 0, end: 0.85, ease: 'Sine.easeInOut' },
+    tint: [theme.firefly, theme.cream],
+    quantity: 1,
+    frequency: 440,
+    blendMode: 'ADD',
+  });
+  emitter.setDepth(depth);
+  return emitter;
+}
+
+/**
+ * Draws the smooth nocturnal sky gradient + twinkling stars for the Characters showcase scene.
  */
 export function drawNocturnalBackdrop(
   scene: Phaser.Scene,
@@ -62,16 +110,15 @@ export function drawNocturnalBackdrop(
   sky.fillGradientStyle(theme.skyMid, theme.skyMid, theme.skyBottom, theme.skyBottom, 1);
   sky.fillRect(0, height * 0.58, width, height * 0.42);
 
-  // Subtle decorative stars
-  const starCount = 65;
+  const starCount = 60;
   for (let i = 0; i < starCount; i++) {
     const x = ((i * 197 + 43) % (width - 40)) + 20;
-    const y = ((i * 131 + 29) % Math.floor(height * 0.75)) + 16;
+    const y = ((i * 131 + 29) % Math.floor(height * 0.72)) + 16;
     const size = i % 7 === 0 ? 0.42 : 0.22;
     const star = scene.add.image(x, y, i % 5 === 0 ? 'star-4pt' : 'glow-dot');
     star.setScale(size);
     star.setTint(i % 4 === 0 ? theme.firefly : theme.cream);
-    star.setAlpha(0.35 + (i % 5) * 0.12);
+    star.setAlpha(0.32 + (i % 5) * 0.12);
 
     scene.tweens.add({
       targets: star,
@@ -84,25 +131,12 @@ export function drawNocturnalBackdrop(
   }
 
   if (withFireflies) {
-    const emitter = scene.add.particles(0, 0, 'glow-dot', {
-      x: { min: 40, max: width - 40 },
-      y: { min: 70, max: height - 60 },
-      lifespan: { min: 4500, max: 7500 },
-      speedX: { min: -14, max: 14 },
-      speedY: { min: -16, max: 8 },
-      scale: { start: 0.16, end: 0.04 },
-      alpha: { start: 0, end: 0.75, ease: 'Sine.easeInOut' },
-      tint: [theme.firefly, theme.cream],
-      quantity: 1,
-      frequency: 520,
-      blendMode: 'ADD',
-    });
-    emitter.setDepth(50);
+    addAmbientFireflies(scene, theme, width, height, 45);
   }
 }
 
 /**
- * Draws a thick-outline cartoon 5-pointed star (Estrella Azul / Estrella Roja / Gold).
+ * Draws a crisp thick-outline cartoon 5-pointed star (Estrella Azul / Estrella Roja / Gold).
  */
 export function drawFivePointStar(
   g: Phaser.GameObjects.Graphics,
@@ -131,7 +165,6 @@ export function drawFivePointStar(
   g.fillPath();
   g.strokePath();
 
-  // Warm inner highlight
   g.fillStyle(0xffffff, 0.45);
   g.fillCircle(cx - outerR * 0.18, cy - outerR * 0.18, outerR * 0.22);
 }
@@ -162,9 +195,9 @@ export function createMagicButton(
 
   const drawBg = (hover: boolean) => {
     bg.clear();
-    bg.fillStyle(theme.ink, 0.55);
+    bg.fillStyle(theme.ink, 0.6);
     bg.fillRoundedRect(-width / 2 + 2, -height / 2 + 4, width, height, 16);
-    bg.fillStyle(hover ? Phaser.Display.Color.IntegerToColor(fill).brighten(16).color : fill, 1);
+    bg.fillStyle(hover ? Phaser.Display.Color.IntegerToColor(fill).brighten(16).color : fill, 0.96);
     bg.lineStyle(3, hover ? theme.firefly : border, 1);
     bg.fillRoundedRect(-width / 2, -height / 2, width, height, 16);
     bg.strokeRoundedRect(-width / 2, -height / 2, width, height, 16);
@@ -174,7 +207,7 @@ export function createMagicButton(
   const txt = scene.add
     .text(0, 0, label, {
       fontFamily: 'Trebuchet MS, Nunito, sans-serif',
-      fontSize: options.fontSize ?? '18px',
+      fontSize: options.fontSize ?? '17px',
       fontStyle: 'bold',
       color: options.textColor ?? theme.creamCss,
     })
