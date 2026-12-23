@@ -1,6 +1,15 @@
 export type Materia = 'mates' | 'lengua' | 'ciencias' | 'ingles';
 export const MATERIAS: readonly Materia[] = ['mates', 'lengua', 'ciencias', 'ingles'];
 
+export type Idioma = 'es' | 'en';
+export const IDIOMAS: readonly Idioma[] = ['es', 'en'];
+
+/** Texto que el juego dice en voz alta en un idioma (pregrabado si existe, si no con la voz del navegador). */
+export interface Locucion {
+  texto: string;
+  idioma: Idioma;
+}
+
 export type Ranura = 'varita' | 'sombrero' | 'capa' | 'bicicleta';
 export const RANURAS: readonly Ranura[] = ['varita', 'sombrero', 'capa', 'bicicleta'];
 
@@ -87,4 +96,6 @@ export interface Grimorio {
   habilidades: Habilidad[];
   islas: Isla[];
   accesorios: Accesorio[];
+  /** Locuciones que se pregraban al construir el juego. */
+  audio?: Locucion[];
 }

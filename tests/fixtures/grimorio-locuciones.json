@@ -1,0 +1,13 @@
+{
+  "id": "prueba-locuciones",
+  "nombre": "Grimorio de prueba con Locuciones",
+  "version": 1,
+  "habilidades": [],
+  "islas": [],
+  "accesorios": [],
+  "audio": [
+    { "texto": "pertenecer", "idioma": "es" },
+    { "texto": "Hello, how are you?", "idioma": "en" },
+    { "texto": "Hello,  how are you?", "idioma": "en" }
+  ]
+}

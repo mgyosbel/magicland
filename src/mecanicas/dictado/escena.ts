@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { EcoDelMago } from '../../audio/eco';
 import { PALETA } from '../../escenas/estilo';
-import { claveEco } from '../../escenas/recursos';
+import { cargadorDeAudio } from '../../escenas/recursos';
 import { Boton, estiloTexto, panel } from '../../escenas/ui/base';
 import type { VistaReto } from '../../escenas/ui/OperacionVertical';
 import type { Evaluacion } from '../contrato';
@@ -27,10 +27,7 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
     this.add(boton);
 
     const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context as AudioContext | undefined;
-    const cargar = (id: string): AudioBuffer | undefined => {
-      const buffer = escena.cache.audio.get(claveEco(id));
-      return typeof AudioBuffer !== 'undefined' && buffer instanceof AudioBuffer ? buffer : undefined;
-    };
+    const cargar = cargadorDeAudio(escena);
     const tienePregrabado = Boolean(contexto) && reto.fragmentos.every((id) => cargar(id) !== undefined);
     if (tienePregrabado || this.voz) {
       this.eco = new EcoDelMago(contexto!, cargar, this.voz);

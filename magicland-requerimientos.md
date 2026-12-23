@@ -114,7 +114,7 @@ Cada Grimorio es un módulo independiente cargado dinámicamente, que mantiene i
 | **grados** (por Habilidad) | Lista | Cada Grado configura una **Mecánica** del motor: parámetros de generador (Mates) o lista etiquetada de Retos (Lengua, Ciencias, Inglés). | G3: 2 cifras × 1 cifra, multiplicadores 4–9, con llevadas |
 | **umbrales** | Objeto opcional | Ajusta los criterios de subida de Grado. | 4 de 5 en 2 Misiones |
 | **accesorios** | Lista | Accesorios que se añaden a la Tienda del Club, con su precio en Estrellas. | Capa estelar azul |
-| **audio** | Lista opcional | Narración y diálogos pregrabados (Inglés). | Saludos de la Torre |
+| **audio** | Lista opcional | Locuciones (`texto` + `idioma`: `es` o `en`) que se pregraban al construir el juego; sin clip se usa la voz del navegador (ver ADR 0003). | `{ "texto": "Hello, how are you?", "idioma": "en" }` |
 
 Reglas del sistema:
 
@@ -129,7 +129,7 @@ El uso de **generadores paramétricos para Matemáticas** es un requerimiento cl
 La estética se inspira en *MathLand*: escenas 2D ilustradas en cartoon de trazo grueso y colores saturados, pero con una **paleta nocturna azul-violeta iluminada por luces cálidas** (luciérnagas, faroles, estrellas). Personajes animados (inicialmente con animaciones procedurales sobre ilustraciones estáticas), partículas y Retos integrados en la escena. Tipografía legible, botones grandes para pantalla táctil o ratón y retroalimentación sonora positiva al ganar Estrellas.
 
 * **Mapa:** la Aprendiza vuela en su Bicicleta Voladora hacia la Isla que toca (ruta animada, sin control libre). Dentro de cada Isla, un camino de Misiones con paradas (puertas, cofres, dinosaurios).
-* **Audio:** el *Eco del Mago* ensambla fragmentos de número pregrabados (consistentes y offline), con síntesis de voz del navegador como respaldo. Los diálogos de Inglés y la narración usan audio pregrabado.
+* **Audio:** el *Eco del Mago* ensambla fragmentos de número pregrabados (consistentes y offline), con síntesis de voz del navegador como respaldo. Los diálogos de Inglés y la narración son Locuciones pregrabadas por Grimorio (ver ADR 0003).
 * **Perfiles:** varios Perfiles locales en el mismo dispositivo.
 * **Persistencia local:** el estado del Perfil (Habilidades y Grados, Estrellas, Accesorios, Grimorios activos) se guarda automáticamente tras cada Reto. Nada se pierde nunca; las Estrellas solo bajan al gastarlas en la Tienda.
 * **Modo Familia (Panel de Control Adulto):** Acceso discreto protegido mediante una operación matemática o pulsación prolongada, desde el cual los adultos pueden:

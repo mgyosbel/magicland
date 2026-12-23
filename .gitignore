@@ -5,3 +5,4 @@ coverage/
 *.local
 .DS_Store
 .vitest/
+__pycache__/
