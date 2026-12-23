@@ -4,7 +4,7 @@ export const OPCIONES_APARIENCIA = {
   /** De más clara a más oscura. */
   piel: ['piel-1', 'piel-2', 'piel-3', 'piel-4', 'piel-5'],
   /** Lista común para ambos Géneros. */
-  peinado: ['corto', 'suelto', 'coleta', 'trenzas', 'rizos'],
+  peinado: ['suelto', 'coleta', 'trenzas', 'rizos'],
   colorPelo: ['negro', 'castano-oscuro', 'castano', 'rubio', 'pelirrojo', 'lila'],
   colorOjos: ['marron', 'avellana', 'verde', 'azul'],
 } as const;

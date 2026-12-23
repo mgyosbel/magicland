@@ -28,7 +28,6 @@ export const TONO_OJOS: Record<ColorOjos, number> = {
 function arteAprendiz(): Record<string, string> {
   const arte: Record<string, string> = {};
   for (const g of OPCIONES_APARIENCIA.genero) {
-    arte[`aprendiz-ala-${g}`] = `arte/aprendiz/ala-${g}.webp`;
     arte[`aprendiz-cuerpo-${g}`] = `arte/aprendiz/cuerpo-${g}.webp`;
     arte[`aprendiz-piel-${g}`] = `arte/aprendiz/piel-${g}.webp`;
     arte[`aprendiz-sombrero-${g}`] = `arte/aprendiz/sombrero-${g}.webp`;
@@ -45,7 +44,7 @@ export function cargarAprendiz(escena: Phaser.Scene): void {
 }
 
 /**
- * El Aprendiz compuesto por capas a partir de una Apariencia: ala trasera → piel → vestuario ↔ pelo → sombrero → ojos.
+ * El Aprendiz compuesto por capas a partir de una Apariencia: piel → vestuario → pelo → sombrero → ojos.
  * El origen es el centro de los pies; respira suave y parpadea cada 3–5 s.
  */
 export class AprendizVisual extends Phaser.GameObjects.Container {
@@ -60,9 +59,8 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
     const pelo = ANCLAJES_PELO[apariencia.peinado];
     const escalaPelo = a.caraAncho / ANCLAJES_CUERPO.chica.caraAncho;
 
-    const ala = escena.add.image(0, 0, `aprendiz-ala-${genero}`).setOrigin(0.5, 1);
     const capaPelo = escena.add
-      .image(a.caraX, a.caraArriba, `aprendiz-pelo-${apariencia.peinado}`)
+      .image(a.caraX, a.caraArriba + 2, `aprendiz-pelo-${apariencia.peinado}`)
       .setOrigin(pelo.origenX, pelo.origenY)
       .setScale(escalaPelo)
       .setTint(TONO_PELO[apariencia.colorPelo]);
@@ -71,7 +69,7 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
     const sombrero = escena.add.image(0, 0, `aprendiz-sombrero-${genero}`).setOrigin(0.5, 1);
 
     const altoCara = a.caraAbajo - a.caraArriba;
-    this.ojos = escena.add.graphics({ x: a.caraX, y: a.caraArriba + altoCara * 0.44 });
+    this.ojos = escena.add.graphics({ x: a.caraX, y: a.caraArriba + altoCara * 0.42 });
     const r = a.caraAncho * 0.085;
     for (const s of [-1, 1]) {
       const ox = s * a.caraAncho * 0.21;
@@ -81,10 +79,7 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
       this.ojos.fillStyle(0xffffff, 1).fillCircle(ox - r * 0.3, -r * 0.35, r * 0.38);
     }
 
-    const capas = pelo.detras
-      ? [ala, capaPelo, piel, cuerpo, sombrero, this.ojos]
-      : [ala, piel, cuerpo, capaPelo, sombrero, this.ojos];
-    this.figura = escena.add.container(0, 0, capas);
+    this.figura = escena.add.container(0, 0, [piel, cuerpo, capaPelo, sombrero, this.ojos]);
     this.add(this.figura);
     this.baseScaleY = alto / a.alto;
     this.figura.setScale(this.baseScaleY);
