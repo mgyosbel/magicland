@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'vitest';
+import {
+  TESORO_INICIAL,
+  comprarAccesorio,
+  completarMision,
+  nivelAprendiza,
+  otorgar,
+  otorgarAccesorioDeJefe,
+  recompensaMision,
+  xpParaNivel,
+} from '../src/domain/recompensas';
+import type { Accesorio } from '../src/contenido';
+
+const capa: Accesorio = { id: 'capa', nombre: 'Capa', ranura: 'capa', precio: { azules: 3, rojas: 2 } };
+const deJefe: Accesorio = { id: 'corona', nombre: 'Corona', ranura: 'sombrero' };
+
+describe('recompensaMision', () => {
+  it('da Azules en mates, Rojas en lengua y ciencias, ninguna en inglés', () => {
+    expect(recompensaMision('mates', 2)).toMatchObject({ azules: 3, rojas: 0 });
+    expect(recompensaMision('lengua', 2)).toMatchObject({ azules: 0, rojas: 3 });
+    expect(recompensaMision('ciencias', 2)).toMatchObject({ azules: 0, rojas: 3 });
+    expect(recompensaMision('ingles', 2)).toMatchObject({ azules: 0, rojas: 0 });
+  });
+  it('siempre da algo de XP, incluso con 0 aciertos o valores inválidos', () => {
+    expect(recompensaMision('ingles', 0).xp).toBeGreaterThan(0);
+    const r = recompensaMision('mates', -5);
+    expect(r.xp).toBeGreaterThan(0);
+    expect(r.azules).toBeGreaterThanOrEqual(0);
+  });
+  it('más aciertos, más XP', () => {
+    expect(recompensaMision('mates', 5).xp).toBeGreaterThan(recompensaMision('mates', 1).xp);
+  });
+});
+
+describe('otorgar', () => {
+  it('nunca resta', () => {
+    const t = otorgar({ ...TESORO_INICIAL, xp: 10, azules: 2, rojas: 2 }, { xp: -100, azules: -1, rojas: -1 });
+    expect(t).toMatchObject({ xp: 10, azules: 2, rojas: 2 });
+  });
+  it('completarMision acumula', () => {
+    const t = completarMision(completarMision(TESORO_INICIAL, 'mates', 1), 'lengua', 1);
+    expect(t.xp).toBe(30);
+    expect(t.azules).toBe(2);
+    expect(t.rojas).toBe(2);
+  });
+});
+
+describe('nivelAprendiza', () => {
+  it('curva suave', () => {
+    expect(xpParaNivel(1)).toBe(0);
+    expect(xpParaNivel(2)).toBe(50);
+    expect(xpParaNivel(3)).toBe(150);
+    expect(nivelAprendiza(0)).toEqual({ nivel: 1, xpEnNivel: 0, xpParaSiguiente: 50, progreso: 0 });
+    expect(nivelAprendiza(100)).toMatchObject({ nivel: 2, xpEnNivel: 50, xpParaSiguiente: 100, progreso: 0.5 });
+    expect(nivelAprendiza(150).nivel).toBe(3);
+  });
+  it('monótono', () => {
+    let previo = 1;
+    for (let xp = 0; xp < 3000; xp += 7) {
+      const n = nivelAprendiza(xp);
+      expect(n.nivel).toBeGreaterThanOrEqual(previo);
+      expect(n.progreso).toBeGreaterThanOrEqual(0);
+      expect(n.progreso).toBeLessThan(1);
+      previo = n.nivel;
+    }
+  });
+});
+
+describe('Tienda del Club', () => {
+  const rico = { ...TESORO_INICIAL, xp: 40, azules: 5, rojas: 5 };
+  it('compra con saldo suficiente sin tocar la XP', () => {
+    const r = comprarAccesorio(rico, capa);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 2, rojas: 3, accesorios: ['capa'] });
+  });
+  it('rechaza saldo insuficiente', () => {
+    const r = comprarAccesorio({ ...rico, rojas: 1 }, capa);
+    expect(r.ok === false && r.motivo).toBe('saldo-insuficiente');
+  });
+  it('rechaza repetidos', () => {
+    const r = comprarAccesorio({ ...rico, accesorios: ['capa'] }, capa);
+    expect(r.ok === false && r.motivo).toBe('ya-lo-tiene');
+  });
+  it('el Accesorio de Jefe no se compra', () => {
+    const r = comprarAccesorio(rico, deJefe);
+    expect(r.ok === false && r.motivo).toBe('de-jefe');
+  });
+  it('otorgarAccesorioDeJefe es idempotente', () => {
+    const t = otorgarAccesorioDeJefe(otorgarAccesorioDeJefe(rico, 'corona'), 'corona');
+    expect(t.accesorios).toEqual(['corona']);
+    expect(t.azules).toBe(5);
+  });
+});
