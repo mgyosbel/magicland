@@ -8,6 +8,7 @@ import { EscenaIsla } from './escenas/Isla';
 import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
 import { EscenaPersonalizacion } from './escenas/Personalizacion';
+import { destinoTrasArranque, type Destino } from './escenas/flujo';
 import { Partida } from './escenas/partida';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
@@ -15,13 +16,8 @@ import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 
 registerSW({ immediate: true });
 
-interface Destino {
-  escena: string;
-  datos?: object;
-}
-
-/** Escena tras la pantalla de inicio, según la URL (útil para desarrollo). */
-function destinoInicial(parametros: URLSearchParams): Destino {
+/** Escena pedida en la URL (útil para desarrollo); null si no se pide ninguna. */
+function destinoPedido(parametros: URLSearchParams): Destino | null {
   const prueba = parametros.get('prueba');
   if (prueba === 'suma' || prueba === 'resta') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
   if (parametros.has('personalizar')) return { escena: 'Personalizacion', datos: {} };
@@ -29,7 +25,8 @@ function destinoInicial(parametros: URLSearchParams): Destino {
   if (parametros.has('libro')) return { escena: 'Libro', datos: {} };
   const mision = parametros.get('mision');
   if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
-  return { escena: 'Archipielago', datos: {} };
+  if (parametros.has('directo')) return { escena: 'Archipielago', datos: {} };
+  return null;
 }
 
 async function iniciar(): Promise<void> {
@@ -40,7 +37,7 @@ async function iniciar(): Promise<void> {
   ]);
 
   const parametros = new URLSearchParams(location.search);
-  const destino = destinoInicial(parametros);
+  const destino = destinoTrasArranque(partida.perfil.aprendiz.porPersonalizar, destinoPedido(parametros));
   const juego = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'juego',
