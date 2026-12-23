@@ -10,4 +10,5 @@ El personaje del Perfil se elige chica o chico al crearlo. El término del domin
 ## Consequences
 
 - Los Grimorios importados pueden usar el marcador; un texto sin marcador se muestra tal cual.
-- Renombrar `Aprendiza` → `Aprendiz` en el código y migrar el Perfil guardado (la Apariencia sustituye a `colorSombrero`/`colorCapa`, que pasan a ser Accesorios).
+- Renombrar `Aprendiza` → `Aprendiz` en el código y migrar el Perfil guardado: la Apariencia sustituye a `colorSombrero`/`colorCapa`.
+- La migración v2→v3 (#56) descarta `colorSombrero` y `colorCapa` en lugar de convertirlos en Accesorios. No se pierde progreso: esos colores nunca fueron elegibles, así que no eran algo ganado ni elegido por el Aprendiz.
