@@ -1,17 +1,17 @@
 import type { ProgresoHabilidades } from '../habilidades';
 import type { Tesoro } from '../recompensas';
+import { APARIENCIA_INICIAL, esAparienciaValida, type Apariencia } from './apariencia';
+
+export * from './apariencia';
 
 /** Versión actual del formato serializado del Perfil. */
-export const VERSION_PERFIL = 1;
+export const VERSION_PERFIL = 2;
 
-export interface Apariencia {
-  colorSombrero: string;
-  colorCapa: string;
-}
-
-export interface Aprendiza {
+export interface Aprendiz {
   nombre: string;
   apariencia: Apariencia;
+  /** La Apariencia aún no la eligió nadie (Perfil migrado o creado sin elegir). */
+  porPersonalizar: boolean;
   /** id de Accesorio equipado por ranura. */
   accesoriosEquipados: Record<string, string>;
 }
@@ -21,21 +21,24 @@ export interface Perfil {
   version: number;
   /** Fecha de creación (ISO 8601). */
   creado: string;
-  aprendiza: Aprendiza;
+  aprendiz: Aprendiz;
   /** Progreso por id de Habilidad; se conservan ids desconocidos. */
   habilidades: ProgresoHabilidades;
   tesoro: Tesoro;
   grimoriosActivos: string[];
 }
 
-export const APARIENCIA_INICIAL: Apariencia = { colorSombrero: 'morado', colorCapa: 'azul' };
-
-export function crearPerfil(nombre: string, id: string, creado: string = new Date(0).toISOString()): Perfil {
+export function crearPerfil(
+  nombre: string,
+  id: string,
+  creado: string = new Date(0).toISOString(),
+  apariencia?: Apariencia,
+): Perfil {
   return {
     id,
     version: VERSION_PERFIL,
     creado,
-    aprendiza: { nombre, apariencia: { ...APARIENCIA_INICIAL }, accesoriosEquipados: {} },
+    aprendiz: { nombre, apariencia: { ...(apariencia ?? APARIENCIA_INICIAL) }, porPersonalizar: !apariencia, accesoriosEquipados: {} },
     habilidades: {},
     tesoro: { xp: 0, azules: 0, rojas: 0, accesorios: [] },
     grimoriosActivos: [],
@@ -51,7 +54,14 @@ export type ResultadoDeserializar = { ok: true; perfil: Perfil } | { ok: false; 
 type Migracion = (datos: Record<string, unknown>) => Record<string, unknown>;
 
 /** MIGRACIONES[n] transforma un objeto de versión n a versión n+1. */
-const MIGRACIONES: Record<number, Migracion> = {};
+const MIGRACIONES: Record<number, Migracion> = {
+  /** v1 → v2: `aprendiza` pasa a `aprendiz` con Apariencia completa, por personalizar. */
+  1: ({ aprendiza, ...resto }) => {
+    const a = esObjeto(aprendiza) ? aprendiza : {};
+    const previa = esObjeto(a.apariencia) ? a.apariencia : {};
+    return { ...resto, aprendiz: { ...a, apariencia: { ...APARIENCIA_INICIAL, ...previa }, porPersonalizar: true } };
+  },
+};
 
 export function migrar(datos: Record<string, unknown>): Record<string, unknown> | string {
   let v = datos.version;
@@ -76,14 +86,14 @@ export function validar(d: Record<string, unknown>): string[] {
   const e: string[] = [];
   if (typeof d.id !== 'string' || !d.id) e.push('id: debe ser un texto no vacío');
   if (typeof d.creado !== 'string') e.push('creado: debe ser un texto (fecha ISO)');
-  const a = d.aprendiza;
-  if (!esObjeto(a)) e.push('aprendiza: debe ser un objeto');
+  const a = d.aprendiz;
+  if (!esObjeto(a)) e.push('aprendiz: debe ser un objeto');
   else {
-    if (typeof a.nombre !== 'string' || !a.nombre) e.push('aprendiza.nombre: debe ser un texto no vacío');
-    if (!esObjeto(a.apariencia) || !Object.values(a.apariencia).every((v) => typeof v === 'string'))
-      e.push('aprendiza.apariencia: debe ser un objeto de textos');
+    if (typeof a.nombre !== 'string' || !a.nombre) e.push('aprendiz.nombre: debe ser un texto no vacío');
+    if (!esAparienciaValida(a.apariencia)) e.push('aprendiz.apariencia: opciones de Apariencia desconocidas');
+    if (typeof a.porPersonalizar !== 'boolean') e.push('aprendiz.porPersonalizar: debe ser booleano');
     if (!esObjeto(a.accesoriosEquipados) || !Object.values(a.accesoriosEquipados).every((v) => typeof v === 'string'))
-      e.push('aprendiza.accesoriosEquipados: debe ser un objeto ranura → id de Accesorio');
+      e.push('aprendiz.accesoriosEquipados: debe ser un objeto ranura → id de Accesorio');
   }
   if (!esObjeto(d.habilidades)) e.push('habilidades: debe ser un objeto');
   else

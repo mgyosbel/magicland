@@ -33,11 +33,11 @@ export interface DatosMision {
 
 const SALUDOS: Record<TipoReto, string[]> = {
   calentamiento: ['¡Calentemos la varita!', 'Empecemos con uno suave.'],
-  actual: ['¡Tú puedes con este hechizo!', 'Concéntrate y lanza tu magia.', '¡Otro más, aprendiza!'],
-  sonda: ['¡Un reto de aprendiza mayor! Si no sale, no pasa nada.'],
+  actual: ['¡Tú puedes con este hechizo!', 'Concéntrate y lanza tu magia.', '¡Otro hechizo más!'],
+  sonda: ['¡Un reto de magia mayor! Si no sale, no pasa nada.'],
   repaso: ['¡Repasemos un hechizo de tu Libro!'],
 };
-const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante, aprendiza!'];
+const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 const ELOGIOS_CON_PISTA = ['¡Bien hecho! Lo encontraste.', '¡Eso es! Paso a paso.', '¡Muy bien, no te rendiste!'];
 
 const POS_OPERACION = { x: 700, y: 528 } as const;

@@ -30,11 +30,11 @@ const SPRITE: Record<Parada, ClaveArte> = {
 const ALTURA_SPRITE: Record<Parada, number> = { cofre: 120, puente: 120, puerta: 150, dinosaurio: 190 };
 const CLAVE_ULTIMA = 'ultimaMision';
 
-/** Isla del Archipiélago: camino de Misiones con su estado, la Aprendiza y el Cuervo Guía. */
+/** Isla del Archipiélago: camino de Misiones con su estado, el Aprendiz y el Cuervo Guía. */
 export class EscenaIsla extends Phaser.Scene {
   private partida!: Partida;
   private isla!: Isla;
-  private aprendiza!: Phaser.GameObjects.Image;
+  private aprendiz!: Phaser.GameObjects.Image;
   private cuervo!: CuervoGuia;
   private viajando = false;
 
@@ -73,8 +73,8 @@ export class EscenaIsla extends Phaser.Scene {
       this.isla.misiones.find((_, i) => estados[i]!.tipo === 'jugable') ??
       this.isla.misiones[0]!;
     const p = this.pos(inicio);
-    this.aprendiza = this.add.image(p.x - 70, p.y + 10, 'aprendiza').setOrigin(0.5, 1).setDisplaySize(120, 158).setDepth(14);
-    this.tweens.add({ targets: this.aprendiza, scaleY: this.aprendiza.scaleY * 1.03, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.aprendiz = this.add.image(p.x - 70, p.y + 10, 'aprendiza').setOrigin(0.5, 1).setDisplaySize(120, 158).setDepth(14);
+    this.tweens.add({ targets: this.aprendiz, scaleY: this.aprendiz.scaleY * 1.03, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.crearMarcador();
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);
@@ -155,22 +155,22 @@ export class EscenaIsla extends Phaser.Scene {
     this.entrar(this.pos(m), { mision: m.id });
   }
 
-  /** La Aprendiza salta hasta el punto y entra en la Misión (normal, Jefe o Repaso). */
+  /** El Aprendiz salta hasta el punto y entra en la Misión (normal, Jefe o Repaso). */
   private entrar({ x, y }: { x: number; y: number }, datos: { mision?: string; jefe?: string; repaso?: string }): void {
     this.viajando = true;
     sonar(this, 'acierto');
     const destino = { x: x - 70, y: y + 10 };
-    const origen = { x: this.aprendiza.x, y: this.aprendiza.y };
+    const origen = { x: this.aprendiz.x, y: this.aprendiz.y };
     const arco = { t: 0 };
-    this.aprendiza.setFlipX(destino.x < origen.x);
+    this.aprendiz.setFlipX(destino.x < origen.x);
     this.tweens.add({
       targets: arco,
       t: 1,
       duration: Math.min(1100, 300 + Phaser.Math.Distance.BetweenPoints(origen, destino) * 0.8),
       ease: 'Sine.inOut',
       onUpdate: () => {
-        this.aprendiza.x = Phaser.Math.Linear(origen.x, destino.x, arco.t);
-        this.aprendiza.y = Phaser.Math.Linear(origen.y, destino.y, arco.t) - Math.sin(arco.t * Math.PI) * 120;
+        this.aprendiz.x = Phaser.Math.Linear(origen.x, destino.x, arco.t);
+        this.aprendiz.y = Phaser.Math.Linear(origen.y, destino.y, arco.t) - Math.sin(arco.t * Math.PI) * 120;
       },
       onComplete: () => {
         this.cameras.main.fadeOut(350, 11, 6, 32);

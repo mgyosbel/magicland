@@ -3,7 +3,7 @@ import {
   TESORO_INICIAL,
   comprarAccesorio,
   completarMision,
-  nivelAprendiza,
+  nivelAprendiz,
   otorgar,
   otorgarAccesorioDeJefe,
   recompensaMision,
@@ -45,19 +45,19 @@ describe('otorgar', () => {
   });
 });
 
-describe('nivelAprendiza', () => {
+describe('nivelAprendiz', () => {
   it('curva suave', () => {
     expect(xpParaNivel(1)).toBe(0);
     expect(xpParaNivel(2)).toBe(50);
     expect(xpParaNivel(3)).toBe(150);
-    expect(nivelAprendiza(0)).toEqual({ nivel: 1, xpEnNivel: 0, xpParaSiguiente: 50, progreso: 0 });
-    expect(nivelAprendiza(100)).toMatchObject({ nivel: 2, xpEnNivel: 50, xpParaSiguiente: 100, progreso: 0.5 });
-    expect(nivelAprendiza(150).nivel).toBe(3);
+    expect(nivelAprendiz(0)).toEqual({ nivel: 1, xpEnNivel: 0, xpParaSiguiente: 50, progreso: 0 });
+    expect(nivelAprendiz(100)).toMatchObject({ nivel: 2, xpEnNivel: 50, xpParaSiguiente: 100, progreso: 0.5 });
+    expect(nivelAprendiz(150).nivel).toBe(3);
   });
   it('monótono', () => {
     let previo = 1;
     for (let xp = 0; xp < 3000; xp += 7) {
-      const n = nivelAprendiza(xp);
+      const n = nivelAprendiz(xp);
       expect(n.nivel).toBeGreaterThanOrEqual(previo);
       expect(n.progreso).toBeGreaterThanOrEqual(0);
       expect(n.progreso).toBeLessThan(1);

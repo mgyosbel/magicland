@@ -234,7 +234,7 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
     const archivo = el('input', { type: 'file', accept: '.json,application/json' });
     const descargar = () => {
       const blob = new Blob([exportar(partida.perfil)], { type: 'application/json' });
-      const enlace = el('a', { href: URL.createObjectURL(blob), download: `magicland-${partida.perfil.aprendiza.nombre}-${new Date().toISOString().slice(0, 10)}.json` });
+      const enlace = el('a', { href: URL.createObjectURL(blob), download: `magicland-${partida.perfil.aprendiz.nombre}-${new Date().toISOString().slice(0, 10)}.json` });
       enlace.click();
       setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
     };
@@ -249,12 +249,12 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
         mensajes.replaceChildren(lista('error', 'El archivo no es una copia válida:', r.errores)!);
         return;
       }
-      if (!confirm(`¿Restaurar la copia de "${r.perfil.aprendiza.nombre}"? Sustituirá el progreso actual en este dispositivo.`)) return;
+      if (!confirm(`¿Restaurar la copia de "${r.perfil.aprendiz.nombre}"? Sustituirá el progreso actual en este dispositivo.`)) return;
       await partida.reemplazarPerfil(r.perfil);
-      mensajes.replaceChildren(el('div', { clase: 'ok' }, `Copia de "${r.perfil.aprendiza.nombre}" restaurada.`));
+      mensajes.replaceChildren(el('div', { clase: 'ok' }, `Copia de "${r.perfil.aprendiz.nombre}" restaurada.`));
     };
     return [
-      el('div', { clase: 'tarjeta' }, el('div', { clase: 'nombre' }, 'Guardar copia'), el('div', { clase: 'tenue' }, 'Descarga un archivo con todo el progreso de la Aprendiza.'), el('div', { clase: 'acciones' }, el('button', { textContent: 'Descargar copia', onclick: descargar }))),
+      el('div', { clase: 'tarjeta' }, el('div', { clase: 'nombre' }, 'Guardar copia'), el('div', { clase: 'tenue' }, 'Descarga un archivo con todo el progreso del Aprendiz.'), el('div', { clase: 'acciones' }, el('button', { textContent: 'Descargar copia', onclick: descargar }))),
       el('div', { clase: 'tarjeta' }, el('div', { clase: 'nombre' }, 'Restaurar copia'), el('div', { clase: 'tenue' }, 'Carga un archivo descargado antes (también desde otro dispositivo).'), el('div', { clase: 'acciones' }, archivo, el('button', { textContent: 'Restaurar', onclick: () => void restaurar() }))),
       mensajes,
     ];
@@ -290,7 +290,7 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
       ),
     );
     caja.replaceChildren(
-      el('div', { clase: 'cabecera' }, el('h1', {}, `Modo Familia · ${partida.perfil.aprendiza.nombre}`), botonCerrar()),
+      el('div', { clase: 'cabecera' }, el('h1', {}, `Modo Familia · ${partida.perfil.aprendiz.nombre}`), botonCerrar()),
       barra,
       contenido,
     );

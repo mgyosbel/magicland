@@ -14,7 +14,7 @@ describe('Perfil', () => {
   it('crea un Perfil vacío en la versión actual', () => {
     const p = crearPerfil('Luna', 'p1');
     expect(p.version).toBe(VERSION_PERFIL);
-    expect(p.aprendiza.nombre).toBe('Luna');
+    expect(p.aprendiz.nombre).toBe('Luna');
     expect(p.tesoro.xp).toBe(0);
   });
 
