@@ -5,6 +5,7 @@ import {
   elegirGenero,
   esNombreValido,
   LIMITE_NOMBRE,
+  nombreParaEditar,
   normalizarNombre,
   OPCIONES_APARIENCIA,
   personalizar,
@@ -66,7 +67,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
     const partida = this.registry.get('partida') as Partida;
     this.apariencia = { ...partida.perfil.aprendiz.apariencia };
     this.retoque = !partida.perfil.aprendiz.porPersonalizar;
-    this.nombre = this.retoque ? partida.perfil.aprendiz.nombre : '';
+    this.nombre = nombreParaEditar(partida.perfil.aprendiz);
     this.add.image(ANCHO / 2, ALTO / 2, 'fondoArchipielago').setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, PALETA.nocheProfunda, 0.6);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.quitarCampo());

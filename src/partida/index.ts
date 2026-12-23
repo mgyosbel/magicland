@@ -1,7 +1,7 @@
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
 import { validarGrimorio, type Grimorio } from '../contenido';
 import { crearArbol, marcarDominada } from '../domain/habilidades';
-import { crearPerfil, type Perfil } from '../domain/perfil';
+import { crearPerfil, NOMBRE_PROVISIONAL, type Perfil } from '../domain/perfil';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
@@ -72,7 +72,7 @@ export class Partida {
     let perfil = ultimo ? await almacen.cargar(ultimo) : undefined;
     perfil ??= (await almacen.listar())[0];
     if (!perfil) {
-      perfil = { ...crearPerfil('Aprendiz', nuevoId(), ahora()), grimoriosActivos: [base.id] };
+      perfil = { ...crearPerfil(NOMBRE_PROVISIONAL, nuevoId(), ahora()), grimoriosActivos: [base.id] };
       await almacen.guardar(perfil);
     }
     await almacen.marcarUltimoUsado(perfil.id);

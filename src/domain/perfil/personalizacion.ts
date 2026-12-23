@@ -1,5 +1,8 @@
-import type { Perfil } from '.';
+import type { Aprendiz, Perfil } from '.';
 import type { Apariencia, Genero, Peinado } from './apariencia';
+
+/** Nombre con el que nace el Perfil hasta que el Aprendiz elige el suyo. */
+export const NOMBRE_PROVISIONAL = 'Aprendiz';
 
 /** Máximo de letras del nombre del Aprendiz. */
 export const LIMITE_NOMBRE = 14;
@@ -22,6 +25,11 @@ export function normalizarNombre(texto: string): string {
 
 export function esNombreValido(texto: string): boolean {
   return normalizarNombre(texto).length > 0;
+}
+
+/** Nombre con el que se abre el campo de la Personalización: vacío solo si aún no se ha elegido. */
+export function nombreParaEditar(aprendiz: Aprendiz): string {
+  return aprendiz.porPersonalizar && aprendiz.nombre === NOMBRE_PROVISIONAL ? '' : aprendiz.nombre;
 }
 
 /** Aplica la personalización elegida al Perfil; la primera vez queda pendiente hasta acabar el Prólogo. */
