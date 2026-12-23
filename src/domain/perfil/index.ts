@@ -1,0 +1,116 @@
+import type { ProgresoHabilidades } from '../habilidades';
+import type { Tesoro } from '../recompensas';
+
+/** Versión actual del formato serializado del Perfil. */
+export const VERSION_PERFIL = 1;
+
+export interface Apariencia {
+  colorSombrero: string;
+  colorCapa: string;
+}
+
+export interface Aprendiza {
+  nombre: string;
+  apariencia: Apariencia;
+  /** id de Accesorio equipado por ranura. */
+  accesoriosEquipados: Record<string, string>;
+}
+
+export interface Perfil {
+  id: string;
+  version: number;
+  /** Fecha de creación (ISO 8601). */
+  creado: string;
+  aprendiza: Aprendiza;
+  /** Progreso por id de Habilidad; se conservan ids desconocidos. */
+  habilidades: ProgresoHabilidades;
+  tesoro: Tesoro;
+  grimoriosActivos: string[];
+}
+
+export const APARIENCIA_INICIAL: Apariencia = { colorSombrero: 'morado', colorCapa: 'azul' };
+
+export function crearPerfil(nombre: string, id: string, creado: string = new Date(0).toISOString()): Perfil {
+  return {
+    id,
+    version: VERSION_PERFIL,
+    creado,
+    aprendiza: { nombre, apariencia: { ...APARIENCIA_INICIAL }, accesoriosEquipados: {} },
+    habilidades: {},
+    tesoro: { xp: 0, azules: 0, rojas: 0, accesorios: [] },
+    grimoriosActivos: [],
+  };
+}
+
+export function serializar(perfil: Perfil): string {
+  return JSON.stringify({ ...perfil, version: VERSION_PERFIL });
+}
+
+export type ResultadoDeserializar = { ok: true; perfil: Perfil } | { ok: false; errores: string[] };
+
+type Migracion = (datos: Record<string, unknown>) => Record<string, unknown>;
+
+/** MIGRACIONES[n] transforma un objeto de versión n a versión n+1. */
+const MIGRACIONES: Record<number, Migracion> = {};
+
+export function migrar(datos: Record<string, unknown>): Record<string, unknown> | string {
+  let v = datos.version;
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) return 'version: debe ser un entero ≥ 1';
+  if (v > VERSION_PERFIL) return `version: ${v} es más nueva que la soportada (${VERSION_PERFIL})`;
+  let actual = datos;
+  while (v < VERSION_PERFIL) {
+    const m = MIGRACIONES[v];
+    if (!m) return `version: falta la migración desde ${v}`;
+    actual = { ...m(actual), version: v + 1 };
+    v++;
+  }
+  return actual;
+}
+
+const esObjeto = (x: unknown): x is Record<string, unknown> =>
+  typeof x === 'object' && x !== null && !Array.isArray(x);
+const esNoNeg = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+const esListaTextos = (x: unknown): x is string[] => Array.isArray(x) && x.every((s) => typeof s === 'string');
+
+export function validar(d: Record<string, unknown>): string[] {
+  const e: string[] = [];
+  if (typeof d.id !== 'string' || !d.id) e.push('id: debe ser un texto no vacío');
+  if (typeof d.creado !== 'string') e.push('creado: debe ser un texto (fecha ISO)');
+  const a = d.aprendiza;
+  if (!esObjeto(a)) e.push('aprendiza: debe ser un objeto');
+  else {
+    if (typeof a.nombre !== 'string' || !a.nombre) e.push('aprendiza.nombre: debe ser un texto no vacío');
+    if (!esObjeto(a.apariencia) || !Object.values(a.apariencia).every((v) => typeof v === 'string'))
+      e.push('aprendiza.apariencia: debe ser un objeto de textos');
+    if (!esObjeto(a.accesoriosEquipados) || !Object.values(a.accesoriosEquipados).every((v) => typeof v === 'string'))
+      e.push('aprendiza.accesoriosEquipados: debe ser un objeto ranura → id de Accesorio');
+  }
+  if (!esObjeto(d.habilidades)) e.push('habilidades: debe ser un objeto');
+  else
+    for (const [id, p] of Object.entries(d.habilidades))
+      if (!esObjeto(p) || typeof p.dominada !== 'boolean') e.push(`habilidades.${id}: falta "dominada" booleana`);
+  const t = d.tesoro;
+  if (!esObjeto(t)) e.push('tesoro: debe ser un objeto');
+  else {
+    for (const k of ['xp', 'azules', 'rojas'] as const) if (!esNoNeg(t[k])) e.push(`tesoro.${k}: debe ser un número ≥ 0`);
+    if (!esListaTextos(t.accesorios)) e.push('tesoro.accesorios: debe ser una lista de textos');
+  }
+  if (!esListaTextos(d.grimoriosActivos)) e.push('grimoriosActivos: debe ser una lista de textos');
+  return e;
+}
+
+/** Interpreta un JSON de Perfil: migra a la versión actual y valida. Conserva campos desconocidos. */
+export function deserializar(texto: string): ResultadoDeserializar {
+  let datos: unknown;
+  try {
+    datos = JSON.parse(texto);
+  } catch {
+    return { ok: false, errores: ['El texto no es JSON válido'] };
+  }
+  if (!esObjeto(datos)) return { ok: false, errores: ['El Perfil debe ser un objeto JSON'] };
+  const migrado = migrar(datos);
+  if (typeof migrado === 'string') return { ok: false, errores: [migrado] };
+  const errores = validar(migrado);
+  if (errores.length) return { ok: false, errores };
+  return { ok: true, perfil: migrado as unknown as Perfil };
+}
