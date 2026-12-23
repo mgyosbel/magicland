@@ -1,0 +1,136 @@
+import { describe, expect, it } from 'vitest';
+import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
+import { revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
+
+const MECANICAS = ['suma-vertical', 'resta-vertical', 'dictado'];
+
+function copia(): Record<string, any> {
+  return structuredClone(grimorio0) as Record<string, any>;
+}
+
+function valido(datos: unknown): Grimorio {
+  const r = validarGrimorio(datos, { mecanicas: MECANICAS });
+  if (!r.ok) throw new Error(r.errores.join('\n'));
+  return r.grimorio;
+}
+
+describe('validarGrimorio', () => {
+  it('acepta el Grimorio 0', () => {
+    const g = valido(grimorio0);
+    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago']);
+    expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
+  });
+
+  it('rechaza algo que no es un objeto', () => {
+    expect(validarGrimorio('hola')).toEqual({ ok: false, errores: ['grimorio: debe ser un objeto'] });
+  });
+
+  it('explica campos que faltan con su ruta', () => {
+    const d = copia();
+    delete d.habilidades[0].nombre;
+    const r = validarGrimorio(d);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errores).toContain('habilidades[0].nombre: falta o no es un texto');
+  });
+
+  it('rechaza ids repetidos', () => {
+    const d = copia();
+    d.habilidades[1].id = d.habilidades[0].id;
+    d.habilidades[1].prerrequisitos = [];
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores.some((e) => e.includes('"mates.suma-3-cifras" está repetido'))).toBe(true);
+  });
+
+  it('exige Grados numerados 1, 2, 3…', () => {
+    const d = copia();
+    d.habilidades[0].grados[1].numero = 5;
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores.some((e) => e.startsWith('habilidades[0].grados[1].numero'))).toBe(true);
+  });
+
+  it('rechaza Mecánicas que el motor no conoce', () => {
+    const d = copia();
+    d.habilidades[0].grados[0].mecanica = 'lanzar-dados';
+    const r = validarGrimorio(d, { mecanicas: MECANICAS });
+    expect(!r.ok && r.errores.some((e) => e.includes('"lanzar-dados"'))).toBe(true);
+  });
+
+  it('rechaza una Habilidad que es su propio Prerrequisito', () => {
+    const d = copia();
+    d.habilidades[0].prerrequisitos = ['mates.suma-3-cifras'];
+    expect(validarGrimorio(d).ok).toBe(false);
+  });
+
+  it('comprueba el Accesorio y el Grado del Jefe', () => {
+    const d = copia();
+    d.islas[0].jefe.accesorio = 'no-existe';
+    d.islas[0].jefe.grado = 9;
+    const r = validarGrimorio(d);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errores.some((e) => e.startsWith('islas[0].jefe.accesorio'))).toBe(true);
+      expect(r.errores.some((e) => e.startsWith('islas[0].jefe.grado'))).toBe(true);
+    }
+  });
+
+  it('valida los umbrales opcionales', () => {
+    const d = copia();
+    d.umbrales = { aciertos: 6, ventana: 5, misionesMinimas: 2 };
+    expect(validarGrimorio(d).ok).toBe(false);
+    d.umbrales = { aciertos: 3, ventana: 4, misionesMinimas: 1 };
+    expect(valido(d).umbrales).toEqual({ aciertos: 3, ventana: 4, misionesMinimas: 1 });
+  });
+
+  it('distingue Accesorios con y sin precio', () => {
+    const g = valido(grimorio0);
+    expect(g.accesorios.find((a) => a.id === 'capa-escamas-estelares')?.precio).toBeUndefined();
+    expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
+  });
+});
+
+describe('revisarConjunto', () => {
+  const base = valido(grimorio0);
+  const tablas: Grimorio = {
+    id: 'grimorio-tablas',
+    nombre: 'El Archipiélago de las Tablas',
+    version: 1,
+    habilidades: [
+      {
+        id: 'mates.multiplicacion-2x1-avanzada',
+        nombre: 'Multiplicación Mágica II',
+        materia: 'mates',
+        efecto: 'x',
+        prerrequisitos: ['mates.multiplicacion-2x1', 'mates.suma-3-cifras'],
+        grados: [{ numero: 1, descripcion: 'x', mecanica: 'suma-vertical', parametros: {} }],
+      },
+    ],
+    islas: [],
+    accesorios: [],
+  };
+
+  it('el Grimorio 0 solo no tiene problemas', () => {
+    expect(revisarConjunto([base])).toEqual({ errores: [], prerrequisitosAusentes: [], referenciasAusentes: [] });
+  });
+
+  it('marca Prerrequisitos de Grimorios no cargados sin fallar', () => {
+    const r = revisarConjunto([base, tablas]);
+    expect(r.errores).toEqual([]);
+    expect(r.prerrequisitosAusentes).toEqual([
+      { habilidad: 'mates.multiplicacion-2x1-avanzada', falta: 'mates.multiplicacion-2x1' },
+    ]);
+  });
+
+  it('rechaza la misma Habilidad en dos Grimorios', () => {
+    const r = revisarConjunto([base, { ...tablas, habilidades: [base.habilidades[0]!] }]);
+    expect(r.errores).toHaveLength(1);
+  });
+
+  it('marca Misiones que entrenan Habilidades ausentes', () => {
+    const sinResta = { ...base, habilidades: base.habilidades.filter((h) => h.id !== 'mates.resta-3-cifras') };
+    const r = revisarConjunto([sinResta]);
+    expect(r.referenciasAusentes.map((x) => x.donde)).toEqual([
+      'isla-dinosaurios/dino-lianas-resta',
+      'isla-dinosaurios/dino-triceratops',
+    ]);
+  });
+});
