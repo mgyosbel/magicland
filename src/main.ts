@@ -8,7 +8,7 @@ import { EscenaIsla } from './escenas/Isla';
 import { EscenaLibro } from './escenas/Libro';
 import { EscenaMision } from './escenas/Mision';
 import { EscenaPersonalizacion } from './escenas/Personalizacion';
-import { destinoTrasArranque, type Destino } from './escenas/flujo';
+import { ARCHIPIELAGO, destinoTrasArranque, type Destino } from './escenas/flujo';
 import { Partida } from './escenas/partida';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
@@ -25,7 +25,7 @@ function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (parametros.has('libro')) return { escena: 'Libro', datos: {} };
   const mision = parametros.get('mision');
   if (mision) return { escena: 'Mision', datos: { mision, volver: { escena: 'Isla' } } };
-  if (parametros.has('directo')) return { escena: 'Archipielago', datos: {} };
+  if (parametros.has('directo')) return ARCHIPIELAGO;
   return null;
 }
 

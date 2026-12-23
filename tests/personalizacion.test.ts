@@ -8,6 +8,7 @@ import {
   normalizarNombre,
   peinadoPorDefecto,
   personalizar,
+  completarPrimeraVez,
   validar,
 } from '../src/domain/perfil';
 
@@ -19,6 +20,9 @@ describe('Género', () => {
     expect(peinadoPorDefecto('chico')).toBe('corto');
     expect(a.piel).toBe('piel-4');
     expect(peinadoPorDefecto('chica')).not.toBe(peinadoPorDefecto('chico'));
+  });
+  it('la Apariencia inicial lleva el peinado por defecto de su Género', () => {
+    expect(APARIENCIA_INICIAL.peinado).toBe(peinadoPorDefecto(APARIENCIA_INICIAL.genero));
   });
 });
 
@@ -35,11 +39,20 @@ describe('nombre', () => {
 });
 
 describe('personalizar', () => {
-  it('guarda nombre y Apariencia y deja de estar por personalizar', () => {
+  it('guarda nombre y Apariencia; la primera vez sigue pendiente hasta acabar el Prólogo', () => {
     const p = personalizar(crearPerfil('Aprendiz', 'x'), ' Sofi ', elegirGenero(APARIENCIA_INICIAL, 'chico'));
     expect(p.aprendiz.nombre).toBe('Sofi');
     expect(p.aprendiz.apariencia.genero).toBe('chico');
-    expect(p.aprendiz.porPersonalizar).toBe(false);
+    expect(p.aprendiz.porPersonalizar).toBe(true);
     expect(validar(p as unknown as Record<string, unknown>)).toEqual([]);
+    expect(completarPrimeraVez(p).aprendiz.porPersonalizar).toBe(false);
+  });
+  it('retocar un Perfil ya personalizado no lo vuelve a dejar pendiente', () => {
+    const hecho = completarPrimeraVez(personalizar(crearPerfil('Aprendiz', 'x'), 'Sofi', APARIENCIA_INICIAL));
+    expect(personalizar(hecho, 'Sofi', { ...APARIENCIA_INICIAL, colorOjos: 'verde' }).aprendiz.porPersonalizar).toBe(false);
+  });
+  it('completar la primera vez no toca nada más y es idempotente', () => {
+    const hecho = completarPrimeraVez(personalizar(crearPerfil('Aprendiz', 'x'), 'Sofi', APARIENCIA_INICIAL));
+    expect(completarPrimeraVez(hecho)).toBe(hecho);
   });
 });

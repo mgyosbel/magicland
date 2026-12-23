@@ -5,7 +5,7 @@ describe('destinoTrasArranque', () => {
   it('un Perfil por personalizar pasa por Personalización, luego Prólogo y acaba en el Archipiélago', () => {
     expect(destinoTrasArranque(true, null)).toEqual({
       escena: 'Personalizacion',
-      datos: { despues: { escena: 'Prologo', datos: { volver: { escena: 'Archipielago', datos: {} } } } },
+      datos: { despues: { escena: 'Prologo', datos: { despues: { escena: 'Archipielago', datos: {} } } } },
     });
   });
 
