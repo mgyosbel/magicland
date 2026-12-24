@@ -48,7 +48,8 @@ export function capasAprendiz(
     return id && hayTextura(claveAccesorio(id, genero)) ? claveAccesorio(id, genero) : undefined;
   };
   const sombrero = accesorio('sombrero');
-  const alaSombrero = equipados.sombrero && sombrero ? claveAlaSombrero(equipados.sombrero, genero) : undefined;
+  const alaSombrero =
+    equipados.sombrero && sombrero && SOMBREROS_CON_ALA.has(equipados.sombrero) ? claveAlaSombrero(equipados.sombrero, genero) : undefined;
   const capa = accesorio('capa');
   const varita = accesorio('varita');
 
