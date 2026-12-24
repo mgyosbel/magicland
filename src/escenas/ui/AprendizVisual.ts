@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { OPCIONES_APARIENCIA, type Apariencia, type ColorOjos, type ColorPelo, type Piel } from '../../domain/perfil';
 import { ANCLAJES_CUERPO, ANCLAJES_PELO } from './anclajesAprendiz';
+import { cajaCentrada, forma } from './forma';
 
 export const TONO_PIEL: Record<Piel, number> = {
   'piel-1': 0xffe6d6,
@@ -50,7 +51,7 @@ export function cargarAprendiz(escena: Phaser.Scene): void {
  */
 export class AprendizVisual extends Phaser.GameObjects.Container {
   private readonly figura: Phaser.GameObjects.Container;
-  private ojos!: Phaser.GameObjects.Graphics;
+  private ojos!: Phaser.GameObjects.Image;
   private baseScaleY = 1;
   private respiracion?: Phaser.Tweens.Tween;
   private parpadeo?: Phaser.Time.TimerEvent;
@@ -88,15 +89,17 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
     const sombrero = escena.add.image(0, 0, `aprendiz-sombrero-${genero}`).setOrigin(0.5, 1);
 
     const altoCara = a.caraAbajo - a.caraArriba;
-    this.ojos = escena.add.graphics({ x: a.caraX, y: a.caraArriba + altoCara * 0.44 });
     const r = a.caraAncho * 0.085;
-    for (const s of [-1, 1]) {
-      const ox = s * a.caraAncho * 0.21;
-      this.ojos.fillStyle(0x2a1a3e, 1).fillEllipse(ox, 0, r * 2.2, r * 2.6);
-      this.ojos.fillStyle(TONO_OJOS[apariencia.colorOjos], 1).fillEllipse(ox, r * 0.15, r * 1.6, r * 1.9);
-      this.ojos.fillStyle(0x1a1024, 1).fillCircle(ox, r * 0.25, r * 0.5);
-      this.ojos.fillStyle(0xffffff, 1).fillCircle(ox - r * 0.3, -r * 0.35, r * 0.38);
-    }
+    const caja = cajaCentrada(a.caraAncho * 0.42 + r * 2.2, r * 2.6, 8);
+    this.ojos = forma(escena, a.caraX, a.caraArriba + altoCara * 0.44, `ojos:${genero}:${apariencia.colorOjos}`, caja, (g) => {
+      for (const s of [-1, 1]) {
+        const ox = s * a.caraAncho * 0.21;
+        g.fillStyle(0x2a1a3e, 1).fillEllipse(ox, 0, r * 2.2, r * 2.6);
+        g.fillStyle(TONO_OJOS[apariencia.colorOjos], 1).fillEllipse(ox, r * 0.15, r * 1.6, r * 1.9);
+        g.fillStyle(0x1a1024, 1).fillCircle(ox, r * 0.25, r * 0.5);
+        g.fillStyle(0xffffff, 1).fillCircle(ox - r * 0.3, -r * 0.35, r * 0.38);
+      }
+    });
 
     this.figura.add(
       pelo.detras ? [ala, capaPelo, piel, cuerpo, sombrero, this.ojos] : [ala, piel, cuerpo, capaPelo, sombrero, this.ojos],

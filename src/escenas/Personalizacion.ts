@@ -17,6 +17,7 @@ import { PAGINAS_PROLOGO } from '../contenido/prologo';
 import { cargarArte, type ClaveArte } from './recursos';
 import { AprendizVisual, cargarAprendiz, TONO_OJOS, TONO_PELO, TONO_PIEL } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { cajaCentrada, forma } from './ui/forma';
 
 type Rasgo = 'piel' | 'peinado' | 'colorPelo' | 'colorOjos';
 
@@ -50,7 +51,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
   private campo?: HTMLInputElement;
   private confirmar?: Boton;
   private readonly peinados: Phaser.GameObjects.Image[] = [];
-  private readonly marcas: Partial<Record<Rasgo | 'genero', Phaser.GameObjects.Graphics>> = {};
+  private readonly marcas: Partial<Record<Rasgo | 'genero', Phaser.GameObjects.Image>> = {};
   private readonly posiciones: Partial<Record<Rasgo | 'genero', Map<string, { x: number; y: number }>>> = {};
 
   constructor() {
@@ -185,8 +186,10 @@ export class EscenaPersonalizacion extends Phaser.Scene {
       const pos = this.posiciones[rasgo]?.get(this.apariencia[rasgo]);
       if (!pos) continue;
       const radio = rasgo === 'genero' ? 92 : RADIO + 12;
-      const marca = (this.marcas[rasgo] ??= this.add.graphics());
-      marca.clear().lineStyle(10, PALETA.luzCalida, 1).strokeCircle(pos.x, pos.y, radio);
+      const marca = (this.marcas[rasgo] ??= forma(this, 0, 0, `marca:${radio}`, cajaCentrada(radio * 2, radio * 2), (g) => {
+        g.lineStyle(10, PALETA.luzCalida, 1).strokeCircle(0, 0, radio);
+      }));
+      marca.setPosition(pos.x, pos.y);
     }
     this.confirmar?.habilitar(esNombreValido(this.nombre));
   }
