@@ -95,6 +95,15 @@ describe('validarGrimorio', () => {
     expect(g.accesorios.find((a) => a.id === 'capa-escamas-estelares')?.precio).toBeUndefined();
     expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
   });
+
+  it('acepta las paradas nido y volcan en las Misiones', () => {
+    const d = copia();
+    d.islas[0].misiones[0].parada = 'nido';
+    d.islas[0].misiones[1].parada = 'volcan';
+    const g = valido(d);
+    expect(g.islas[0]?.misiones[0]?.parada).toBe('nido');
+    expect(g.islas[0]?.misiones[1]?.parada).toBe('volcan');
+  });
 });
 
 describe('revisarConjunto', () => {

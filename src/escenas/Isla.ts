@@ -27,8 +27,17 @@ const SPRITE: Record<Parada, ClaveArte> = {
   puente: 'puente',
   puerta: 'puertaRunica',
   dinosaurio: 'braquiosaurio',
+  nido: 'nidoHuevos',
+  volcan: 'volcan',
 };
-const ALTURA_SPRITE: Record<Parada, number> = { cofre: 120, puente: 120, puerta: 150, dinosaurio: 190 };
+const ALTURA_SPRITE: Record<Parada, number> = {
+  cofre: 120,
+  puente: 120,
+  puerta: 150,
+  dinosaurio: 190,
+  nido: 135,
+  volcan: 165,
+};
 const CLAVE_ULTIMA = 'ultimaMision';
 
 /** Isla del Archipiélago: camino de Misiones con su estado, el Aprendiz y el Cuervo Guía. */
@@ -48,7 +57,18 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoIsla', 'cuervo', 'braquiosaurio', 'triceratops', 'cofre', 'puertaRunica', 'puente', 'medallon']);
+    cargarArte(this, [
+      'fondoIsla',
+      'cuervo',
+      'braquiosaurio',
+      'triceratops',
+      'cofre',
+      'puertaRunica',
+      'puente',
+      'nidoHuevos',
+      'volcan',
+      'medallon',
+    ]);
     cargarAprendiz(this);
   }
 

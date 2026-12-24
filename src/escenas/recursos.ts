@@ -20,6 +20,8 @@ export const ARTE = {
   'prologo-6': 'arte/prologo-6.webp',
   puertaRunica: 'arte/puerta-runica.webp',
   puente: 'arte/puente.webp',
+  nidoHuevos: 'arte/nido-huevos.webp',
+  volcan: 'arte/volcan.webp',
   medallon: 'arte/medallon.webp',
   bicicleta: 'arte/bicicleta.webp',
 } as const;
