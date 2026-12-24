@@ -21,7 +21,8 @@ import { cargarArte, cargarEco, texturaChispa } from './recursos';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
-import { crearVistaReto, type VistaDeReto } from './vistas';
+import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
+import type { Evaluacion } from '../mecanicas/contrato';
 
 
 const SALUDOS: Record<TipoReto, string[]> = {
@@ -42,6 +43,7 @@ export class EscenaMision extends Phaser.Scene {
   private sesion!: SesionMision;
   private rng!: Rng;
   private vista?: VistaDeReto;
+  private comprobar?: () => Evaluacion;
   private teclado!: Teclado;
   private cuervo!: CuervoGuia;
   private orbes: Phaser.GameObjects.Container[] = [];
@@ -150,7 +152,9 @@ export class EscenaMision extends Phaser.Scene {
     if (!reto) return this.finalizar();
     const habilidad = this.partida.catalogo.habilidad(reto.habilidad)!;
     const grado = habilidad.grados[reto.grado - 1] ?? habilidad.grados[habilidad.grados.length - 1]!;
-    this.vista = crearVistaReto(this, POS_OPERACION.x, POS_OPERACION.y, grado, this.rng);
+    const presentado = presentarRetoDeGrado(this, POS_OPERACION.x, POS_OPERACION.y, grado, this.rng);
+    this.vista = presentado.vista;
+    this.comprobar = presentado.comprobar;
     this.vista.setScale(0.85).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.pintarOrbe(this.sesion.indice, 'actual');
@@ -161,7 +165,7 @@ export class EscenaMision extends Phaser.Scene {
     if (!this.vista || this.esperando) return;
     if (this.esperandoSeguir) return this.completarReto(false);
 
-    const evaluacion = this.vista.comprobar();
+    const evaluacion = this.comprobar!();
     if (evaluacion.correcta) {
       const aLaPrimera = this.intentos === 0;
       this.cuervo.decir(Phaser.Utils.Array.GetRandom(aLaPrimera ? ELOGIOS : ELOGIOS_CON_PISTA), 'acierto');

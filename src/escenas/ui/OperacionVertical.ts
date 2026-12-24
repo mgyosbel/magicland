@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import type { Evaluacion } from '../../mecanicas/contrato';
+import type { Evaluacion, VistaReto } from '../../mecanicas/contrato';
 import { PALETA } from '../estilo';
 import { estiloTexto, panel } from './base';
 import { cajaCentrada, cambiarForma, forma } from './forma';
@@ -13,23 +13,19 @@ export interface DatosOperacionVertical {
   solucion: number[];
   /** Apoyo visual: casillas de llevadas (suma) o tachar cifras del minuendo (resta). */
   apoyo: 'llevadas' | 'tachado';
-  evaluar: (columnas: (number | null)[]) => Evaluacion;
 }
 
-/** Interfaz común de las vistas de Reto que se manejan con el Teclado. */
-export interface VistaReto {
-  cifra(n: number): void;
-  borrar(): void;
-  limpiar(): void;
-  comprobar(): Evaluacion;
+/** Respuesta de una operación vertical: cifras por columna, empezando por las unidades. */
+export interface RespuestaColumnas {
+  columnas: (number | null)[];
 }
 
 const ANCHO_COL = 160;
 const Y = { llevada: -300, a: -150, b: 0, linea: 92, respuesta: 200 } as const;
 
 /** Operación en formato vertical con casillas por columna y llevadas opcionales. */
-export class OperacionVertical extends Phaser.GameObjects.Container implements VistaReto {
-  private readonly respuesta: (number | null)[];
+export class OperacionVertical extends Phaser.GameObjects.Container implements VistaReto<RespuestaColumnas> {
+  private readonly escritas: (number | null)[];
   private readonly casillas: { fondo: Phaser.GameObjects.Image; texto: Phaser.GameObjects.Text }[] = [];
   private seleccion = 0;
   /** Columna cuya anotación de tachado recibe el teclado, si la hay. */
@@ -39,7 +35,7 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
 
   constructor(escena: Phaser.Scene, x: number, y: number, private readonly d: DatosOperacionVertical) {
     super(escena, x, y);
-    this.respuesta = Array<number | null>(d.columnas).fill(null);
+    this.escritas = Array<number | null>(d.columnas).fill(null);
     const ancho = (d.columnas + 1) * ANCHO_COL + 40;
     this.add(panel(escena, -ANCHO_COL / 2, -40, ancho, 700));
 
@@ -171,12 +167,12 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
       const nota = this.anotaciones.get(this.anotando)?.texto;
       nota?.setText(String(n));
       if (nota) this.scene.tweens.add({ targets: nota, scale: { from: 1.5, to: 1 }, duration: 180, ease: 'Back.out' });
-      const libre = this.respuesta.findIndex((v) => v === null);
+      const libre = this.escritas.findIndex((v) => v === null);
       this.seleccionar(libre === -1 ? this.seleccion : libre);
       return;
     }
     const i = this.seleccion;
-    this.respuesta[i] = n;
+    this.escritas[i] = n;
     const t = this.casillas[i]?.texto;
     t?.setText(String(n));
     if (t) this.scene.tweens.add({ targets: t, scale: { from: 1.4, to: 1 }, duration: 180, ease: 'Back.out' });
@@ -190,15 +186,15 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
       return;
     }
     let i = this.seleccion;
-    if (this.respuesta[i] === null && i > 0) i -= 1;
-    this.respuesta[i] = null;
+    if (this.escritas[i] === null && i > 0) i -= 1;
+    this.escritas[i] = null;
     this.casillas[i]?.texto.setText('');
     this.seleccionar(i);
   }
 
   limpiar(): void {
     if (this.resuelta) return;
-    this.respuesta.fill(null);
+    this.escritas.fill(null);
     this.casillas.forEach((c) => c.texto.setText(''));
     this.seleccionar(0);
   }
@@ -220,22 +216,24 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     });
   }
 
-  comprobar(): Evaluacion {
-    const evaluacion = this.d.evaluar([...this.respuesta]);
+  respuesta(): RespuestaColumnas {
+    return { columnas: [...this.escritas] };
+  }
+
+  mostrarEvaluacion(evaluacion: Evaluacion): void {
     if (evaluacion.correcta) {
       this.resuelta = true;
       this.casillas.forEach((c, i) => {
         this.pintarCasilla(i, 'bien');
         this.scene.tweens.add({ targets: c.texto, y: c.texto.y - 24, duration: 160, yoyo: true, delay: i * 70, ease: 'Quad.out' });
       });
-      return evaluacion;
+      return;
     }
-    const revisar = this.d.solucion.findIndex((v, i) => (this.respuesta[i] ?? 0) !== v);
+    const revisar = this.d.solucion.findIndex((v, i) => (this.escritas[i] ?? 0) !== v);
     const i = revisar === -1 ? this.seleccion : revisar;
     this.seleccionar(i);
     this.pintarCasilla(i, 'revisar');
     const c = this.casillas[i];
     if (c) this.scene.tweens.add({ targets: [c.fondo, c.texto], angle: { from: -6, to: 6 }, duration: 70, yoyo: true, repeat: 2, onComplete: () => { c.fondo.setAngle(0); c.texto.setAngle(0); } });
-    return evaluacion;
   }
 }
