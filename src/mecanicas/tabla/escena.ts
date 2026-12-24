@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import { EcoDelMago } from '../../audio/eco';
 import { PALETA } from '../../escenas/estilo';
-import { estiloTexto, panel } from '../../escenas/ui/base';
+import { cargadorDeAudio } from '../../escenas/recursos';
+import { Boton, estiloTexto, panel } from '../../escenas/ui/base';
 import { cajaCentrada, cambiarForma } from '../../escenas/ui/forma';
 import type { PresentacionMecanica } from '../../escenas/vistas';
 import type { Evaluacion, VistaReto } from '../contrato';
@@ -18,6 +20,7 @@ export class VistaTabla extends Phaser.GameObjects.Container implements VistaRet
   private readonly caja: Phaser.GameObjects.Image;
   private readonly anchoCaja: number;
   private readonly maxCifras: number;
+  private readonly eco?: EcoDelMago;
 
   constructor(escena: Phaser.Scene, x: number, y: number, private readonly reto: RetoTabla) {
     super(escena, x, y);
@@ -48,7 +51,22 @@ export class VistaTabla extends Phaser.GameObjects.Container implements VistaRet
     this.texto = escena.add.text(xHueco, 40, '', estiloTexto(TAMANO, '#ffffff')).setOrigin(0.5);
     this.add([this.caja, this.texto]);
     this.pintar('activa');
+
+    const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context as AudioContext | undefined;
+    const cargar = cargadorDeAudio(escena);
+    const voz = globalThis.speechSynthesis as SpeechSynthesis | undefined;
+    const tienePregrabado = Boolean(contexto) && reto.fragmentos.every((id) => cargar(id) !== undefined);
+    if (tienePregrabado || voz) {
+      this.eco = new EcoDelMago(contexto!, cargar, voz);
+      this.add(new Boton(escena, 0, -140, { ancho: 380, alto: 100, texto: '🔊 Escuchar', tamano: 44, color: 0x3f6bb0, alPulsar: () => this.escuchar() }));
+    }
     escena.add.existing(this);
+    this.once(Phaser.GameObjects.Events.DESTROY, () => this.eco?.callar());
+  }
+
+  private escuchar(): void {
+    if (!this.eco || !this.active) return;
+    void this.eco.decir(this.reto);
   }
 
   private pintar(estado: 'activa' | 'revisar' | 'bien'): void {

@@ -2,7 +2,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
-import { FRAGMENTOS, fragmentosDe, numeroATexto, textoDeFragmento } from '../src/audio/numeros';
+import { FRAGMENTOS, PALABRAS, fragmentosDe, numeroATexto, textoDeFragmento } from '../src/audio/numeros';
 import { EcoDelMago, SOLAPE } from '../src/audio/eco';
 import { crearRng } from '../src/mecanicas/azar';
 import { construir, dictado } from '../src/mecanicas/dictado/generador';
@@ -60,7 +60,7 @@ describe('fragmentosDe', () => {
   it('tiene un archivo MP3 pregrabado por cada fragmento del Eco del Mago', () => {
     const dir = join(import.meta.dirname, '..', 'public', 'audio', 'eco');
     const archivos = readdirSync(dir).filter((f) => f.endsWith('.mp3')).sort();
-    expect(archivos).toEqual(FRAGMENTOS.map((f) => `${f.id}.mp3`).sort());
+    expect(archivos).toEqual([...FRAGMENTOS, ...PALABRAS].map((f) => `${f.id}.mp3`).sort());
     for (const archivo of archivos) {
       expect(statSync(join(dir, archivo)).size).toBeGreaterThan(1000);
     }

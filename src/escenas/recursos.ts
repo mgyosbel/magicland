@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { fragmentoDeLocucion, type CargadorFragmentos } from '../audio/eco';
-import { FRAGMENTOS } from '../audio/numeros';
+import { FRAGMENTOS, PALABRAS } from '../audio/numeros';
 import { idLocucion } from '../contenido/locuciones';
 import type { Locucion } from '../contenido/tipos';
 
@@ -39,7 +39,7 @@ export const claveEco = (id: string): string => `eco:${id}`;
 
 /** Carga los fragmentos pregrabados del Eco del Mago (public/audio/eco/*.mp3). */
 export function cargarEco(escena: Phaser.Scene): void {
-  for (const { id } of FRAGMENTOS) {
+  for (const { id } of [...FRAGMENTOS, ...PALABRAS]) {
     if (!escena.cache.audio.exists(claveEco(id))) {
       escena.load.audio(claveEco(id), `audio/eco/${id}.mp3`);
     }
