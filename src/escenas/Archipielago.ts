@@ -6,6 +6,7 @@ import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { estiloTexto, sonar } from './ui/base';
+import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
 
 const CLAVE_ULTIMA_ISLA = 'ultimaIsla';
@@ -50,6 +51,7 @@ export class EscenaArchipielago extends Phaser.Scene {
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.crearMarcador();
+    mostrarAvisoVersion(this, ANCHO / 2, 70);
     this.cameras.main.fadeIn(400, 11, 6, 32);
   }
 
