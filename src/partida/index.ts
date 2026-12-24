@@ -1,7 +1,19 @@
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
-import { validarGrimorio, type Grimorio } from '../contenido';
+import { validarGrimorio, type Accesorio, type Grimorio, type Ranura } from '../contenido';
 import { crearArbol, marcarDominada } from '../domain/habilidades';
-import { crearPerfil, NOMBRE_PROVISIONAL, type Aprendiz, type Genero, type Perfil } from '../domain/perfil';
+import {
+  comprarYEquipar,
+  crearPerfil,
+  equipadosVigentes,
+  equipar,
+  NOMBRE_PROVISIONAL,
+  quitar,
+  type Aprendiz,
+  type Genero,
+  type Perfil,
+  type ResultadoComprarYEquipar,
+  type ResultadoEquipar,
+} from '../domain/perfil';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
@@ -134,6 +146,44 @@ export class Partida {
   marcarDominada(id: string): void {
     const arbol = crearArbol(this.catalogo.grimorios);
     this.guardar({ ...this.actual, habilidades: marcarDominada(arbol, this.actual.habilidades, id) });
+  }
+
+  /** Accesorios de los Grimorios activos (lo que hay en la Tienda del Club y el Baúl del Aprendiz). */
+  get accesorios(): Accesorio[] {
+    return this.catalogo.grimorios.flatMap((g) => g.accesorios);
+  }
+
+  /** Lo que lleva puesto el Aprendiz por ranura; los Equipados huérfanos se ignoran. */
+  get accesoriosEquipados(): Partial<Record<Ranura, string>> {
+    return equipadosVigentes(this.actual, this.accesorios);
+  }
+
+  private accesorio(id: string): Accesorio | undefined {
+    return this.accesorios.find((a) => a.id === id);
+  }
+
+  /** Equipa un Accesorio del tesoro. */
+  equipar(id: string): ResultadoEquipar {
+    const accesorio = this.accesorio(id);
+    if (!accesorio) return { ok: false, motivo: 'no-lo-tiene', mensaje: 'Aún no tienes este Accesorio.' };
+    const r = equipar(this.actual, accesorio);
+    if (r.ok) this.guardar(r.perfil);
+    return r;
+  }
+
+  /** Vacía una ranura; el Accesorio sigue en el tesoro. */
+  quitar(ranura: Ranura): void {
+    const perfil = quitar(this.actual, ranura);
+    if (perfil !== this.actual) this.guardar(perfil);
+  }
+
+  /** Compra en la Tienda del Club y Equipa lo comprado. */
+  comprar(id: string): ResultadoComprarYEquipar {
+    const accesorio = this.accesorio(id);
+    if (!accesorio) return { ok: false, motivo: 'de-jefe', mensaje: 'Este Accesorio no está en la Tienda.' };
+    const r = comprarYEquipar(this.actual, accesorio);
+    if (r.ok) this.guardar(r.perfil);
+    return r;
   }
 
   /** Sustituye el Perfil activo por uno importado de una copia de seguridad. */
