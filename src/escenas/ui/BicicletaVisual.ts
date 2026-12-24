@@ -28,7 +28,7 @@ export class BicicletaVisual extends Phaser.GameObjects.Container {
     this.accesorio?.destroy();
     this.accesorio = undefined;
     if (!this.id || !this.scene.textures.exists(claveAccesorioBici(this.id))) return;
-    this.accesorio = this.scene.add.image(0, 0, claveAccesorioBici(this.id));
+    this.accesorio = this.scene.add.image(0, 0, claveAccesorioBici(this.id), '__BASE');
     this.accesorio.setScale(this.ancho / this.accesorio.width);
     this.add(this.accesorio);
   }
