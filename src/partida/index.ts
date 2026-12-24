@@ -1,5 +1,13 @@
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
-import { validarGrimorio, type Accesorio, type Grimorio, type Ranura } from '../contenido';
+import { validarGrimorio, type Accesorio, type Criatura, type Grimorio, type Isla, type Ranura } from '../contenido';
+import {
+  acompananteVigente,
+  comprarHuevo,
+  elegirAcompanante,
+  estadoHuevoEnTienda,
+  type EstadoHuevo,
+  type ResultadoCompraHuevo,
+} from '../domain/criaturas';
 import { crearArbol, marcarDominada } from '../domain/habilidades';
 import {
   comprarYEquipar,
@@ -184,6 +192,36 @@ export class Partida {
     const r = comprarYEquipar(this.actual, accesorio);
     if (r.ok) this.guardar(r.perfil);
     return r;
+  }
+
+  /** Islas de los Grimorios activos (con sus Criaturas y su Huevo). */
+  get islas(): Isla[] {
+    return this.catalogo.grimorios.flatMap((g) => g.islas);
+  }
+
+  /** La Criatura que acompaña al Aprendiz; las huérfanas se ignoran. */
+  get acompanante(): Criatura | undefined {
+    return acompananteVigente(this.actual, this.islas);
+  }
+
+  estadoHuevo(islaId: string): EstadoHuevo {
+    const isla = this.catalogo.isla(islaId);
+    return isla ? estadoHuevoEnTienda(this.actual.tesoro, isla) : { tipo: 'sin-huevo' };
+  }
+
+  /** Compra el Huevo de una Isla en la Tienda del Club y empieza a incubarlo. */
+  comprarHuevo(islaId: string): ResultadoCompraHuevo {
+    const isla = this.catalogo.isla(islaId);
+    if (!isla) return { ok: false, motivo: 'sin-huevo', mensaje: 'Esta Isla no tiene Huevo.' };
+    const r = comprarHuevo(this.actual.tesoro, isla);
+    if (r.ok) this.guardar({ ...this.actual, tesoro: r.tesoro });
+    return r;
+  }
+
+  /** Elige la Criatura acompañante (null: ninguna). */
+  elegirAcompanante(id: string | null): void {
+    const perfil = elegirAcompanante(this.actual, id);
+    if (perfil !== this.actual) this.guardar(perfil);
   }
 
   /** Sustituye el Perfil activo por uno importado de una copia de seguridad. */

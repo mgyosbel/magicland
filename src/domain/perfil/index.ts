@@ -16,6 +16,8 @@ export interface Aprendiz {
   porPersonalizar: boolean;
   /** id de Accesorio equipado por ranura. */
   accesoriosEquipados: Record<string, string>;
+  /** id de la Criatura que le acompaña por el mapa. */
+  acompanante?: string;
 }
 
 export interface Perfil {
@@ -103,6 +105,7 @@ export function validar(d: Record<string, unknown>): string[] {
     if (typeof a.porPersonalizar !== 'boolean') e.push('aprendiz.porPersonalizar: debe ser booleano');
     if (!esObjeto(a.accesoriosEquipados) || !Object.values(a.accesoriosEquipados).every((v) => typeof v === 'string'))
       e.push('aprendiz.accesoriosEquipados: debe ser un objeto ranura → id de Accesorio');
+    if (a.acompanante !== undefined && typeof a.acompanante !== 'string') e.push('aprendiz.acompanante: debe ser un texto');
   }
   if (!esObjeto(d.habilidades)) e.push('habilidades: debe ser un objeto');
   else
@@ -113,6 +116,10 @@ export function validar(d: Record<string, unknown>): string[] {
   else {
     for (const k of ['xp', 'azules', 'rojas'] as const) if (!esNoNeg(t[k])) e.push(`tesoro.${k}: debe ser un número ≥ 0`);
     if (!esListaTextos(t.accesorios)) e.push('tesoro.accesorios: debe ser una lista de textos');
+    if (t.criaturas !== undefined && !esListaTextos(t.criaturas)) e.push('tesoro.criaturas: debe ser una lista de textos');
+    const h = t.huevo;
+    if (h !== undefined && (!esObjeto(h) || typeof h.isla !== 'string' || !esNoNeg(h.misiones)))
+      e.push('tesoro.huevo: debe ser { isla: texto, misiones: número ≥ 0 }');
   }
   if (!esListaTextos(d.grimoriosActivos)) e.push('grimoriosActivos: debe ser una lista de textos');
   return e;

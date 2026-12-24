@@ -5,6 +5,16 @@ export interface Tesoro {
   azules: number;
   rojas: number;
   accesorios: string[];
+  /** Criaturas que ya han nacido (ids). */
+  criaturas?: string[];
+  /** El Huevo que se está incubando (solo uno a la vez). */
+  huevo?: HuevoIncubando;
+}
+
+export interface HuevoIncubando {
+  isla: string;
+  /** Misiones completadas desde que se compró. */
+  misiones: number;
 }
 
 export const TESORO_INICIAL: Tesoro = { xp: 0, azules: 0, rojas: 0, accesorios: [] };

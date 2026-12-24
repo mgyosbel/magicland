@@ -12,6 +12,7 @@ import {
   type Locucion,
   type Mision,
   type Posicion,
+  type Precio,
   type Umbrales,
 } from './tipos';
 
@@ -109,6 +110,7 @@ class Validador {
     this.unicos(grimorio.accesorios, 'accesorios', 'El Accesorio');
     this.unicos(grimorio.islas, 'islas', 'La Isla');
     this.unicos(grimorio.islas.flatMap((x) => x.misiones), 'misiones', 'La Misión');
+    this.unicos(grimorio.islas.flatMap((x) => x.criaturas ?? []), 'criaturas', 'La Criatura');
     this.referencias(grimorio);
     return grimorio;
   }
@@ -197,7 +199,28 @@ class Validador {
       },
       misiones,
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
+      ...this.criaturas(o, ruta),
     };
+  }
+
+  private criaturas(o: Obj, ruta: string): Pick<Isla, 'criaturas' | 'huevo'> {
+    const r: Pick<Isla, 'criaturas' | 'huevo'> = {};
+    if (o.criaturas !== undefined) {
+      r.criaturas = this.lista(o, 'criaturas', ruta).flatMap((v, i) => {
+        const c = this.objeto(v, `${ruta}.criaturas[${i}]`);
+        return c ? [{ id: this.texto(c, 'id', `${ruta}.criaturas[${i}]`), nombre: this.texto(c, 'nombre', `${ruta}.criaturas[${i}]`) }] : [];
+      });
+    }
+    if (o.huevo !== undefined) {
+      const h = this.objeto(o.huevo, `${ruta}.huevo`) ?? {};
+      const p = this.objeto(h.precio, `${ruta}.huevo.precio`) ?? {};
+      const precio: Precio = {};
+      if (p.azules !== undefined) precio.azules = this.entero(p, 'azules', `${ruta}.huevo.precio`);
+      if (p.rojas !== undefined) precio.rojas = this.entero(p, 'rojas', `${ruta}.huevo.precio`);
+      r.huevo = { nombre: this.texto(h, 'nombre', `${ruta}.huevo`), precio };
+      if (!r.criaturas?.length) this.error(`${ruta}.huevo`, 'la Isla necesita al menos una Criatura para tener Huevo');
+    }
+    return r;
   }
 
   private mision(valor: unknown, ruta: string): Mision | undefined {

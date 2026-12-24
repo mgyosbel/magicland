@@ -3,6 +3,7 @@ import type { Rng } from '../../mecanicas/azar';
 import { registrarResultado, umbralesDe, type EventoGrado } from '../grados';
 import { crearArbol, estadoDe, libroDeHechizos } from '../habilidades';
 import { planificarJefe, planificarMision, type PlanMision, type PlanReto } from '../misiones';
+import { avanzarIncubacion } from '../criaturas';
 import type { Perfil } from '../perfil';
 import { completarMision, otorgarAccesorioDeJefe, recompensaMision, type Recompensa } from '../recompensas';
 
@@ -177,15 +178,24 @@ export interface FinMision {
   recompensa: Recompensa;
   /** Accesorio único ganado al vencer a un Jefe. */
   accesorio?: string;
+  /** Criatura que acaba de nacer del Huevo en incubación. */
+  nacida?: string;
 }
 
-export function terminarMision(perfil: Perfil, sesion: SesionMision): FinMision {
+/** Cierra la Misión: recompensa, Accesorio del Jefe y, si se pasa el catálogo, un paso de incubación del Huevo. */
+export function terminarMision(perfil: Perfil, sesion: SesionMision, incubacion?: { catalogo: Catalogo; rng: Rng }): FinMision {
   const recompensa = recompensaMision(sesion.habilidad.materia, sesion.aciertos);
   let tesoro = completarMision(perfil.tesoro, sesion.habilidad.materia, sesion.aciertos);
   const jefe = sesion.tipo === 'jefe' ? sesion.isla?.jefe : undefined;
+  let accesorio: string | undefined;
   if (jefe && sesion.aciertos >= ACIERTOS_PARA_VENCER_JEFE && !tesoro.accesorios.includes(jefe.accesorio)) {
     tesoro = otorgarAccesorioDeJefe(tesoro, jefe.accesorio);
-    return { perfil: { ...perfil, tesoro }, recompensa, accesorio: jefe.accesorio };
+    accesorio = jefe.accesorio;
   }
-  return { perfil: { ...perfil, tesoro }, recompensa };
+  let fin: FinMision = { perfil: { ...perfil, tesoro }, recompensa };
+  if (incubacion) {
+    const r = avanzarIncubacion(fin.perfil, incubacion.catalogo.grimorios.flatMap((g) => g.islas), incubacion.rng);
+    fin = { ...fin, perfil: r.perfil, ...(r.nacida ? { nacida: r.nacida } : {}) };
+  }
+  return accesorio ? { ...fin, accesorio } : fin;
 }

@@ -51,6 +51,25 @@ describe('sesión de Misión', () => {
     expect(fin.perfil.tesoro.xp).toBe(fin.recompensa.xp);
   });
 
+  it('cada Misión completada incuba el Huevo; a la tercera nace una Criatura', () => {
+    let perfil: Perfil = { ...crearPerfil('Ainoa', 'p1') };
+    perfil = { ...perfil, tesoro: { ...perfil.tesoro, huevo: { isla: 'isla-dinosaurios', misiones: 0 } } };
+    const nacidas: (string | undefined)[] = [];
+    for (const semilla of [1, 2, 3]) {
+      const inicio = iniciarMision(catalogo, perfil, 'dino-puente-suma', crearRng(semilla));
+      if (!inicio.ok) throw new Error(inicio.motivo);
+      let sesion = inicio.sesion;
+      while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, true));
+      const fin = terminarMision(perfil, sesion, { catalogo, rng: crearRng(semilla) });
+      perfil = fin.perfil;
+      nacidas.push(fin.nacida);
+    }
+    expect(nacidas.slice(0, 2)).toEqual([undefined, undefined]);
+    expect(nacidas[2]).toMatch(/^cria-/);
+    expect(perfil.tesoro.huevo).toBeUndefined();
+    expect(perfil.aprendiz.acompanante).toBe(nacidas[2]);
+  });
+
   it('sube de Grado tras dos Misiones con aciertos', () => {
     let perfil = crearPerfil('Ainoa', 'p1');
     const eventos = [];
