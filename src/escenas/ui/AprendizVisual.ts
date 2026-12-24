@@ -139,7 +139,8 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
       capas.map((c) => {
         if (c.tipo === 'pelo') return capaPelo;
         if (c.tipo === 'ojos') return this.ojos;
-        const imagen = escena.add.image(0, 0, c.clave!).setOrigin(0.5, 1);
+        // Explícito: las miniaturas añaden a estas texturas un marco recortado, que Phaser tomaría por defecto.
+        const imagen = escena.add.image(0, 0, c.clave!, '__BASE').setOrigin(0.5, 1);
         return c.tipo === 'piel' ? imagen.setTint(TONO_PIEL[apariencia.piel]) : imagen;
       }),
     );
