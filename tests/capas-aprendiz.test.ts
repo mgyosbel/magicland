@@ -45,8 +45,8 @@ describe('capasAprendiz', () => {
 describe('archivosAccesorios', () => {
   it('solo pide lo Equipado, por Género; la Bicicleta no depende del Género', () => {
     expect(archivosAccesorios('chica', { varita: 'varita-ambar', bicicleta: 'farol-bicicleta' })).toEqual([
-      ['accesorio-varita-ambar-chica', 'arte/accesorios/varita-ambar-chica.webp'],
-      ['accesorio-farol-bicicleta', 'arte/accesorios/farol-bicicleta.webp'],
+      ['accesorio-varita-ambar-chica', 'arte/provisional/accesorios/varita-ambar-chica.webp'],
+      ['accesorio-farol-bicicleta', 'arte/provisional/accesorios/farol-bicicleta.webp'],
     ]);
     expect(archivosAccesorios('chico', {})).toEqual([]);
   });

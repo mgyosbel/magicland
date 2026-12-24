@@ -24,6 +24,9 @@ export const ARTE = {
   volcan: 'arte/volcan.webp',
   medallon: 'arte/medallon.webp',
   bicicleta: 'arte/bicicleta.webp',
+  // Provisionales hasta que llegue el arte de #104: entonces, arte/tienda-club.webp y arte/baul.webp.
+  tiendaClub: 'arte/provisional/tienda-club.webp',
+  baul: 'arte/provisional/baul.webp',
 } as const;
 
 export type ClaveArte = keyof typeof ARTE;

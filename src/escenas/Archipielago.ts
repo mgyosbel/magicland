@@ -30,7 +30,7 @@ export class EscenaArchipielago extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoArchipielago', 'bicicleta', 'cofre']);
+    cargarArte(this, ['fondoArchipielago', 'bicicleta', 'tiendaClub', 'baul']);
     cargarAprendiz(this);
     const partida = this.registry.get('partida') as Partida;
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
@@ -95,12 +95,12 @@ export class EscenaArchipielago extends Phaser.Scene {
     return { x: x - 230, y: y - 10 };
   }
 
-  /** Parada de la Tienda del Club (sprite provisional: el cofre). */
+  /** Parada de la Tienda del Club. */
   private crearTienda(): void {
     const { x, y } = this.aPantalla(PARADA_TIENDA);
     const halo = this.add.ellipse(x, y, 300, 200, PALETA.luzCalida, 0.14).setDepth(1).setBlendMode(Phaser.BlendModes.ADD);
     this.tweens.add({ targets: halo, alpha: 0.04, scale: 1.15, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const tienda = this.add.image(x, y, 'cofre').setDepth(10);
+    const tienda = this.add.image(x, y, 'tiendaClub').setDepth(10);
     tienda.setScale(220 / tienda.width);
     this.tweens.add({ targets: tienda, y: y - 10, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     const etiqueta = this.add.text(x, y + 120, 'Tienda del Club', estiloTexto(32)).setOrigin(0.5).setDepth(15);

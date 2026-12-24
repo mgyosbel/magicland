@@ -64,6 +64,7 @@ export class EscenaIsla extends Phaser.Scene {
       'braquiosaurio',
       'triceratops',
       'cofre',
+      'baul',
       'puertaRunica',
       'puente',
       'nidoHuevos',

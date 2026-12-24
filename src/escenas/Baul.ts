@@ -8,7 +8,7 @@ import { cargarArte } from './recursos';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
-import { miniaturaAccesorio } from './ui/MiniaturaAccesorio';
+import { cargarMiniaturas, miniaturaAccesorio } from './ui/MiniaturaAccesorio';
 import { BicicletaVisual } from './ui/BicicletaVisual';
 
 const NOMBRE_RANURA: Record<Ranura, string> = { sombrero: 'Sombreros', capa: 'Capas', varita: 'Varitas', bicicleta: 'Bicicleta' };
@@ -52,6 +52,7 @@ export class EscenaBaul extends Phaser.Scene {
     cargarAprendiz(this);
     const partida = this.registry.get('partida') as Partida;
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
+    cargarMiniaturas(this, partida.genero, partida.accesorios);
   }
 
   create(): void {
@@ -117,7 +118,7 @@ export class EscenaBaul extends Phaser.Scene {
   private ficha(a: Accesorio, x: number, y: number, puesto: boolean): Phaser.GameObjects.Container {
     const c = this.add.container(x, y);
     c.add(panel(this, 0, 0, ANCHO_FICHA, ALTO_FICHA, puesto ? 0x6b3fa0 : 0x2a1a5e));
-    c.add(miniaturaAccesorio(this, a, 0, -34, 40));
+    c.add(miniaturaAccesorio(this, a, 0, -34, 40, this.partida.genero));
     c.add(this.add.text(0, 40, a.nombre, { ...estiloTexto(22), align: 'center', wordWrap: { width: ANCHO_FICHA - 30 } }).setOrigin(0.5));
     if (puesto) {
       const marca = this.add.text(ANCHO_FICHA / 2 - 14, -ALTO_FICHA / 2 + 6, '✓', { ...estiloTexto(44, '#d8ff7a') }).setOrigin(0.5);

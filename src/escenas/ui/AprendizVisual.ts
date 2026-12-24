@@ -51,7 +51,12 @@ export function cargarAprendiz(escena: Phaser.Scene): void {
  * Si falta un archivo, el Aprendiz se queda con su aspecto base en esa ranura.
  */
 export function cargarAccesorios(escena: Phaser.Scene, genero: Apariencia['genero'], equipados: Equipados): Promise<boolean> {
-  const faltan = archivosAccesorios(genero, equipados).filter(([clave]) => !escena.textures.exists(clave));
+  return cargarArchivos(escena, archivosAccesorios(genero, equipados));
+}
+
+/** Carga las texturas que falten; resuelve `true` si hubo que cargar alguna. */
+export function cargarArchivos(escena: Phaser.Scene, archivos: [string, string][]): Promise<boolean> {
+  const faltan = archivos.filter(([clave]) => !escena.textures.exists(clave));
   if (faltan.length === 0) return Promise.resolve(false);
   for (const [clave, ruta] of faltan) escena.load.image(clave, ruta);
   return new Promise((resolver) => {

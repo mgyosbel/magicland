@@ -30,7 +30,7 @@ export class EscenaLibro extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoArchipielago', 'cofre']);
+    cargarArte(this, ['fondoArchipielago', 'baul']);
   }
 
   create(): void {

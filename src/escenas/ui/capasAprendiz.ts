@@ -7,9 +7,17 @@ export type Equipados = Partial<Record<Ranura, string>>;
 /** Sombreros cuyo arte trae parte trasera del ala (se dibuja detrás de la cabeza). */
 export const SOMBREROS_CON_ALA: ReadonlySet<string> = new Set<string>();
 
+/** Carpeta del arte de los Accesorios; provisional hasta que llegue el de #103 y #104 (entonces, arte/accesorios). */
+const CARPETA = 'arte/provisional/accesorios';
+
 export const claveAccesorio = (id: string, genero: Genero): string => `accesorio-${id}-${genero}`;
 export const claveAlaSombrero = (id: string, genero: Genero): string => `accesorio-${id}-ala-${genero}`;
 export const claveAccesorioBici = (id: string): string => `accesorio-${id}`;
+
+/** Textura (clave, archivo en public/) de un Accesorio; la de la Bicicleta no depende del Género. */
+export function archivoAccesorio(a: { id: string; ranura: Ranura }, genero: Genero): [string, string] {
+  return a.ranura === 'bicicleta' ? [claveAccesorioBici(a.id), `${CARPETA}/${a.id}.webp`] : [claveAccesorio(a.id, genero), `${CARPETA}/${a.id}-${genero}.webp`];
+}
 
 /** Texturas (clave → archivo en public/) de lo Equipado; solo eso se carga. */
 export function archivosAccesorios(genero: Genero, equipados: Equipados): [string, string][] {
@@ -17,10 +25,10 @@ export function archivosAccesorios(genero: Genero, equipados: Equipados): [strin
   for (const ranura of ['sombrero', 'capa', 'varita'] as const) {
     const id = equipados[ranura];
     if (!id) continue;
-    archivos.push([claveAccesorio(id, genero), `arte/accesorios/${id}-${genero}.webp`]);
-    if (ranura === 'sombrero' && SOMBREROS_CON_ALA.has(id)) archivos.push([claveAlaSombrero(id, genero), `arte/accesorios/${id}-ala-${genero}.webp`]);
+    archivos.push(archivoAccesorio({ id, ranura }, genero));
+    if (ranura === 'sombrero' && SOMBREROS_CON_ALA.has(id)) archivos.push([claveAlaSombrero(id, genero), `${CARPETA}/${id}-ala-${genero}.webp`]);
   }
-  if (equipados.bicicleta) archivos.push([claveAccesorioBici(equipados.bicicleta), `arte/accesorios/${equipados.bicicleta}.webp`]);
+  if (equipados.bicicleta) archivos.push(archivoAccesorio({ id: equipados.bicicleta, ranura: 'bicicleta' }, genero));
   return archivos;
 }
 
