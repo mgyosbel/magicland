@@ -42,7 +42,7 @@ El sistema RPG se articula en cuatro componentes interconectados (los términos 
 * El Aprendiz sube de Grado al acertar de forma consistente en su Grado actual (por ejemplo, 4 de los últimos 5 Retos de ese Grado en al menos 2 Misiones). Los umbrales son configurables por Grimorio.
 * **Nunca se retrocede de Grado.** Si la Aprendiza tiene dificultades, la Misión añade más Retos de calentamiento.
 * Las Habilidades Dominadas reaparecen como repaso ligero dentro de otras Misiones y en el **Desafío de Repaso** opcional al cierre de cada Isla.
-* Cada Isla cierra con un **Jefe**: 3 Retos en Grado alto; se vence resolviendo al menos 2 a la primera.
+* Cada Isla cierra con un **Jefe** combinado: el Grimorio declara qué Habilidades entran y cuántos Retos aporta cada una, siempre en su Grado máximo. Se abre cuando todas están Dominadas (si no, el Cuervo Guía dice cuáles faltan). Los Retos alternan Habilidades sin repetir la misma dos veces seguidas. En la Isla de los Dinosaurios son 7 (1 Suma, 2 Resta, 2 Tablas y 2 Multiplicación, empezando por Tablas y terminando por Multiplicación) y se vence resolviendo 5 a la primera, con la misma ayuda que en una Misión. Un Jefe vencido sigue vencido.
 
 #### Valores por defecto confirmados con la familia
 
