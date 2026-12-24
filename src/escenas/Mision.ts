@@ -20,6 +20,8 @@ import type { Partida } from '../partida';
 import { cargarArte, cargarEco, texturaChispa } from './recursos';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
+import { cargarCriaturas } from './ui/arteCriaturas';
+import { mostrarEclosion } from './ui/Eclosion';
 import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
 import type { Evaluacion } from '../mecanicas/contrato';
@@ -68,6 +70,7 @@ export class EscenaMision extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['fondoIsla', 'cuervo', 'puertaRunica']);
     cargarEco(this);
+    cargarCriaturas(this, (this.registry.get('partida') as Partida).islas);
   }
 
   create(): void {
@@ -248,7 +251,7 @@ export class EscenaMision extends Phaser.Scene {
 
   private finalizar(): void {
     if (!misionTerminada(this.sesion)) return;
-    const { perfil, recompensa, accesorio } = terminarMision(this.partida.perfil, this.sesion, {
+    const { perfil, recompensa, accesorio, nacida } = terminarMision(this.partida.perfil, this.sesion, {
       catalogo: this.partida.catalogo,
       rng: this.rng,
     });
@@ -288,6 +291,17 @@ export class EscenaMision extends Phaser.Scene {
     contenido.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: contenido, scale: 1, alpha: 1, duration: 450, ease: 'Back.out' });
     this.celebrar(cx, cy, 120);
+    if (nacida) this.time.delayedCall(2200, () => this.eclosionar(nacida));
+  }
+
+  /** El Huevo acaba de eclosionar: se muestra antes de volver a la Isla. */
+  private eclosionar(id: string): void {
+    const isla = this.partida.islas.find((i) => i.criaturas?.some((c) => c.id === id));
+    const criatura = isla?.criaturas?.find((c) => c.id === id);
+    if (!isla || !criatura) return;
+    mostrarEclosion(this, isla.id, criatura, () => {
+      this.cuervo.decir(`¡Ha nacido ${criatura.nombre}! Ya te acompaña en tus viajes.`, 'acierto');
+    });
   }
 
   private volver(): void {
