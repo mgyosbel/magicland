@@ -15,8 +15,15 @@ import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 import { aplicarResolucion, mostrarDiagnostico, opcionesDiagnostico } from './diagnostico';
+import { crearAvisoVersion } from './actualizacion';
 
-registerSW({ immediate: true });
+let actualizarSW: (recargar?: boolean) => Promise<void> = async () => undefined;
+const aviso = crearAvisoVersion(() => {
+  void actualizarSW(true);
+  // Si la página aún no la controlaba el service worker (primera visita) no llega el aviso de recarga: se fuerza.
+  setTimeout(() => location.reload(), 2000);
+});
+actualizarSW = registerSW({ immediate: true, onNeedRefresh: () => aviso.versionLista() });
 
 async function iniciar(): Promise<void> {
   const [partida] = await Promise.all([
@@ -43,6 +50,12 @@ async function iniciar(): Promise<void> {
   (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
   juego.registry.set('partida', partida);
   juego.registry.set('siguiente', destino);
+  juego.registry.set('aviso', aviso);
+  juego.events.once(Phaser.Core.Events.READY, () => {
+    for (const escena of juego.scene.getScenes(false)) {
+      if (escena.scene.key !== 'Arranque') escena.events.once(Phaser.Scenes.Events.CREATE, () => aviso.arranqueTerminado());
+    }
+  });
   // ?directo salta la pantalla de inicio (útil para capturas; el audio queda bloqueado).
   if (parametros.has('directo')) {
     juego.events.once('ready', () => {

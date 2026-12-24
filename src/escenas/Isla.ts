@@ -11,6 +11,7 @@ import { Boton, estiloTexto, sonar } from './ui/base';
 import { forma } from './ui/forma';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { CuervoGuia } from './ui/CuervoGuia';
+import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
 import { tieneVista } from './vistas';
 
@@ -77,6 +78,7 @@ export class EscenaIsla extends Phaser.Scene {
     this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.aprendiz.apariencia, 165).setDepth(14);
 
     this.crearMarcador();
+    mostrarAvisoVersion(this, ANCHO / 2, 70);
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);
     const jugables = estados.filter((e) => e.tipo === 'jugable').length;
     this.cuervo.decir(
