@@ -114,17 +114,21 @@ class Validador {
   }
 
   private referencias(g: Grimorio): void {
-    const habilidades = new Map(g.habilidades.map((h) => [h.id, h]));
     const accesorios = new Set(g.accesorios.map((a) => a.id));
     g.islas.forEach((isla, i) => {
       const { jefe } = isla;
       if (!accesorios.has(jefe.accesorio)) {
         this.error(`islas[${i}].jefe.accesorio`, `el Accesorio "${jefe.accesorio}" no existe en este Grimorio`);
       }
-      const habilidad = habilidades.get(jefe.habilidad);
-      if (habilidad && !habilidad.grados.some((gr) => gr.numero === jefe.grado)) {
-        this.error(`islas[${i}].jefe.grado`, `la Habilidad "${habilidad.id}" no tiene Grado ${jefe.grado}`);
-      }
+      const vistas = new Set<string>();
+      jefe.retos.forEach((r, j) => {
+        if (vistas.has(r.habilidad)) this.error(`islas[${i}].jefe.retos[${j}].habilidad`, `"${r.habilidad}" está repetida`);
+        vistas.add(r.habilidad);
+      });
+      const total = jefe.retos.reduce((a, r) => a + r.cantidad, 0);
+      const mayor = Math.max(0, ...jefe.retos.map((r) => r.cantidad));
+      if (jefe.retos.length && mayor > total - mayor + 1)
+        this.error(`islas[${i}].jefe.retos`, 'no se pueden alternar: una Habilidad aporta demasiados Retos');
     });
   }
 
@@ -224,10 +228,19 @@ class Validador {
     const o = this.objeto(valor, ruta) ?? {};
     const jefe: Jefe = {
       nombre: this.texto(o, 'nombre', ruta),
-      habilidad: this.texto(o, 'habilidad', ruta),
-      grado: this.entero(o, 'grado', ruta, 1),
+      retos: [],
       accesorio: this.texto(o, 'accesorio', ruta),
     };
+    if (o.habilidad !== undefined || o.grado !== undefined) {
+      this.error(ruta, 'formato antiguo: el Jefe ya no usa "habilidad" y "grado"; declara "retos": [{ "habilidad", "cantidad" }]');
+      return jefe;
+    }
+    const retos = this.lista(o, 'retos', ruta);
+    if (Array.isArray(o.retos) && retos.length === 0) this.error(`${ruta}.retos`, 'debe tener al menos una Habilidad');
+    retos.forEach((v, j) => {
+      const r = this.objeto(v, `${ruta}.retos[${j}]`);
+      if (r) jefe.retos.push({ habilidad: this.texto(r, 'habilidad', `${ruta}.retos[${j}]`), cantidad: this.entero(r, 'cantidad', `${ruta}.retos[${j}]`, 1) });
+    });
     if (o.posicion !== undefined) jefe.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
     return jefe;
   }

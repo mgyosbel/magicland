@@ -24,8 +24,6 @@ export const MAX_RETOS_MISION = 5;
 export const MIN_RETOS_ACTUALES = 2;
 /** Probabilidad de cambiar un Reto actual por uno de repaso. */
 export const PROBABILIDAD_REPASO = 1 / 3;
-/** Retos del combate contra un Jefe. */
-export const RETOS_JEFE = 3;
 
 export interface EntradaPlanificacion {
   habilidad: Habilidad;
@@ -68,6 +66,37 @@ export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: 
 }
 
 /** Plan del combate contra un Jefe: Retos al Grado del Jefe. */
-export function planificarJefe(habilidad: string, grado: number): PlanMision {
-  return { habilidad, retos: Array.from({ length: RETOS_JEFE }, () => ({ habilidad, grado, tipo: 'actual' as const })) };
+export interface RetosDeJefe {
+  habilidad: string;
+  cantidad: number;
+  grado: number;
+}
+
+/**
+ * Combate contra un Jefe: alterna las Habilidades sin repetir la misma dos veces seguidas
+ * y termina con la última declarada. Empieza por la que más Retos aporta (a igualdad, la más avanzada).
+ */
+export function planificarJefe(entradas: readonly RetosDeJefe[]): PlanMision {
+  const ultima = entradas[entradas.length - 1]!;
+  const quedan = entradas.map((e) => e.cantidad);
+  quedan[entradas.length - 1]! -= 1;
+  const total = quedan.reduce((a, b) => a + b, 0);
+  const orden: number[] = [];
+  for (let paso = 0; paso < total; paso++) {
+    const previa = orden[orden.length - 1];
+    let elegida = -1;
+    quedan.forEach((q, i) => {
+      if (q === 0 || i === previa) return;
+      if (paso === total - 1 && i === entradas.length - 1) return;
+      if (elegida === -1 || q >= quedan[elegida]!) elegida = i;
+    });
+    if (elegida === -1) throw new Error('No se pueden alternar los Retos del Jefe');
+    quedan[elegida]! -= 1;
+    orden.push(elegida);
+  }
+  orden.push(entradas.length - 1);
+  return {
+    habilidad: ultima.habilidad,
+    retos: orden.map((i) => ({ habilidad: entradas[i]!.habilidad, grado: entradas[i]!.grado, tipo: 'actual' as const })),
+  };
 }

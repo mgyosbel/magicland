@@ -71,29 +71,57 @@ describe('Jefe y Desafío de Repaso', () => {
     const p = crearPerfil('Ainoa', 'p1');
     return { ...p, habilidades: { 'mates.suma-3-cifras': { dominada, grado } } };
   };
+  const TODAS = ['mates.suma-3-cifras', 'mates.resta-3-cifras', 'mates.tablas', 'mates.multiplicacion-2x1'];
+  const dominando = (ids: string[]): Perfil => ({
+    ...crearPerfil('Ainoa', 'p1'),
+    habilidades: Object.fromEntries(ids.map((id) => [id, { dominada: true, grado: 4 }])),
+  });
 
-  it('el Jefe está cerrado hasta alcanzar su Grado', () => {
-    expect(disponibilidadJefe(catalogo, conSuma(2), isla)).toEqual({ tipo: 'cerrado', habilidad: 'Escudo de Suma', gradoNecesario: 4, gradoActual: 2 });
-    expect(iniciarJefe(catalogo, conSuma(2), 'isla-dinosaurios', crearRng(1)).ok).toBe(false);
-    expect(disponibilidadJefe(catalogo, conSuma(4), isla)).toEqual({ tipo: 'abierto' });
+  it('el Jefe está cerrado hasta Dominar todas sus Habilidades y dice cuáles faltan', () => {
+    expect(disponibilidadJefe(catalogo, dominando(TODAS.slice(0, 2)), isla)).toEqual({ tipo: 'cerrado', faltan: ['Tablas Mágicas', 'Multiplicación Mágica'] });
+    const cerrado = iniciarJefe(catalogo, dominando(TODAS.slice(0, 3)), 'isla-dinosaurios', crearRng(1));
+    expect(!cerrado.ok && cerrado.motivo).toMatch(/Multiplicación Mágica/);
+    expect(disponibilidadJefe(catalogo, dominando(TODAS), isla)).toEqual({ tipo: 'abierto' });
+  });
+
+  it('el combate tiene 7 Retos en el Grado máximo de cada Habilidad', () => {
+    const inicio = iniciarJefe(catalogo, dominando(TODAS), 'isla-dinosaurios', crearRng(3));
+    if (!inicio.ok) throw new Error(inicio.motivo);
+    expect(inicio.sesion.plan.retos).toHaveLength(7);
+    expect(inicio.sesion.plan.retos.every((r) => r.grado === 4)).toBe(true);
+  });
+
+  it('se vence con 5 de 7 a la primera; con 4 no', () => {
+    for (const [fallos, vence] of [[2, true], [3, false]] as const) {
+      let perfil = dominando(TODAS);
+      const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));
+      if (!inicio.ok) throw new Error(inicio.motivo);
+      let sesion = inicio.sesion;
+      let n = 0;
+      while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, n++ >= fallos));
+      expect(!!terminarMision(perfil, sesion).accesorio).toBe(vence);
+    }
   });
 
   it('vencer al Jefe otorga su Accesorio único una sola vez', () => {
-    let perfil = conSuma(4);
+    let perfil = dominando(TODAS);
     const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));
     if (!inicio.ok) throw new Error(inicio.motivo);
     let sesion = inicio.sesion;
-    expect(sesion.plan.retos.every((r) => r.grado === 4)).toBe(true);
-    let n = 0;
-    while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, n++ !== 0));
+    while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, true));
     const fin = terminarMision(perfil, sesion);
     expect(fin.accesorio).toBe('capa-escamas-estelares');
     expect(fin.perfil.tesoro.accesorios).toEqual(['capa-escamas-estelares']);
     expect(disponibilidadJefe(catalogo, fin.perfil, isla)).toEqual({ tipo: 'vencido' });
   });
 
+  it('un Jefe ya vencido sigue vencido aunque cambie el contenido', () => {
+    const p = { ...crearPerfil('Ainoa', 'p1'), tesoro: { ...crearPerfil('Ainoa', 'p1').tesoro, accesorios: ['capa-escamas-estelares'] } };
+    expect(disponibilidadJefe(catalogo, p, isla)).toEqual({ tipo: 'vencido' });
+  });
+
   it('sin suficientes aciertos el Jefe espera, sin perder nada', () => {
-    let perfil = conSuma(4);
+    let perfil = dominando(TODAS);
     const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));
     if (!inicio.ok) throw new Error(inicio.motivo);
     let sesion = inicio.sesion;

@@ -60,16 +60,33 @@ describe('validarGrimorio', () => {
     expect(validarGrimorio(d).ok).toBe(false);
   });
 
-  it('comprueba el Accesorio y el Grado del Jefe', () => {
+  it('comprueba el Accesorio y los Retos del Jefe', () => {
     const d = copia();
     d.islas[0].jefe.accesorio = 'no-existe';
-    d.islas[0].jefe.grado = 9;
+    d.islas[0].jefe.retos = [{ habilidad: 'mates.tablas', cantidad: 4 }, { habilidad: 'mates.tablas', cantidad: 1 }];
     const r = validarGrimorio(d);
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.errores.some((e) => e.startsWith('islas[0].jefe.accesorio'))).toBe(true);
-      expect(r.errores.some((e) => e.startsWith('islas[0].jefe.grado'))).toBe(true);
+      expect(r.errores.some((e) => e.includes('repetida'))).toBe(true);
+      expect(r.errores.some((e) => e.includes('no se pueden alternar'))).toBe(true);
     }
+  });
+
+  it('rechaza el formato antiguo del Jefe con un error claro', () => {
+    const d = copia();
+    d.islas[0].jefe = { nombre: 'J', habilidad: 'mates.suma-3-cifras', grado: 4, accesorio: 'capa-escamas-estelares' };
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual([expect.stringMatching(/^islas\[0\]\.jefe: formato antiguo.*retos/)]);
+  });
+
+  it('el Jefe de los Dinosaurios combina 7 Retos', () => {
+    expect(valido(grimorio0).islas[0]?.jefe.retos).toEqual([
+      { habilidad: 'mates.suma-3-cifras', cantidad: 1 },
+      { habilidad: 'mates.resta-3-cifras', cantidad: 2 },
+      { habilidad: 'mates.tablas', cantidad: 2 },
+      { habilidad: 'mates.multiplicacion-2x1', cantidad: 2 },
+    ]);
   });
 
   it('valida los umbrales opcionales', () => {
@@ -148,6 +165,7 @@ describe('revisarConjunto', () => {
     expect(r.referenciasAusentes.map((x) => x.donde)).toEqual([
       'isla-dinosaurios/dino-lianas-resta',
       'isla-dinosaurios/dino-triceratops',
+      'isla-dinosaurios/jefe',
     ]);
   });
 });

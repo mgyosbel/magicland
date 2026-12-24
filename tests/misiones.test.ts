@@ -96,7 +96,25 @@ describe('planificarMision', () => {
 });
 
 describe('planificarJefe', () => {
-  it('3 Retos actuales al grado del Jefe', () => {
-    expect(planificarJefe('suma', 3).retos).toEqual(Array(3).fill({ habilidad: 'suma', grado: 3, tipo: 'actual' }));
+  const dinosaurios = [
+    { habilidad: 'suma', cantidad: 1, grado: 4 },
+    { habilidad: 'resta', cantidad: 2, grado: 4 },
+    { habilidad: 'tablas', cantidad: 2, grado: 4 },
+    { habilidad: 'mult', cantidad: 2, grado: 4 },
+  ];
+
+  it('combina las Habilidades: empieza por Tablas, termina por Multiplicación y nunca repite seguida', () => {
+    const retos = planificarJefe(dinosaurios).retos;
+    const orden = retos.map((r) => r.habilidad);
+    expect(orden).toHaveLength(7);
+    expect(orden[0]).toBe('tablas');
+    expect(orden[6]).toBe('mult');
+    orden.slice(1).forEach((h, i) => expect(h).not.toBe(orden[i]));
+    for (const e of dinosaurios) expect(orden.filter((h) => h === e.habilidad)).toHaveLength(e.cantidad);
+    expect(retos.every((r) => r.grado === 4 && r.tipo === 'actual')).toBe(true);
+  });
+
+  it('una sola Habilidad sigue funcionando', () => {
+    expect(planificarJefe([{ habilidad: 'suma', cantidad: 1, grado: 3 }]).retos).toEqual([{ habilidad: 'suma', grado: 3, tipo: 'actual' }]);
   });
 });

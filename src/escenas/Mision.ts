@@ -91,7 +91,8 @@ export class EscenaMision extends Phaser.Scene {
     this.sesion = inicio.sesion;
 
     this.add.text(60, 50, this.sesion.mision.nombre, estiloTexto(52, '#ffd45e')).setOrigin(0, 0.5);
-    const subtitulo = this.sesion.tipo === 'repaso' ? 'Hechizos de tu Libro' : this.sesion.habilidad.nombre;
+    const subtitulo =
+      this.sesion.tipo === 'repaso' ? 'Hechizos de tu Libro' : this.sesion.tipo === 'jefe' ? 'Combate de hechizos' : this.sesion.habilidad.nombre;
     this.add.text(60, 108, subtitulo, estiloTexto(34)).setOrigin(0, 0.5).setAlpha(0.85);
     if (this.sesion.tipo === 'jefe') this.presentarJefe();
     this.crearOrbes();
@@ -111,14 +112,14 @@ export class EscenaMision extends Phaser.Scene {
     puerta.setPosition(1180, 1000).setDepth(0);
     this.tweens.add({ targets: puerta, alpha: 0.6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.time.delayedCall(400, () =>
-      this.cuervo.decir(`¡El Guardián del Templo te reta! Resuelve ${ACIERTOS_PARA_VENCER_JEFE} hechizos a la primera para abrir la puerta.`, null),
+      this.cuervo.decir(`¡El Guardián del Templo te reta! Resuelve ${ACIERTOS_PARA_VENCER_JEFE} a la primera para vencerme.`, null),
     );
   }
 
   private crearOrbes(): void {
     const n = this.sesion.plan.retos.length;
     this.sesion.plan.retos.forEach((reto, i) => {
-      const x = ANCHO / 2 + 140 + (i - (n - 1) / 2) * 110;
+      const x = ANCHO / 2 + (n > 5 ? 380 : 140) + (i - (n - 1) / 2) * 110;
       const fondo = this.add.circle(0, 0, 36, PALETA.contornoHex).setStrokeStyle(6, PALETA.luzCalida, 0.5);
       const icono = this.add.text(0, -2, reto.tipo === 'sonda' ? '✦' : '', estiloTexto(40, '#ffd45e')).setOrigin(0.5);
       this.orbes.push(this.add.container(x, 60, [fondo, icono]));

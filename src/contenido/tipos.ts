@@ -48,10 +48,16 @@ export interface Mision {
   posicion?: Posicion;
 }
 
+/** Cuántos Retos aporta una Habilidad al combate del Jefe (siempre en su Grado máximo). */
+export interface RetosJefe {
+  habilidad: string;
+  cantidad: number;
+}
+
 export interface Jefe {
   nombre: string;
-  habilidad: string;
-  grado: number;
+  /** En el orden del Grimorio; la última cierra el combate. */
+  retos: RetosJefe[];
   accesorio: string;
   posicion?: Posicion;
 }

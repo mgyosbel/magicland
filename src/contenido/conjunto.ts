@@ -31,7 +31,7 @@ export function revisarConjunto(grimorios: readonly Grimorio[]): RevisionConjunt
   const referenciasAusentes = grimorios.flatMap((g) =>
     g.islas.flatMap((isla) => [
       ...isla.misiones.map((m) => ({ donde: `${isla.id}/${m.id}`, habilidad: m.habilidad })),
-      { donde: `${isla.id}/jefe`, habilidad: isla.jefe.habilidad },
+      ...isla.jefe.retos.map((r) => ({ donde: `${isla.id}/jefe`, habilidad: r.habilidad })),
     ]),
   ).filter((r) => !origen.has(r.habilidad));
 

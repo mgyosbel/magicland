@@ -360,8 +360,12 @@
       ],
       "jefe": {
         "nombre": "La Puerta del Templo Rúnico",
-        "habilidad": "mates.suma-3-cifras",
-        "grado": 4,
+        "retos": [
+          { "habilidad": "mates.suma-3-cifras", "cantidad": 1 },
+          { "habilidad": "mates.resta-3-cifras", "cantidad": 2 },
+          { "habilidad": "mates.tablas", "cantidad": 2 },
+          { "habilidad": "mates.multiplicacion-2x1", "cantidad": 2 }
+        ],
         "accesorio": "capa-escamas-estelares",
         "posicion": {
           "x": 0.865,

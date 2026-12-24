@@ -3,7 +3,7 @@ import { destinos, irA, type DatosIsla } from './navegacion';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
-import { disponibilidadJefe, dominadasDeIsla } from '../domain/sesion';
+import { disponibilidadJefe, dominadasDeIsla, enumerar } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, type ClaveArte } from './recursos';
@@ -220,7 +220,7 @@ export class EscenaIsla extends Phaser.Scene {
     this.add.zone(x, y, 220, 260).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
       if (this.viajando) return;
       if (estado.tipo === 'cerrado') {
-        this.cuervo.decir(`El Guardián del Templo espera a que tu ${estado.habilidad} llegue al Grado ${estado.gradoNecesario}. ¡Ahora estás en el ${estado.gradoActual}!`);
+        this.cuervo.decir(`El Guardián del Templo espera a que domines ${enumerar(estado.faltan)}. ¡Sigue entrenando!`);
       } else {
         if (estado.tipo === 'vencido') this.cuervo.decir('¡Ya venciste al Guardián! Puedes volver a retarlo cuando quieras.', null);
         this.entrar({ x, y: y + 60 }, { jefe: this.isla.id });

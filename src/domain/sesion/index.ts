@@ -1,6 +1,6 @@
 import type { Grimorio, Habilidad, Isla, Mision } from '../../contenido/tipos';
 import type { Rng } from '../../mecanicas/azar';
-import { gradoActual, registrarResultado, umbralesDe, type EventoGrado } from '../grados';
+import { registrarResultado, umbralesDe, type EventoGrado } from '../grados';
 import { crearArbol, estadoDe, libroDeHechizos } from '../habilidades';
 import { planificarJefe, planificarMision, type PlanMision, type PlanReto } from '../misiones';
 import type { Perfil } from '../perfil';
@@ -9,7 +9,7 @@ import { completarMision, otorgarAccesorioDeJefe, recompensaMision, type Recompe
 /** Intentos con pista antes de que el Cuervo Guía muestre la solución. */
 export const INTENTOS_ANTES_DE_AYUDA = 3;
 /** Retos del Jefe que hay que resolver a la primera para vencerlo. */
-export const ACIERTOS_PARA_VENCER_JEFE = 2;
+export const ACIERTOS_PARA_VENCER_JEFE = 5;
 /** Retos del Desafío de Repaso. */
 export const RETOS_REPASO = 5;
 
@@ -73,28 +73,39 @@ function nuevaSesion(tipo: TipoSesion, mision: Mision, habilidad: Habilidad, pla
 export type DisponibilidadJefe =
   | { tipo: 'abierto' }
   | { tipo: 'vencido' }
-  | { tipo: 'cerrado'; habilidad: string; gradoNecesario: number; gradoActual: number };
+  /** Nombres de las Habilidades que aún no están Dominadas. */
+  | { tipo: 'cerrado'; faltan: string[] };
 
-/** El Jefe se abre cuando su Habilidad alcanza el Grado del Jefe (o está Dominada). */
+/** El Jefe se abre cuando todas sus Habilidades están Dominadas; vencido, sigue vencido. */
 export function disponibilidadJefe(catalogo: Catalogo, perfil: Perfil, isla: Isla): DisponibilidadJefe {
   const { jefe } = isla;
   if (perfil.tesoro.accesorios.includes(jefe.accesorio)) return { tipo: 'vencido' };
-  const p = perfil.habilidades[jefe.habilidad];
-  const actual = gradoActual(p);
-  if (p?.dominada || actual >= jefe.grado) return { tipo: 'abierto' };
-  return { tipo: 'cerrado', habilidad: catalogo.habilidad(jefe.habilidad)?.nombre ?? jefe.habilidad, gradoNecesario: jefe.grado, gradoActual: actual };
+  const faltan = jefe.retos
+    .filter((r) => !perfil.habilidades[r.habilidad]?.dominada)
+    .map((r) => catalogo.habilidad(r.habilidad)?.nombre ?? r.habilidad);
+  return faltan.length ? { tipo: 'cerrado', faltan } : { tipo: 'abierto' };
+}
+
+/** «A», «A y B», «A, B y C». */
+export function enumerar(nombres: readonly string[]): string {
+  return nombres.length <= 1 ? (nombres[0] ?? '') : `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
 }
 
 export function iniciarJefe(catalogo: Catalogo, perfil: Perfil, islaId: string, rng: Rng): InicioMision {
   const isla = catalogo.isla(islaId);
   if (!isla) return { ok: false, motivo: `No existe la Isla "${islaId}"` };
-  const habilidad = catalogo.habilidad(isla.jefe.habilidad);
-  if (!habilidad) return { ok: false, motivo: `Falta la Habilidad "${isla.jefe.habilidad}"` };
+  const entradas = [];
+  for (const r of isla.jefe.retos) {
+    const h = catalogo.habilidad(r.habilidad);
+    if (!h) return { ok: false, motivo: `Falta la Habilidad "${r.habilidad}"` };
+    entradas.push({ habilidad: h.id, cantidad: r.cantidad, grado: Math.max(...h.grados.map((g) => g.numero)) });
+  }
   const d = disponibilidadJefe(catalogo, perfil, isla);
-  if (d.tipo === 'cerrado') return { ok: false, motivo: `El Jefe espera a que tu ${d.habilidad} llegue al Grado ${d.gradoNecesario}` };
-  const grado = Math.min(isla.jefe.grado, habilidad.grados.length);
+  if (d.tipo === 'cerrado') return { ok: false, motivo: `El Jefe espera a que domines ${enumerar(d.faltan)}` };
+  const plan = planificarJefe(entradas);
+  const habilidad = catalogo.habilidad(plan.habilidad)!;
   const mision: Mision = { id: `${isla.id}/jefe`, nombre: isla.jefe.nombre, habilidad: habilidad.id, parada: 'puerta' };
-  return { ok: true, sesion: nuevaSesion('jefe', mision, habilidad, planificarJefe(habilidad.id, grado), rng, isla) };
+  return { ok: true, sesion: nuevaSesion('jefe', mision, habilidad, plan, rng, isla) };
 }
 
 /** Habilidades Dominadas que se entrenan en las Misiones de una Isla. */
