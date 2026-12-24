@@ -62,7 +62,7 @@ El Reino de los Saberes Mágicos no termina cuando se enciende la Fiesta del Sol
 
 De este modo, la historia del juego puede crecer durante todo el curso sin reiniciar jamás la aventura ni perder las **Estrellas Rojas y Azules**, los accesorios desbloqueados ni las habilidades de su varita.
 
-* **Expansión de ejemplo — *El Archipiélago de las Tablas*:** Una isla de torres cristalinas donde los guardianes proponen desafíos con multiplicadores mayores (del 4 al 9) y números de cuatro cifras para reforzar la agilidad mental.
+* **Expansión de ejemplo — *El Archipiélago de las Tablas*:** Una isla de torres cristalinas donde los guardianes proponen multiplicaciones con multiplicadores de dos cifras y números de cuatro cifras para reforzar la agilidad mental.
 * **Expansión de ejemplo — *La Isla de la Primavera*:** Un territorio que emerge cuando los días vuelven a alargarse, trayendo nuevos retos de redacción creativa, ortografía avanzada, ciclos de las plantas y conversaciones más amplias en el Portal Inglés.
 
 Cada nuevo grimorio añade una rama al árbol de habilidades de la aprendiza y guarda en el horizonte nuevas recompensas para su bicicleta voladora, convirtiendo el aprendizaje en una aventura continua que evoluciona al mismo ritmo que ella.

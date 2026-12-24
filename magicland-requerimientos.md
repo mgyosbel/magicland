@@ -59,8 +59,8 @@ La siguiente tabla detalla las Habilidades iniciales del Juego Base y su corresp
 | :--- | :--- | :--- | :--- |
 | **Mates** | *Escudo de Suma* | Bloquea hechizos traviesos. | Sumas de 3 cifras con y sin llevadas. |
 | **Mates** | *Rayo de Resta* | Despeja obstáculos del camino. | Restas de 3 cifras con y sin llevadas. |
-| **Mates** | *Tablas Mágicas I* | Carga la varita de energía. | Tablas del ×2 y ×3. |
-| **Mates** | *Multiplicación Mágica* | Multiplica el poder de la varita. | Algoritmo vertical de 2 cifras por 1 cifra. Prerrequisito: *Tablas Mágicas I*. |
+| **Mates** | *Tablas Mágicas* | Carga la varita de energía. | Tablas del ×2 al ×12. |
+| **Mates** | *Multiplicación Mágica* | Multiplica el poder de la varita. | Algoritmo vertical de 2 cifras por 1 cifra. Prerrequisito: *Tablas Mágicas*. |
 | **Mates** | *Oído de Mago* (Pasiva) | Abre cofres rúnicos sin lápiz al escuchar el *Eco del Mago*. | Dictado oral de números de 1 a 4 cifras. |
 | **Lengua** | *Pluma Precisa* | Corrige carteles encantados. | Sustantivos comunes en minúscula y ortografía. |
 | **Lengua** | *Onda Silábica* | Activa puentes de energía. | Conteo de sílabas y clasificación aguda, grave, esdrújula. |
@@ -79,7 +79,7 @@ El Juego Base cubre los contenidos del trimestre de invierno. Cada materia debe 
 
 * **Sumas de tres cifras:** Interfaz vertical con casillas alineadas para unidades, decenas y centenas, incluyendo soporte visual opcional para anotar las llevadas.
 * **Restas de tres cifras:** Interfaz vertical con llevadas, permitiendo marcar la transformación en la columna siguiente cuando el minuendo es menor que el sustraendo. Se usa el **método del tachado**: la cifra que presta se tacha y se anota con uno menos; un 0 que presta pasa a 9.
-* **Tablas del ×2 y ×3:** Práctica breve de los productos necesarios como Prerrequisito de la multiplicación.
+* **Tablas del ×2 al ×12:** Práctica breve de los productos (el otro factor, del 1 al 10) como Prerrequisito de la multiplicación. Grados: G1 del ×2 al ×5, G2 del ×6 al ×12, G3 todas mezcladas y G4 con el factor desconocido (`3 × ? = 21`). Sin temporizador.
 * **Algoritmo de multiplicación (2 cifras × 1 cifra):** La operación debe presentarse en formato vertical paso a paso, exigiendo resolver primero las unidades, registrar la llevada si corresponde y calcular después las decenas. En el Juego Base los multiplicadores iniciales serán sencillos (como ×2 y ×3), reservando multiplicadores mayores (como ×7) para jefes o retos finales de isla.
 * **Dictado numérico (Mates Orales):** El *Eco del Mago* dicta números de 1 a 4 cifras (por ejemplo, 7, 18, 235, 492 o 1987) para que la jugadora los introduzca en un teclado numérico mágico. La respuesta es siempre por teclado (sin reconocimiento de voz).
 

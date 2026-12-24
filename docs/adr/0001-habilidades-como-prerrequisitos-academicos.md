@@ -10,7 +10,7 @@ Las Habilidades representan competencias académicas reales (no poderes de comba
 - Las Misiones son adaptativas: mezclan Retos del Grado actual, uno más fácil y un Reto Sonda del Grado superior.
 - Los Prerrequisitos se declaran por identificador y pueden apuntar a otros Grimorios; el progreso pertenece al identificador de la Habilidad, no al Grimorio.
 - El Modo Familia puede marcar Habilidades como Dominadas (y con ellas sus Prerrequisitos) para no obligar a repetir lo ya sabido en el colegio.
-- El Juego Base incorpora las tablas ×2 y ×3 como Habilidad para que la multiplicación 2×1 tenga su Prerrequisito.
+- El Juego Base incorpora las tablas ×2 y ×3 como Habilidad para que la multiplicación 2×1 tenga su Prerrequisito. (Ampliadas después a Tablas Mágicas, del ×2 al ×12: #83.)
 
 ## Considered Options
 
