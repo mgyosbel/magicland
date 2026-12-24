@@ -26,6 +26,8 @@ export interface DatosTienda {
 
 export interface DatosBaul {
   volver?: Destino;
+  /** id de la sección abierta (por defecto, la primera). */
+  seccion?: string;
 }
 
 export interface DatosPersonalizacion {
