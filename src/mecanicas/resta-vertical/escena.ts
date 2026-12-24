@@ -1,14 +1,15 @@
-import type Phaser from 'phaser';
-import { OperacionVertical } from '../../escenas/ui/OperacionVertical';
-import { restaVertical, type RetoResta } from './generador';
+import type { PresentacionMecanica } from '../../escenas/vistas';
+import { OperacionVertical, type RespuestaColumnas } from '../../escenas/ui/OperacionVertical';
+import { restaVertical, type ParametrosResta, type RetoResta } from './generador';
 
-export function crearVistaResta(escena: Phaser.Scene, x: number, y: number, reto: RetoResta): OperacionVertical {
-  return new OperacionVertical(escena, x, y, {
-    operador: '−',
-    operandos: [reto.minuendo, reto.sustraendo],
-    columnas: 3,
-    solucion: reto.columnas,
-    apoyo: 'tachado',
-    evaluar: (columnas) => restaVertical.evaluar(reto, { columnas }),
-  });
-}
+export const presentacionResta: PresentacionMecanica<ParametrosResta, RetoResta, RespuestaColumnas> = {
+  mecanica: restaVertical,
+  crearVista: (escena, x, y, reto) =>
+    new OperacionVertical(escena, x, y, {
+      operador: '−',
+      operandos: [reto.minuendo, reto.sustraendo],
+      columnas: 3,
+      solucion: reto.columnas,
+      apoyo: 'tachado',
+    }),
+};

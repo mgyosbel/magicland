@@ -1,14 +1,9 @@
-import type Phaser from 'phaser';
-import { OperacionVertical } from '../../escenas/ui/OperacionVertical';
-import { sumaVertical, type RetoSuma } from './generador';
+import type { PresentacionMecanica } from '../../escenas/vistas';
+import { OperacionVertical, type RespuestaColumnas } from '../../escenas/ui/OperacionVertical';
+import { sumaVertical, type ParametrosSuma, type RetoSuma } from './generador';
 
-export function crearVistaSuma(escena: Phaser.Scene, x: number, y: number, reto: RetoSuma): OperacionVertical {
-  return new OperacionVertical(escena, x, y, {
-    operador: '+',
-    operandos: reto.sumandos,
-    columnas: 4,
-    solucion: reto.columnas,
-    apoyo: 'llevadas',
-    evaluar: (columnas) => sumaVertical.evaluar(reto, { columnas }),
-  });
-}
+export const presentacionSuma: PresentacionMecanica<ParametrosSuma, RetoSuma, RespuestaColumnas> = {
+  mecanica: sumaVertical,
+  crearVista: (escena, x, y, reto) =>
+    new OperacionVertical(escena, x, y, { operador: '+', operandos: reto.sumandos, columnas: 4, solucion: reto.columnas, apoyo: 'llevadas' }),
+};

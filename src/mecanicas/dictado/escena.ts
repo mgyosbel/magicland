@@ -4,14 +4,14 @@ import { PALETA } from '../../escenas/estilo';
 import { cargadorDeAudio } from '../../escenas/recursos';
 import { Boton, estiloTexto, panel } from '../../escenas/ui/base';
 import { cajaCentrada, cambiarForma } from '../../escenas/ui/forma';
-import type { VistaReto } from '../../escenas/ui/OperacionVertical';
-import type { Evaluacion } from '../contrato';
-import { dictado, type RetoDictado } from './generador';
+import type { Evaluacion, VistaReto } from '../contrato';
+import type { PresentacionMecanica } from '../../escenas/vistas';
+import { dictado, type ParametrosDictado, type RespuestaDictado, type RetoDictado } from './generador';
 
 const MAX_CIFRAS = 4;
 
 /** Dictado: el Eco del Mago dice un número y la niña lo escribe con el Teclado. */
-export class VistaDictado extends Phaser.GameObjects.Container implements VistaReto {
+export class VistaDictado extends Phaser.GameObjects.Container implements VistaReto<RespuestaDictado> {
   private escrito = '';
   private resuelta = false;
   private readonly texto: Phaser.GameObjects.Text;
@@ -95,20 +95,23 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
     this.escuchar();
   }
 
-  comprobar(): Evaluacion {
-    const evaluacion = dictado.evaluar(this.reto, { numero: this.escrito === '' ? null : Number(this.escrito) });
+  respuesta(): RespuestaDictado {
+    return { numero: this.escrito === '' ? null : Number(this.escrito) };
+  }
+
+  mostrarEvaluacion(evaluacion: Evaluacion): void {
     if (evaluacion.correcta) {
       this.resuelta = true;
       this.pintar('bien');
       this.scene.tweens.add({ targets: this.texto, y: this.texto.y - 24, duration: 160, yoyo: true, ease: 'Quad.out' });
-      return evaluacion;
+      return;
     }
     this.pintar('revisar');
     this.scene.tweens.add({ targets: [this.caja, this.texto], angle: { from: -4, to: 4 }, duration: 70, yoyo: true, repeat: 2, onComplete: () => { this.caja.setAngle(0); this.texto.setAngle(0); } });
-    return evaluacion;
   }
 }
 
-export function crearVistaDictado(escena: Phaser.Scene, x: number, y: number, reto: RetoDictado): VistaDictado {
-  return new VistaDictado(escena, x, y, reto);
-}
+export const presentacionDictado: PresentacionMecanica<ParametrosDictado, RetoDictado, RespuestaDictado> = {
+  mecanica: dictado,
+  crearVista: (escena, x, y, reto) => new VistaDictado(escena, x, y, reto),
+};

@@ -3,16 +3,13 @@ import type { DatosPruebaMecanica } from './navegacion';
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
 import type { Grado } from '../contenido';
 import { crearRng } from '../mecanicas/azar';
-import { restaVertical } from '../mecanicas/resta-vertical/generador';
-import { crearVistaResta } from '../mecanicas/resta-vertical/escena';
-import { sumaVertical } from '../mecanicas/suma-vertical/generador';
-import { crearVistaSuma } from '../mecanicas/suma-vertical/escena';
 import { ANCHO, ALTO } from './estilo';
 import { cargarArte, texturaChispa } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
-import type { OperacionVertical } from './ui/OperacionVertical';
 import { Teclado } from './ui/Teclado';
+import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
+import type { Evaluacion } from '../mecanicas/contrato';
 
 type Tipo = 'suma' | 'resta';
 
@@ -23,7 +20,8 @@ export class PruebaMecanica extends Phaser.Scene {
   private tipo: Tipo = 'suma';
   private grado = 1;
   private semilla = Date.now();
-  private vista?: OperacionVertical;
+  private vista?: VistaDeReto;
+  private comprobar?: () => Evaluacion;
   private cuervo!: CuervoGuia;
   private estrellas = 0;
   private marcador!: Phaser.GameObjects.Text;
@@ -71,23 +69,17 @@ export class PruebaMecanica extends Phaser.Scene {
     this.botonesGrado.forEach((b, i) => b.pintar(i + 1 === this.grado ? 0xe08a1e : 0x4b2f8f));
     const grado = grados[this.grado - 1]!;
     const rng = crearRng(this.semilla++);
-    if (this.tipo === 'suma') {
-      const p = sumaVertical.leerParametros(grado.parametros);
-      if (!p.ok) throw new Error(p.errores.join('; '));
-      this.vista = crearVistaSuma(this, 700, 480, sumaVertical.generar(p.parametros, rng));
-    } else {
-      const p = restaVertical.leerParametros(grado.parametros);
-      if (!p.ok) throw new Error(p.errores.join('; '));
-      this.vista = crearVistaResta(this, 700, 480, restaVertical.generar(p.parametros, rng));
-    }
+    const reto = presentarRetoDeGrado(this, 700, 480, grado, rng);
+    this.vista = reto.vista;
+    this.comprobar = reto.comprobar;
     this.vista.setScale(0.9).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.cuervo.decir(grado.descripcion, null);
   }
 
   private lanzar(grados: Grado[]): void {
-    if (!this.vista) return;
-    const evaluacion = this.vista.comprobar();
+    if (!this.comprobar) return;
+    const evaluacion = this.comprobar();
     if (!evaluacion.correcta) {
       this.cuervo.decir(evaluacion.pista ?? '¡Casi! Prueba otra vez.');
       return;
