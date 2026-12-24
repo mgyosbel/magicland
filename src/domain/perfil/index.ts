@@ -3,6 +3,7 @@ import type { Tesoro } from '../recompensas';
 import { APARIENCIA_INICIAL, esAparienciaValida, type Apariencia } from './apariencia';
 
 export * from './apariencia';
+export * from './equipar';
 export * from './personalizacion';
 
 /** Versión actual del formato serializado del Perfil. */
