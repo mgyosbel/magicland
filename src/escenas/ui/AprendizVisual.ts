@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { OPCIONES_APARIENCIA, type Apariencia, type ColorOjos, type ColorPelo, type Piel } from '../../domain/perfil';
 import { ANCLAJES_CUERPO, ANCLAJES_PELO } from './anclajesAprendiz';
 import { cajaCentrada, forma } from './forma';
+import { archivosAccesorios, capasAprendiz, type Equipados } from './capasAprendiz';
 
 export const TONO_PIEL: Record<Piel, number> = {
   'piel-1': 0xffe6d6,
@@ -46,7 +47,26 @@ export function cargarAprendiz(escena: Phaser.Scene): void {
 }
 
 /**
- * El Aprendiz compuesto por capas a partir de una Apariencia: ala trasera → piel → vestuario ↔ pelo → sombrero → ojos.
+ * Carga las texturas de los Accesorios Equipados que falten; en `preload` se suman a la carga de la escena.
+ * Si falta un archivo, el Aprendiz se queda con su aspecto base en esa ranura.
+ */
+export function cargarAccesorios(escena: Phaser.Scene, genero: Apariencia['genero'], equipados: Equipados): Promise<boolean> {
+  return cargarArchivos(escena, archivosAccesorios(genero, equipados));
+}
+
+/** Carga las texturas que falten; resuelve `true` si hubo que cargar alguna. */
+export function cargarArchivos(escena: Phaser.Scene, archivos: [string, string][]): Promise<boolean> {
+  const faltan = archivos.filter(([clave]) => !escena.textures.exists(clave));
+  if (faltan.length === 0) return Promise.resolve(false);
+  for (const [clave, ruta] of faltan) escena.load.image(clave, ruta);
+  return new Promise((resolver) => {
+    escena.load.once(Phaser.Loader.Events.COMPLETE, () => resolver(true));
+    if (!escena.load.isLoading()) escena.load.start();
+  });
+}
+
+/**
+ * El Aprendiz compuesto por capas a partir de una Apariencia y sus Accesorios Equipados (orden en `capasAprendiz`).
  * El origen es el centro de los pies; respira suave y parpadea cada 3–5 s.
  */
 export class AprendizVisual extends Phaser.GameObjects.Container {
@@ -56,20 +76,37 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
   private respiracion?: Phaser.Tweens.Tween;
   private parpadeo?: Phaser.Time.TimerEvent;
   private apariencia!: Apariencia;
+  private equipados: Equipados = {};
 
-  constructor(escena: Phaser.Scene, x: number, y: number, apariencia: Apariencia, private readonly alto: number) {
+  constructor(
+    escena: Phaser.Scene,
+    x: number,
+    y: number,
+    apariencia: Apariencia,
+    private readonly alto: number,
+    equipados: Equipados = {},
+  ) {
     super(escena, x, y);
     this.figura = escena.add.container(0, 0);
     this.add(this.figura);
     escena.add.existing(this);
-    this.aplicar(apariencia);
+    this.aplicar(apariencia, equipados);
     this.programarParpadeo();
   }
 
-  /** Cambia la Apariencia sin crear un Aprendiz nuevo (barato: reutiliza tweens y temporizadores). */
-  aplicar(apariencia: Apariencia): this {
-    if (this.apariencia && JSON.stringify(this.apariencia) === JSON.stringify(apariencia)) return this;
+  /** Cambia la Apariencia (y lo Equipado, si se indica) sin crear un Aprendiz nuevo (reutiliza tweens y temporizadores). */
+  aplicar(apariencia: Apariencia, equipados: Equipados = this.equipados): this {
+    const igual = this.apariencia && JSON.stringify([this.apariencia, this.equipados]) === JSON.stringify([apariencia, equipados]);
+    if (igual) return this;
     this.apariencia = { ...apariencia };
+    this.equipados = { ...equipados };
+    this.dibujar();
+    void cargarAccesorios(this.scene, apariencia.genero, equipados).then((cargados) => cargados && this.active && this.dibujar());
+    return this;
+  }
+
+  private dibujar(): void {
+    const apariencia = this.apariencia;
     const escena = this.scene;
     const izquierda = this.figura.scaleX < 0;
     this.figura.removeAll(true);
@@ -78,15 +115,11 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
     const pelo = ANCLAJES_PELO[apariencia.peinado];
     const escalaPelo = a.caraAncho / ANCLAJES_CUERPO.chica.caraAncho;
 
-    const ala = escena.add.image(0, 0, `aprendiz-ala-${genero}`).setOrigin(0.5, 1);
     const capaPelo = escena.add
       .image(a.caraX, a.caraArriba, `aprendiz-pelo-${apariencia.peinado}`)
       .setOrigin(pelo.origenX, pelo.origenY)
       .setScale(escalaPelo)
       .setTint(TONO_PELO[apariencia.colorPelo]);
-    const piel = escena.add.image(0, 0, `aprendiz-piel-${genero}`).setOrigin(0.5, 1).setTint(TONO_PIEL[apariencia.piel]);
-    const cuerpo = escena.add.image(0, 0, `aprendiz-cuerpo-${genero}`).setOrigin(0.5, 1);
-    const sombrero = escena.add.image(0, 0, `aprendiz-sombrero-${genero}`).setOrigin(0.5, 1);
 
     const altoCara = a.caraAbajo - a.caraArriba;
     const r = a.caraAncho * 0.085;
@@ -101,8 +134,14 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
       }
     });
 
+    const capas = capasAprendiz(genero, !!pelo.detras, this.equipados, (clave) => escena.textures.exists(clave));
     this.figura.add(
-      pelo.detras ? [ala, capaPelo, piel, cuerpo, sombrero, this.ojos] : [ala, piel, cuerpo, capaPelo, sombrero, this.ojos],
+      capas.map((c) => {
+        if (c.tipo === 'pelo') return capaPelo;
+        if (c.tipo === 'ojos') return this.ojos;
+        const imagen = escena.add.image(0, 0, c.clave!).setOrigin(0.5, 1);
+        return c.tipo === 'piel' ? imagen.setTint(TONO_PIEL[apariencia.piel]) : imagen;
+      }),
     );
     const escala = this.alto / a.alto;
     if (escala !== this.baseScaleY || !this.respiracion) {
@@ -111,7 +150,6 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
       this.figura.setScale(izquierda ? -escala : escala, escala);
       this.respiracion = escena.tweens.add({ targets: this.figura, scaleY: escala * 1.02, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
-    return this;
   }
 
   /** Mira hacia la izquierda (espejo) o la derecha. */

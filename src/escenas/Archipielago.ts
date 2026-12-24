@@ -4,10 +4,11 @@ import { islasDelArchipielago, PARADA_TIENDA, puntoDeVuelo, type IslaEnMapa, typ
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { estiloTexto, sonar } from './ui/base';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
+import { BicicletaVisual } from './ui/BicicletaVisual';
 import { crearBotonBaul } from './ui/BotonBaul';
 
 const CLAVE_ULTIMA_ISLA = 'ultimaIsla';
@@ -29,8 +30,10 @@ export class EscenaArchipielago extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoArchipielago', 'bicicleta', 'cofre']);
+    cargarArte(this, ['fondoArchipielago', 'bicicleta', 'tiendaClub', 'baul']);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
   }
 
   create(): void {
@@ -47,9 +50,9 @@ export class EscenaArchipielago extends Phaser.Scene {
     const inicio = islas.find((m) => m.isla.id === ultima);
     const p = ultima === ID_TIENDA ? this.anclaTienda() : inicio ? this.anclaBici(inicio) : { x: ANCHO * 0.5, y: ALTO * 0.88 };
     // El Aprendiz va sentado en el sillín, por detrás del cuadro de la Bicicleta.
-    const bicicleta = this.add.image(0, 0, 'bicicleta');
-    bicicleta.setScale(ANCHO_BICI / bicicleta.width);
-    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150);
+    const equipados = this.partida.accesoriosEquipados;
+    const bicicleta = new BicicletaVisual(this, 0, 0, ANCHO_BICI, equipados);
+    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150, equipados);
     this.bici = this.add.container(p.x, p.y, [aprendiz, bicicleta]).setDepth(20);
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
@@ -92,12 +95,12 @@ export class EscenaArchipielago extends Phaser.Scene {
     return { x: x - 230, y: y - 10 };
   }
 
-  /** Parada de la Tienda del Club (sprite provisional: el cofre). */
+  /** Parada de la Tienda del Club. */
   private crearTienda(): void {
     const { x, y } = this.aPantalla(PARADA_TIENDA);
     const halo = this.add.ellipse(x, y, 300, 200, PALETA.luzCalida, 0.14).setDepth(1).setBlendMode(Phaser.BlendModes.ADD);
     this.tweens.add({ targets: halo, alpha: 0.04, scale: 1.15, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    const tienda = this.add.image(x, y, 'cofre').setDepth(10);
+    const tienda = this.add.image(x, y, 'tiendaClub').setDepth(10);
     tienda.setScale(220 / tienda.width);
     this.tweens.add({ targets: tienda, y: y - 10, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     const etiqueta = this.add.text(x, y + 120, 'Tienda del Club', estiloTexto(32)).setOrigin(0.5).setDepth(15);

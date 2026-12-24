@@ -5,9 +5,9 @@ import { estadoEnTienda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
-import { miniaturaAccesorio } from './ui/MiniaturaAccesorio';
+import { cargarMiniaturas, miniaturaAccesorio } from './ui/MiniaturaAccesorio';
 
 const COLUMNAS = 4;
 const ANCHO_TARJETA = 430;
@@ -35,6 +35,9 @@ export class EscenaTienda extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['fondoArchipielago']);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
+    cargarMiniaturas(this, partida.genero, partida.accesorios);
   }
 
   create(): void {
@@ -73,7 +76,7 @@ export class EscenaTienda extends Phaser.Scene {
     const w = ANCHO_TARJETA;
     const h = ALTO_TARJETA;
     c.add(panel(this, 0, 0, w, h, estado.tipo === 'tuyo' ? 0x4b2f8f : 0x2a1a5e));
-    c.add(miniaturaAccesorio(this, a, -w / 2 + 85, -h / 2 + 85, 60));
+    c.add(miniaturaAccesorio(this, a, -w / 2 + 85, -h / 2 + 85, 60, this.partida.genero));
     c.add(
       this.add
         .text(-w / 2 + 165, -h / 2 + 85, a.nombre, { ...estiloTexto(32), wordWrap: { width: w - 200 } })
@@ -113,9 +116,9 @@ export class EscenaTienda extends Phaser.Scene {
     const fondo = this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.8).setInteractive();
     capa.add(fondo);
     capa.add(panel(this, ANCHO / 2, ALTO / 2, 900, 760, 0x4b2f8f));
-    const aprendiz = new AprendizVisual(this, ANCHO / 2 - 150, ALTO / 2 + 230, this.partida.aprendiz.apariencia, 440);
+    const aprendiz = new AprendizVisual(this, ANCHO / 2 - 150, ALTO / 2 + 230, this.partida.aprendiz.apariencia, 440, this.partida.accesoriosEquipados);
     capa.add(aprendiz);
-    capa.add(miniaturaAccesorio(this, a, ANCHO / 2 + 190, ALTO / 2 + 20, 110));
+    capa.add(miniaturaAccesorio(this, a, ANCHO / 2 + 190, ALTO / 2 + 20, 110, this.partida.genero));
     capa.add(this.add.text(ANCHO / 2 + 190, ALTO / 2 + 170, a.nombre, { ...estiloTexto(34), align: 'center', wordWrap: { width: 360 } }).setOrigin(0.5));
     capa.add(this.add.text(ANCHO / 2, ALTO / 2 - 300, '¡Ya lo llevas puesto!', estiloTexto(64, '#ffd45e')).setOrigin(0.5));
     const chispas = this.add.particles(ANCHO / 2, ALTO / 2 - 300, texturaChispa(this), {
