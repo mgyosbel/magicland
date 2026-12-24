@@ -13,8 +13,8 @@ export interface Locucion {
 export type Ranura = 'varita' | 'sombrero' | 'capa' | 'bicicleta';
 export const RANURAS: readonly Ranura[] = ['varita', 'sombrero', 'capa', 'bicicleta'];
 
-export type Parada = 'puerta' | 'cofre' | 'puente' | 'dinosaurio';
-export const PARADAS: readonly Parada[] = ['puerta', 'cofre', 'puente', 'dinosaurio'];
+export type Parada = 'puerta' | 'cofre' | 'puente' | 'dinosaurio' | 'nido' | 'volcan';
+export const PARADAS: readonly Parada[] = ['puerta', 'cofre', 'puente', 'dinosaurio', 'nido', 'volcan'];
 
 /** Configuración de una Mecánica del motor para un Grado. */
 export interface Grado {
