@@ -136,8 +136,32 @@ Mejora cosmética para la varita, el sombrero, la capa o la Bicicleta Voladora.
 _Avoid_: Ítem, objeto, equipo
 
 **Tienda del Club**:
-Lugar donde se canjean Estrellas por Accesorios; es la única forma de gastar Estrellas.
+Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Solo vende: lo comprado se lleva al Baúl del Aprendiz.
 _Avoid_: Tienda, mercado
+
+**Baúl del Aprendiz**:
+Lugar, siempre a mano fuera de una Misión, donde el Aprendiz guarda lo que ha comprado o ganado y elige qué Accesorios lleva equipados.
+_Avoid_: Inventario, mochila, bolsa
+
+**Equipar**:
+Ponerse o quitarse un Accesorio del Baúl del Aprendiz; como mucho uno por ranura.
+
+**Criatura**:
+Compañero coleccionable propio de cada Isla que sale de un Huevo; una de ellas acompaña al Aprendiz por el mapa.
+_Avoid_: Mascota, pet
+
+**Huevo**:
+Se compra en la Tienda del Club y se convierte en una Criatura al completar varias Misiones.
+
+**Rincón Secreto**:
+Lugar oculto, abierto con una Llave Mágica, con historia, coleccionables y práctica extra de Habilidades ya Dominadas; nunca enseña Habilidades nuevas.
+_Avoid_: Isla secreta, nivel secreto
+
+**Llave Mágica**:
+Se compra en la Tienda del Club y abre un Rincón Secreto concreto.
+
+**Capítulo**:
+Historia narrada, al estilo del Prólogo, que se desbloquea al vencer a un Jefe y se puede volver a escuchar.
 
 ## Contenido
 
