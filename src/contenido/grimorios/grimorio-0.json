@@ -361,10 +361,22 @@
       "jefe": {
         "nombre": "La Puerta del Templo Rúnico",
         "retos": [
-          { "habilidad": "mates.suma-3-cifras", "cantidad": 1 },
-          { "habilidad": "mates.resta-3-cifras", "cantidad": 2 },
-          { "habilidad": "mates.tablas", "cantidad": 2 },
-          { "habilidad": "mates.multiplicacion-2x1", "cantidad": 2 }
+          {
+            "habilidad": "mates.suma-3-cifras",
+            "cantidad": 1
+          },
+          {
+            "habilidad": "mates.resta-3-cifras",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "mates.tablas",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "mates.multiplicacion-2x1",
+            "cantidad": 2
+          }
         ],
         "accesorio": "capa-escamas-estelares",
         "posicion": {
@@ -376,9 +388,12 @@
   ],
   "accesorios": [
     {
-      "id": "capa-escamas-estelares",
-      "nombre": "Capa de Escamas Estelares",
-      "ranura": "capa"
+      "id": "farol-bicicleta",
+      "nombre": "Farol de la Bicicleta",
+      "ranura": "bicicleta",
+      "precio": {
+        "azules": 10
+      }
     },
     {
       "id": "sombrero-luciernagas",
@@ -386,6 +401,30 @@
       "ranura": "sombrero",
       "precio": {
         "azules": 15
+      }
+    },
+    {
+      "id": "varita-cristal-celeste",
+      "nombre": "Varita de Cristal Celeste",
+      "ranura": "varita",
+      "precio": {
+        "azules": 20
+      }
+    },
+    {
+      "id": "sombrero-luna-creciente",
+      "nombre": "Sombrero de Luna Creciente",
+      "ranura": "sombrero",
+      "precio": {
+        "azules": 20
+      }
+    },
+    {
+      "id": "capa-noche-estrellada",
+      "nombre": "Capa de Noche Estrellada",
+      "ranura": "capa",
+      "precio": {
+        "azules": 25
       }
     },
     {
@@ -397,12 +436,41 @@
       }
     },
     {
-      "id": "farol-bicicleta",
-      "nombre": "Farol de la Bicicleta",
+      "id": "alas-libelula-bicicleta",
+      "nombre": "Alas de Libélula",
       "ranura": "bicicleta",
       "precio": {
-        "rojas": 10
+        "azules": 30
       }
+    },
+    {
+      "id": "sombrero-cresta-dino",
+      "nombre": "Sombrero de Cresta de Dino",
+      "ranura": "sombrero",
+      "precio": {
+        "azules": 30
+      }
+    },
+    {
+      "id": "capa-aurora",
+      "nombre": "Capa de Aurora",
+      "ranura": "capa",
+      "precio": {
+        "azules": 35
+      }
+    },
+    {
+      "id": "varita-cola-cometa",
+      "nombre": "Varita de Cola de Cometa",
+      "ranura": "varita",
+      "precio": {
+        "azules": 40
+      }
+    },
+    {
+      "id": "capa-escamas-estelares",
+      "nombre": "Capa de Escamas Estelares",
+      "ranura": "capa"
     }
   ]
 }

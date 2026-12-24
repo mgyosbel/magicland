@@ -112,6 +112,32 @@ describe('validarGrimorio', () => {
     expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
   });
 
+  it('el catálogo del Grimorio 0 tiene 10 Accesorios a la venta en azules (10–40) y la capa del Jefe', () => {
+    const g = valido(grimorio0);
+    const enVenta = g.accesorios.filter((a) => a.precio);
+    expect(enVenta).toHaveLength(10);
+    for (const a of enVenta) {
+      expect(a.precio!.rojas).toBeUndefined();
+      expect(a.precio!.azules).toBeGreaterThanOrEqual(10);
+      expect(a.precio!.azules).toBeLessThanOrEqual(40);
+    }
+    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares']);
+    const ranuras = Object.fromEntries(g.accesorios.map((a) => [a.id, a.ranura]));
+    expect(ranuras).toEqual({
+      'farol-bicicleta': 'bicicleta',
+      'sombrero-luciernagas': 'sombrero',
+      'varita-cristal-celeste': 'varita',
+      'sombrero-luna-creciente': 'sombrero',
+      'capa-noche-estrellada': 'capa',
+      'varita-ambar': 'varita',
+      'alas-libelula-bicicleta': 'bicicleta',
+      'sombrero-cresta-dino': 'sombrero',
+      'capa-aurora': 'capa',
+      'varita-cola-cometa': 'varita',
+      'capa-escamas-estelares': 'capa',
+    });
+  });
+
   it('acepta las paradas nido y volcan en las Misiones', () => {
     const d = copia();
     d.islas[0].misiones[0].parada = 'nido';
