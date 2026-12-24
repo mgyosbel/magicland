@@ -119,3 +119,22 @@ describe('Partida: progreso', () => {
     expect(await d.almacen.ultimoUsado()).toBe('copia');
   });
 });
+
+describe('Partida: Criaturas', () => {
+  it('compra el Huevo, elige acompañante y lo guarda', async () => {
+    const d = deps();
+    const partida = await Partida.abrir(d);
+    expect(partida.islas.map((i) => i.id)).toContain('isla-dinosaurios');
+    expect(partida.comprarHuevo('isla-dinosaurios').ok).toBe(false);
+    partida.guardar({ ...partida.perfil, tesoro: { ...partida.perfil.tesoro, azules: 40, criaturas: ['cria-rex'] } });
+    expect(partida.estadoHuevo('isla-dinosaurios')).toEqual({ tipo: 'comprable', precio: 30 });
+    expect(partida.comprarHuevo('isla-dinosaurios').ok).toBe(true);
+    expect(partida.perfil.tesoro).toMatchObject({ azules: 10, huevo: { isla: 'isla-dinosaurios', misiones: 0 } });
+    partida.elegirAcompanante('cria-rex');
+    expect(partida.acompanante?.nombre).toBe('Rexito');
+    partida.elegirAcompanante(null);
+    expect(partida.acompanante).toBeUndefined();
+    await Promise.resolve();
+    expect((await d.almacen.cargar(partida.perfil.id))?.tesoro.huevo).toEqual({ isla: 'isla-dinosaurios', misiones: 0 });
+  });
+});

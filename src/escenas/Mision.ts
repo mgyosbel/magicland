@@ -248,7 +248,10 @@ export class EscenaMision extends Phaser.Scene {
 
   private finalizar(): void {
     if (!misionTerminada(this.sesion)) return;
-    const { perfil, recompensa, accesorio } = terminarMision(this.partida.perfil, this.sesion);
+    const { perfil, recompensa, accesorio } = terminarMision(this.partida.perfil, this.sesion, {
+      catalogo: this.partida.catalogo,
+      rng: this.rng,
+    });
     this.partida.guardar(perfil);
     this.teclado.setVisible(false);
     const esJefe = this.sesion.tipo === 'jefe';

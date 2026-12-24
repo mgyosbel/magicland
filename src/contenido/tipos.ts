@@ -68,6 +68,20 @@ export interface Isla {
   tema: { colorPrincipal: string; colorAcento: string; fondo?: string };
   misiones: Mision[];
   jefe: Jefe;
+  /** Compañeros coleccionables de la Isla; salen de su Huevo. */
+  criaturas?: Criatura[];
+  huevo?: Huevo;
+}
+
+export interface Criatura {
+  id: string;
+  nombre: string;
+}
+
+/** Se compra en la Tienda del Club y eclosiona en una Criatura de su Isla. */
+export interface Huevo {
+  nombre: string;
+  precio: Precio;
 }
 
 export interface Precio {

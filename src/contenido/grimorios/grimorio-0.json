@@ -383,6 +383,30 @@
           "x": 0.865,
           "y": 0.148
         }
+      },
+      "criaturas": [
+        {
+          "id": "cria-triceratops",
+          "nombre": "Tricerito"
+        },
+        {
+          "id": "cria-braquio",
+          "nombre": "Braquito"
+        },
+        {
+          "id": "cria-pterodactilo",
+          "nombre": "Pterito"
+        },
+        {
+          "id": "cria-rex",
+          "nombre": "Rexito"
+        }
+      ],
+      "huevo": {
+        "nombre": "Huevo de Dinosaurio",
+        "precio": {
+          "azules": 30
+        }
       }
     }
   ],
