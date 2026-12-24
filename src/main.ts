@@ -14,6 +14,7 @@ import { abrirAlmacenes } from './persistencia';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
+import { aplicarResolucion, mostrarDiagnostico, opcionesDiagnostico } from './diagnostico';
 
 registerSW({ immediate: true });
 
@@ -28,14 +29,17 @@ async function iniciar(): Promise<void> {
 
   const parametros = new URLSearchParams(location.search);
   const destino = destinoTrasArranque(partida.aprendiz.porPersonalizar, destinoPedido(parametros));
+  const diagnostico = opcionesDiagnostico(parametros);
   const juego = new Phaser.Game({
-    type: Phaser.AUTO,
+    type: diagnostico.forzarCanvas ? Phaser.CANVAS : Phaser.AUTO,
     parent: 'juego',
     backgroundColor: PALETA.noche,
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO, height: ALTO },
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO * diagnostico.resolucion, height: ALTO * diagnostico.resolucion },
     input: { activePointers: 3 },
     scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica],
   });
+  aplicarResolucion(juego, diagnostico.resolucion, ANCHO, ALTO);
+  if (diagnostico.mostrar) mostrarDiagnostico(juego);
   (window as unknown as { __magicland: Phaser.Game }).__magicland = juego;
   juego.registry.set('partida', partida);
   juego.registry.set('siguiente', destino);

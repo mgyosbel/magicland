@@ -1,7 +1,17 @@
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+function version(): string {
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim();
+  } catch {
+    return 'desconocida';
+  }
+}
 
 export default defineConfig({
+  define: { __VERSION__: JSON.stringify(version()) },
   build: {
     chunkSizeWarningLimit: 2000,
   },
