@@ -8,6 +8,7 @@ import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, type ClaveArte } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
+import { forma } from './ui/forma';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { crearMarcador } from './ui/Marcador';
@@ -124,9 +125,10 @@ export class EscenaIsla extends Phaser.Scene {
     const etiqueta = this.add.container(x, y + 62).setDepth(15);
     const nombre = this.add.text(0, 0, m.nombre, estiloTexto(30)).setOrigin(0.5);
     const chapa = this.add.text(nombre.width / 2 + 34, 0, insignia, estiloTexto(30, estado.tipo === 'dominada' ? '#ffd45e' : '#d8ff7a')).setOrigin(0.5);
-    const fondo = this.add.graphics();
-    const ancho = nombre.width + 110;
-    fondo.fillStyle(PALETA.contornoHex, 0.82).fillRoundedRect(-ancho / 2 - 6, -28, ancho + 30, 56, 28);
+    const ancho = Math.round(nombre.width + 110);
+    const fondo = forma(this, 0, 0, `etiqueta:${ancho}`, { x: -ancho / 2 - 6, y: -28, ancho: ancho + 30, alto: 56 }, (g) => {
+      g.fillStyle(PALETA.contornoHex, 0.82).fillRoundedRect(-ancho / 2 - 6, -28, ancho + 30, 56, 28);
+    });
     etiqueta.add([fondo, nombre, chapa]);
     etiqueta.setAlpha(jugable ? 1 : 0.75);
 

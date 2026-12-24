@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { PALETA } from '../estilo';
 import { estiloTexto, sonar } from './base';
+import { cambiarForma } from './forma';
 
 /** El Cuervo Guía: respira, y da pistas amables en un bocadillo. */
 export class CuervoGuia extends Phaser.GameObjects.Container {
   private readonly cuervo: Phaser.GameObjects.Image;
   private readonly bocadillo: Phaser.GameObjects.Container;
-  private readonly fondoBocadillo: Phaser.GameObjects.Graphics;
+  private readonly fondoBocadillo: Phaser.GameObjects.Image;
   private readonly texto: Phaser.GameObjects.Text;
 
   constructor(
@@ -18,7 +19,7 @@ export class CuervoGuia extends Phaser.GameObjects.Container {
   ) {
     super(escena, x, y);
     this.cuervo = escena.add.image(0, 0, 'cuervo').setOrigin(0.5, 1).setScale(0.62).setFlipX(lado === 'izquierda');
-    this.fondoBocadillo = escena.add.graphics();
+    this.fondoBocadillo = escena.add.image(0, 0, '__WHITE');
     this.texto = escena.add
       .text(0, 0, '', { ...estiloTexto(40, '#2a1a5e', 0), wordWrap: { width: anchoBocadillo - 60 }, align: 'center' })
       .setOrigin(0.5);
@@ -33,13 +34,15 @@ export class CuervoGuia extends Phaser.GameObjects.Container {
     this.texto.setText(mensaje);
     const w = this.anchoBocadillo;
     const h = Math.max(120, this.texto.height + 50);
-    this.fondoBocadillo.clear();
     const s = this.lado === 'derecha' ? 1 : -1;
     const b = -w / 2;
-    this.fondoBocadillo.fillStyle(PALETA.contornoHex, 1).fillRoundedRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12, 40);
-    this.fondoBocadillo.fillTriangle(s * (b + 4), -14, s * (b + 4), 34, s * (b - 62), 6);
-    this.fondoBocadillo.fillStyle(0xfff6dc, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 34);
-    this.fondoBocadillo.fillTriangle(s * (b + 2), -8, s * (b + 2), 26, s * (b - 50), 6);
+    const caja = { x: -w / 2 - 80, y: -h / 2 - 10, ancho: w + 160, alto: h + 20 };
+    cambiarForma(this.fondoBocadillo, `bocadillo:${w}:${h}:${s}`, caja, (g) => {
+      g.fillStyle(PALETA.contornoHex, 1).fillRoundedRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12, 40);
+      g.fillTriangle(s * (b + 4), -14, s * (b + 4), 34, s * (b - 62), 6);
+      g.fillStyle(0xfff6dc, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 34);
+      g.fillTriangle(s * (b + 2), -8, s * (b + 2), 26, s * (b - 50), 6);
+    });
     // Junto al cuervo, a la altura de su cabeza.
     this.bocadillo.setPosition(s * (w / 2 + 130), -190).setVisible(true).setScale(0.6).setAlpha(0);
     this.scene.tweens.add({ targets: this.bocadillo, scale: 1, alpha: 1, duration: 260, ease: 'Back.out' });

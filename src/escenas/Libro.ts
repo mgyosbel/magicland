@@ -9,6 +9,7 @@ import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
+import { forma } from './ui/forma';
 
 
 const ANCHO_CARTA = 760;
@@ -36,11 +37,12 @@ export class EscenaLibro extends Phaser.Scene {
     this.add.image(ANCHO / 2, ALTO / 2, 'fondoArchipielago').setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.6);
 
-    const libro = this.add.graphics();
-    libro.fillStyle(0x3a1f12, 1).fillRoundedRect(70, 130, ANCHO - 140, ALTO - 170, 40);
-    libro.fillStyle(0xf5e6c4, 1).fillRoundedRect(100, 150, ANCHO / 2 - 110, ALTO - 210, 24);
-    libro.fillStyle(0xf5e6c4, 1).fillRoundedRect(ANCHO / 2 + 10, 150, ANCHO / 2 - 110, ALTO - 210, 24);
-    libro.fillStyle(0x000000, 0.18).fillRect(ANCHO / 2 - 14, 150, 28, ALTO - 210);
+    forma(this, 0, 0, 'libro', { x: 70, y: 130, ancho: ANCHO - 140, alto: ALTO - 170 }, (libro) => {
+      libro.fillStyle(0x3a1f12, 1).fillRoundedRect(70, 130, ANCHO - 140, ALTO - 170, 40);
+      libro.fillStyle(0xf5e6c4, 1).fillRoundedRect(100, 150, ANCHO / 2 - 110, ALTO - 210, 24);
+      libro.fillStyle(0xf5e6c4, 1).fillRoundedRect(ANCHO / 2 + 10, 150, ANCHO / 2 - 110, ALTO - 210, 24);
+      libro.fillStyle(0x000000, 0.18).fillRect(ANCHO / 2 - 14, 150, 28, ALTO - 210);
+    });
 
     this.add.text(ANCHO / 2, 66, '📖  Libro de Hechizos', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
     const { aprendiz, tesoro } = partida.perfil;

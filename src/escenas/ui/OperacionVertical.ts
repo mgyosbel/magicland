@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { Evaluacion } from '../../mecanicas/contrato';
 import { PALETA } from '../estilo';
 import { estiloTexto, panel } from './base';
+import { cajaCentrada, cambiarForma, forma } from './forma';
 
 export interface DatosOperacionVertical {
   operador: '+' | '−';
@@ -29,11 +30,11 @@ const Y = { llevada: -300, a: -150, b: 0, linea: 92, respuesta: 200 } as const;
 /** Operación en formato vertical con casillas por columna y llevadas opcionales. */
 export class OperacionVertical extends Phaser.GameObjects.Container implements VistaReto {
   private readonly respuesta: (number | null)[];
-  private readonly casillas: { fondo: Phaser.GameObjects.Graphics; texto: Phaser.GameObjects.Text }[] = [];
+  private readonly casillas: { fondo: Phaser.GameObjects.Image; texto: Phaser.GameObjects.Text }[] = [];
   private seleccion = 0;
   /** Columna cuya anotación de tachado recibe el teclado, si la hay. */
   private anotando: number | null = null;
-  private readonly anotaciones = new Map<number, { texto: Phaser.GameObjects.Text; fondo: Phaser.GameObjects.Graphics }>();
+  private readonly anotaciones = new Map<number, { texto: Phaser.GameObjects.Text; fondo: Phaser.GameObjects.Image }>();
   private resuelta = false;
 
   constructor(escena: Phaser.Scene, x: number, y: number, private readonly d: DatosOperacionVertical) {
@@ -47,9 +48,11 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     if (d.apoyo === 'tachado') cifrasA.forEach((t, i) => this.hacerTachable(t, i));
     this.cifras(b, Y.b);
     this.add(escena.add.text(this.xCol(d.columnas), Y.b, d.operador, estiloTexto(130, '#ffd45e')).setOrigin(0.5));
-    const linea = escena.add.graphics();
-    linea.fillStyle(PALETA.luzCalida, 1).fillRoundedRect(this.xCol(d.columnas) - 60, Y.linea - 6, (d.columnas + 1) * ANCHO_COL - 40, 12, 6);
-    this.add(linea);
+    const largo = (d.columnas + 1) * ANCHO_COL - 40;
+    const xLinea = this.xCol(d.columnas) - 60;
+    this.add(forma(escena, xLinea, Y.linea, `linea:${largo}`, { x: 0, y: -6, ancho: largo, alto: 12 }, (g) => {
+      g.fillStyle(PALETA.luzCalida, 1).fillRoundedRect(0, -6, largo, 12, 6);
+    }));
 
     for (let i = 0; i < d.columnas; i++) {
       this.crearCasilla(i);
@@ -74,9 +77,10 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
   /** Método del tachado: tocar una cifra del minuendo la tacha y abre una casilla encima para anotar su nuevo valor. */
   private hacerTachable(cifra: Phaser.GameObjects.Text, i: number): void {
     const x = this.xCol(i);
-    const raya = this.scene.add.graphics({ x, y: Y.a }).setVisible(false);
-    raya.lineStyle(12, 0xff6b9a, 1).lineBetween(-46, 52, 46, -52);
-    const fondo = this.scene.add.graphics({ x, y: Y.llevada }).setVisible(false);
+    const raya = forma(this.scene, x, Y.a, 'raya', cajaCentrada(92, 104), (g) => {
+      g.lineStyle(12, 0xff6b9a, 1).lineBetween(-46, 52, 46, -52);
+    }).setVisible(false);
+    const fondo = this.scene.add.image(x, Y.llevada, '__WHITE').setVisible(false);
     const texto = this.scene.add.text(x, Y.llevada, '', estiloTexto(80, '#ffd45e')).setOrigin(0.5);
     const zonaCifra = this.scene.add.zone(x, Y.a, 140, 150).setInteractive({ useHandCursor: true });
     const zonaNota = this.scene.add.zone(x, Y.llevada, 120, 120).setInteractive({ useHandCursor: true });
@@ -109,15 +113,16 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
   private pintarAnotaciones(): void {
     for (const [i, { fondo }] of this.anotaciones) {
       const activa = this.anotando === i;
-      fondo.clear();
-      if (activa) fondo.fillStyle(PALETA.luzCalida, 0.25).fillRoundedRect(-58, -58, 116, 116, 22);
-      fondo.fillStyle(0x1a0f3d, 1).fillRoundedRect(-48, -48, 96, 96, 18);
-      fondo.lineStyle(activa ? 7 : 4, PALETA.luzCalida, activa ? 1 : 0.6).strokeRoundedRect(-48, -48, 96, 96, 18);
+      cambiarForma(fondo, `nota:${activa}`, cajaCentrada(116, 116), (g) => {
+        if (activa) g.fillStyle(PALETA.luzCalida, 0.25).fillRoundedRect(-58, -58, 116, 116, 22);
+        g.fillStyle(0x1a0f3d, 1).fillRoundedRect(-48, -48, 96, 96, 18);
+        g.lineStyle(activa ? 7 : 4, PALETA.luzCalida, activa ? 1 : 0.6).strokeRoundedRect(-48, -48, 96, 96, 18);
+      });
     }
   }
 
   private crearCasilla(i: number): void {
-    const fondo = this.scene.add.graphics({ x: this.xCol(i), y: Y.respuesta });
+    const fondo = this.scene.add.image(this.xCol(i), Y.respuesta, '__WHITE');
     const texto = this.scene.add.text(this.xCol(i), Y.respuesta, '', estiloTexto(120, '#ffffff')).setOrigin(0.5);
     const zona = this.scene.add.zone(this.xCol(i), Y.respuesta, 140, 160).setInteractive({ useHandCursor: true });
     zona.on('pointerdown', () => this.seleccionar(i));
@@ -128,8 +133,9 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
   /** Casilla de apoyo para anotar la llevada; no se evalúa. */
   private crearLlevada(i: number): void {
     const x = this.xCol(i);
-    const fondo = this.scene.add.graphics({ x, y: Y.llevada });
-    fondo.lineStyle(4, PALETA.luzCalida, 0.6).strokeRoundedRect(-40, -40, 80, 80, 16);
+    const fondo = forma(this.scene, x, Y.llevada, 'llevada', cajaCentrada(80, 80), (g) => {
+      g.lineStyle(4, PALETA.luzCalida, 0.6).strokeRoundedRect(-40, -40, 80, 80, 16);
+    });
     const texto = this.scene.add.text(x, Y.llevada, '', estiloTexto(64, '#ffd45e')).setOrigin(0.5);
     const zona = this.scene.add.zone(x, Y.llevada, 100, 100).setInteractive({ useHandCursor: true });
     zona.on('pointerdown', () => {
@@ -144,10 +150,11 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     if (!c) return;
     const colores = { normal: [0x1a0f3d, 0x6b5fa0], activa: [0x3a2580, PALETA.luzCalida], revisar: [0x5a2a6e, 0xff9ad5], bien: [0x2f6b3f, PALETA.luzCalida] } as const;
     const [relleno, borde] = colores[estado];
-    c.fondo.clear();
-    if (estado === 'activa') c.fondo.fillStyle(PALETA.luzCalida, 0.25).fillRoundedRect(-80, -92, 160, 184, 28);
-    c.fondo.fillStyle(relleno, 1).fillRoundedRect(-66, -78, 132, 156, 22);
-    c.fondo.lineStyle(estado === 'normal' ? 5 : 8, borde, 1).strokeRoundedRect(-66, -78, 132, 156, 22);
+    cambiarForma(c.fondo, `casilla:${estado}`, cajaCentrada(160, 184), (g) => {
+      if (estado === 'activa') g.fillStyle(PALETA.luzCalida, 0.25).fillRoundedRect(-80, -92, 160, 184, 28);
+      g.fillStyle(relleno, 1).fillRoundedRect(-66, -78, 132, 156, 22);
+      g.lineStyle(estado === 'normal' ? 5 : 8, borde, 1).strokeRoundedRect(-66, -78, 132, 156, 22);
+    });
   }
 
   private seleccionar(i: number): void {

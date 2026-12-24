@@ -3,6 +3,7 @@ import { EcoDelMago } from '../../audio/eco';
 import { PALETA } from '../../escenas/estilo';
 import { cargadorDeAudio } from '../../escenas/recursos';
 import { Boton, estiloTexto, panel } from '../../escenas/ui/base';
+import { cajaCentrada, cambiarForma } from '../../escenas/ui/forma';
 import type { VistaReto } from '../../escenas/ui/OperacionVertical';
 import type { Evaluacion } from '../contrato';
 import { dictado, type RetoDictado } from './generador';
@@ -14,7 +15,7 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
   private escrito = '';
   private resuelta = false;
   private readonly texto: Phaser.GameObjects.Text;
-  private readonly caja: Phaser.GameObjects.Graphics;
+  private readonly caja: Phaser.GameObjects.Image;
   private readonly eco?: EcoDelMago;
   private readonly voz = globalThis.speechSynthesis as SpeechSynthesis | undefined;
 
@@ -37,7 +38,7 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
       this.add(escena.add.text(0, -140, reto.texto, { ...estiloTexto(54), align: 'center', wordWrap: { width: 820 } }).setOrigin(0.5));
     }
 
-    this.caja = escena.add.graphics({ y: 120 });
+    this.caja = escena.add.image(0, 120, '__WHITE');
     this.texto = escena.add.text(0, 120, '', estiloTexto(150, '#ffffff')).setOrigin(0.5);
     this.add([this.caja, this.texto]);
     this.pintar('activa');
@@ -55,9 +56,10 @@ export class VistaDictado extends Phaser.GameObjects.Container implements VistaR
   private pintar(estado: 'activa' | 'revisar' | 'bien'): void {
     const colores = { activa: [0x3a2580, PALETA.luzCalida], revisar: [0x5a2a6e, 0xff9ad5], bien: [0x2f6b3f, PALETA.luzCalida] } as const;
     const [relleno, borde] = colores[estado];
-    this.caja.clear();
-    this.caja.fillStyle(relleno, 1).fillRoundedRect(-320, -110, 640, 220, 28);
-    this.caja.lineStyle(8, borde, 1).strokeRoundedRect(-320, -110, 640, 220, 28);
+    cambiarForma(this.caja, `dictado:${estado}`, cajaCentrada(640, 220), (g) => {
+      g.fillStyle(relleno, 1).fillRoundedRect(-320, -110, 640, 220, 28);
+      g.lineStyle(8, borde, 1).strokeRoundedRect(-320, -110, 640, 220, 28);
+    });
   }
 
   private mostrar(): void {
