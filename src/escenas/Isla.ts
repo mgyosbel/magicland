@@ -13,6 +13,7 @@ import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
+import { crearBotonBaul } from './ui/BotonBaul';
 import { tieneVista } from './vistas';
 
 
@@ -253,6 +254,7 @@ export class EscenaIsla extends Phaser.Scene {
       ancho: 240, alto: 96, texto: '📖 Libro', tamano: 40, color: 0x6b3fa0,
       alPulsar: () => !this.viajando && irA(this, destinos.libro(destinos.isla(this.isla.id))),
     }));
+    c.add(crearBotonBaul(this, 150, 430, destinos.isla(this.isla.id), () => !this.viajando));
   }
 
   private luciernagas(): void {

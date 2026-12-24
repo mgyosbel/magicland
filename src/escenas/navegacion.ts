@@ -24,6 +24,10 @@ export interface DatosTienda {
   volver?: Destino;
 }
 
+export interface DatosBaul {
+  volver?: Destino;
+}
+
 export interface DatosPersonalizacion {
   /** Adónde ir al confirmar (o al salir sin cambios desde el Espejo). */
   despues?: Destino;
@@ -45,6 +49,7 @@ export type Destino =
   | { escena: 'Mision'; datos: DatosMision }
   | { escena: 'Libro'; datos?: DatosLibro }
   | { escena: 'Tienda'; datos?: DatosTienda }
+  | { escena: 'Baul'; datos?: DatosBaul }
   | { escena: 'Personalizacion'; datos?: DatosPersonalizacion }
   | { escena: 'Prologo'; datos?: DatosPrologo }
   | { escena: 'PruebaMecanica'; datos?: DatosPruebaMecanica };
@@ -59,6 +64,7 @@ export const destinos = {
   mision: (datos: Omit<DatosMision, 'volver'>, volver?: Destino): Destino => ({ escena: 'Mision', datos: { ...datos, volver } }),
   libro: (volver?: Destino): Destino => ({ escena: 'Libro', datos: { volver } }),
   tienda: (volver?: Destino): Destino => ({ escena: 'Tienda', datos: { volver } }),
+  baul: (volver?: Destino): Destino => ({ escena: 'Baul', datos: { volver } }),
   personalizacion: (despues?: Destino): Destino => ({ escena: 'Personalizacion', datos: { despues } }),
   prologo: (despues?: Destino): Destino => ({ escena: 'Prologo', datos: { despues } }),
 };
@@ -76,6 +82,7 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (parametros.has('prologo')) return destinos.prologo();
   if (parametros.has('libro')) return destinos.libro();
   if (parametros.has('tienda')) return destinos.tienda();
+  if (parametros.has('baul')) return destinos.baul();
   const mision = parametros.get('mision');
   if (mision) return destinos.mision({ mision }, destinos.isla());
   if (parametros.has('directo')) return ARCHIPIELAGO;

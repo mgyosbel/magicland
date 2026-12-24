@@ -1,20 +1,19 @@
 import Phaser from 'phaser';
 import { irA, siguiente, type DatosTienda } from './navegacion';
-import type { Accesorio, Ranura } from '../contenido';
+import type { Accesorio } from '../contenido';
 import { estadoEnTienda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { miniaturaAccesorio } from './ui/MiniaturaAccesorio';
 
 const COLUMNAS = 4;
 const ANCHO_TARJETA = 430;
 const ALTO_TARJETA = 280;
 const SEPARACION = 24;
 
-/** Miniatura provisional por ranura hasta que llegue el arte de los Accesorios (#103). */
-const ICONO_RANURA: Record<Ranura, string> = { varita: '🪄', sombrero: '🎩', capa: '🧥', bicicleta: '🚲' };
 
 /** La Tienda del Club: se compran Accesorios con Estrellas Azules y quedan Equipados. */
 export class EscenaTienda extends Phaser.Scene {
@@ -74,7 +73,7 @@ export class EscenaTienda extends Phaser.Scene {
     const w = ANCHO_TARJETA;
     const h = ALTO_TARJETA;
     c.add(panel(this, 0, 0, w, h, estado.tipo === 'tuyo' ? 0x4b2f8f : 0x2a1a5e));
-    c.add(this.miniatura(a, -w / 2 + 85, -h / 2 + 85, 60));
+    c.add(miniaturaAccesorio(this, a, -w / 2 + 85, -h / 2 + 85, 60));
     c.add(
       this.add
         .text(-w / 2 + 165, -h / 2 + 85, a.nombre, { ...estiloTexto(32), wordWrap: { width: w - 200 } })
@@ -98,13 +97,6 @@ export class EscenaTienda extends Phaser.Scene {
     return c;
   }
 
-  private miniatura(a: Accesorio, x: number, y: number, radio: number): Phaser.GameObjects.Container {
-    const c = this.add.container(x, y);
-    c.add(this.add.circle(0, 0, radio, PALETA.contornoHex, 0.9).setStrokeStyle(5, PALETA.luzCalida, 0.9));
-    c.add(this.add.text(0, 2, ICONO_RANURA[a.ranura], { fontSize: `${Math.round(radio * 1.1)}px` }).setOrigin(0.5));
-    return c;
-  }
-
   private comprar(a: Accesorio): void {
     if (this.celebrando) return;
     const r = this.partida.comprar(a.id);
@@ -123,7 +115,7 @@ export class EscenaTienda extends Phaser.Scene {
     capa.add(panel(this, ANCHO / 2, ALTO / 2, 900, 760, 0x4b2f8f));
     const aprendiz = new AprendizVisual(this, ANCHO / 2 - 150, ALTO / 2 + 230, this.partida.aprendiz.apariencia, 440);
     capa.add(aprendiz);
-    capa.add(this.miniatura(a, ANCHO / 2 + 190, ALTO / 2 + 20, 110));
+    capa.add(miniaturaAccesorio(this, a, ANCHO / 2 + 190, ALTO / 2 + 20, 110));
     capa.add(this.add.text(ANCHO / 2 + 190, ALTO / 2 + 170, a.nombre, { ...estiloTexto(34), align: 'center', wordWrap: { width: 360 } }).setOrigin(0.5));
     capa.add(this.add.text(ANCHO / 2, ALTO / 2 - 300, '¡Ya lo llevas puesto!', estiloTexto(64, '#ffd45e')).setOrigin(0.5));
     const chispas = this.add.particles(ANCHO / 2, ALTO / 2 - 300, texturaChispa(this), {
