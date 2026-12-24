@@ -13,6 +13,7 @@ import { cargarGrimorioBase, Partida } from './partida';
 import { abrirAlmacenes } from './persistencia';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
+import { EscenaTienda } from './escenas/Tienda';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 import { aplicarResolucion, mostrarDiagnostico, opcionesDiagnostico } from './diagnostico';
 import { crearAvisoVersion } from './actualizacion';
@@ -43,7 +44,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO * diagnostico.resolucion, height: ALTO * diagnostico.resolucion },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica],
+    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica, EscenaTienda],
   });
   aplicarResolucion(juego, diagnostico.resolucion, ANCHO, ALTO);
   if (diagnostico.mostrar) mostrarDiagnostico(juego);

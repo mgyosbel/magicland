@@ -31,6 +31,7 @@ describe('destinoPedido', () => {
     expect(destinoPedido(url('?personalizar'))?.escena).toBe('Personalizacion');
     expect(destinoPedido(url('?prologo'))?.escena).toBe('Prologo');
     expect(destinoPedido(url('?libro&directo'))?.escena).toBe('Libro');
+    expect(destinoPedido(url('?tienda&directo'))?.escena).toBe('Tienda');
     expect(destinoPedido(url('?directo'))).toEqual(ARCHIPIELAGO);
   });
   it('una Misión pedida vuelve a su Isla', () => {
