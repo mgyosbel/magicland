@@ -106,7 +106,7 @@ Bloque opcional de práctica repetitiva al cierre de una Isla.
 _Avoid_: Examen, test
 
 **Jefe**:
-Reto final de una Isla en Grado alto, que otorga un Accesorio único.
+Desafío final de una Isla: una serie de Retos que combina varias Habilidades de la Isla en su Grado máximo. Se abre cuando todas esas Habilidades están Dominadas y, al vencerlo, otorga un Accesorio único.
 _Avoid_: Boss, enemigo
 
 **Mecánica**:
