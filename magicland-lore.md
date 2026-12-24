@@ -44,6 +44,8 @@ El mapa inicial del archipiélago está formado por cuatro islas flotantes conec
 
 Cubierta de selvas tibias y puentes de piedra antigua, esta isla está habitada por **dinosaurios** amigables que custodian los cofres de Estrellas Azules. Aquí los caminos solo se abren cuando la aprendiza demuestra dominio de la magia numérica: levantar puentes mediante **sumas y restas de tres cifras** (con y sin llevadas), multiplicar la fuerza de su varita resolviendo el algoritmo vertical de **dos cifras por una cifra**, y escuchar al *Eco del Mago*, un hechizo sonoro donde una voz dicta números de hasta cuatro cifras para abrir cerraduras sin necesidad de lápiz.
 
+En la Tienda del Club se venden Huevos de Dinosaurio. Tras tres Misiones de calor y paciencia, de cada uno sale una cría: el **Tricerito**, el **Braquito**, el **Pterito** o el **Rexito**. La cría elegida acompaña a la aprendiza por los caminos de la isla y del Archipiélago.
+
 ### El Bosque de las Luciérnagas
 
 Un bosque nocturno de **tejados** puntiagudos, faroles apagados y senderos que solo cobran vida cuando las **luciérnagas** vuelven a **alumbrar**. Para devolverles su brillo, la aprendiza debe lanzar hechizos de palabras: corregir carteles donde los sustantivos comunes (*zapato, cuervo, tejado, magia*) perdieron su minúscula inicial, cruzar el puente clasificando palabras por sus **sílabas** y su acentuación en **agudas, graves o esdrújulas**, preparar pócimas separando **vocales abiertas y cerradas** para distinguir **diptongos** e **hiatos**, y ajustar los engranajes de la Máquina del Tiempo ubicando cada acción en **Antes**, **Ahora** o **Después**.
