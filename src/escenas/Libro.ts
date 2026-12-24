@@ -10,6 +10,7 @@ import type { Partida } from '../partida';
 import { cargarArte } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
 import { forma } from './ui/forma';
+import { crearBotonBaul } from './ui/BotonBaul';
 
 
 const ANCHO_CARTA = 760;
@@ -29,7 +30,7 @@ export class EscenaLibro extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoArchipielago']);
+    cargarArte(this, ['fondoArchipielago', 'cofre']);
   }
 
   create(): void {
@@ -66,6 +67,7 @@ export class EscenaLibro extends Phaser.Scene {
     this.pagina(PAGINAS.derecha, 'Aprendiendo', resto, estados, partida, '¡Lo has dominado todo!');
 
     new Boton(this, 170, 66, { ancho: 240, alto: 100, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
+    crearBotonBaul(this, 170, ALTO - 66, destinos.libro(this.datos.volver));
     new Boton(this, ANCHO - 440, 66, {
       ancho: 250, alto: 100, texto: '🪞 Espejo', tamano: 40, color: 0x2a6a8e,
       alPulsar: () => irA(this, destinos.personalizacion({ escena: 'Libro', datos: this.datos })),
