@@ -19,6 +19,9 @@ export const HUECOS: readonly Punto[] = [
   { x: 0.87, y: 0.52 },
 ];
 
+/** Parada de la Tienda del Club: un hueco libre entre las nubes, abajo a la derecha. */
+export const PARADA_TIENDA: Punto = { x: 0.7, y: 0.84 };
+
 /** Islas de los Grimorios activos, cada una en un hueco del mapa (si sobran, en una fila inferior). */
 export function islasDelArchipielago(grimorios: readonly Grimorio[], huecos: readonly Punto[] = HUECOS): IslaEnMapa[] {
   const islas = grimorios.flatMap((g) => g.islas);

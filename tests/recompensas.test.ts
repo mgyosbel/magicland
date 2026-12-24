@@ -3,6 +3,7 @@ import {
   TESORO_INICIAL,
   comprarAccesorio,
   completarMision,
+  estadoEnTienda,
   nivelAprendiz,
   otorgar,
   otorgarAccesorioDeJefe,
@@ -89,5 +90,22 @@ describe('Tienda del Club', () => {
     const t = otorgarAccesorioDeJefe(otorgarAccesorioDeJefe(rico, 'corona'), 'corona');
     expect(t.accesorios).toEqual(['corona']);
     expect(t.azules).toBe(5);
+  });
+});
+
+describe('estadoEnTienda', () => {
+  const sombrero: Accesorio = { id: 'sombrero', nombre: 'Sombrero', ranura: 'sombrero', precio: { azules: 15 } };
+  it('comprable con Estrellas suficientes', () => {
+    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 15 }, sombrero)).toEqual({ tipo: 'comprable', precio: 15 });
+  });
+  it('dice cuántas faltan', () => {
+    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 4 }, sombrero)).toEqual({ tipo: 'faltan', precio: 15, faltan: 11 });
+  });
+  it('ya comprado es tuyo', () => {
+    expect(estadoEnTienda({ ...TESORO_INICIAL, accesorios: ['sombrero'] }, sombrero)).toEqual({ tipo: 'tuyo' });
+  });
+  it('el del Jefe: candado si no lo tiene, tuyo si lo ganó', () => {
+    expect(estadoEnTienda(TESORO_INICIAL, deJefe)).toEqual({ tipo: 'de-jefe' });
+    expect(estadoEnTienda({ ...TESORO_INICIAL, accesorios: [deJefe.id] }, deJefe)).toEqual({ tipo: 'tuyo' });
   });
 });

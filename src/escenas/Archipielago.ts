@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { destinos, irA } from './navegacion';
-import { islasDelArchipielago, puntoDeVuelo, type IslaEnMapa, type Punto } from '../domain/archipielago';
+import { destinos, irA, type Destino } from './navegacion';
+import { islasDelArchipielago, PARADA_TIENDA, puntoDeVuelo, type IslaEnMapa, type Punto } from '../domain/archipielago';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
@@ -10,6 +10,7 @@ import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
 
 const CLAVE_ULTIMA_ISLA = 'ultimaIsla';
+const ID_TIENDA = 'tienda';
 const ANCHO_BICI = 210;
 
 /** Mapa del Archipiélago: las Islas de los Grimorios activos y la Bicicleta Voladora. */
@@ -27,7 +28,7 @@ export class EscenaArchipielago extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoArchipielago', 'bicicleta']);
+    cargarArte(this, ['fondoArchipielago', 'bicicleta', 'cofre']);
     cargarAprendiz(this);
   }
 
@@ -39,10 +40,11 @@ export class EscenaArchipielago extends Phaser.Scene {
 
     const islas = islasDelArchipielago(this.partida.catalogo.grimorios);
     islas.forEach((m, i) => this.crearIsla(m, i));
+    this.crearTienda();
 
     const ultima = this.registry.get(CLAVE_ULTIMA_ISLA) as string | undefined;
     const inicio = islas.find((m) => m.isla.id === ultima);
-    const p = inicio ? this.anclaBici(inicio) : { x: ANCHO * 0.5, y: ALTO * 0.88 };
+    const p = ultima === ID_TIENDA ? this.anclaTienda() : inicio ? this.anclaBici(inicio) : { x: ANCHO * 0.5, y: ALTO * 0.88 };
     // El Aprendiz va sentado en el sillín, por detrás del cuadro de la Bicicleta.
     const bicicleta = this.add.image(0, 0, 'bicicleta');
     bicicleta.setScale(ANCHO_BICI / bicicleta.width);
@@ -76,18 +78,43 @@ export class EscenaArchipielago extends Phaser.Scene {
     etiqueta.setBackgroundColor('#1a0f3dcc').setPadding(18, 6, 18, 8);
     this.tweens.add({ targets: [etiqueta], y: etiqueta.y - 12, duration: 1800 + indice * 250, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
-    this.add.zone(x, y + 40, 400, 480).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => this.volar(m));
+    this.add
+      .zone(x, y + 40, 400, 480)
+      .setInteractive({ useHandCursor: true })
+      .setDepth(25)
+      .on('pointerdown', () => this.volar(m.isla.id, this.anclaBici(m), destinos.isla(m.isla.id)));
   }
 
-  /** La Bicicleta Voladora vuela en arco hasta la Isla, dejando una estela de luz. */
-  private volar(m: IslaEnMapa): void {
+  private anclaTienda(): Punto {
+    const { x, y } = this.aPantalla(PARADA_TIENDA);
+    return { x: x - 230, y: y - 10 };
+  }
+
+  /** Parada de la Tienda del Club (sprite provisional: el cofre). */
+  private crearTienda(): void {
+    const { x, y } = this.aPantalla(PARADA_TIENDA);
+    const halo = this.add.ellipse(x, y, 300, 200, PALETA.luzCalida, 0.14).setDepth(1).setBlendMode(Phaser.BlendModes.ADD);
+    this.tweens.add({ targets: halo, alpha: 0.04, scale: 1.15, duration: 1500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const tienda = this.add.image(x, y, 'cofre').setDepth(10);
+    tienda.setScale(220 / tienda.width);
+    this.tweens.add({ targets: tienda, y: y - 10, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const etiqueta = this.add.text(x, y + 120, 'Tienda del Club', estiloTexto(32)).setOrigin(0.5).setDepth(15);
+    etiqueta.setBackgroundColor('#1a0f3dcc').setPadding(18, 6, 18, 8);
+    this.add
+      .zone(x, y + 30, 320, 300)
+      .setInteractive({ useHandCursor: true })
+      .setDepth(25)
+      .on('pointerdown', () => this.volar(ID_TIENDA, this.anclaTienda(), destinos.tienda()));
+  }
+
+  /** La Bicicleta Voladora vuela en arco hasta una parada, dejando una estela de luz. */
+  private volar(parada: string, destino: Punto, alLlegar: Destino): void {
     if (this.volando) return;
     this.volando = true;
-    this.registry.set(CLAVE_ULTIMA_ISLA, m.isla.id);
+    this.registry.set(CLAVE_ULTIMA_ISLA, parada);
     sonar(this, 'acierto');
 
     const origen = { x: this.bici.x, y: this.bici.y };
-    const destino = this.anclaBici(m);
     this.bici.scaleX = destino.x < origen.x ? -1 : 1;
     const estela = this.add.particles(0, 0, texturaChispa(this), {
       follow: this.bici,
@@ -115,7 +142,7 @@ export class EscenaArchipielago extends Phaser.Scene {
       onComplete: () => {
         estela.stop();
         this.cameras.main.fadeOut(400, 11, 6, 32);
-        this.cameras.main.once('camerafadeoutcomplete', () => irA(this, destinos.isla(m.isla.id)));
+        this.cameras.main.once('camerafadeoutcomplete', () => irA(this, alLlegar));
       },
     });
   }

@@ -110,3 +110,19 @@ export function otorgarAccesorioDeJefe(tesoro: Tesoro, accesorioId: string): Tes
   if (tesoro.accesorios.includes(accesorioId)) return tesoro;
   return { ...tesoro, accesorios: [...tesoro.accesorios, accesorioId] };
 }
+
+/** Cómo se muestra un Accesorio en la Tienda del Club; nunca con mensajes negativos. */
+export type EstadoEnTienda =
+  | { tipo: 'comprable'; precio: number }
+  | { tipo: 'faltan'; precio: number; faltan: number }
+  | { tipo: 'tuyo' }
+  | { tipo: 'de-jefe' };
+
+/** Estado de un Accesorio en la Tienda del Club según el tesoro (precios solo en Estrellas Azules). */
+export function estadoEnTienda(tesoro: Tesoro, accesorio: Accesorio): EstadoEnTienda {
+  if (tesoro.accesorios.includes(accesorio.id)) return { tipo: 'tuyo' };
+  if (!accesorio.precio) return { tipo: 'de-jefe' };
+  const precio = noNegativo(accesorio.precio.azules ?? 0);
+  const faltan = precio - tesoro.azules;
+  return faltan > 0 ? { tipo: 'faltan', precio, faltan } : { tipo: 'comprable', precio };
+}
