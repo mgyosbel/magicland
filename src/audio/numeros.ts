@@ -46,7 +46,13 @@ export const FRAGMENTOS: readonly Fragmento[] = [
   ...MENORES_DE_CIEN.slice(2, 10).map((texto, i) => fragmento(i + 2, texto, 'sigue')),
 ];
 
-const TEXTOS = new Map(FRAGMENTOS.map((f) => [f.id, f.texto]));
+/** Palabras sueltas que el Eco del Mago encadena con los números (p. ej. "tres por siete, ¿cuántas son?"). */
+export const PALABRAS: readonly Fragmento[] = [
+  { id: 'p-por', texto: 'por', entonacion: 'sigue' },
+  { id: 'p-cuantas-son', texto: '¿cuántas son?', entonacion: 'final' },
+];
+
+const TEXTOS = new Map([...FRAGMENTOS, ...PALABRAS].map((f) => [f.id, f.texto]));
 
 export function textoDeFragmento(id: string): string | undefined {
   return TEXTOS.get(id);

@@ -1,3 +1,4 @@
+import { fragmentosDe, textoDeFragmento } from '../../audio/numeros';
 import { elegir, entero, type Rng } from '../azar';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
@@ -14,6 +15,10 @@ export interface RetoTabla {
   factor: number;
   producto: number;
   incognita: 'producto' | 'factor';
+  /** El Reto en palabras, tal como lo dice el Eco del Mago (p. ej. "tres por siete, ¿cuántas son?"). */
+  texto: string;
+  /** Ids de los fragmentos de audio que se reproducen en orden. */
+  fragmentos: string[];
 }
 
 export interface RespuestaTabla {
@@ -40,7 +45,19 @@ function leerParametros(p: Record<string, unknown>): ResultadoParametros<Paramet
 function generar(p: ParametrosTabla, rng: Rng): RetoTabla {
   const tabla = elegir(rng, p.tablas);
   const factor = entero(rng, 1, FACTOR_MAX);
-  return { tabla, factor, producto: tabla * factor, incognita: p.factorDesconocido ? 'factor' : 'producto' };
+  const producto = tabla * factor;
+  const incognita = p.factorDesconocido ? 'factor' : 'producto';
+  const fragmentos =
+    incognita === 'producto'
+      ? [...fragmentosDe(tabla), 'p-por', ...fragmentosDe(factor), 'p-cuantas-son']
+      : [...fragmentosDe(tabla), 'p-por', 'p-cuantas-son', ...fragmentosDe(producto)];
+  return { tabla, factor, producto, incognita, texto: leer(fragmentos), fragmentos };
+}
+
+/** "tres por siete, ¿cuántas son?" o "tres por ¿cuántas son? veintiuno". */
+function leer(fragmentos: string[]): string {
+  const palabras = fragmentos.map((id) => textoDeFragmento(id)!);
+  return palabras.join(' ').replace(/ ¿cuántas son\?$/, ', ¿cuántas son?');
 }
 
 function evaluar(reto: RetoTabla, respuesta: RespuestaTabla): Evaluacion {

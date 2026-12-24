@@ -54,6 +54,9 @@ FRAGMENTOS: list[tuple[str, str, bool]] = [
     ("n-1000", "mil", False),
     ("n-1000-sigue", f"mil {DESPUES}", True),
     *[(f"n-{m}-sigue", f"{UNIDADES[m]} mil", True) for m in range(2, 10)],
+    # Mismas palabras que `PALABRAS` en src/audio/numeros.ts (Tablas Mágicas: "tres por siete, ¿cuántas son?").
+    ("p-por", f"por {DESPUES}", True),
+    ("p-cuantas-son", "¿Cuántas son?", False),
 ]
 
 
