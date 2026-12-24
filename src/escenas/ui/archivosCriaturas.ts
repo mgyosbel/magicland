@@ -1,7 +1,7 @@
 import type { Isla } from '../../contenido';
 
-/** Carpeta del arte de las Criaturas; provisional hasta que llegue el de #119 (entonces, arte/criaturas). */
-const CARPETA = 'arte/provisional/criaturas';
+/** Carpeta del arte de las Criaturas y Huevos. */
+const CARPETA = 'arte/criaturas';
 
 export const claveCriatura = (id: string): string => `criatura:${id}`;
 export const claveHuevo = (islaId: string, agrietado = false): string => `huevo:${islaId}${agrietado ? ':agrietado' : ''}`;
