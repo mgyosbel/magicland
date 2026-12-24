@@ -141,6 +141,85 @@
           }
         }
       ]
+    },
+    {
+      "id": "mates.tablas",
+      "nombre": "Tablas Mágicas",
+      "materia": "mates",
+      "efecto": "Carga la varita de energía.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "Tablas del 2 al 5",
+          "mecanica": "tabla",
+          "parametros": {
+            "tablas": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Tablas del 6 al 12",
+          "mecanica": "tabla",
+          "parametros": {
+            "tablas": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Todas las tablas mezcladas",
+          "mecanica": "tabla",
+          "parametros": {
+            "tablas": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "¿Qué número falta?",
+          "mecanica": "tabla",
+          "parametros": {
+            "tablas": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "factorDesconocido": true
+          }
+        }
+      ]
     }
   ],
   "islas": [
@@ -201,6 +280,16 @@
           "posicion": {
             "x": 0.847,
             "y": 0.534
+          }
+        },
+        {
+          "id": "dino-nido-tablas",
+          "nombre": "El nido de huevos rúnicos",
+          "habilidad": "mates.tablas",
+          "parada": "nido",
+          "posicion": {
+            "x": 0.5,
+            "y": 0.385
           }
         }
       ],
