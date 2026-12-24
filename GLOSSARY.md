@@ -147,11 +147,11 @@ _Avoid_: Inventario, mochila, bolsa
 Ponerse o quitarse un Accesorio del Baúl del Aprendiz; como mucho uno por ranura.
 
 **Criatura**:
-Compañero coleccionable propio de cada Isla que sale de un Huevo; una de ellas acompaña al Aprendiz por el mapa.
+Compañero coleccionable propio de cada Isla que sale de un Huevo. El Aprendiz elige en el Baúl una (o ninguna) como **acompañante**, que le sigue por el Archipiélago y la Isla. Nunca se va ni se pone triste.
 _Avoid_: Mascota, pet
 
 **Huevo**:
-Se compra en la Tienda del Club y se convierte en una Criatura al completar varias Misiones.
+Uno por Isla. Se compra en la Tienda del Club (se puede volver a comprar hasta completar la colección) y eclosiona al completar 3 Misiones cualesquiera, dando una Criatura de esa Isla que aún no tiene. Solo se incuba un Huevo a la vez.
 
 **Rincón Secreto**:
 Lugar oculto, abierto con una Llave Mágica, con historia, coleccionables y práctica extra de Habilidades ya Dominadas; nunca enseña Habilidades nuevas.
