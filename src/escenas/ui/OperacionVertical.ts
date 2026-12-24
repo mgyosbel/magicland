@@ -5,15 +5,23 @@ import { estiloTexto, panel } from './base';
 import { cajaCentrada, cambiarForma, forma } from './forma';
 
 export interface DatosOperacionVertical {
-  operador: '+' | '−';
+  operador: '+' | '−' | '×';
   operandos: [number, number];
   /** Columnas de respuesta (incluida la posible de unidades de mil). */
   columnas: number;
   /** Solución por columna desde las unidades; se usa para señalar la columna a revisar. */
   solucion: number[];
-  /** Apoyo visual: casillas de llevadas (suma) o tachar cifras del minuendo (resta). */
-  apoyo: 'llevadas' | 'tachado';
+  /**
+   * Apoyo visual: casillas de llevadas (suma), tachar cifras del minuendo (resta) o,
+   * en la multiplicación, una casilla para escribir la llevada de las decenas y orden guiado desde las unidades.
+   */
+  apoyo: 'llevadas' | 'tachado' | 'multiplicacion';
+  /** Multiplicación: lo que las unidades se llevan a las decenas; si hay, su casilla se ilumina al escribir las unidades. */
+  llevada?: number;
 }
+
+/** Evento que emite la vista cuando el Cuervo Guía debería decir algo (p. ej. saltarse el orden). */
+export const EVENTO_PISTA = 'pista';
 
 /** Respuesta de una operación vertical: cifras por columna, empezando por las unidades. */
 export interface RespuestaColumnas {
@@ -54,6 +62,7 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
       this.crearCasilla(i);
       if (i > 0 && d.apoyo === 'llevadas') this.crearLlevada(i);
     }
+    if (d.apoyo === 'multiplicacion') this.crearNota(1);
     this.seleccionar(0);
     escena.add.existing(this);
   }
@@ -98,6 +107,18 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
       }
     });
     zonaNota.on('pointerdown', () => fondo.visible && !this.resuelta && this.anotar(i));
+  }
+
+  /** Casilla siempre visible donde se escribe con el Teclado (la llevada de la multiplicación); no se evalúa. */
+  private crearNota(i: number): void {
+    const x = this.xCol(i);
+    const fondo = this.scene.add.image(x, Y.llevada, '__WHITE');
+    const texto = this.scene.add.text(x, Y.llevada, '', estiloTexto(80, '#ffd45e')).setOrigin(0.5);
+    const zona = this.scene.add.zone(x, Y.llevada, 120, 120).setInteractive({ useHandCursor: true });
+    zona.on('pointerdown', () => !this.resuelta && this.anotar(i));
+    this.add([fondo, texto, zona]);
+    this.anotaciones.set(i, { texto, fondo });
+    this.pintarAnotaciones();
   }
 
   private anotar(i: number): void {
@@ -172,11 +193,25 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
       return;
     }
     const i = this.seleccion;
+    const primeraVacia = this.escritas.findIndex((v) => v === null);
+    if (this.d.apoyo === 'multiplicacion' && primeraVacia !== -1 && i > primeraVacia) {
+      this.emit(EVENTO_PISTA, 'Empieza por las unidades: en la multiplicación vamos de derecha a izquierda.');
+      this.seleccionar(primeraVacia);
+      return;
+    }
     this.escritas[i] = n;
     const t = this.casillas[i]?.texto;
     t?.setText(String(n));
     if (t) this.scene.tweens.add({ targets: t, scale: { from: 1.4, to: 1 }, duration: 180, ease: 'Back.out' });
     if (i < this.d.columnas - 1) this.seleccionar(i + 1);
+    if (this.d.apoyo === 'multiplicacion' && i === 0 && this.d.llevada) this.avisarLlevada();
+  }
+
+  /** La casilla de la llevada brilla para recordar que hay que anotarla y sumarla en las decenas. */
+  private avisarLlevada(): void {
+    const nota = this.anotaciones.get(1);
+    if (!nota || nota.texto.text) return;
+    this.scene.tweens.add({ targets: nota.fondo, scale: 1.25, duration: 220, yoyo: true, repeat: 2, ease: 'Sine.inOut' });
   }
 
   borrar(): void {
@@ -196,6 +231,7 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     if (this.resuelta) return;
     this.escritas.fill(null);
     this.casillas.forEach((c) => c.texto.setText(''));
+    if (this.d.apoyo === 'multiplicacion') this.anotaciones.forEach((a) => a.texto.setText(''));
     this.seleccionar(0);
   }
 
@@ -204,6 +240,7 @@ export class OperacionVertical extends Phaser.GameObjects.Container implements V
     this.anotando = null;
     this.pintarAnotaciones();
     this.resuelta = true;
+    if (this.d.apoyo === 'multiplicacion' && this.d.llevada) this.anotaciones.get(1)?.texto.setText(String(this.d.llevada)).setColor('#ffd45e');
     const significativas = Math.max(1, this.d.solucion.reduce((n, v, i) => (v !== 0 ? i + 1 : n), 0));
     this.casillas.forEach((c, i) => {
       const v = this.d.solucion[i];

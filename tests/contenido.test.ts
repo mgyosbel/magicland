@@ -16,7 +16,7 @@ function valido(datos: unknown): Grimorio {
 describe('validarGrimorio', () => {
   it('acepta el Grimorio 0', () => {
     const g = valido(grimorio0);
-    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas']);
+    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas', 'Multiplicación Mágica']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
   });
 
@@ -117,7 +117,7 @@ describe('revisarConjunto', () => {
         nombre: 'Multiplicación Mágica II',
         materia: 'mates',
         efecto: 'x',
-        prerrequisitos: ['mates.multiplicacion-2x1', 'mates.suma-3-cifras'],
+        prerrequisitos: ['mates.division-2x1', 'mates.suma-3-cifras'],
         grados: [{ numero: 1, descripcion: 'x', mecanica: 'suma-vertical', parametros: {} }],
       },
     ],
@@ -133,7 +133,7 @@ describe('revisarConjunto', () => {
     const r = revisarConjunto([base, tablas]);
     expect(r.errores).toEqual([]);
     expect(r.prerrequisitosAusentes).toEqual([
-      { habilidad: 'mates.multiplicacion-2x1-avanzada', falta: 'mates.multiplicacion-2x1' },
+      { habilidad: 'mates.multiplicacion-2x1-avanzada', falta: 'mates.division-2x1' },
     ]);
   });
 
