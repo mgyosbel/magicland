@@ -4,10 +4,11 @@ import { islasDelArchipielago, PARADA_TIENDA, puntoDeVuelo, type IslaEnMapa, typ
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { estiloTexto, sonar } from './ui/base';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
+import { BicicletaVisual } from './ui/BicicletaVisual';
 import { crearBotonBaul } from './ui/BotonBaul';
 
 const CLAVE_ULTIMA_ISLA = 'ultimaIsla';
@@ -31,6 +32,8 @@ export class EscenaArchipielago extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['fondoArchipielago', 'bicicleta', 'cofre']);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
   }
 
   create(): void {
@@ -47,9 +50,9 @@ export class EscenaArchipielago extends Phaser.Scene {
     const inicio = islas.find((m) => m.isla.id === ultima);
     const p = ultima === ID_TIENDA ? this.anclaTienda() : inicio ? this.anclaBici(inicio) : { x: ANCHO * 0.5, y: ALTO * 0.88 };
     // El Aprendiz va sentado en el sillín, por detrás del cuadro de la Bicicleta.
-    const bicicleta = this.add.image(0, 0, 'bicicleta');
-    bicicleta.setScale(ANCHO_BICI / bicicleta.width);
-    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150);
+    const equipados = this.partida.accesoriosEquipados;
+    const bicicleta = new BicicletaVisual(this, 0, 0, ANCHO_BICI, equipados);
+    const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150, equipados);
     this.bici = this.add.container(p.x, p.y, [aprendiz, bicicleta]).setDepth(20);
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 

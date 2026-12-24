@@ -5,10 +5,11 @@ import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { nombreAprendiz } from '../domain/perfil';
 import { cargarArte } from './recursos';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { miniaturaAccesorio } from './ui/MiniaturaAccesorio';
+import { BicicletaVisual } from './ui/BicicletaVisual';
 
 const NOMBRE_RANURA: Record<Ranura, string> = { sombrero: 'Sombreros', capa: 'Capas', varita: 'Varitas', bicicleta: 'Bicicleta' };
 const ORDEN_RANURAS: readonly Ranura[] = ['sombrero', 'capa', 'varita', 'bicicleta'];
@@ -33,6 +34,7 @@ export class EscenaBaul extends Phaser.Scene {
   private datos: DatosBaul = {};
   private partida!: Partida;
   private aprendiz!: AprendizVisual;
+  private bici!: BicicletaVisual;
   private zona?: Phaser.GameObjects.Container;
   private seccion: SeccionBaul = SECCIONES[0]!;
 
@@ -48,6 +50,8 @@ export class EscenaBaul extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['fondoArchipielago', 'bicicleta', 'cuervo']);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
   }
 
   create(): void {
@@ -59,9 +63,9 @@ export class EscenaBaul extends Phaser.Scene {
     this.add.text(ANCHO / 2, 76, `🧳  Baúl del ${nombreAprendiz(this.partida.genero)}`, estiloTexto(72, '#ffd45e')).setOrigin(0.5);
 
     this.add.existing(panel(this, 400, 590, 680, 860, 0x2a1a5e));
-    this.aprendiz = new AprendizVisual(this, 360, 880, this.partida.aprendiz.apariencia, 600);
-    const bici = this.add.image(600, 920, 'bicicleta');
-    bici.setScale(220 / bici.width);
+    const equipados = this.partida.accesoriosEquipados;
+    this.aprendiz = new AprendizVisual(this, 360, 880, this.partida.aprendiz.apariencia, 600, equipados);
+    this.bici = new BicicletaVisual(this, 600, 920, 220, equipados);
 
     SECCIONES.forEach((s, i) => {
       new Boton(this, ZONA.x + 170 + i * 360, 200, {
@@ -129,7 +133,8 @@ export class EscenaBaul extends Phaser.Scene {
     if (puesto) this.partida.quitar(a.ranura);
     else this.partida.equipar(a.id);
     sonar(this, puesto ? 'tecla' : 'estrella');
-    this.aprendiz.aplicar(this.partida.aprendiz.apariencia);
+    this.aprendiz.aplicar(this.partida.aprendiz.apariencia, this.partida.accesoriosEquipados);
+    this.bici.equipar(this.partida.accesoriosEquipados);
     this.pintarSeccion();
   }
 

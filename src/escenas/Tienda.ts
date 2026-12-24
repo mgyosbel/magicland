@@ -5,7 +5,7 @@ import { estadoEnTienda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { miniaturaAccesorio } from './ui/MiniaturaAccesorio';
 
@@ -35,6 +35,8 @@ export class EscenaTienda extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['fondoArchipielago']);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
   }
 
   create(): void {
@@ -113,7 +115,7 @@ export class EscenaTienda extends Phaser.Scene {
     const fondo = this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.8).setInteractive();
     capa.add(fondo);
     capa.add(panel(this, ANCHO / 2, ALTO / 2, 900, 760, 0x4b2f8f));
-    const aprendiz = new AprendizVisual(this, ANCHO / 2 - 150, ALTO / 2 + 230, this.partida.aprendiz.apariencia, 440);
+    const aprendiz = new AprendizVisual(this, ANCHO / 2 - 150, ALTO / 2 + 230, this.partida.aprendiz.apariencia, 440, this.partida.accesoriosEquipados);
     capa.add(aprendiz);
     capa.add(miniaturaAccesorio(this, a, ANCHO / 2 + 190, ALTO / 2 + 20, 110));
     capa.add(this.add.text(ANCHO / 2 + 190, ALTO / 2 + 170, a.nombre, { ...estiloTexto(34), align: 'center', wordWrap: { width: 360 } }).setOrigin(0.5));

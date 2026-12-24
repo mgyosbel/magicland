@@ -196,7 +196,7 @@ export class EscenaPersonalizacion extends Phaser.Scene {
 
   private redibujarVista(): void {
     if (this.vista) this.vista.aplicar(this.apariencia);
-    else this.vista = new AprendizVisual(this, 400, 990, this.apariencia, 820);
+    else this.vista = new AprendizVisual(this, 400, 990, this.apariencia, 820, (this.registry.get('partida') as Partida).accesoriosEquipados);
   }
 
   /** Campo HTML sobre el lienzo para usar el teclado del dispositivo. */

@@ -9,7 +9,7 @@ import type { Partida } from '../partida';
 import { cargarArte, type ClaveArte } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { forma } from './ui/forma';
-import { AprendizVisual, cargarAprendiz } from './ui/AprendizVisual';
+import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
@@ -71,6 +71,8 @@ export class EscenaIsla extends Phaser.Scene {
       'medallon',
     ]);
     cargarAprendiz(this);
+    const partida = this.registry.get('partida') as Partida;
+    void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
   }
 
   create(datos: DatosIsla): void {
@@ -96,7 +98,7 @@ export class EscenaIsla extends Phaser.Scene {
       this.isla.misiones.find((_, i) => estados[i]!.tipo === 'jugable') ??
       this.isla.misiones[0]!;
     const p = this.pos(inicio);
-    this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.aprendiz.apariencia, 165).setDepth(14);
+    this.aprendiz = new AprendizVisual(this, p.x - 70, p.y + 10, this.partida.aprendiz.apariencia, 165, this.partida.accesoriosEquipados).setDepth(14);
 
     this.crearMarcador();
     mostrarAvisoVersion(this, ANCHO / 2, 70);
