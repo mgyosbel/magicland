@@ -25,7 +25,11 @@ El sistema RPG se articula en cuatro componentes interconectados (los términos 
 1. **Experiencia (XP) y Nivel de Aprendiz:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiz, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
 2. **Doble moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, y las de Lengua y Ciencias otorgan **Estrellas Rojas**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
 3. **Árbol de Habilidades:** Cada Habilidad es una competencia académica real. Forman un grafo global de **Prerrequisitos** que puede cruzar materias y Grimorios (ver ADR 0001).
-4. **Tienda del Club:** Las Estrellas permiten adquirir Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios, y el **Jefe** de cada Isla otorga uno único no comprable.
+4. **Tienda del Club y Baúl del Aprendiz:** La Tienda del Club es una parada del Archipiélago (no es una Isla) donde las Estrellas se canjean por Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios; los del Juego Base cuestan entre 10 y 40 Estrellas Azules (una Misión da de 1 a 5). El **Jefe** de cada Isla otorga uno único no comprable.
+   * La Tienda **solo vende**: lo comprado queda en el **Baúl del Aprendiz** y se Equipa al comprarlo. Ganar el Accesorio de un Jefe no lo Equipa: se Equipa desde el Baúl.
+   * El **Baúl del Aprendiz**, siempre a mano fuera de una Misión, muestra lo que tiene el Aprendiz y permite **Equipar** o quitar Accesorios (como mucho uno por ranura). Los Accesorios Equipados se ven en el Aprendiz y en la Bicicleta en todo el juego.
+   * Lo comprado o ganado **nunca afecta a la evaluación** de los Retos. No hay vidas, rachas ni ofertas que caduquen; si no hay Estrellas suficientes, la Tienda muestra cuántas faltan, sin mensajes negativos.
+   * Próximas épicas de motivación: **Criaturas** (Huevos que se compran en la Tienda y se convierten en Criaturas al completar Misiones), **Rincones Secretos** (se abren con una Llave Mágica; práctica extra de Habilidades ya Dominadas) y **Capítulos** (historias narradas que se desbloquean al vencer a un Jefe).
 
 ### Ciclo de vida de una Habilidad
 
@@ -129,6 +133,7 @@ El uso de **generadores paramétricos para Matemáticas** es un requerimiento cl
 La estética se inspira en *MathLand*: escenas 2D ilustradas en cartoon de trazo grueso y colores saturados, pero con una **paleta nocturna azul-violeta iluminada por luces cálidas** (luciérnagas, faroles, estrellas). Personajes animados (inicialmente con animaciones procedurales sobre ilustraciones estáticas), partículas y Retos integrados en la escena. Tipografía legible, botones grandes para pantalla táctil o ratón y retroalimentación sonora positiva al ganar Estrellas.
 
 * **Mapa:** el Aprendiz vuela en su Bicicleta Voladora hacia la Isla que toca (ruta animada, sin control libre). Dentro de cada Isla, un camino de Misiones con paradas (puertas, cofres, dinosaurios).
+* **Tienda y Baúl:** la Tienda del Club es una parada más del Archipiélago (la Bicicleta vuela hasta ella como a una Isla). El botón del Baúl del Aprendiz está en el Archipiélago, en cada Isla y en el Libro de Hechizos, nunca durante una Misión ni en el Prólogo, y vuelve a la escena de la que se vino.
 * **Audio:** el *Eco del Mago* ensambla fragmentos de número pregrabados (consistentes y offline), con síntesis de voz del navegador como respaldo. Los diálogos de Inglés y la narración son Locuciones pregrabadas por Grimorio (ver ADR 0003).
 * **Perfiles:** varios Perfiles locales en el mismo dispositivo.
 * **Persistencia local:** el estado del Perfil (Habilidades y Grados, Estrellas, Accesorios, Grimorios activos) se guarda automáticamente tras cada Reto. Nada se pierde nunca; las Estrellas solo bajan al gastarlas en la Tienda.
