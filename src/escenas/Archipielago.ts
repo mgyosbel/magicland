@@ -5,6 +5,7 @@ import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
+import { cargarCriaturas, crearAcompanante } from './ui/arteCriaturas';
 import { estiloTexto, sonar } from './ui/base';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
@@ -34,6 +35,7 @@ export class EscenaArchipielago extends Phaser.Scene {
     cargarAprendiz(this);
     const partida = this.registry.get('partida') as Partida;
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
+    cargarCriaturas(this, partida.islas);
   }
 
   create(): void {
@@ -55,6 +57,7 @@ export class EscenaArchipielago extends Phaser.Scene {
     const aprendiz = new AprendizVisual(this, -ANCHO_BICI * 0.12, ANCHO_BICI * 0.12, this.partida.aprendiz.apariencia, 150, equipados);
     this.bici = this.add.container(p.x, p.y, [aprendiz, bicicleta]).setDepth(20);
     this.tweens.add({ targets: this.bici, angle: { from: -3, to: 3 }, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    crearAcompanante(this, this.partida, this.bici, { detras: ANCHO_BICI * 0.75, abajo: ANCHO_BICI * 0.32, tamano: 110, profundidad: 21, mirandoIzquierda: () => this.bici.scaleX < 0 });
 
     this.crearMarcador();
     crearBotonBaul(this, 150, 190, destinos.archipielago(), () => !this.volando).setDepth(40);

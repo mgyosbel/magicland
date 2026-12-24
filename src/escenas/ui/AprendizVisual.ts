@@ -153,6 +153,10 @@ export class AprendizVisual extends Phaser.GameObjects.Container {
   }
 
   /** Mira hacia la izquierda (espejo) o la derecha. */
+  get miraIzquierda(): boolean {
+    return this.figura.scaleX < 0;
+  }
+
   mirarIzquierda(izquierda: boolean): this {
     this.figura.scaleX = Math.abs(this.figura.scaleX) * (izquierda ? -1 : 1);
     return this;
