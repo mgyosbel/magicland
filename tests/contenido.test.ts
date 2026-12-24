@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
-
-const MECANICAS = ['suma-vertical', 'resta-vertical', 'dictado'];
+import { MECANICAS_DISPONIBLES as MECANICAS } from '../src/mecanicas/registro';
 
 function copia(): Record<string, any> {
   return structuredClone(grimorio0) as Record<string, any>;
@@ -17,7 +16,7 @@ function valido(datos: unknown): Grimorio {
 describe('validarGrimorio', () => {
   it('acepta el Grimorio 0', () => {
     const g = valido(grimorio0);
-    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago']);
+    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
   });
 
