@@ -6,6 +6,7 @@ import { presentacionDictado } from '../mecanicas/dictado/escena';
 import { presentacionResta } from '../mecanicas/resta-vertical/escena';
 import { presentacionSuma } from '../mecanicas/suma-vertical/escena';
 import { presentacionTabla } from '../mecanicas/tabla/escena';
+import { presentacionMultiplicacion } from '../mecanicas/multiplicacion-vertical/escena';
 
 /** Vista Phaser de un Reto: un contenedor que recoge la respuesta con el Teclado. */
 export type VistaDeReto = Phaser.GameObjects.Container & VistaReto<unknown>;
@@ -25,7 +26,7 @@ function entrada<P, R, A>({ mecanica, crearVista }: PresentacionMecanica<P, R, A
 }
 
 /** Mecánicas con escena, indexadas por el id de su lógica: añadir una Mecánica es añadir su ficha aquí. */
-const PRESENTADORES = new Map<string, Presentar>([entrada(presentacionSuma), entrada(presentacionResta), entrada(presentacionDictado), entrada(presentacionTabla)]);
+const PRESENTADORES = new Map<string, Presentar>([entrada(presentacionSuma), entrada(presentacionResta), entrada(presentacionDictado), entrada(presentacionTabla), entrada(presentacionMultiplicacion)]);
 
 export function tieneVista(mecanica: string): boolean {
   return PRESENTADORES.has(mecanica);

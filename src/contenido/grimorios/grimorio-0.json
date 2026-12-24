@@ -220,6 +220,61 @@
           }
         }
       ]
+    },
+    {
+      "id": "mates.multiplicacion-2x1",
+      "nombre": "Multiplicación Mágica",
+      "materia": "mates",
+      "efecto": "Multiplica el poder de la varita.",
+      "prerrequisitos": [
+        "mates.tablas"
+      ],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "2 cifras × 1 cifra sin llevada",
+          "mecanica": "multiplicacion-vertical",
+          "parametros": {
+            "multiplicadorMin": 2,
+            "multiplicadorMax": 9,
+            "llevada": false,
+            "cifrasResultado": 2
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Con llevada, resultado de 2 cifras",
+          "mecanica": "multiplicacion-vertical",
+          "parametros": {
+            "multiplicadorMin": 2,
+            "multiplicadorMax": 9,
+            "llevada": true,
+            "cifrasResultado": 2
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Con llevada y resultado de 3 cifras (×2 a ×5)",
+          "mecanica": "multiplicacion-vertical",
+          "parametros": {
+            "multiplicadorMin": 2,
+            "multiplicadorMax": 5,
+            "llevada": true,
+            "cifrasResultado": 3
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "Con llevada y resultado de 3 cifras (×6 a ×9)",
+          "mecanica": "multiplicacion-vertical",
+          "parametros": {
+            "multiplicadorMin": 6,
+            "multiplicadorMax": 9,
+            "llevada": true,
+            "cifrasResultado": 3
+          }
+        }
+      ]
     }
   ],
   "islas": [
@@ -290,6 +345,16 @@
           "posicion": {
             "x": 0.5,
             "y": 0.385
+          }
+        },
+        {
+          "id": "dino-volcan-multiplicacion",
+          "nombre": "El volcán dormido",
+          "habilidad": "mates.multiplicacion-2x1",
+          "parada": "volcan",
+          "posicion": {
+            "x": 0.63,
+            "y": 0.3
           }
         }
       ],

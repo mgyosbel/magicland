@@ -23,6 +23,7 @@ import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
 import type { Evaluacion } from '../mecanicas/contrato';
+import { EVENTO_PISTA } from './ui/OperacionVertical';
 
 
 const SALUDOS: Record<TipoReto, string[]> = {
@@ -155,6 +156,7 @@ export class EscenaMision extends Phaser.Scene {
     const presentado = presentarRetoDeGrado(this, POS_OPERACION.x, POS_OPERACION.y, grado, this.rng);
     this.vista = presentado.vista;
     this.comprobar = presentado.comprobar;
+    this.vista.on(EVENTO_PISTA, (texto: string) => this.cuervo.decir(texto));
     this.vista.setScale(0.85).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.pintarOrbe(this.sesion.indice, 'actual');
