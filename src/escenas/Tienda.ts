@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
 import { irA, siguiente, type DatosTienda } from './navegacion';
-import type { Accesorio } from '../contenido';
+import type { Accesorio, Isla } from '../contenido';
+import { MISIONES_PARA_ECLOSIONAR, type EstadoHuevo } from '../domain/criaturas';
 import { estadoEnTienda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { cargarCriaturas, claveHuevo, imagenCriatura } from './ui/arteCriaturas';
 import { cargarMiniaturas, miniaturaAccesorio } from './ui/MiniaturaAccesorio';
 
 const COLUMNAS = 4;
@@ -14,8 +16,10 @@ const ANCHO_TARJETA = 430;
 const ALTO_TARJETA = 280;
 const SEPARACION = 24;
 
+/** Lo que se vende: un Accesorio o el Huevo de una Isla. */
+type Articulo = { tipo: 'accesorio'; accesorio: Accesorio } | { tipo: 'huevo'; isla: Isla };
 
-/** La Tienda del Club: se compran Accesorios con Estrellas Azules y quedan Equipados. */
+/** La Tienda del Club: se compran Accesorios con Estrellas Azules y quedan Equipados, y Huevos de Criatura. */
 export class EscenaTienda extends Phaser.Scene {
   private datos: DatosTienda = {};
   private partida!: Partida;
@@ -38,6 +42,7 @@ export class EscenaTienda extends Phaser.Scene {
     const partida = this.registry.get('partida') as Partida;
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
     cargarMiniaturas(this, partida.genero, partida.accesorios);
+    cargarCriaturas(this, partida.islas);
   }
 
   create(): void {
@@ -57,16 +62,20 @@ export class EscenaTienda extends Phaser.Scene {
   private pintarTarjetas(): void {
     this.tarjetas?.destroy();
     this.estrellas.setText(`★ ${this.partida.perfil.tesoro.azules}`);
-    const accesorios = [...this.partida.accesorios].sort((a, b) => (a.precio?.azules ?? Infinity) - (b.precio?.azules ?? Infinity));
-    const filas = Math.ceil(accesorios.length / COLUMNAS);
+    const huevos: Articulo[] = this.partida.islas.filter((i) => i.huevo).map((isla) => ({ tipo: 'huevo', isla }));
+    const accesorios: Articulo[] = [...this.partida.accesorios]
+      .sort((a, b) => (a.precio?.azules ?? Infinity) - (b.precio?.azules ?? Infinity))
+      .map((accesorio) => ({ tipo: 'accesorio', accesorio }));
+    const articulos = [...huevos, ...accesorios];
+    const filas = Math.ceil(articulos.length / COLUMNAS);
     const anchoTotal = COLUMNAS * ANCHO_TARJETA + (COLUMNAS - 1) * SEPARACION;
     const arriba = 170 + ALTO_TARJETA / 2;
     const paso = Math.min(ALTO_TARJETA + SEPARACION, (ALTO - 40 - arriba - ALTO_TARJETA / 2) / Math.max(1, filas - 1));
     this.tarjetas = this.add.container(0, 0);
-    accesorios.forEach((a, i) => {
+    articulos.forEach((a, i) => {
       const x = (ANCHO - anchoTotal) / 2 + ANCHO_TARJETA / 2 + (i % COLUMNAS) * (ANCHO_TARJETA + SEPARACION);
       const y = arriba + Math.floor(i / COLUMNAS) * paso;
-      this.tarjetas!.add(this.tarjeta(a, x, y));
+      this.tarjetas!.add(a.tipo === 'huevo' ? this.tarjetaHuevo(a.isla, x, y) : this.tarjeta(a.accesorio, x, y));
     });
   }
 
@@ -98,6 +107,42 @@ export class EscenaTienda extends Phaser.Scene {
       c.add(this.add.text(0, abajo - 10, '🔒 Solo lo da el\nGuardián del Templo', { ...estiloTexto(30, '#c8bff0'), align: 'center' }).setOrigin(0.5));
     }
     return c;
+  }
+
+  private tarjetaHuevo(isla: Isla, x: number, y: number): Phaser.GameObjects.Container {
+    const estado: EstadoHuevo = this.partida.estadoHuevo(isla.id);
+    const c = this.add.container(x, y);
+    const w = ANCHO_TARJETA;
+    const h = ALTO_TARJETA;
+    c.add(panel(this, 0, 0, w, h, estado.tipo === 'completa' ? 0x4b2f8f : 0x2a1a5e));
+    c.add(this.add.circle(-w / 2 + 85, -h / 2 + 85, 60, PALETA.contornoHex, 0.9).setStrokeStyle(5, PALETA.luzCalida, 0.9));
+    c.add(imagenCriatura(this, claveHuevo(isla.id), -w / 2 + 85, -h / 2 + 85, 96));
+    c.add(
+      this.add
+        .text(-w / 2 + 165, -h / 2 + 85, isla.huevo!.nombre, { ...estiloTexto(32), wordWrap: { width: w - 200 } })
+        .setOrigin(0, 0.5),
+    );
+    const abajo = h / 2 - 80;
+    if (estado.tipo === 'comprable' || estado.tipo === 'faltan') {
+      const faltan = estado.tipo === 'faltan';
+      c.add(this.add.text(-w / 2 + 40, faltan ? abajo - 22 : abajo, `★ ${estado.precio}`, estiloTexto(44, PALETA.estrellaAzul)).setOrigin(0, 0.5));
+      if (faltan) c.add(this.add.text(-w / 2 + 40, abajo + 30, `Te faltan ${estado.faltan} ★`, estiloTexto(26, '#c8bff0')).setOrigin(0, 0.5));
+      const boton = new Boton(this, w / 2 - 125, abajo, { ancho: 210, alto: 120, texto: 'Comprar', tamano: 40, color: 0x2e8b57, alPulsar: () => this.comprarHuevo(isla) });
+      boton.habilitar(!faltan);
+      c.add(boton);
+    } else if (estado.tipo === 'incubando') {
+      c.add(this.add.text(0, abajo - 10, '🥚 Ya tienes un Huevo\nincubándose', { ...estiloTexto(30, '#c8bff0'), align: 'center' }).setOrigin(0.5));
+    } else {
+      c.add(this.add.text(0, abajo, '¡Colección completa!', estiloTexto(40, '#ffd45e')).setOrigin(0.5));
+    }
+    return c;
+  }
+
+  private comprarHuevo(isla: Isla): void {
+    if (this.celebrando) return;
+    if (!this.partida.comprarHuevo(isla.id).ok) return;
+    this.pintarTarjetas();
+    this.celebrarHuevo(isla);
   }
 
   private comprar(a: Accesorio): void {
@@ -139,6 +184,30 @@ export class EscenaTienda extends Phaser.Scene {
       this.celebrando = false;
     } });
     capa.add(cerrar);
+  }
+
+  /** Celebración de la compra del Huevo: cuántas Misiones faltan para que nazca. */
+  private celebrarHuevo(isla: Isla): void {
+    this.celebrando = true;
+    sonar(this, 'estrella');
+    const capa = this.add.container(0, 0).setDepth(50);
+    capa.add(this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.8).setInteractive());
+    capa.add(panel(this, ANCHO / 2, ALTO / 2, 900, 760, 0x4b2f8f));
+    capa.add(this.add.text(ANCHO / 2, ALTO / 2 - 300, '¡Tu Huevo ya se incuba!', estiloTexto(64, '#ffd45e')).setOrigin(0.5));
+    const huevo = imagenCriatura(this, claveHuevo(isla.id), ANCHO / 2, ALTO / 2 - 40, 300);
+    capa.add(huevo);
+    this.tweens.add({ targets: huevo, angle: { from: -6, to: 6 }, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    capa.add(
+      this.add
+        .text(ANCHO / 2, ALTO / 2 + 170, `Completa ${MISIONES_PARA_ECLOSIONAR} Misiones y nacerá una Criatura.`, { ...estiloTexto(36), align: 'center', wordWrap: { width: 800 } })
+        .setOrigin(0.5),
+    );
+    capa.setAlpha(0);
+    this.tweens.add({ targets: capa, alpha: 1, duration: 300 });
+    capa.add(new Boton(this, ANCHO / 2, ALTO / 2 + 290, { ancho: 320, alto: 120, texto: '¡Genial!', tamano: 48, color: 0x2e8b57, alPulsar: () => {
+      capa.destroy();
+      this.celebrando = false;
+    } }));
   }
 
   private volver(): void {
