@@ -6,7 +6,7 @@ import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidade
 import { disponibilidadJefe, dominadasDeIsla, enumerar } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
-import { cargarArte, type ClaveArte } from './recursos';
+import { cargarArte, cargarArteIsla, claveArteGrimorio } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { forma } from './ui/forma';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
@@ -24,22 +24,6 @@ type EstadoParada =
   | { tipo: 'sellada'; faltan: string[] }
   | { tipo: 'proximamente' };
 
-const SPRITE: Record<Parada, ClaveArte> = {
-  cofre: 'cofre',
-  puente: 'puente',
-  puerta: 'puertaRunica',
-  dinosaurio: 'braquiosaurio',
-  nido: 'nidoHuevos',
-  volcan: 'volcan',
-};
-const ALTURA_SPRITE: Record<Parada, number> = {
-  cofre: 120,
-  puente: 120,
-  puerta: 150,
-  dinosaurio: 190,
-  nido: 135,
-  volcan: 165,
-};
 const CLAVE_ULTIMA = 'ultimaMision';
 
 /** Isla del Archipiélago: camino de Misiones con su estado, el Aprendiz y el Cuervo Guía. */
@@ -59,32 +43,19 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, [
-      'fondoIsla',
-      'cuervo',
-      'braquiosaurio',
-      'triceratops',
-      'cofre',
-      'baul',
-      'puertaRunica',
-      'puente',
-      'nidoHuevos',
-      'volcan',
-      'medallon',
-    ]);
+    cargarArte(this, ['cuervo', 'baul', 'puertaRunica', 'medallon']);
     cargarAprendiz(this);
     const partida = this.registry.get('partida') as Partida;
+    cargarArteIsla(this, this.islaElegida(partida, this.sys.settings.data as DatosIsla), { paradas: true });
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
     cargarCriaturas(this, partida.islas);
   }
 
   create(datos: DatosIsla): void {
     this.partida = this.registry.get('partida') as Partida;
-    const islas = this.partida.catalogo.grimorios.flatMap((g) => g.islas);
-    this.isla = islas.find((i) => i.id === datos.isla) ?? islas[0]!;
+    this.isla = this.islaElegida(this.partida, datos);
 
-    const fondo = (this.isla.tema.fondo ?? 'fondoIsla') as ClaveArte;
-    this.add.image(ANCHO / 2, ALTO / 2, fondo).setDisplaySize(ANCHO, ALTO);
+    this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(this.isla.tema.fondo)).setDisplaySize(ANCHO, ALTO);
     this.luciernagas();
 
     const arbol = crearArbol(this.partida.catalogo.grimorios);
@@ -109,10 +80,15 @@ export class EscenaIsla extends Phaser.Scene {
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 600, 'izquierda').setDepth(30);
     const jugables = estados.filter((e) => e.tipo === 'jugable').length;
     this.cuervo.decir(
-      jugables > 0 ? '¡Te damos la bienvenida a la Isla de los Dinosaurios! Toca una parada que brille.' : '¡Has dominado todo lo que hay aquí!',
+      jugables > 0 ? this.isla.bienvenida : '¡Has dominado todo lo que hay aquí!',
       null,
     );
     this.cameras.main.fadeIn(400, 11, 6, 32);
+  }
+
+  private islaElegida(partida: Partida, datos: DatosIsla | undefined): Isla {
+    const islas = partida.catalogo.grimorios.flatMap((g) => g.islas);
+    return islas.find((i) => i.id === datos?.isla) ?? islas[0]!;
   }
 
   private pos(m: { posicion?: { x: number; y: number } }, i = 0): { x: number; y: number } {
@@ -140,10 +116,10 @@ export class EscenaIsla extends Phaser.Scene {
       this.tweens.add({ targets: brillo, alpha: 0.1, scaleX: 1.2, scaleY: 1.2, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
 
-    const clave = m.parada === 'dinosaurio' && /tricer/i.test(m.id + m.nombre) ? 'triceratops' : SPRITE[m.parada];
-    const sprite = this.add.image(x, y + 18, clave).setOrigin(0.5, 1).setDepth(2 + y / ALTO);
-    sprite.setScale(ALTURA_SPRITE[m.parada] / sprite.height);
-    if (m.parada === 'dinosaurio' && x > ANCHO / 2) sprite.setFlipX(true);
+    const parada = this.isla.paradas.find((p) => p.id === m.parada) as Parada;
+    const sprite = this.add.image(x, y + 18, claveArteGrimorio(parada.arte)).setOrigin(0.5, 1).setDepth(2 + y / ALTO);
+    sprite.setScale(parada.altura / sprite.height);
+    if (parada.orientable && x > ANCHO / 2) sprite.setFlipX(true);
     if (!jugable) sprite.setTint(0x6a5f96);
     if (estado.tipo === 'jugable') {
       this.tweens.add({ targets: sprite, y: sprite.y - 8, duration: 900 + indice * 120, yoyo: true, repeat: -1, ease: 'Sine.inOut' });

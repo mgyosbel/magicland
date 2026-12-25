@@ -105,7 +105,7 @@ export function iniciarJefe(catalogo: Catalogo, perfil: Perfil, islaId: string, 
   if (d.tipo === 'cerrado') return { ok: false, motivo: `El Jefe espera a que domines ${enumerar(d.faltan)}` };
   const plan = planificarJefe(entradas);
   const habilidad = catalogo.habilidad(plan.habilidad)!;
-  const mision: Mision = { id: `${isla.id}/jefe`, nombre: isla.jefe.nombre, habilidad: habilidad.id, parada: 'puerta' };
+  const mision: Mision = { id: `${isla.id}/jefe`, nombre: isla.jefe.nombre, habilidad: habilidad.id, parada: 'jefe' };
   return { ok: true, sesion: nuevaSesion('jefe', mision, habilidad, plan, rng, isla) };
 }
 
@@ -129,7 +129,7 @@ export function iniciarRepaso(catalogo: Catalogo, perfil: Perfil, islaId: string
     const h = dominadas[(i + Math.floor(rng() * dominadas.length)) % dominadas.length]!;
     return { habilidad: h.id, grado: h.grados.length, tipo: 'repaso' };
   });
-  const mision: Mision = { id: `${isla.id}/repaso`, nombre: 'Desafío de Repaso', habilidad: primera.id, parada: 'cofre' };
+  const mision: Mision = { id: `${isla.id}/repaso`, nombre: 'Desafío de Repaso', habilidad: primera.id, parada: 'repaso' };
   return { ok: true, sesion: nuevaSesion('repaso', mision, primera, { habilidad: primera.id, retos }, rng, isla) };
 }
 

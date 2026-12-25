@@ -2,16 +2,12 @@ import type Phaser from 'phaser';
 import { fragmentoDeLocucion, type CargadorFragmentos } from '../audio/eco';
 import { FRAGMENTOS, PALABRAS } from '../audio/numeros';
 import { idLocucion } from '../contenido/locuciones';
-import type { Locucion } from '../contenido/tipos';
+import type { Isla, Locucion } from '../contenido/tipos';
 
 /** Claves de textura → archivo en public/arte. */
 export const ARTE = {
-  fondoIsla: 'arte/fondo-isla-dinosaurios.webp',
   fondoArchipielago: 'arte/fondo-archipielago.webp',
   cuervo: 'arte/cuervo.webp',
-  braquiosaurio: 'arte/braquiosaurio.webp',
-  triceratops: 'arte/triceratops.webp',
-  cofre: 'arte/cofre.webp',
   'prologo-1': 'arte/prologo-1.webp',
   'prologo-2': 'arte/prologo-2.webp',
   'prologo-3': 'arte/prologo-3.webp',
@@ -19,9 +15,6 @@ export const ARTE = {
   'prologo-5': 'arte/prologo-5.webp',
   'prologo-6': 'arte/prologo-6.webp',
   puertaRunica: 'arte/puerta-runica.webp',
-  puente: 'arte/puente.webp',
-  nidoHuevos: 'arte/nido-huevos.webp',
-  volcan: 'arte/volcan.webp',
   medallon: 'arte/medallon.webp',
   bicicleta: 'arte/bicicleta.webp',
   tiendaClub: 'arte/tienda-club.webp',
@@ -33,6 +26,18 @@ export type ClaveArte = keyof typeof ARTE;
 export function cargarArte(escena: Phaser.Scene, claves: readonly ClaveArte[] = Object.keys(ARTE) as ClaveArte[]): void {
   for (const clave of claves) {
     if (!escena.textures.exists(clave)) escena.load.image(clave, ARTE[clave]);
+  }
+}
+
+/** Clave de textura de un archivo de public/arte que declara un Grimorio. */
+export const claveArteGrimorio = (archivo: string): string => `arte/${archivo}`;
+
+/** Carga el fondo de una Isla y, si se piden, el arte de sus Paradas. */
+export function cargarArteIsla(escena: Phaser.Scene, isla: Isla, { paradas = false } = {}): void {
+  const archivos = [isla.tema.fondo, ...(paradas ? isla.paradas.map((p) => p.arte) : [])];
+  for (const archivo of archivos) {
+    const clave = claveArteGrimorio(archivo);
+    if (!escena.textures.exists(clave)) escena.load.image(clave, clave);
   }
 }
 

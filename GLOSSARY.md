@@ -94,6 +94,9 @@ _Avoid_: Nivel, mundo
 Sesión breve de 3 a 5 Retos centrada en una Habilidad principal, con repaso opcional de Habilidades Dominadas.
 _Avoid_: Nivel, lección, encuentro
 
+**Parada**:
+Lugar del camino de una Isla donde se coloca una Misión (un cofre, un puente, un triceratops…). Cada Isla declara sus Paradas en el Grimorio, con su arte.
+
 **Reto**:
 Un ejercicio individual dentro de una Misión, resuelto mediante una Mecánica.
 _Avoid_: Pregunta, ejercicio, problema
