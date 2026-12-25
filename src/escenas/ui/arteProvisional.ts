@@ -7,8 +7,6 @@ export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
   // #143 Criaturas y Huevo del Bosque
   'criaturas/cria-luciernaga.webp',
   'criaturas/cria-buho.webp',
-  'criaturas/cria-zorro.webp',
-  'criaturas/cria-mapache.webp',
   'criaturas/huevo-bosque.webp',
   'criaturas/huevo-bosque-agrietado.webp',
   // #144 Accesorios del Bosque

@@ -2782,37 +2782,37 @@
       "paradas": [
         {
           "id": "cartel",
-          "arte": "provisional/bosque/cartel.webp",
+          "arte": "bosque/cartel.webp",
           "altura": 140
         },
         {
           "id": "puente-colgante",
-          "arte": "provisional/bosque/puente-colgante.webp",
+          "arte": "bosque/puente-colgante.webp",
           "altura": 120
         },
         {
           "id": "caldero",
-          "arte": "provisional/bosque/caldero.webp",
+          "arte": "bosque/caldero.webp",
           "altura": 130
         },
         {
           "id": "maquina-tiempo",
-          "arte": "provisional/bosque/maquina-tiempo.webp",
+          "arte": "bosque/maquina-tiempo.webp",
           "altura": 150
         },
         {
           "id": "farol",
-          "arte": "provisional/bosque/farol.webp",
+          "arte": "bosque/farol.webp",
           "altura": 160
         },
         {
           "id": "tejado",
-          "arte": "provisional/bosque/tejado.webp",
+          "arte": "bosque/tejado.webp",
           "altura": 160
         },
         {
           "id": "arbol-hueco",
-          "arte": "provisional/bosque/arbol-hueco.webp",
+          "arte": "bosque/arbol-hueco.webp",
           "altura": 190
         }
       ],
@@ -2914,7 +2914,7 @@
         ],
         "aciertos": 6,
         "accesorio": "varita-luciernaga",
-        "arte": "provisional/bosque/gran-farol.webp",
+        "arte": "bosque/gran-farol.webp",
         "altura": 200,
         "posicion": {
           "x": 0.5,

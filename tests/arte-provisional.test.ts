@@ -7,20 +7,8 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
-  '#142': [
-    'fondo-isla-bosque',
-    'cartel',
-    'puente-colgante',
-    'caldero',
-    'maquina-tiempo',
-    'farol',
-    'tejado',
-    'arbol-hueco',
-    'gran-farol',
-  ].map((n) => `bosque/${n}.webp`),
-  '#143': ['cria-luciernaga', 'cria-buho', 'cria-zorro', 'cria-mapache', 'huevo-bosque', 'huevo-bosque-agrietado'].map(
-    (n) => `criaturas/${n}.webp`,
-  ),
+  '#142': ['bosque/fondo-isla-bosque.webp'],
+  '#143': ['cria-luciernaga', 'cria-buho', 'huevo-bosque', 'huevo-bosque-agrietado'].map((n) => `criaturas/${n}.webp`),
   '#144': ['sombrero-buho', 'sombrero-buho-ala', 'capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((n) => [
     `accesorios/${n}-chica.webp`,
     `accesorios/${n}-chico.webp`,
