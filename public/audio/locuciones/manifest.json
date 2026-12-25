@@ -221,6 +221,10 @@
       "idioma": "es",
       "texto": "champiñón"
     },
+    "es-chispita-no-encuentra-a-f761b452": {
+      "idioma": "es",
+      "texto": "Chispita no encuentra a su mamá, así que las dos la buscan por la cueva."
+    },
     "es-chocolate-9d00529d": {
       "idioma": "es",
       "texto": "chocolate"
@@ -309,9 +313,21 @@
       "idioma": "es",
       "texto": "débil"
     },
+    "es-dentro-un-huevo-de-piedr-a6f1b3ae": {
+      "idioma": "es",
+      "texto": "Dentro, un huevo de piedra brilla entre los helechos gigantes."
+    },
+    "es-dentro-vive-lumi-una-luc-2523579a": {
+      "idioma": "es",
+      "texto": "Dentro vive Lumi, una luciérnaga que perdió su luz."
+    },
     "es-despues-70272471": {
       "idioma": "es",
       "texto": "después"
+    },
+    "es-detras-de-la-cascada-la-edd5755b": {
+      "idioma": "es",
+      "texto": "Detrás de la cascada, la aprendiza encuentra una cueva escondida."
     },
     "es-dia-c96743e6": {
       "idioma": "es",
@@ -377,6 +393,10 @@
       "idioma": "es",
       "texto": "El gato duerme en el Tejado."
     },
+    "es-el-huevo-tiembla-cruje-y-9f5d3d20": {
+      "idioma": "es",
+      "texto": "El huevo tiembla, cruje y se abre poco a poco."
+    },
     "es-el-mapache-lava-la-fruta-8d483d6a": {
       "idioma": "es",
       "texto": "El Mapache lava la Fruta."
@@ -421,6 +441,10 @@
       "idioma": "es",
       "texto": "El Zorro tiene Hambre. Busca Moras."
     },
+    "es-en-el-corazon-del-bosque-1e11a9d4": {
+      "idioma": "es",
+      "texto": "En el corazón del bosque, un árbol hueco tiene una puertecita redonda."
+    },
     "es-en-su-nido-duerme-buhito-72a74580": {
       "idioma": "es",
       "texto": "En su Nido duerme Buhíto."
@@ -428,6 +452,10 @@
     "es-es-de-noche-el-buho-mira-3f679110": {
       "idioma": "es",
       "texto": "Es de Noche. El Búho mira la Luna."
+    },
+    "es-esa-noche-lumi-guia-a-to-b41fcbbb": {
+      "idioma": "es",
+      "texto": "Esa noche, Lumi guía a todas las luciérnagas y el bosque entero se ilumina."
     },
     "es-escoba-1a7511ea": {
       "idioma": "es",
@@ -573,6 +601,10 @@
       "idioma": "es",
       "texto": "koala"
     },
+    "es-la-aprendiza-lee-un-hech-761634fd": {
+      "idioma": "es",
+      "texto": "La aprendiza lee un hechizo de palabras con su varita."
+    },
     "es-la-ardilla-come-nueces-bf34e80a": {
       "idioma": "es",
       "texto": "La Ardilla come nueces."
@@ -636,6 +668,10 @@
     "es-lapiz-f29578a2": {
       "idioma": "es",
       "texto": "lápiz"
+    },
+    "es-las-letras-brillan-como-9bbdeb2e": {
+      "idioma": "es",
+      "texto": "Las letras brillan como estrellas y la luz de Lumi vuelve a encenderse."
     },
     "es-las-luciernagas-brillan-4129c41c": {
       "idioma": "es",
@@ -713,6 +749,10 @@
       "idioma": "es",
       "texto": "luciérnaga"
     },
+    "es-lumi-esta-triste-porque-b5ccb859": {
+      "idioma": "es",
+      "texto": "Lumi está triste porque esta noche es la fiesta de los faroles."
+    },
     "es-luna-7c9451e3": {
       "idioma": "es",
       "texto": "luna"
@@ -728,6 +768,10 @@
     "es-maiz-86d16c3b": {
       "idioma": "es",
       "texto": "maíz"
+    },
+    "es-mama-braquiosaurio-apare-93038375": {
+      "idioma": "es",
+      "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! Todos celebran juntos."
     },
     "es-manana-cruzaremos-el-pue-3f11d0fe": {
       "idioma": "es",
@@ -1060,6 +1104,10 @@
     "es-sal-a7668323": {
       "idioma": "es",
       "texto": "sal"
+    },
+    "es-sale-una-pequena-dinosau-324b7612": {
+      "idioma": "es",
+      "texto": "Sale una pequeña dinosauria de cristal que se llama Chispita."
     },
     "es-sandia-aea8a446": {
       "idioma": "es",
