@@ -90,6 +90,34 @@ export interface Isla {
   /** Compañeros coleccionables de la Isla; salen de su Huevo. */
   criaturas?: Criatura[];
   huevo?: Huevo;
+  /** Rincón Secreto de la Isla: aparece sellado tras vencer al Jefe. */
+  rincon?: Rincon;
+}
+
+/** Lugar oculto en el mapa de una Isla, abierto con una Llave Mágica, donde se ganan Estampas. */
+export interface Rincon {
+  id: string;
+  nombre: string;
+  /** Archivos en public/arte: con candado y ya abierto. */
+  arte: { sellado: string; abierto: string };
+  posicion: Posicion;
+  llave: LlaveMagica;
+  /** En el orden en que se ganan; sus frases cuentan la historia del Rincón. */
+  estampas: Estampa[];
+}
+
+/** Se compra en la Tienda del Club tras vencer al Jefe de la Isla. */
+export interface LlaveMagica {
+  precio: Precio;
+  /** Archivo en public/arte. */
+  arte: string;
+}
+
+export interface Estampa {
+  id: string;
+  /** Archivo en public/arte. */
+  arte: string;
+  frase: Locucion;
 }
 
 export interface Criatura {

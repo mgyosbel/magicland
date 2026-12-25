@@ -22,6 +22,14 @@ import {
   type ResultadoComprarYEquipar,
   type ResultadoEquipar,
 } from '../domain/perfil';
+import {
+  comprarLlave,
+  estadoLlaveEnTienda,
+  estadoRincon,
+  type EstadoLlave,
+  type EstadoRincon,
+  type ResultadoCompraLlave,
+} from '../domain/rincones';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
@@ -214,6 +222,30 @@ export class Partida {
     const isla = this.catalogo.isla(islaId);
     if (!isla) return { ok: false, motivo: 'sin-huevo', mensaje: 'Esta Isla no tiene Huevo.' };
     const r = comprarHuevo(this.actual.tesoro, isla);
+    if (r.ok) this.guardar({ ...this.actual, tesoro: r.tesoro });
+    return r;
+  }
+
+  /** Islas cuya Llave Mágica está a la venta: Jefe vencido y Rincón aún sellado. */
+  get llavesEnTienda(): Isla[] {
+    return this.islas.filter((i) => estadoRincon(this.actual.tesoro, i) === 'sellado');
+  }
+
+  estadoLlave(islaId: string): EstadoLlave {
+    const isla = this.catalogo.isla(islaId);
+    return isla ? estadoLlaveEnTienda(this.actual.tesoro, isla) : { tipo: 'oculta' };
+  }
+
+  estadoRincon(islaId: string): EstadoRincon {
+    const isla = this.catalogo.isla(islaId);
+    return isla ? estadoRincon(this.actual.tesoro, isla) : 'oculto';
+  }
+
+  /** Compra la Llave Mágica de una Isla en la Tienda del Club: su Rincón Secreto queda abierto para siempre. */
+  comprarLlave(islaId: string): ResultadoCompraLlave {
+    const isla = this.catalogo.isla(islaId);
+    if (!isla) return { ok: false, motivo: 'oculta', mensaje: 'Esta Llave aún no está en la Tienda.' };
+    const r = comprarLlave(this.actual.tesoro, isla);
     if (r.ok) this.guardar({ ...this.actual, tesoro: r.tesoro });
     return r;
   }

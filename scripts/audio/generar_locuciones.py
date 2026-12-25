@@ -1,6 +1,6 @@
 """Pregraba las Locuciones de todos los Grimorios en public/audio/locuciones/<id>.mp3 y escribe el manifiesto.
 
-Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (la lista `audio` y los textos de los Grados de `clasificar` y `corregir`; igual que
+Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (la lista `audio`, los textos de los Grados de `clasificar` y `corregir` y las frases de las Estampas; igual que
 `locucionesDe` en src/contenido/locuciones.ts) y genera solo los clips que faltan.
 También narra el Prólogo (src/contenido/prologo.json) con la voz del narrador en public/audio/prologo.
 
@@ -75,7 +75,8 @@ def locuciones_de_grado(grado: dict) -> list[dict]:
 def locuciones_de(grimorio: dict) -> dict[str, dict]:
     resultado: dict[str, dict] = {}
     de_grados = [l for h in grimorio.get("habilidades") or [] for g in h.get("grados") or [] for l in locuciones_de_grado(g)]
-    for l in (grimorio.get("audio") or []) + de_grados:
+    de_estampas = [e["frase"] for i in grimorio.get("islas") or [] for e in ((i.get("rincon") or {}).get("estampas") or [])]
+    for l in (grimorio.get("audio") or []) + de_grados + de_estampas:
         texto, idioma = normalizar_texto(l["texto"]), l["idioma"]
         if idioma not in VOCES:
             raise SystemExit(f"Idioma desconocido en {grimorio.get('id')}: {idioma}")
