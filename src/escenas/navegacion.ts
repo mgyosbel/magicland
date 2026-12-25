@@ -22,6 +22,12 @@ export interface DatosRincon {
   isla?: string;
 }
 
+export interface DatosHistoriaRincon {
+  /** Isla del Rincón Secreto cuya historia se vuelve a escuchar. */
+  isla?: string;
+  volver?: Destino;
+}
+
 export interface DatosLibro {
   volver?: Destino;
   /** Página abierta en cada lado del Libro, para volver al mismo sitio. */
@@ -36,6 +42,8 @@ export interface DatosBaul {
   volver?: Destino;
   /** id de la sección abierta (por defecto, la primera). */
   seccion?: string;
+  /** Página abierta del Álbum. */
+  pagina?: number;
 }
 
 export interface DatosPersonalizacion {
@@ -58,6 +66,7 @@ export type Destino =
   | { escena: 'Isla'; datos?: DatosIsla }
   | { escena: 'Mision'; datos: DatosMision }
   | { escena: 'Rincon'; datos?: DatosRincon }
+  | { escena: 'HistoriaRincon'; datos?: DatosHistoriaRincon }
   | { escena: 'Libro'; datos?: DatosLibro }
   | { escena: 'Tienda'; datos?: DatosTienda }
   | { escena: 'Baul'; datos?: DatosBaul }
@@ -74,6 +83,7 @@ export const destinos = {
   isla: (isla?: string): Destino => ({ escena: 'Isla', datos: isla ? { isla } : {} }),
   mision: (datos: Omit<DatosMision, 'volver'>, volver?: Destino): Destino => ({ escena: 'Mision', datos: { ...datos, volver } }),
   rincon: (isla: string): Destino => ({ escena: 'Rincon', datos: { isla } }),
+  historiaRincon: (isla: string, volver?: Destino): Destino => ({ escena: 'HistoriaRincon', datos: { isla, volver } }),
   libro: (volver?: Destino): Destino => ({ escena: 'Libro', datos: { volver } }),
   tienda: (volver?: Destino): Destino => ({ escena: 'Tienda', datos: { volver } }),
   baul: (volver?: Destino): Destino => ({ escena: 'Baul', datos: { volver } }),
@@ -101,6 +111,8 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (exploracion) return destinos.mision({ exploracion }, destinos.isla(exploracion));
   const rincon = parametros.get('rincon');
   if (rincon) return destinos.rincon(rincon);
+  const historia = parametros.get('historia');
+  if (historia) return destinos.historiaRincon(historia);
   if (parametros.has('directo')) return ARCHIPIELAGO;
   return null;
 }

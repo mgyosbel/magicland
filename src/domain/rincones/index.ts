@@ -87,3 +87,23 @@ export function coleccionDelRincon(tesoro: Tesoro, isla: Isla): ColeccionRincon 
   const n = estampas.filter((e) => e.ganada).length;
   return { estampas, ganadas: n, completa: estampas.length > 0 && n === estampas.length };
 }
+
+export interface PaginaAlbum extends ColeccionRincon {
+  isla: Isla;
+  rincon: NonNullable<Isla['rincon']>;
+  /** La Llave Mágica del Rincón ya es del Aprendiz (recuerdo «abierta»). */
+  llave: boolean;
+}
+
+/** El Álbum del Baúl: cada Rincón Secreto del catálogo con sus Estampas (y huecos) y su Llave Mágica. */
+export function albumDeRincones(tesoro: Tesoro, islas: readonly Isla[]): PaginaAlbum[] {
+  return islas
+    .filter((isla) => isla.rincon)
+    .map((isla) => ({ isla, rincon: isla.rincon!, llave: tieneLlave(tesoro, isla.rincon!.id), ...coleccionDelRincon(tesoro, isla) }));
+}
+
+/** La historia de un Rincón con la colección completa: sus Estampas en orden; ninguna si aún faltan. */
+export function historiaDelRincon(tesoro: Tesoro, isla: Isla): Estampa[] | undefined {
+  const coleccion = coleccionDelRincon(tesoro, isla);
+  return coleccion.completa ? coleccion.estampas.map((e) => e.estampa) : undefined;
+}

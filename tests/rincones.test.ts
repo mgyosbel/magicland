@@ -12,6 +12,8 @@ import {
   estampasGanadas,
   ganarEstampa,
   siguienteEstampa,
+  albumDeRincones,
+  historiaDelRincon,
 } from '../src/domain/rincones';
 import { cargarGrimorioBase } from '../src/partida';
 
@@ -167,4 +169,24 @@ describe('validación del Rincón en el Grimorio', () => {
     expect(errores).toMatch(/frase\.idioma/);
     expect(errores).toMatch(/posicion\.x/);
   });
+});
+
+describe('albumDeRincones', () => {
+  const otra = { ...isla, id: 'isla-b', rincon: { ...rincon, id: 'rincon-b' } } as Isla;
+  it('una entrada por Isla con Rincón, con sus Estampas, huecos y Llave', () => {
+    const album = albumDeRincones(vencido({ llaves: ['rincon-a'], estampas: { 'rincon-a': ['e1'] } }), [isla, sinRincon, otra]);
+    expect(album.map((a) => a.rincon.id)).toEqual(['rincon-a', 'rincon-b']);
+    expect(album[0]).toMatchObject({ llave: true, ganadas: 1, completa: false });
+    expect(album[0]!.estampas.map((e) => e.ganada)).toEqual([true, false]);
+    expect(album[1]).toMatchObject({ llave: false, ganadas: 0, completa: false });
+  });
+});
+
+describe('historiaDelRincon', () => {
+  it('solo con la colección completa, frases en orden del Grimorio', () => {
+    expect(historiaDelRincon(vencido({ llaves: ['rincon-a'], estampas: { 'rincon-a': ['e1'] } }), isla)).toBeUndefined();
+    const h = historiaDelRincon(vencido({ llaves: ['rincon-a'], estampas: { 'rincon-a': ['e2', 'e1'] } }), isla);
+    expect(h?.map((e) => e.id)).toEqual(['e1', 'e2']);
+  });
+  it('sin Rincón, ninguna', () => expect(historiaDelRincon(t(), sinRincon)).toBeUndefined());
 });
