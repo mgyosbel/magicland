@@ -5,6 +5,7 @@ import { APARIENCIA_INICIAL, esAparienciaValida, type Apariencia } from './apari
 export * from './apariencia';
 export * from './equipar';
 export * from './personalizacion';
+export * from './perfiles';
 
 /** Versión actual del formato serializado del Perfil. */
 export const VERSION_PERFIL = 3;

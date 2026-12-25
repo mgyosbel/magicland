@@ -249,9 +249,17 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
         mensajes.replaceChildren(lista('error', 'El archivo no es una copia válida:', r.errores)!);
         return;
       }
-      if (!confirm(`¿Restaurar la copia de "${r.perfil.aprendiz.nombre}"? Sustituirá el progreso actual en este dispositivo.`)) return;
-      await partida.reemplazarPerfil(r.perfil);
-      mensajes.replaceChildren(el('div', { clase: 'ok' }, `Copia de "${r.perfil.aprendiz.nombre}" restaurada.`));
+      let resultado = await partida.importarPerfil(r.perfil);
+      if (!resultado.ok && resultado.motivo === 'existe') {
+        if (!confirm(`¿Restaurar la copia de "${resultado.existente.nombre}"? Sustituirá su progreso en este dispositivo.`)) return;
+        resultado = await partida.importarPerfil(r.perfil, { reemplazar: true });
+      }
+      if (!resultado.ok) {
+        mensajes.replaceChildren(el('div', { clase: 'error' }, resultado.mensaje));
+        return;
+      }
+      await partida.elegirPerfil(resultado.perfil.id);
+      mensajes.replaceChildren(el('div', { clase: 'ok' }, `Copia de "${resultado.perfil.nombre}" restaurada.`));
     };
     return [
       el('div', { clase: 'tarjeta' }, el('div', { clase: 'nombre' }, 'Guardar copia'), el('div', { clase: 'tenue' }, 'Descarga un archivo con todo el progreso del Aprendiz.'), el('div', { clase: 'acciones' }, el('button', { textContent: 'Descargar copia', onclick: descargar }))),

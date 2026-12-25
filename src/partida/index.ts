@@ -14,13 +14,17 @@ import {
   crearPerfil,
   equipadosVigentes,
   equipar,
+  MAXIMO_PERFILES,
   NOMBRE_PROVISIONAL,
+  nombrar,
+  resumirPerfil,
   quitar,
   type Aprendiz,
   type Genero,
   type Perfil,
   type ResultadoComprarYEquipar,
   type ResultadoEquipar,
+  type ResumenPerfil,
 } from '../domain/perfil';
 import {
   comprarLlave,
@@ -55,6 +59,18 @@ export interface DependenciasPartida {
   ahora: () => string;
 }
 
+export type ResultadoCrearPerfil =
+  | { ok: true; perfil: ResumenPerfil }
+  | { ok: false; motivo: 'maximo'; mensaje: string };
+
+export type ResultadoImportarPerfil =
+  | { ok: true; perfil: ResumenPerfil }
+  | { ok: false; motivo: 'maximo'; mensaje: string }
+  /** Ya hay un Perfil con ese id: la interfaz pregunta y, si aceptan, repite con `reemplazar: true`. */
+  | { ok: false; motivo: 'existe'; existente: ResumenPerfil; mensaje: string };
+
+const MENSAJE_MAXIMO = `Ya hay ${MAXIMO_PERFILES} Perfiles en este dispositivo; borra uno desde el Modo Familia para hacer sitio.`;
+
 /** Valida el Juego Base que va con el juego. */
 export function cargarGrimorioBase(): Grimorio {
   const r = validarGrimorio(grimorio0, { mecanicas: MECANICAS_DISPONIBLES });
@@ -74,6 +90,8 @@ export class Partida {
     private importados: Grimorio[],
     private readonly almacen: AlmacenPerfiles,
     private readonly almacenGrimorios: AlmacenGrimorios,
+    private readonly nuevoId: () => string,
+    private readonly ahora: () => string,
     private actual: Perfil,
   ) {
     this.catalogoActual = this.construirCatalogo();
@@ -109,12 +127,92 @@ export class Partida {
     const ultimo = await almacen.ultimoUsado();
     let perfil = ultimo ? await almacen.cargar(ultimo) : undefined;
     perfil ??= (await almacen.listar())[0];
-    if (!perfil) {
-      perfil = { ...crearPerfil(NOMBRE_PROVISIONAL, nuevoId(), ahora()), grimoriosActivos: [base.id] };
-      await almacen.guardar(perfil);
+    const partida = new Partida(base, importados, almacen, almacenGrimorios, nuevoId, ahora, perfil ?? Partida.perfilNuevo(base, nuevoId, ahora));
+    if (!perfil) await almacen.guardar(partida.actual);
+    await almacen.marcarUltimoUsado(partida.actual.id);
+    return partida;
+  }
+
+  private static perfilNuevo(base: Grimorio, nuevoId: () => string, ahora: () => string): Perfil {
+    return { ...crearPerfil(NOMBRE_PROVISIONAL, nuevoId(), ahora()), grimoriosActivos: [base.id] };
+  }
+
+  private conBase(perfil: Perfil): Perfil {
+    return perfil.grimoriosActivos.includes(this.base.id)
+      ? perfil
+      : { ...perfil, grimoriosActivos: [this.base.id, ...perfil.grimoriosActivos] };
+  }
+
+  /** Pasa a ser el Perfil activo y se marca como último usado. */
+  private async activar(perfil: Perfil): Promise<void> {
+    this.actual = this.conBase(perfil);
+    this.catalogoActual = this.construirCatalogo();
+    await this.almacen.marcarUltimoUsado(perfil.id);
+  }
+
+  /** Todos los Perfiles del dispositivo, en orden de creación. */
+  async listarPerfiles(): Promise<ResumenPerfil[]> {
+    const perfiles = await this.almacen.listar();
+    return perfiles.sort((a, b) => a.creado.localeCompare(b.creado)).map(resumirPerfil);
+  }
+
+  /** Cambia el Perfil activo; false si no existe (el activo no cambia). */
+  async elegirPerfil(id: string): Promise<boolean> {
+    if (id === this.actual.id) return true;
+    const perfil = await this.almacen.cargar(id);
+    if (!perfil) return false;
+    await this.activar(perfil);
+    return true;
+  }
+
+  /** Crea un Perfil por personalizar y lo deja activo (después vienen la Apariencia y el Prólogo). */
+  async crearPerfil(): Promise<ResultadoCrearPerfil> {
+    if ((await this.almacen.listar()).length >= MAXIMO_PERFILES) return { ok: false, motivo: 'maximo', mensaje: MENSAJE_MAXIMO };
+    const perfil = Partida.perfilNuevo(this.base, this.nuevoId, this.ahora);
+    await this.almacen.guardar(perfil);
+    await this.activar(perfil);
+    return { ok: true, perfil: resumirPerfil(perfil) };
+  }
+
+  /** Pone nombre a un Perfil (vacío: sin nombre). Solo desde el Modo Familia. */
+  async nombrarPerfil(id: string, nombre: string): Promise<void> {
+    if (id === this.actual.id) {
+      this.actual = nombrar(this.actual, nombre);
+      await this.almacen.guardar(this.actual);
+      return;
     }
-    await almacen.marcarUltimoUsado(perfil.id);
-    return new Partida(base, importados, almacen, almacenGrimorios, perfil);
+    const perfil = await this.almacen.cargar(id);
+    if (perfil) await this.almacen.guardar(nombrar(perfil, nombre));
+  }
+
+  /** Borra un Perfil. Si era el activo pasa a otro; si no queda ninguno se crea uno nuevo como en el primer arranque. */
+  async borrarPerfil(id: string): Promise<void> {
+    await this.almacen.borrar(id);
+    if (id !== this.actual.id) return;
+    const [siguiente] = await this.listarPerfiles();
+    const perfil = siguiente && (await this.almacen.cargar(siguiente.id));
+    if (perfil) return this.activar(perfil);
+    const nuevo = Partida.perfilNuevo(this.base, this.nuevoId, this.ahora);
+    await this.almacen.guardar(nuevo);
+    await this.activar(nuevo);
+  }
+
+  /**
+   * Añade un Perfil de una copia de seguridad (no cambia el Perfil activo). Si ya existe uno con su id
+   * no lo toca y devuelve `existe`, salvo con `reemplazar: true`.
+   */
+  async importarPerfil(perfil: Perfil, { reemplazar = false } = {}): Promise<ResultadoImportarPerfil> {
+    const existente = await this.almacen.cargar(perfil.id);
+    if (existente && !reemplazar) {
+      return { ok: false, motivo: 'existe', existente: resumirPerfil(existente), mensaje: 'Ya hay un Perfil con esta copia en el dispositivo.' };
+    }
+    if (!existente && (await this.almacen.listar()).length >= MAXIMO_PERFILES) {
+      return { ok: false, motivo: 'maximo', mensaje: MENSAJE_MAXIMO };
+    }
+    const conBase = this.conBase(perfil);
+    await this.almacen.guardar(conBase);
+    if (conBase.id === this.actual.id) await this.activar(conBase);
+    return { ok: true, perfil: resumirPerfil(conBase) };
   }
 
   private construirCatalogo(): Catalogo {
@@ -268,16 +366,5 @@ export class Partida {
   elegirAcompanante(id: string | null): void {
     const perfil = elegirAcompanante(this.actual, id);
     if (perfil !== this.actual) this.guardar(perfil);
-  }
-
-  /** Sustituye el Perfil activo por uno importado de una copia de seguridad. */
-  async reemplazarPerfil(perfil: Perfil): Promise<void> {
-    const conBase = perfil.grimoriosActivos.includes(this.base.id)
-      ? perfil
-      : { ...perfil, grimoriosActivos: [this.base.id, ...perfil.grimoriosActivos] };
-    this.actual = conBase;
-    this.catalogoActual = this.construirCatalogo();
-    await this.almacen.guardar(conBase);
-    await this.almacen.marcarUltimoUsado(conBase.id);
   }
 }
