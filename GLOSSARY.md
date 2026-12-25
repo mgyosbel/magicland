@@ -157,11 +157,22 @@ _Avoid_: Mascota, pet
 Uno por Isla. Se compra en la Tienda del Club (se puede volver a comprar hasta completar la colección) y eclosiona al completar 3 Misiones cualesquiera, dando una Criatura de esa Isla que aún no tiene. Solo se incuba un Huevo a la vez.
 
 **Rincón Secreto**:
-Lugar oculto, abierto con una Llave Mágica, con historia, coleccionables y práctica extra de Habilidades ya Dominadas; nunca enseña Habilidades nuevas.
+Lugar oculto en el mapa de una Isla (uno por Isla), abierto con una Llave Mágica, donde la práctica extra de las Habilidades Dominadas de esa Isla se recompensa con Estampas; nunca enseña Habilidades nuevas. Una vez abierto, queda abierto para siempre.
 _Avoid_: Isla secreta, nivel secreto
 
+**Exploración**:
+Sesión de 3 a 5 Retos dentro de un Rincón Secreto que mezcla las Habilidades Dominadas de su Isla en su Grado máximo. Da Estrellas como una Misión y una Estampa nueva mientras queden; no cambia ningún Grado.
+_Avoid_: Misión secreta, visita
+
 **Llave Mágica**:
-Se compra en la Tienda del Club y abre un Rincón Secreto concreto.
+Abre el Rincón Secreto de una Isla concreta. La Tienda del Club solo la vende tras vencer al Jefe de esa Isla. Tras usarla se queda en el Baúl como recuerdo.
+
+**Estampa**:
+Coleccionable de un Rincón Secreto: una ilustración de la Isla con una frase narrada. Se gana una, sin repetir, por cada Exploración completada en el Rincón. Completar las Estampas de un Rincón cuenta su pequeña historia.
+_Avoid_: Cromo, pegatina, sticker
+
+**Álbum**:
+Sección del Baúl del Aprendiz donde se ven las Estampas de todos los Rincones Secretos y se vuelve a escuchar la historia de cada Rincón completo.
 
 **Capítulo**:
 Historia narrada, al estilo del Prólogo, que se desbloquea al vencer a un Jefe y se puede volver a escuchar.
