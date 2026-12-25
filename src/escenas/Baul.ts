@@ -20,10 +20,11 @@ const ORDEN_RANURAS: readonly Ranura[] = ['sombrero', 'capa', 'varita', 'bicicle
 const ANCHO_FICHA = 220;
 const ALTO_FICHA = 160;
 const ANCHO_ETIQUETA = 200;
-const GAP_FICHA = 16;
+const GAP_FICHA = 10;
 /** Accesorios que caben en una fila; con más, la fila se pagina con ◀ ▶. */
 const POR_FILA = 3;
-const ANCHO_FLECHA = 76;
+const ANCHO_FLECHA = 70;
+const GAP_FLECHA = 8;
 const LADO_CRIATURA = 240;
 
 /** Zona de la derecha donde se pinta la sección elegida. */
@@ -135,7 +136,7 @@ export class EscenaBaul extends Phaser.Scene {
       const paginas = paginar(deRanura, POR_FILA);
       const n = acotarPagina(this.paginasFila.get(ranura) ?? paginaDe(deRanura, POR_FILA, (a) => a.id === equipados[ranura]), paginas.length);
       this.paginasFila.set(ranura, n);
-      const x0 = ZONA.x + ANCHO_ETIQUETA + ANCHO_FLECHA + 12;
+      const x0 = ZONA.x + ANCHO_ETIQUETA + ANCHO_FLECHA + GAP_FLECHA;
       paginas[n]!.forEach((a, i) => {
         const x = x0 + ANCHO_FICHA / 2 + i * (ANCHO_FICHA + GAP_FICHA);
         zona.add(this.ficha(a, x, y, equipados[ranura] === a.id));
@@ -151,8 +152,8 @@ export class EscenaBaul extends Phaser.Scene {
           b.habilitar(activa);
           zona.add(b);
         };
-        flecha(x0 - 12 - ANCHO_FLECHA / 2, '◀', n > 0, -1);
-        flecha(x0 + POR_FILA * (ANCHO_FICHA + GAP_FICHA) - GAP_FICHA + 12 + ANCHO_FLECHA / 2, '▶', n < paginas.length - 1, 1);
+        flecha(x0 - GAP_FLECHA - ANCHO_FLECHA / 2, '◀', n > 0, -1);
+        flecha(x0 + POR_FILA * (ANCHO_FICHA + GAP_FICHA) - GAP_FICHA + GAP_FLECHA + ANCHO_FLECHA / 2, '▶', n < paginas.length - 1, 1);
       }
     });
   }
