@@ -2714,6 +2714,60 @@
             }
           }
         ]
+      },
+      "capitulo": {
+        "titulo": "Los Dinosaurios Despiertan",
+        "paginas": [
+          {
+            "arte": "capitulos/dinosaurios/pagina-1.webp",
+            "frase": {
+              "texto": "La Puerta del Templo Rúnico se abre y una luz dorada llena toda la Isla de los Dinosaurios.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-2.webp",
+            "frase": {
+              "texto": "Los números vuelven a su sitio: cada piedra del puente muestra otra vez su número.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-3.webp",
+            "frase": {
+              "texto": "Las cerraduras rúnicas brillan y hacen ¡clic! Las cuentas ya están bien.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-4.webp",
+            "frase": {
+              "texto": "Los dinosaurios guardianes cruzan los valles con pasos enormes: ¡pum, pum, pum!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-5.webp",
+            "frase": {
+              "texto": "Desde lo alto, los dinosaurios te dan las gracias con un rugido muy alegre.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-6.webp",
+            "frase": {
+              "texto": "La luz dorada sube por el cielo hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/dinosaurios/pagina-7.webp",
+            "frase": {
+              "texto": "¡Lo lograste! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio.",
+              "idioma": "es"
+            }
+          }
+        ]
       }
     },
     {
@@ -2954,6 +3008,60 @@
             "arte": "rincones/bosque/estampa-6.webp",
             "frase": {
               "texto": "Esa noche, Lumi guía a todas las luciérnagas y el bosque entero se ilumina.",
+              "idioma": "es"
+            }
+          }
+        ]
+      },
+      "capitulo": {
+        "titulo": "El Bosque Vuelve a Brillar",
+        "paginas": [
+          {
+            "arte": "capitulos/bosque/pagina-1.webp",
+            "frase": {
+              "texto": "El Gran Farol Apagado se enciende y su luz cálida corre entre los árboles.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-2.webp",
+            "frase": {
+              "texto": "Una luciérnaga brilla, luego otra… ¡y luego mil! El Bosque de las Luciérnagas despierta.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-3.webp",
+            "frase": {
+              "texto": "Los letreros del camino muestran otra vez sus letras, y las linternas se encienden una a una.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-4.webp",
+            "frase": {
+              "texto": "La Máquina del Tiempo zumba y pone cada momento en su lugar: antes, ahora y después.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-5.webp",
+            "frase": {
+              "texto": "Antes, una semilla pequeña; ahora, un árbol alto; después, ¡muchas flores de colores!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-6.webp",
+            "frase": {
+              "texto": "Un río de luz sube hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "capitulos/bosque/pagina-7.webp",
+            "frase": {
+              "texto": "¡Gracias a ti, el bosque brilla! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio.",
               "idioma": "es"
             }
           }

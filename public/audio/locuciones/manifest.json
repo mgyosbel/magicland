@@ -53,6 +53,10 @@
       "idioma": "es",
       "texto": "Anoche Zorrito saltó el tronco."
     },
+    "es-antes-una-semilla-pequen-41c18db5": {
+      "idioma": "es",
+      "texto": "Antes, una semilla pequeña; ahora, un árbol alto; después, ¡muchas flores de colores!"
+    },
     "es-arbol-46f8ccce": {
       "idioma": "es",
       "texto": "árbol"
@@ -321,6 +325,10 @@
       "idioma": "es",
       "texto": "Dentro vive Lumi, una luciérnaga que perdió su luz."
     },
+    "es-desde-lo-alto-los-dinosa-782b593f": {
+      "idioma": "es",
+      "texto": "Desde lo alto, los dinosaurios te dan las gracias con un rugido muy alegre."
+    },
     "es-despues-70272471": {
       "idioma": "es",
       "texto": "después"
@@ -392,6 +400,10 @@
     "es-el-gato-duerme-en-el-tej-0b3046d6": {
       "idioma": "es",
       "texto": "El gato duerme en el Tejado."
+    },
+    "es-el-gran-farol-apagado-se-7bbe78d1": {
+      "idioma": "es",
+      "texto": "El Gran Farol Apagado se enciende y su luz cálida corre entre los árboles."
     },
     "es-el-huevo-tiembla-cruje-y-9f5d3d20": {
       "idioma": "es",
@@ -525,6 +537,10 @@
       "idioma": "es",
       "texto": "golondrina"
     },
+    "es-gracias-a-ti-el-bosque-b-6479bfa3": {
+      "idioma": "es",
+      "texto": "¡Gracias a ti, el bosque brilla! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio."
+    },
     "es-gris-6b027160": {
       "idioma": "es",
       "texto": "gris"
@@ -629,13 +645,25 @@
       "idioma": "es",
       "texto": "La Luna brilla mucho."
     },
+    "es-la-luz-dorada-sube-por-e-24fb6b60": {
+      "idioma": "es",
+      "texto": "La luz dorada sube por el cielo hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!"
+    },
     "es-la-magia-sale-de-la-vari-eda6ce13": {
       "idioma": "es",
       "texto": "La Magia sale de la Varita."
     },
+    "es-la-maquina-del-tiempo-zu-86075c3f": {
+      "idioma": "es",
+      "texto": "La Máquina del Tiempo zumba y pone cada momento en su lugar: antes, ahora y después."
+    },
     "es-la-nina-lleva-un-farol-y-693270c7": {
       "idioma": "es",
       "texto": "La niña lleva un Farol y una Capa."
+    },
+    "es-la-puerta-del-templo-run-6bb52255": {
+      "idioma": "es",
+      "texto": "La Puerta del Templo Rúnico se abre y una luz dorada llena toda la Isla de los Dinosaurios."
     },
     "es-la-rana-salta-al-agua-334539ba": {
       "idioma": "es",
@@ -664,6 +692,10 @@
     "es-lapiz-f29578a2": {
       "idioma": "es",
       "texto": "lápiz"
+    },
+    "es-las-cerraduras-runicas-b-fca5ac96": {
+      "idioma": "es",
+      "texto": "Las cerraduras rúnicas brillan y hacen ¡clic! Las cuentas ya están bien."
     },
     "es-las-letras-brillan-como-9bbdeb2e": {
       "idioma": "es",
@@ -701,9 +733,25 @@
       "idioma": "es",
       "texto": "Llueve en el Bosque. El Sapo salta en el Charco."
     },
+    "es-lo-lograste-pero-el-gran-4db8a671": {
+      "idioma": "es",
+      "texto": "¡Lo lograste! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio."
+    },
     "es-lobo-1823ca9b": {
       "idioma": "es",
       "texto": "lobo"
+    },
+    "es-los-dinosaurios-guardian-e19e1309": {
+      "idioma": "es",
+      "texto": "Los dinosaurios guardianes cruzan los valles con pasos enormes: ¡pum, pum, pum!"
+    },
+    "es-los-letreros-del-camino-8508075e": {
+      "idioma": "es",
+      "texto": "Los letreros del camino muestran otra vez sus letras, y las linternas se encienden una a una."
+    },
+    "es-los-numeros-vuelven-a-su-04b024bc": {
+      "idioma": "es",
+      "texto": "Los números vuelven a su sitio: cada piedra del puente muestra otra vez su número."
     },
     "es-lucecita-durmio-en-una-f-898041a8": {
       "idioma": "es",
@@ -1209,9 +1257,17 @@
       "idioma": "es",
       "texto": "túnel"
     },
+    "es-un-rio-de-luz-sube-hasta-d8b5fdd3": {
+      "idioma": "es",
+      "texto": "Un río de luz sube hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!"
+    },
     "es-una-estrella-cae-del-cie-5ecfc4eb": {
       "idioma": "es",
       "texto": "Una Estrella cae del cielo."
+    },
+    "es-una-luciernaga-brilla-lu-37207b77": {
+      "idioma": "es",
+      "texto": "Una luciérnaga brilla, luego otra… ¡y luego mil! El Bosque de las Luciérnagas despierta."
     },
     "es-una-luciernaga-vuela-de-9e9d073a": {
       "idioma": "es",
