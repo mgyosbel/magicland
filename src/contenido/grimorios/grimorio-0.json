@@ -2776,7 +2776,7 @@
       "tema": {
         "colorPrincipal": "#2f5a8f",
         "colorAcento": "#e8ff7a",
-        "fondo": "provisional/bosque/fondo-isla-bosque.webp"
+        "fondo": "bosque/fondo-isla-bosque.webp"
       },
       "bienvenida": "¡Te damos la bienvenida al Bosque de las Luciérnagas! Toca una parada que brille.",
       "paradas": [

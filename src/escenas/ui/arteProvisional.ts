@@ -4,11 +4,6 @@
  * Al integrar el arte definitivo, se borra la entrada y el archivo provisional.
  */
 export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
-  // #143 Criaturas y Huevo del Bosque
-  'criaturas/cria-luciernaga.webp',
-  'criaturas/cria-buho.webp',
-  'criaturas/huevo-bosque.webp',
-  'criaturas/huevo-bosque-agrietado.webp',
   // #144 Accesorios del Bosque
   'accesorios/varita-luciernaga-chica.webp',
   'accesorios/varita-luciernaga-chico.webp',
