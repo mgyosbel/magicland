@@ -4,9 +4,6 @@
  * Al integrar el arte definitivo, se borra la entrada y el archivo provisional.
  */
 export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
-  // #144 Accesorios del Bosque
-  'accesorios/varita-luciernaga-chica.webp',
-  'accesorios/varita-luciernaga-chico.webp',
 ]);
 
 /** Ruta en public/ de un archivo de arte, en provisional/ si aún no hay arte definitivo. */

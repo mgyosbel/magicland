@@ -2651,7 +2651,7 @@
         "id": "rincon-dinosaurios",
         "nombre": "La Cueva de la Cascada",
         "arte": {
-          "sellado": "provisional/rincones/dinosaurios/rincon-sellado.webp",
+          "sellado": "rincones/dinosaurios/rincon-sellado.webp",
           "abierto": "provisional/rincones/dinosaurios/rincon-abierto.webp"
         },
         "posicion": {
