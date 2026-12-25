@@ -245,7 +245,7 @@ export class EscenaIsla extends Phaser.Scene {
     const { x, y } = this.pos(rincon);
     const clave = claveArteGrimorio(rincon.arte[estado]);
     const sprite = this.textures.exists(clave)
-      ? this.add.image(x, y, clave).setDisplaySize(220, 220).setDepth(3)
+      ? this.add.image(x, y, clave).setScale(220 / this.textures.get(clave).getSourceImage().height).setDepth(3)
       : this.add.text(x, y, estado === 'sellado' ? '🔒' : '🗝️', { fontSize: '120px' }).setOrigin(0.5).setDepth(3);
     if (estado === 'sellado') this.destellos(x, y);
     else {
