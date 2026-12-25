@@ -78,8 +78,9 @@ export abstract class EscenaNarrada extends Phaser.Scene {
     const c = this.add.container(0, 0).setAlpha(0);
     const clave = claveArteGrimorio(actual.arte);
     if (this.textures.exists(clave)) {
-      const img = this.add.image(ANCHO / 2, 440, clave);
-      img.setScale(Math.min(1500 / img.width, 720 / img.height));
+      // Con título, la imagen baja y encoge para dejarle su franja (y.30–120); con el zoom lento sigue sin tocar el texto (y>820).
+      const img = this.add.image(ANCHO / 2, this.titulo ? 470 : 440, clave);
+      img.setScale(Math.min(1500 / img.width, (this.titulo ? 620 : 720) / img.height));
       c.add(img);
       this.tweens.add({ targets: img, scale: img.scale * 1.05, duration: 14000, ease: 'Sine.inOut', yoyo: true, repeat: -1 });
     }
@@ -91,7 +92,7 @@ export abstract class EscenaNarrada extends Phaser.Scene {
     const pista = this.add.text(ANCHO / 2 + 780, y + altoPanel / 2 - 34, ultima ? '✦' : '▶', estiloTexto(40, '#ffd45e')).setOrigin(0.5);
     this.tweens.add({ targets: pista, x: pista.x + 10, duration: 600, yoyo: true, repeat: -1 });
     c.add(pista);
-    if (titulo) c.add(this.add.text(ANCHO / 2, 70, titulo, estiloTexto(60, '#ffd45e')).setOrigin(0.5));
+    if (titulo) c.add(this.add.text(ANCHO / 2, 75, titulo, estiloTexto(56, '#ffd45e')).setOrigin(0.5));
     c.add(this.add.text(60, 40, `${this.indice + 1} / ${this.paginas.length}`, estiloTexto(36, '#ffd45e')));
     this.tweens.add({ targets: c, alpha: 1, duration: 600 });
     this.pagina = c;
