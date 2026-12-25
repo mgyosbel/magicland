@@ -198,6 +198,21 @@ describe('validarGrimorio', () => {
     }
   });
 
+  it('cada Isla del Grimorio 0 tiene su Capítulo de 6 a 8 páginas', () => {
+    for (const isla of valido(grimorio0).islas) {
+      const c = isla.capitulo!;
+      expect(c.titulo, isla.id).toBeTruthy();
+      expect(c.paginas.length, isla.id).toBeGreaterThanOrEqual(6);
+      expect(c.paginas.length, isla.id).toBeLessThanOrEqual(8);
+      for (const p of c.paginas) {
+        expect(existsSync(`public/arte/${p.arte}`), p.arte).toBe(true);
+        expect(p.frase.idioma).toBe('es');
+        expect(p.frase.texto, 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
+        expect(p.frase.texto, 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
+      }
+    }
+  });
+
   it('cada Isla declara su fondo, su bienvenida y sus Paradas', () => {
     const isla = valido(grimorio0).islas[0]!;
     expect(isla.tema.fondo).toBe('fondo-isla-dinosaurios.webp');
