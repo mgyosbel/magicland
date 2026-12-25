@@ -117,3 +117,40 @@ describe.each<[string, () => AlmacenGrimorios]>([
     expect(todos.map((g) => `${g.id}@${g.version}`).sort()).toEqual(['x@2', 'y@1']);
   });
 });
+
+describe('Modo Familia: Perfil activo al cerrar', () => {
+  const abrirPartida = async () => {
+    const { Partida, cargarGrimorioBase } = await import('../src/partida');
+    const { AlmacenEnMemoria } = await import('../src/persistencia');
+    let n = 0;
+    return Partida.abrir({
+      base: cargarGrimorioBase(),
+      almacen: new AlmacenEnMemoria(),
+      almacenGrimorios: new AlmacenGrimoriosEnMemoria(),
+      nuevoId: () => `p${++n}`,
+      ahora: () => `2026-12-26T00:00:0${n}Z`,
+    });
+  };
+
+  it('vuelve al Perfil que se jugaba aunque el panel haya elegido otro', async () => {
+    const { recordarPerfilActivo } = await import('../src/familia/perfiles');
+    const partida = await abrirPartida();
+    await partida.crearPerfil();
+    await partida.elegirPerfil('p1');
+    const restaurar = recordarPerfilActivo(partida);
+    await partida.elegirPerfil('p2');
+    await restaurar();
+    expect(partida.perfil.id).toBe('p1');
+  });
+
+  it('si el Perfil que se jugaba se borró, se queda en el que eligió la Partida', async () => {
+    const { recordarPerfilActivo } = await import('../src/familia/perfiles');
+    const partida = await abrirPartida();
+    await partida.crearPerfil();
+    await partida.elegirPerfil('p1');
+    const restaurar = recordarPerfilActivo(partida);
+    await partida.borrarPerfil('p1');
+    await restaurar();
+    expect(partida.perfil.id).toBe('p2');
+  });
+});
