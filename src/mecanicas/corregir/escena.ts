@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { estiloTexto, sonar } from '../../escenas/ui/base';
+import { BotonLeer } from '../../escenas/ui/BotonLeer';
 import type { PresentacionMecanica } from '../../escenas/vistas';
 import { EVENTO_RESPONDER, type Evaluacion, type VistaReto } from '../contrato';
 import { corregir, type ParametrosCorregir, type RespuestaCorregir, type RetoCorregir } from './generador';
@@ -25,6 +26,7 @@ export class VistaCorregir extends Phaser.GameObjects.Container implements Vista
     super(escena, x, y);
     this.pintarCartel();
     this.pintarOracion();
+    this.add(new BotonLeer(escena, ANCHO_CARTEL / 2 - 40, -ALTO_CARTEL / 2 - 40, reto.palabras.join(' ')));
     escena.add.existing(this);
   }
 

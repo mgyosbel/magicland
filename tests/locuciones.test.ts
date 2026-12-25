@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EcoDelMago, fragmentoDeLocucion } from '../src/audio/eco';
-import { idLocucion, locucionesDe, normalizarTexto } from '../src/contenido/locuciones';
-import type { Grimorio, Locucion } from '../src/contenido/tipos';
+import { idLocucion, locucionesDe, locucionesDeGrado, locucionesDeIsla, normalizarTexto } from '../src/contenido/locuciones';
+import type { Grado, Grimorio, Habilidad, Isla, Locucion } from '../src/contenido/tipos';
 import { validarGrimorio } from '../src/contenido/validar';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import idsFixture from './fixtures/ids-locuciones.json';
@@ -50,6 +50,37 @@ describe('Locuciones del Grimorio', () => {
       { texto: 'Hello, how are you?', idioma: 'en' },
     ]);
     expect(locucionesDe({ ...r.grimorio, audio: undefined } as Grimorio)).toEqual([]);
+  });
+
+  const clasificar: Grado = {
+    numero: 1, descripcion: '', mecanica: 'clasificar',
+    parametros: { columnas: ['Aguda', 'Grave'], pista: 'tonica', retos: [{ texto: 'camión', columna: 'Aguda' }, { texto: ' árbol ', columna: 'Grave' }] },
+  };
+  const corregir: Grado = {
+    numero: 1, descripcion: '', mecanica: 'corregir',
+    parametros: { carteles: [{ oracion: 'El  Búho duerme.', corregir: ['Búho'] }] },
+  };
+
+  it('lee la palabra u oración de los Grados de Lengua, nunca su columna ni su corrección', () => {
+    expect(locucionesDeGrado(clasificar)).toEqual([{ texto: 'camión', idioma: 'es' }, { texto: 'árbol', idioma: 'es' }]);
+    expect(locucionesDeGrado(corregir)).toEqual([{ texto: 'El Búho duerme.', idioma: 'es' }]);
+    expect(locucionesDeGrado({ numero: 1, descripcion: '', mecanica: 'suma-vertical', parametros: {} })).toEqual([]);
+  });
+
+  it('las Locuciones del Grimorio incluyen las de sus Grados de Lengua', () => {
+    const r = validarGrimorio(grimorioPrueba);
+    if (!r.ok) throw new Error();
+    const habilidades: Habilidad[] = [{ id: 'agudas', nombre: '', materia: 'lengua', efecto: '', prerrequisitos: [], grados: [clasificar, corregir] }];
+    expect(locucionesDe({ ...r.grimorio, audio: undefined, habilidades } as Grimorio).map((l) => l.texto)).toEqual(['camión', 'árbol', 'El Búho duerme.']);
+    const isla = { misiones: [{ habilidad: 'agudas' }], jefe: { retos: [] } } as unknown as Isla;
+    expect(locucionesDeIsla(habilidades, isla)).toHaveLength(3);
+    expect(locucionesDeIsla(habilidades, { misiones: [], jefe: { retos: [] } } as unknown as Isla)).toEqual([]);
+  });
+
+  it('todas las palabras y oraciones de Lengua del Grimorio tienen Locución pregrabada', () => {
+    const manifiesto = JSON.parse(readFileSync(join(RAIZ, 'public/audio/locuciones/manifest.json'), 'utf8'));
+    const lengua = (grimorio0 as unknown as Grimorio).habilidades.flatMap((h) => h.grados.flatMap(locucionesDeGrado));
+    for (const l of lengua) expect(manifiesto.locuciones, l.texto).toHaveProperty([idLocucion(l)]);
   });
 
   it('el manifiesto lista exactamente las Locuciones de los Grimorios del juego, con su clip', () => {
