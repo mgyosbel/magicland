@@ -8,10 +8,11 @@ export interface DatosIsla {
 }
 
 export interface DatosMision {
-  /** Misión del mapa; o bien `jefe` / `repaso` con el id de la Isla. */
+  /** Misión del mapa; o bien `jefe` / `repaso` / `exploracion` (Rincón Secreto) con el id de la Isla. */
   mision?: string;
   jefe?: string;
   repaso?: string;
+  exploracion?: string;
   /** Adónde se vuelve al terminar o salir. */
   volver?: Destino;
 }
@@ -89,6 +90,8 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (parametros.has('baul')) return destinos.baul();
   const mision = parametros.get('mision');
   if (mision) return destinos.mision({ mision }, destinos.isla());
+  const exploracion = parametros.get('exploracion');
+  if (exploracion) return destinos.mision({ exploracion }, destinos.isla(exploracion));
   if (parametros.has('directo')) return ARCHIPIELAGO;
   return null;
 }

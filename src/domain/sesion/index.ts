@@ -1,9 +1,10 @@
-import type { Grimorio, Habilidad, Isla, Jefe, Mision } from '../../contenido/tipos';
+import type { Estampa, Grimorio, Habilidad, Isla, Jefe, Mision } from '../../contenido/tipos';
 import type { Rng } from '../../mecanicas/azar';
 import { registrarResultado, umbralesDe, type EventoGrado } from '../grados';
 import { crearArbol, estadoDe, libroDeHechizos } from '../habilidades';
-import { planificarJefe, planificarMision, type PlanMision, type PlanReto } from '../misiones';
+import { planificarExploracion, planificarJefe, planificarMision, type PlanMision, type PlanReto } from '../misiones';
 import { avanzarIncubacion } from '../criaturas';
+import { coleccionCompleta, estadoRincon, ganarEstampa } from '../rincones';
 import type { Perfil } from '../perfil';
 import { completarMision, otorgarAccesorioDeJefe, recompensaMision, type Recompensa } from '../recompensas';
 
@@ -15,7 +16,8 @@ export const aciertosParaVencer = (jefe: Jefe): number => jefe.aciertos ?? ACIER
 /** Retos del Desafío de Repaso. */
 export const RETOS_REPASO = 5;
 
-export type TipoSesion = 'mision' | 'jefe' | 'repaso';
+/** Una Exploración (en un Rincón Secreto) nunca cambia ningún Grado. */
+export type TipoSesion = 'mision' | 'jefe' | 'repaso' | 'exploracion';
 
 export interface SesionMision {
   tipo: TipoSesion;
@@ -134,6 +136,19 @@ export function iniciarRepaso(catalogo: Catalogo, perfil: Perfil, islaId: string
   return { ok: true, sesion: nuevaSesion('repaso', mision, primera, { habilidad: primera.id, retos }, rng, isla) };
 }
 
+/** Exploración del Rincón Secreto de una Isla: práctica de sus Habilidades Dominadas que da Estampas. */
+export function iniciarExploracion(catalogo: Catalogo, perfil: Perfil, islaId: string, rng: Rng): InicioMision {
+  const isla = catalogo.isla(islaId);
+  if (!isla) return { ok: false, motivo: `No existe la Isla "${islaId}"` };
+  if (!isla.rincon || estadoRincon(perfil.tesoro, isla) !== 'abierto') return { ok: false, motivo: 'El Rincón Secreto aún está cerrado' };
+  const dominadas = dominadasDeIsla(catalogo, perfil, isla);
+  if (dominadas.length === 0) return { ok: false, motivo: 'Aún no has dominado ningún hechizo de esta Isla' };
+  const plan = planificarExploracion(dominadas, rng);
+  const habilidad = catalogo.habilidad(plan.habilidad)!;
+  const mision: Mision = { id: `${isla.id}/exploracion`, nombre: isla.rincon.nombre, habilidad: habilidad.id, parada: 'repaso' };
+  return { ok: true, sesion: nuevaSesion('exploracion', mision, habilidad, plan, rng, isla) };
+}
+
 export function retoActual(sesion: SesionMision): PlanReto | undefined {
   return sesion.plan.retos[sesion.indice];
 }
@@ -152,6 +167,11 @@ export function registrarReto(
   if (!reto) throw new Error('La Misión ya terminó');
   const habilidad = catalogo.habilidad(reto.habilidad);
   if (!habilidad) throw new Error(`Falta la Habilidad "${reto.habilidad}"`);
+  const avance = {
+    indice: sesion.indice + 1,
+    aciertos: sesion.aciertos + (aLaPrimera ? 1 : 0),
+  };
+  if (sesion.tipo === 'exploracion') return { perfil, sesion: { ...sesion, ...avance }, evento: { tipo: 'ninguno' } };
   const { progreso, evento } = registrarResultado(
     perfil.habilidades,
     habilidad,
@@ -162,8 +182,7 @@ export function registrarReto(
     perfil: { ...perfil, habilidades: progreso },
     sesion: {
       ...sesion,
-      indice: sesion.indice + 1,
-      aciertos: sesion.aciertos + (aLaPrimera ? 1 : 0),
+      ...avance,
       eventos: evento.tipo === 'ninguno' ? sesion.eventos : [...sesion.eventos, evento],
     },
     evento,
@@ -181,6 +200,10 @@ export interface FinMision {
   accesorio?: string;
   /** Criatura que acaba de nacer del Huevo en incubación. */
   nacida?: string;
+  /** Estampa ganada al completar una Exploración. */
+  estampa?: Estampa;
+  /** Exploración con todas las Estampas del Rincón ya ganadas. */
+  coleccionCompleta?: boolean;
 }
 
 /** Cierra la Misión: recompensa, Accesorio del Jefe y, si se pasa el catálogo, un paso de incubación del Huevo. */
@@ -193,7 +216,18 @@ export function terminarMision(perfil: Perfil, sesion: SesionMision, incubacion?
     tesoro = otorgarAccesorioDeJefe(tesoro, jefe.accesorio);
     accesorio = jefe.accesorio;
   }
-  let fin: FinMision = { perfil: { ...perfil, tesoro }, recompensa };
+  let estampa: Estampa | undefined;
+  let completa: boolean | undefined;
+  if (sesion.tipo === 'exploracion' && sesion.isla) {
+    ({ tesoro, estampa } = ganarEstampa(tesoro, sesion.isla));
+    completa = !estampa && coleccionCompleta(tesoro, sesion.isla);
+  }
+  let fin: FinMision = {
+    perfil: { ...perfil, tesoro },
+    recompensa,
+    ...(estampa ? { estampa } : {}),
+    ...(completa ? { coleccionCompleta: true } : {}),
+  };
   if (incubacion) {
     const r = avanzarIncubacion(fin.perfil, incubacion.catalogo.grimorios.flatMap((g) => g.islas), incubacion.rng);
     fin = { ...fin, perfil: r.perfil, ...(r.nacida ? { nacida: r.nacida } : {}) };
