@@ -7,7 +7,7 @@ import type { Partida } from '../partida';
 import { nombreAprendiz } from '../domain/perfil';
 import { cargarArte, claveArteGrimorio } from './recursos';
 import { albumDeRincones, type PaginaAlbum } from '../domain/rincones';
-import { acotarPagina, paginar } from './ui/paginar';
+import { acotarPagina, paginaDe, paginar } from './ui/paginar';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
@@ -19,7 +19,11 @@ const NOMBRE_RANURA: Record<Ranura, string> = { sombrero: 'Sombreros', capa: 'Ca
 const ORDEN_RANURAS: readonly Ranura[] = ['sombrero', 'capa', 'varita', 'bicicleta'];
 const ANCHO_FICHA = 220;
 const ALTO_FICHA = 160;
-const ANCHO_ETIQUETA = 230;
+const ANCHO_ETIQUETA = 200;
+const GAP_FICHA = 16;
+/** Accesorios que caben en una fila; con más, la fila se pagina con ◀ ▶. */
+const POR_FILA = 3;
+const ANCHO_FLECHA = 76;
 const LADO_CRIATURA = 240;
 
 /** Zona de la derecha donde se pinta la sección elegida. */
@@ -48,6 +52,8 @@ export class EscenaBaul extends Phaser.Scene {
   private zona?: Phaser.GameObjects.Container;
   private compa?: Phaser.GameObjects.GameObject;
   private seccion: SeccionBaul = SECCIONES[0]!;
+  /** Página visible de cada fila de Accesorios; sobrevive a equipar y quitar. */
+  private paginasFila = new Map<Ranura, number>();
 
   constructor() {
     super('Baul');
@@ -56,6 +62,7 @@ export class EscenaBaul extends Phaser.Scene {
   init(datos: DatosBaul): void {
     this.datos = datos;
     this.seccion = SECCIONES.find((s) => s.id === datos.seccion) ?? SECCIONES[0]!;
+    this.paginasFila = new Map();
   }
 
   preload(): void {
@@ -124,12 +131,29 @@ export class EscenaBaul extends Phaser.Scene {
     ranuras.forEach((ranura, fila) => {
       const y = ZONA.y + ALTO_FICHA / 2 + fila * alto;
       zona.add(this.add.text(ZONA.x, y, NOMBRE_RANURA[ranura], estiloTexto(36, '#ffd45e')).setOrigin(0, 0.5));
-      accesorios
-        .filter((a) => a.ranura === ranura)
-        .forEach((a, i) => {
-          const x = ZONA.x + ANCHO_ETIQUETA + ANCHO_FICHA / 2 + i * (ANCHO_FICHA + 20);
-          zona.add(this.ficha(a, x, y, equipados[ranura] === a.id));
-        });
+      const deRanura = accesorios.filter((a) => a.ranura === ranura);
+      const paginas = paginar(deRanura, POR_FILA);
+      const n = acotarPagina(this.paginasFila.get(ranura) ?? paginaDe(deRanura, POR_FILA, (a) => a.id === equipados[ranura]), paginas.length);
+      this.paginasFila.set(ranura, n);
+      const x0 = ZONA.x + ANCHO_ETIQUETA + ANCHO_FLECHA + 12;
+      paginas[n]!.forEach((a, i) => {
+        const x = x0 + ANCHO_FICHA / 2 + i * (ANCHO_FICHA + GAP_FICHA);
+        zona.add(this.ficha(a, x, y, equipados[ranura] === a.id));
+      });
+      if (paginas.length > 1) {
+        const cambiar = (d: number) => () => {
+          sonar(this, 'tecla');
+          this.paginasFila.set(ranura, acotarPagina(n + d, paginas.length));
+          this.pintarSeccion();
+        };
+        const flecha = (x: number, texto: string, activa: boolean, d: number) => {
+          const b = new Boton(this, x, y, { ancho: ANCHO_FLECHA, alto: ALTO_FICHA, texto, tamano: 50, color: 0x3f6fa0, alPulsar: cambiar(d) });
+          b.habilitar(activa);
+          zona.add(b);
+        };
+        flecha(x0 - 12 - ANCHO_FLECHA / 2, '◀', n > 0, -1);
+        flecha(x0 + POR_FILA * (ANCHO_FICHA + GAP_FICHA) - GAP_FICHA + 12 + ANCHO_FLECHA / 2, '▶', n < paginas.length - 1, 1);
+      }
     });
   }
 
