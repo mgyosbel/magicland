@@ -2669,7 +2669,7 @@
             "id": "rincon-dinosaurios-estampa-1",
             "arte": "rincones/dinosaurios/estampa-1.webp",
             "frase": {
-              "texto": "Detrás de la cascada, la aprendiza encuentra una cueva escondida.",
+              "texto": "Detrás de la cascada, encuentras una cueva escondida.",
               "idioma": "es"
             }
           },
@@ -2701,7 +2701,7 @@
             "id": "rincon-dinosaurios-estampa-5",
             "arte": "rincones/dinosaurios/estampa-5.webp",
             "frase": {
-              "texto": "Chispita no encuentra a su mamá, así que las dos la buscan por la cueva.",
+              "texto": "Chispita no encuentra a su mamá, así que Chispita y tú la buscan por la cueva.",
               "idioma": "es"
             }
           },
@@ -2709,7 +2709,7 @@
             "id": "rincon-dinosaurios-estampa-6",
             "arte": "rincones/dinosaurios/estampa-6.webp",
             "frase": {
-              "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! Todos celebran juntos.",
+              "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! ¡Qué gran fiesta!",
               "idioma": "es"
             }
           }
@@ -2937,7 +2937,7 @@
             "id": "rincon-bosque-estampa-4",
             "arte": "rincones/bosque/estampa-4.webp",
             "frase": {
-              "texto": "La aprendiza lee un hechizo de palabras con su varita.",
+              "texto": "Tú lees un hechizo de palabras con tu varita.",
               "idioma": "es"
             }
           },

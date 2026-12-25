@@ -221,9 +221,9 @@
       "idioma": "es",
       "texto": "champiñón"
     },
-    "es-chispita-no-encuentra-a-f761b452": {
+    "es-chispita-no-encuentra-a-d2c40837": {
       "idioma": "es",
-      "texto": "Chispita no encuentra a su mamá, así que las dos la buscan por la cueva."
+      "texto": "Chispita no encuentra a su mamá, así que Chispita y tú la buscan por la cueva."
     },
     "es-chocolate-9d00529d": {
       "idioma": "es",
@@ -325,9 +325,9 @@
       "idioma": "es",
       "texto": "después"
     },
-    "es-detras-de-la-cascada-la-edd5755b": {
+    "es-detras-de-la-cascada-enc-8b3fcb47": {
       "idioma": "es",
-      "texto": "Detrás de la cascada, la aprendiza encuentra una cueva escondida."
+      "texto": "Detrás de la cascada, encuentras una cueva escondida."
     },
     "es-dia-c96743e6": {
       "idioma": "es",
@@ -601,10 +601,6 @@
       "idioma": "es",
       "texto": "koala"
     },
-    "es-la-aprendiza-lee-un-hech-761634fd": {
-      "idioma": "es",
-      "texto": "La aprendiza lee un hechizo de palabras con su varita."
-    },
     "es-la-ardilla-come-nueces-bf34e80a": {
       "idioma": "es",
       "texto": "La Ardilla come nueces."
@@ -769,9 +765,9 @@
       "idioma": "es",
       "texto": "maíz"
     },
-    "es-mama-braquiosaurio-apare-93038375": {
+    "es-mama-braquiosaurio-apare-7501c2fb": {
       "idioma": "es",
-      "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! Todos celebran juntos."
+      "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! ¡Qué gran fiesta!"
     },
     "es-manana-cruzaremos-el-pue-3f11d0fe": {
       "idioma": "es",
@@ -1204,6 +1200,10 @@
     "es-tres-3290e2d7": {
       "idioma": "es",
       "texto": "tres"
+    },
+    "es-tu-lees-un-hechizo-de-pa-ac569a87": {
+      "idioma": "es",
+      "texto": "Tú lees un hechizo de palabras con tu varita."
     },
     "es-tunel-6600ee2d": {
       "idioma": "es",

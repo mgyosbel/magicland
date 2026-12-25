@@ -192,6 +192,7 @@ describe('validarGrimorio', () => {
         expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
       for (const e of r.estampas) {
         expect(e.frase.idioma).toBe('es');
+        expect(e.frase.texto, 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
         expect(e.frase.texto, 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
       }
     }
