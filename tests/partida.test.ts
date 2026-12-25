@@ -138,3 +138,31 @@ describe('Partida: Criaturas', () => {
     expect((await d.almacen.cargar(partida.perfil.id))?.tesoro.huevo).toEqual({ isla: 'isla-dinosaurios', misiones: 0 });
   });
 });
+
+describe('Partida: Llave Mágica', () => {
+  it('solo está en la Tienda tras vencer al Jefe y al comprarla abre el Rincón y se guarda', async () => {
+    const rincon = {
+      id: 'rincon-x',
+      nombre: 'Cueva',
+      arte: { sellado: 's.webp', abierto: 'a.webp' },
+      posicion: { x: 0.5, y: 0.5 },
+      llave: { precio: { azules: 40 }, arte: 'l.webp' },
+      estampas: [{ id: 'e1', arte: 'e.webp', frase: { texto: 'Hola.', idioma: 'es' as const } }],
+    };
+    const conRincon = { ...base, islas: base.islas.map((i, n) => (n === 0 ? { ...i, rincon } : i)) };
+    const isla = conRincon.islas[0]!;
+    const d = deps({ base: conRincon });
+    const partida = await Partida.abrir(d);
+    partida.guardar({ ...partida.perfil, tesoro: { ...partida.perfil.tesoro, azules: 50 } });
+    expect(partida.llavesEnTienda).toEqual([]);
+    expect(partida.comprarLlave(isla.id).ok).toBe(false);
+    partida.guardar({ ...partida.perfil, tesoro: { ...partida.perfil.tesoro, accesorios: [isla.jefe.accesorio] } });
+    expect(partida.llavesEnTienda.map((i) => i.id)).toEqual([isla.id]);
+    expect(partida.estadoLlave(isla.id)).toEqual({ tipo: 'comprable', precio: 40, moneda: 'azules' });
+    expect(partida.comprarLlave(isla.id).ok).toBe(true);
+    expect(partida.estadoRincon(isla.id)).toBe('abierto');
+    expect(partida.llavesEnTienda).toEqual([]);
+    await Promise.resolve();
+    expect((await d.almacen.cargar(partida.perfil.id))?.tesoro).toMatchObject({ azules: 10, llaves: ['rincon-x'] });
+  });
+});

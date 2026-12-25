@@ -13,6 +13,7 @@ import {
   type Parada,
   type Posicion,
   type Precio,
+  type Rincon,
   type Umbrales,
 } from './tipos';
 
@@ -111,6 +112,7 @@ class Validador {
     this.unicos(grimorio.islas, 'islas', 'La Isla');
     this.unicos(grimorio.islas.flatMap((x) => x.misiones), 'misiones', 'La Misión');
     this.unicos(grimorio.islas.flatMap((x) => x.criaturas ?? []), 'criaturas', 'La Criatura');
+    this.unicos(grimorio.islas.flatMap((x) => (x.rincon ? [x.rincon] : [])), 'islas', 'El Rincón');
     this.referencias(grimorio);
     return grimorio;
   }
@@ -210,6 +212,29 @@ class Validador {
       misiones,
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
       ...this.criaturas(o, ruta),
+      ...(o.rincon !== undefined ? { rincon: this.rincon(o.rincon, `${ruta}.rincon`) } : {}),
+    };
+  }
+
+  private rincon(valor: unknown, ruta: string): Rincon {
+    const o = this.objeto(valor, ruta) ?? {};
+    const arte = this.objeto(o.arte, `${ruta}.arte`) ?? {};
+    const llave = this.objeto(o.llave, `${ruta}.llave`) ?? {};
+    const estampas = this.lista(o, 'estampas', ruta).flatMap((v, i) => {
+      const r = `${ruta}.estampas[${i}]`;
+      const e = this.objeto(v, r);
+      const frase = e && this.locucion(e.frase, `${r}.frase`);
+      return e && frase ? [{ id: this.texto(e, 'id', r), arte: this.texto(e, 'arte', r), frase }] : [];
+    });
+    if (Array.isArray(o.estampas) && o.estampas.length === 0) this.error(`${ruta}.estampas`, 'un Rincón necesita al menos una Estampa');
+    this.unicos(estampas, `${ruta}.estampas`, 'La Estampa');
+    return {
+      id: this.texto(o, 'id', ruta),
+      nombre: this.texto(o, 'nombre', ruta),
+      arte: { sellado: this.texto(arte, 'sellado', `${ruta}.arte`), abierto: this.texto(arte, 'abierto', `${ruta}.arte`) },
+      posicion: this.posicion(o.posicion, `${ruta}.posicion`),
+      llave: { precio: this.precio(llave.precio, `${ruta}.llave.precio`), arte: this.texto(llave, 'arte', `${ruta}.llave`) },
+      estampas,
     };
   }
 

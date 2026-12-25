@@ -5,7 +5,7 @@ import { MISIONES_PARA_ECLOSIONAR, type EstadoHuevo } from '../domain/criaturas'
 import { estadoEnTienda, type Moneda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
-import { cargarArte, texturaChispa } from './recursos';
+import { cargarArte, claveArteGrimorio, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { cargarCriaturas, claveHuevo, imagenCriatura } from './ui/arteCriaturas';
@@ -24,12 +24,12 @@ function ordenPrecio(a: Accesorio): number {
   return a.precio.rojas !== undefined ? 1e6 + a.precio.rojas : (a.precio.azules ?? 0);
 }
 
-/** Lo que se vende: un Accesorio o el Huevo de una Isla. */
-type Articulo = { tipo: 'accesorio'; accesorio: Accesorio } | { tipo: 'huevo'; isla: Isla };
+/** Lo que se vende: un Accesorio, el Huevo de una Isla o la Llave Mágica de su Rincón Secreto. */
+type Articulo = { tipo: 'accesorio'; accesorio: Accesorio } | { tipo: 'huevo'; isla: Isla } | { tipo: 'llave'; isla: Isla };
 
 const COLOR_MONEDA: Record<Moneda, string> = { azules: PALETA.estrellaAzul, rojas: PALETA.estrellaRoja };
 
-/** La Tienda del Club: se compran Accesorios y Huevos de Criatura con Estrellas Azules o Rojas. */
+/** La Tienda del Club: se compran Accesorios, Huevos de Criatura y Llaves Mágicas con Estrellas Azules o Rojas. */
 export class EscenaTienda extends Phaser.Scene {
   private datos: DatosTienda = {};
   private partida!: Partida;
@@ -55,6 +55,10 @@ export class EscenaTienda extends Phaser.Scene {
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
     cargarMiniaturas(this, partida.genero, partida.accesorios);
     cargarCriaturas(this, partida.islas);
+    for (const isla of partida.llavesEnTienda) {
+      const clave = claveArteGrimorio(isla.rincon!.llave.arte);
+      if (!this.textures.exists(clave)) this.load.image(clave, clave);
+    }
   }
 
   create(): void {
@@ -79,11 +83,12 @@ export class EscenaTienda extends Phaser.Scene {
     const tesoro = this.partida.perfil.tesoro;
     this.estrellas.azules.setText(`★ ${tesoro.azules}`);
     this.estrellas.rojas.setText(`★ ${tesoro.rojas}`);
+    const llaves: Articulo[] = this.partida.llavesEnTienda.map((isla) => ({ tipo: 'llave', isla }));
     const huevos: Articulo[] = this.partida.islas.filter((i) => i.huevo).map((isla) => ({ tipo: 'huevo', isla }));
     const accesorios: Articulo[] = [...this.partida.accesorios]
       .sort((a, b) => ordenPrecio(a) - ordenPrecio(b))
       .map((accesorio) => ({ tipo: 'accesorio', accesorio }));
-    const paginas = paginar([...huevos, ...accesorios], COLUMNAS * FILAS);
+    const paginas = paginar([...llaves, ...huevos, ...accesorios], COLUMNAS * FILAS);
     this.pagina = acotarPagina(this.pagina, paginas.length);
     const anchoTotal = COLUMNAS * ANCHO_TARJETA + (COLUMNAS - 1) * SEPARACION;
     const arriba = 200 + ALTO_TARJETA / 2;
@@ -92,7 +97,9 @@ export class EscenaTienda extends Phaser.Scene {
     paginas[this.pagina]!.forEach((a, i) => {
       const x = (ANCHO - anchoTotal) / 2 + ANCHO_TARJETA / 2 + (i % COLUMNAS) * (ANCHO_TARJETA + SEPARACION);
       const y = arriba + Math.floor(i / COLUMNAS) * paso;
-      this.tarjetas!.add(a.tipo === 'huevo' ? this.tarjetaHuevo(a.isla, x, y) : this.tarjeta(a.accesorio, x, y));
+      this.tarjetas!.add(
+        a.tipo === 'huevo' ? this.tarjetaHuevo(a.isla, x, y) : a.tipo === 'llave' ? this.tarjetaLlave(a.isla, x, y) : this.tarjeta(a.accesorio, x, y),
+      );
     });
     if (paginas.length > 1) this.controles(paginas.length, arriba + (FILAS - 1) * paso + ALTO_TARJETA / 2 + 110);
   }
@@ -180,6 +187,42 @@ export class EscenaTienda extends Phaser.Scene {
       c.add(this.add.text(0, abajo, '¡Colección completa!', estiloTexto(40, '#ffd45e')).setOrigin(0.5));
     }
     return c;
+  }
+
+  /** Solo se pinta mientras está a la venta (Jefe vencido, Rincón sellado). */
+  private tarjetaLlave(isla: Isla, x: number, y: number): Phaser.GameObjects.Container {
+    const estado = this.partida.estadoLlave(isla.id);
+    const c = this.add.container(x, y);
+    const w = ANCHO_TARJETA;
+    const h = ALTO_TARJETA;
+    c.add(panel(this, 0, 0, w, h, 0x2a1a5e));
+    c.add(this.add.circle(-w / 2 + 85, -h / 2 + 85, 60, PALETA.contornoHex, 0.9).setStrokeStyle(5, PALETA.luzCalida, 0.9));
+    const clave = claveArteGrimorio(isla.rincon!.llave.arte);
+    if (this.textures.exists(clave)) {
+      const img = this.add.image(-w / 2 + 85, -h / 2 + 85, clave);
+      c.add(img.setScale(96 / Math.max(img.width, img.height)));
+    } else c.add(this.add.text(-w / 2 + 85, -h / 2 + 85, '🗝️', estiloTexto(60)).setOrigin(0.5));
+    c.add(
+      this.add
+        .text(-w / 2 + 165, -h / 2 + 85, `Llave Mágica: ${isla.rincon!.nombre}`, { ...estiloTexto(30), wordWrap: { width: w - 200 } })
+        .setOrigin(0, 0.5),
+    );
+    if (estado.tipo !== 'comprable' && estado.tipo !== 'faltan') return c;
+    const abajo = h / 2 - 80;
+    const faltan = estado.tipo === 'faltan';
+    c.add(this.add.text(-w / 2 + 40, faltan ? abajo - 22 : abajo, `★ ${estado.precio}`, estiloTexto(44, COLOR_MONEDA[estado.moneda])).setOrigin(0, 0.5));
+    if (faltan) c.add(this.textoFaltan(-w / 2 + 40, abajo + 30, estado.faltan, estado.moneda));
+    const boton = new Boton(this, w / 2 - 125, abajo, { ancho: 210, alto: 120, texto: 'Comprar', tamano: 40, color: 0x2e8b57, alPulsar: () => this.comprarLlave(isla) });
+    boton.habilitar(!faltan);
+    c.add(boton);
+    return c;
+  }
+
+  private comprarLlave(isla: Isla): void {
+    if (this.celebrando) return;
+    if (!this.partida.comprarLlave(isla.id).ok) return;
+    sonar(this, 'estrella');
+    this.pintarTarjetas();
   }
 
   private comprarHuevo(isla: Isla): void {

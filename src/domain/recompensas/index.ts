@@ -9,6 +9,10 @@ export interface Tesoro {
   criaturas?: string[];
   /** El Huevo que se está incubando (solo uno a la vez). */
   huevo?: HuevoIncubando;
+  /** Rincones Secretos abiertos con su Llave Mágica (ids de Rincón); la Llave queda en el Baúl. */
+  llaves?: string[];
+  /** Estampas ganadas por id de Rincón, en el orden en que se ganaron. */
+  estampas?: Record<string, string[]>;
 }
 
 export interface HuevoIncubando {
