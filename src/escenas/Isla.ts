@@ -252,7 +252,7 @@ export class EscenaIsla extends Phaser.Scene {
       const halo = this.add.circle(x, y, 120, PALETA.luciernaga, 0.25).setDepth(2);
       this.tweens.add({ targets: halo, scale: 1.3, alpha: 0.05, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     }
-    const etiqueta = this.add.text(x, y + 135, `${rincon.nombre}${estado === 'sellado' ? ' 🔒' : ''}`, { ...estiloTexto(28), align: 'center', wordWrap: { width: 320 } });
+    const etiqueta = this.add.text(x, y + 135, `${rincon.nombre}${estado === 'sellado' ? ' 🔒' : ''}`, { ...estiloTexto(28), align: 'center', wordWrap: { width: 240 } });
     etiqueta.setOrigin(0.5).setDepth(15).setBackgroundColor('#1a0f3dcc').setPadding(16, 6, 16, 8);
     this.add.zone(x, y, 230, 230).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
       if (this.viajando) return;
