@@ -29,10 +29,10 @@ const conTesoro = (t: Partial<Perfil['tesoro']>): Perfil => {
 
 describe('estadoHuevoEnTienda', () => {
   it('comprable con Estrellas suficientes', () => {
-    expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 30 }, isla)).toEqual({ tipo: 'comprable', precio: 30 });
+    expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 30 }, isla)).toEqual({ tipo: 'comprable', precio: 30, moneda: 'azules' });
   });
   it('indica cuántas faltan', () => {
-    expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 10 }, isla)).toEqual({ tipo: 'faltan', precio: 30, faltan: 20 });
+    expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 10 }, isla)).toEqual({ tipo: 'faltan', precio: 30, moneda: 'azules', faltan: 20 });
   });
   it('no disponible mientras otro Huevo se incuba', () => {
     expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 99, huevo: { isla: 'otra', misiones: 1 } }, isla)).toEqual({
@@ -51,6 +51,18 @@ describe('comprarHuevo', () => {
   it('resta el precio y empieza a incubar', () => {
     const r = comprarHuevo({ ...TESORO_INICIAL, azules: 35 }, isla);
     expect(r).toMatchObject({ ok: true, tesoro: { azules: 5, huevo: { isla: 'isla-a', misiones: 0 } } });
+  });
+  it('Huevo en Rojas: cuenta y resta solo las Rojas', () => {
+    const roja = { ...isla, huevo: { nombre: 'Huevo R', precio: { rojas: 12 } } } as Isla;
+    expect(estadoHuevoEnTienda({ ...TESORO_INICIAL, azules: 99, rojas: 2 }, roja)).toEqual({
+      tipo: 'faltan',
+      precio: 12,
+      moneda: 'rojas',
+      faltan: 10,
+    });
+    expect(comprarHuevo({ ...TESORO_INICIAL, azules: 99, rojas: 2 }, roja).ok).toBe(false);
+    const r = comprarHuevo({ ...TESORO_INICIAL, azules: 7, rojas: 15 }, roja);
+    expect(r).toMatchObject({ ok: true, tesoro: { azules: 7, rojas: 3 } });
   });
   it('rechaza sin saldo, con otro Huevo o con la colección completa, sin tocar el tesoro', () => {
     expect(comprarHuevo({ ...TESORO_INICIAL, azules: 5 }, isla).ok).toBe(false);

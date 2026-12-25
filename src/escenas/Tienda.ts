@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { irA, siguiente, type DatosTienda } from './navegacion';
 import type { Accesorio, Isla } from '../contenido';
 import { MISIONES_PARA_ECLOSIONAR, type EstadoHuevo } from '../domain/criaturas';
-import { estadoEnTienda } from '../domain/recompensas';
+import { estadoEnTienda, type Moneda } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
@@ -16,15 +16,23 @@ const ANCHO_TARJETA = 430;
 const ALTO_TARJETA = 280;
 const SEPARACION = 24;
 
+/** Primero lo que se paga en Azules, luego en Rojas; dentro de cada moneda, de más barato a más caro. Los del Jefe, al final. */
+function ordenPrecio(a: Accesorio): number {
+  if (!a.precio) return Infinity;
+  return a.precio.rojas !== undefined ? 1e6 + a.precio.rojas : (a.precio.azules ?? 0);
+}
+
 /** Lo que se vende: un Accesorio o el Huevo de una Isla. */
 type Articulo = { tipo: 'accesorio'; accesorio: Accesorio } | { tipo: 'huevo'; isla: Isla };
 
-/** La Tienda del Club: se compran Accesorios con Estrellas Azules y quedan Equipados, y Huevos de Criatura. */
+const COLOR_MONEDA: Record<Moneda, string> = { azules: PALETA.estrellaAzul, rojas: PALETA.estrellaRoja };
+
+/** La Tienda del Club: se compran Accesorios y Huevos de Criatura con Estrellas Azules o Rojas. */
 export class EscenaTienda extends Phaser.Scene {
   private datos: DatosTienda = {};
   private partida!: Partida;
   private tarjetas?: Phaser.GameObjects.Container;
-  private estrellas!: Phaser.GameObjects.Text;
+  private estrellas!: Record<Moneda, Phaser.GameObjects.Text>;
   private celebrando = false;
 
   constructor() {
@@ -52,8 +60,11 @@ export class EscenaTienda extends Phaser.Scene {
 
     new Boton(this, 170, 76, { ancho: 260, alto: 120, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
     this.add.text(ANCHO / 2, 76, '🛍️  Tienda del Club', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
-    this.add.existing(panel(this, ANCHO - 200, 76, 300, 110));
-    this.estrellas = this.add.text(ANCHO - 200, 76, '', estiloTexto(52, PALETA.estrellaAzul)).setOrigin(0.5);
+    this.add.existing(panel(this, ANCHO - 240, 76, 400, 110));
+    this.estrellas = {
+      azules: this.add.text(ANCHO - 340, 76, '', estiloTexto(52, COLOR_MONEDA.azules)).setOrigin(0.5),
+      rojas: this.add.text(ANCHO - 140, 76, '', estiloTexto(52, COLOR_MONEDA.rojas)).setOrigin(0.5),
+    };
 
     this.pintarTarjetas();
     this.cameras.main.fadeIn(400, 11, 6, 32);
@@ -61,10 +72,12 @@ export class EscenaTienda extends Phaser.Scene {
 
   private pintarTarjetas(): void {
     this.tarjetas?.destroy();
-    this.estrellas.setText(`★ ${this.partida.perfil.tesoro.azules}`);
+    const tesoro = this.partida.perfil.tesoro;
+    this.estrellas.azules.setText(`★ ${tesoro.azules}`);
+    this.estrellas.rojas.setText(`★ ${tesoro.rojas}`);
     const huevos: Articulo[] = this.partida.islas.filter((i) => i.huevo).map((isla) => ({ tipo: 'huevo', isla }));
     const accesorios: Articulo[] = [...this.partida.accesorios]
-      .sort((a, b) => (a.precio?.azules ?? Infinity) - (b.precio?.azules ?? Infinity))
+      .sort((a, b) => ordenPrecio(a) - ordenPrecio(b))
       .map((accesorio) => ({ tipo: 'accesorio', accesorio }));
     const articulos = [...huevos, ...accesorios];
     const filas = Math.ceil(articulos.length / COLUMNAS);
@@ -93,11 +106,11 @@ export class EscenaTienda extends Phaser.Scene {
     );
     const abajo = h / 2 - 80;
     if (estado.tipo === 'comprable') {
-      c.add(this.add.text(-w / 2 + 40, abajo, `★ ${estado.precio}`, estiloTexto(44, PALETA.estrellaAzul)).setOrigin(0, 0.5));
+      c.add(this.add.text(-w / 2 + 40, abajo, `★ ${estado.precio}`, estiloTexto(44, COLOR_MONEDA[estado.moneda])).setOrigin(0, 0.5));
       c.add(new Boton(this, w / 2 - 125, abajo, { ancho: 210, alto: 120, texto: 'Comprar', tamano: 40, color: 0x2e8b57, alPulsar: () => this.comprar(a) }));
     } else if (estado.tipo === 'faltan') {
-      c.add(this.add.text(-w / 2 + 40, abajo - 22, `★ ${estado.precio}`, estiloTexto(44, PALETA.estrellaAzul)).setOrigin(0, 0.5));
-      c.add(this.add.text(-w / 2 + 40, abajo + 30, `Te faltan ${estado.faltan} ★`, estiloTexto(26, '#c8bff0')).setOrigin(0, 0.5));
+      c.add(this.add.text(-w / 2 + 40, abajo - 22, `★ ${estado.precio}`, estiloTexto(44, COLOR_MONEDA[estado.moneda])).setOrigin(0, 0.5));
+      c.add(this.textoFaltan(-w / 2 + 40, abajo + 30, estado.faltan, estado.moneda));
       const boton = new Boton(this, w / 2 - 125, abajo, { ancho: 210, alto: 120, texto: 'Comprar', tamano: 40, color: 0x2e8b57, alPulsar: () => undefined });
       boton.habilitar(false);
       c.add(boton);
@@ -107,6 +120,13 @@ export class EscenaTienda extends Phaser.Scene {
       c.add(this.add.text(0, abajo - 10, '🔒 Solo lo da el\nGuardián del Templo', { ...estiloTexto(30, '#c8bff0'), align: 'center' }).setOrigin(0.5));
     }
     return c;
+  }
+
+  /** "Te faltan N ★" con la Estrella del color de la moneda que falta. */
+  private textoFaltan(x: number, y: number, faltan: number, moneda: Moneda): Phaser.GameObjects.Container {
+    const texto = this.add.text(0, 0, `Te faltan ${faltan} `, estiloTexto(26, '#c8bff0')).setOrigin(0, 0.5);
+    const estrella = this.add.text(texto.width, 0, '★', estiloTexto(26, COLOR_MONEDA[moneda])).setOrigin(0, 0.5);
+    return this.add.container(x, y, [texto, estrella]);
   }
 
   private tarjetaHuevo(isla: Isla, x: number, y: number): Phaser.GameObjects.Container {
@@ -125,8 +145,8 @@ export class EscenaTienda extends Phaser.Scene {
     const abajo = h / 2 - 80;
     if (estado.tipo === 'comprable' || estado.tipo === 'faltan') {
       const faltan = estado.tipo === 'faltan';
-      c.add(this.add.text(-w / 2 + 40, faltan ? abajo - 22 : abajo, `★ ${estado.precio}`, estiloTexto(44, PALETA.estrellaAzul)).setOrigin(0, 0.5));
-      if (faltan) c.add(this.add.text(-w / 2 + 40, abajo + 30, `Te faltan ${estado.faltan} ★`, estiloTexto(26, '#c8bff0')).setOrigin(0, 0.5));
+      c.add(this.add.text(-w / 2 + 40, faltan ? abajo - 22 : abajo, `★ ${estado.precio}`, estiloTexto(44, COLOR_MONEDA[estado.moneda])).setOrigin(0, 0.5));
+      if (faltan) c.add(this.textoFaltan(-w / 2 + 40, abajo + 30, estado.faltan, estado.moneda));
       const boton = new Boton(this, w / 2 - 125, abajo, { ancho: 210, alto: 120, texto: 'Comprar', tamano: 40, color: 0x2e8b57, alPulsar: () => this.comprarHuevo(isla) });
       boton.habilitar(!faltan);
       c.add(boton);

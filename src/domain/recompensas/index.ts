@@ -1,4 +1,4 @@
-import type { Accesorio, Materia } from '../../contenido/tipos';
+import type { Accesorio, Materia, Precio } from '../../contenido/tipos';
 
 export interface Tesoro {
   xp: number;
@@ -99,20 +99,31 @@ export function comprarAccesorio(tesoro: Tesoro, accesorio: Accesorio): Resultad
   if (tesoro.accesorios.includes(accesorio.id)) {
     return { ok: false, motivo: 'ya-lo-tiene', mensaje: 'Ya tienes este Accesorio.' };
   }
-  const azules = noNegativo(accesorio.precio.azules ?? 0);
-  const rojas = noNegativo(accesorio.precio.rojas ?? 0);
-  if (tesoro.azules < azules || tesoro.rojas < rojas) {
+  const coste = costeEnTienda(tesoro, accesorio.precio);
+  if (coste.tipo === 'faltan') {
     return { ok: false, motivo: 'saldo-insuficiente', mensaje: 'No tienes Estrellas suficientes.' };
   }
-  return {
-    ok: true,
-    tesoro: {
-      ...tesoro,
-      azules: tesoro.azules - azules,
-      rojas: tesoro.rojas - rojas,
-      accesorios: [...tesoro.accesorios, accesorio.id],
-    },
-  };
+  return { ok: true, tesoro: { ...pagar(tesoro, coste), accesorios: [...tesoro.accesorios, accesorio.id] } };
+}
+
+/** Moneda de la Tienda: cada precio se paga solo en Estrellas Azules o solo en Rojas. */
+export type Moneda = 'azules' | 'rojas';
+
+export type CosteEnTienda =
+  | { tipo: 'comprable'; precio: number; moneda: Moneda }
+  | { tipo: 'faltan'; precio: number; moneda: Moneda; faltan: number };
+
+/** Cuánto cuesta un precio, en qué moneda, y cuántas Estrellas de esa moneda faltan. */
+export function costeEnTienda(tesoro: Tesoro, p: Precio): CosteEnTienda {
+  const moneda: Moneda = p.rojas !== undefined ? 'rojas' : 'azules';
+  const precio = noNegativo(p[moneda] ?? 0);
+  const faltan = precio - tesoro[moneda];
+  return faltan > 0 ? { tipo: 'faltan', precio, moneda, faltan } : { tipo: 'comprable', precio, moneda };
+}
+
+/** Resta un coste comprable de su moneda; la otra no cambia. */
+export function pagar(tesoro: Tesoro, coste: Extract<CosteEnTienda, { tipo: 'comprable' }>): Tesoro {
+  return { ...tesoro, [coste.moneda]: tesoro[coste.moneda] - coste.precio };
 }
 
 /** Entrega el Accesorio único de un Jefe vencido; idempotente. */
@@ -123,16 +134,13 @@ export function otorgarAccesorioDeJefe(tesoro: Tesoro, accesorioId: string): Tes
 
 /** Cómo se muestra un Accesorio en la Tienda del Club; nunca con mensajes negativos. */
 export type EstadoEnTienda =
-  | { tipo: 'comprable'; precio: number }
-  | { tipo: 'faltan'; precio: number; faltan: number }
+  | CosteEnTienda
   | { tipo: 'tuyo' }
   | { tipo: 'de-jefe' };
 
-/** Estado de un Accesorio en la Tienda del Club según el tesoro (precios solo en Estrellas Azules). */
+/** Estado de un Accesorio en la Tienda del Club según el tesoro. */
 export function estadoEnTienda(tesoro: Tesoro, accesorio: Accesorio): EstadoEnTienda {
   if (tesoro.accesorios.includes(accesorio.id)) return { tipo: 'tuyo' };
   if (!accesorio.precio) return { tipo: 'de-jefe' };
-  const precio = noNegativo(accesorio.precio.azules ?? 0);
-  const faltan = precio - tesoro.azules;
-  return faltan > 0 ? { tipo: 'faltan', precio, faltan } : { tipo: 'comprable', precio };
+  return costeEnTienda(tesoro, accesorio.precio);
 }
