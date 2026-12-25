@@ -17,6 +17,11 @@ export interface DatosMision {
   volver?: Destino;
 }
 
+export interface DatosRincon {
+  /** Isla del Rincón Secreto. */
+  isla?: string;
+}
+
 export interface DatosLibro {
   volver?: Destino;
   /** Página abierta en cada lado del Libro, para volver al mismo sitio. */
@@ -52,6 +57,7 @@ export type Destino =
   | { escena: 'Archipielago'; datos?: Record<string, never> }
   | { escena: 'Isla'; datos?: DatosIsla }
   | { escena: 'Mision'; datos: DatosMision }
+  | { escena: 'Rincon'; datos?: DatosRincon }
   | { escena: 'Libro'; datos?: DatosLibro }
   | { escena: 'Tienda'; datos?: DatosTienda }
   | { escena: 'Baul'; datos?: DatosBaul }
@@ -67,6 +73,7 @@ export const destinos = {
   archipielago: (): Destino => ARCHIPIELAGO,
   isla: (isla?: string): Destino => ({ escena: 'Isla', datos: isla ? { isla } : {} }),
   mision: (datos: Omit<DatosMision, 'volver'>, volver?: Destino): Destino => ({ escena: 'Mision', datos: { ...datos, volver } }),
+  rincon: (isla: string): Destino => ({ escena: 'Rincon', datos: { isla } }),
   libro: (volver?: Destino): Destino => ({ escena: 'Libro', datos: { volver } }),
   tienda: (volver?: Destino): Destino => ({ escena: 'Tienda', datos: { volver } }),
   baul: (volver?: Destino): Destino => ({ escena: 'Baul', datos: { volver } }),
@@ -92,6 +99,8 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (mision) return destinos.mision({ mision }, destinos.isla());
   const exploracion = parametros.get('exploracion');
   if (exploracion) return destinos.mision({ exploracion }, destinos.isla(exploracion));
+  const rincon = parametros.get('rincon');
+  if (rincon) return destinos.rincon(rincon);
   if (parametros.has('directo')) return ARCHIPIELAGO;
   return null;
 }

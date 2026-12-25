@@ -49,6 +49,12 @@ export class EscenaIsla extends Phaser.Scene {
     cargarArteIsla(this, this.islaElegida(partida, this.sys.settings.data as DatosIsla), { paradas: true });
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
     cargarCriaturas(this, partida.islas);
+    const isla = this.islaElegida(partida, this.sys.settings.data as DatosIsla);
+    const estado = partida.estadoRincon(isla.id);
+    if (isla.rincon && estado !== 'oculto') {
+      const clave = claveArteGrimorio(isla.rincon.arte[estado]);
+      if (!this.textures.exists(clave)) this.load.image(clave, clave);
+    }
   }
 
   create(datos: DatosIsla): void {
@@ -65,6 +71,7 @@ export class EscenaIsla extends Phaser.Scene {
     this.isla.misiones.forEach((m, i) => this.crearParada(m, estados[i]!, i));
     this.crearJefe();
     this.crearRepaso();
+    this.crearRincon();
 
     const ultima = this.registry.get(CLAVE_ULTIMA) as string | undefined;
     const inicio =
@@ -227,6 +234,45 @@ export class EscenaIsla extends Phaser.Scene {
     this.add.zone(x, y, 180, 180).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
       if (!this.viajando) this.entrar({ x, y }, { repaso: this.isla.id });
     });
+  }
+
+  /** Rincón Secreto: oculto antes del Jefe; sellado (con destellos) hasta usar su Llave Mágica; luego abierto. */
+  private crearRincon(): void {
+    const { rincon } = this.isla;
+    const estado = this.partida.estadoRincon(this.isla.id);
+    if (!rincon || estado === 'oculto') return;
+    const { x, y } = this.pos(rincon);
+    const clave = claveArteGrimorio(rincon.arte[estado]);
+    const sprite = this.textures.exists(clave)
+      ? this.add.image(x, y, clave).setDisplaySize(220, 220).setDepth(3)
+      : this.add.text(x, y, estado === 'sellado' ? '🔒' : '🗝️', { fontSize: '120px' }).setOrigin(0.5).setDepth(3);
+    if (estado === 'sellado') this.destellos(x, y);
+    else {
+      const halo = this.add.circle(x, y, 120, PALETA.luciernaga, 0.25).setDepth(2);
+      this.tweens.add({ targets: halo, scale: 1.3, alpha: 0.05, duration: 1200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
+    const etiqueta = this.add.text(x, y + 135, `${rincon.nombre}${estado === 'sellado' ? ' 🔒' : ''}`, { ...estiloTexto(28), align: 'center', wordWrap: { width: 320 } });
+    etiqueta.setOrigin(0.5).setDepth(15).setBackgroundColor('#1a0f3dcc').setPadding(16, 6, 16, 8);
+    this.add.zone(x, y, 230, 230).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
+      if (this.viajando) return;
+      this.tweens.add({ targets: sprite, scale: sprite.scale * 1.08, duration: 90, yoyo: true });
+      if (estado === 'sellado') {
+        this.cuervo.decir(`${rincon.nombre} está sellado. Para abrirlo necesitas una Llave Mágica de la Tienda del Club.`);
+      } else {
+        this.viajando = true;
+        sonar(this, 'acierto');
+        this.cameras.main.fadeOut(350, 11, 6, 32);
+        this.cameras.main.once('camerafadeoutcomplete', () => irA(this, destinos.rincon(this.isla.id)));
+      }
+    });
+  }
+
+  private destellos(x: number, y: number): void {
+    for (let i = 0; i < 8; i++) {
+      const d = this.add.star(x + Phaser.Math.Between(-110, 110), y + Phaser.Math.Between(-110, 90), 4, 4, 14, 0xfff3a0).setDepth(4).setAlpha(0);
+      d.setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: d, alpha: 1, scale: 1.4, angle: 90, duration: 700, delay: i * 260, yoyo: true, repeat: -1, repeatDelay: 900 });
+    }
   }
 
   private crearMarcador(): void {

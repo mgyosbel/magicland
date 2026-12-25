@@ -5,6 +5,7 @@ import { crearPerfil, deserializar, serializar } from '../src/domain/perfil';
 import { TESORO_INICIAL, type Tesoro } from '../src/domain/recompensas';
 import {
   coleccionCompleta,
+  coleccionDelRincon,
   comprarLlave,
   estadoLlaveEnTienda,
   estadoRincon,
@@ -84,6 +85,27 @@ describe('Estampas', () => {
     const tesoro = { ...abierto, estampas: { 'rincon-a': ['vieja'] } };
     expect(siguienteEstampa(tesoro, isla)?.id).toBe('e1');
     expect(ganarEstampa(tesoro, isla).tesoro.estampas).toEqual({ 'rincon-a': ['vieja', 'e1'] });
+  });
+});
+
+describe('coleccionDelRincon', () => {
+  it('todas las Estampas en orden, marcando las ganadas', () => {
+    const tesoro = vencido({ llaves: ['rincon-a'], estampas: { 'rincon-a': ['e2', 'vieja'] } });
+    expect(coleccionDelRincon(tesoro, isla)).toEqual({
+      estampas: [
+        { estampa: rincon.estampas[0], ganada: false },
+        { estampa: rincon.estampas[1], ganada: true },
+      ],
+      ganadas: 1,
+      completa: false,
+    });
+  });
+  it('completa cuando están todas', () => {
+    const tesoro = vencido({ llaves: ['rincon-a'], estampas: { 'rincon-a': ['e1', 'e2'] } });
+    expect(coleccionDelRincon(tesoro, isla)).toMatchObject({ ganadas: 2, completa: true });
+  });
+  it('vacía sin Rincón', () => {
+    expect(coleccionDelRincon(t(), sinRincon)).toEqual({ estampas: [], ganadas: 0, completa: false });
   });
 });
 
