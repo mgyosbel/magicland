@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Grimorio } from '../src/contenido';
-import { crearPerfil } from '../src/domain/perfil';
+import { crearPerfil, NOMBRE_PROVISIONAL } from '../src/domain/perfil';
 import { cargarGrimorioBase, Partida, type DependenciasPartida } from '../src/partida';
 import { AlmacenEnMemoria, AlmacenGrimoriosEnMemoria } from '../src/persistencia';
 
@@ -109,15 +109,6 @@ describe('Partida: progreso', () => {
     expect(partida.perfil.habilidades[a!]?.dominada).toBe(true);
     expect(partida.perfil.habilidades[b!]?.dominada).toBe(true);
   });
-
-  it('reemplazar el Perfil por una copia siempre deja activo el Juego Base y lo marca como último usado', async () => {
-    const d = deps();
-    const partida = await Partida.abrir(d);
-    const copia = { ...crearPerfil('Ainoa', 'copia'), grimoriosActivos: [] };
-    await partida.reemplazarPerfil(copia);
-    expect(partida.perfil.grimoriosActivos).toEqual([base.id]);
-    expect(await d.almacen.ultimoUsado()).toBe('copia');
-  });
 });
 
 describe('Partida: Criaturas', () => {
@@ -182,5 +173,112 @@ describe('Partida: Capítulo', () => {
     expect(partida.estadoCapitulo(isla.id)).toBe('escuchado');
     await Promise.resolve();
     expect((await d.almacen.cargar(partida.perfil.id))?.tesoro.capitulos).toEqual([isla.id]);
+  });
+});
+
+describe('Partida: varios Perfiles', () => {
+  async function conPerfiles(...ids: string[]) {
+    const d = deps();
+    for (const id of ids) await d.almacen.guardar({ ...crearPerfil(id, id, '2026-01-01T00:00:00.000Z'), grimoriosActivos: [base.id] });
+    await d.almacen.marcarUltimoUsado(ids[0]!);
+    return { d, partida: await Partida.abrir(d) };
+  }
+
+  it('lista los Perfiles con lo necesario para el retrato', async () => {
+    const { partida } = await conPerfiles('ainoa', 'leo');
+    const lista = await partida.listarPerfiles();
+    expect(lista.map((p) => p.id).sort()).toEqual(['ainoa', 'leo']);
+    expect(lista.find((p) => p.id === 'leo')).toMatchObject({ nombre: 'leo', apariencia: expect.any(Object) });
+  });
+
+  it('elegir cambia el Perfil activo, recarga el catálogo y lo marca como último usado', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    await partida.importarGrimorio(JSON.stringify(extra('extra')));
+    expect(partida.catalogo.grimorios.map((g) => g.id)).toEqual([base.id, 'extra']);
+    expect(await partida.elegirPerfil('leo')).toBe(true);
+    expect(partida.perfil.id).toBe('leo');
+    expect(partida.catalogo.grimorios.map((g) => g.id)).toEqual([base.id]);
+    expect(await d.almacen.ultimoUsado()).toBe('leo');
+    expect(await partida.elegirPerfil('nadie')).toBe(false);
+    expect(partida.perfil.id).toBe('leo');
+  });
+
+  it('elegir no pierde el progreso del Perfil que se deja', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    partida.guardar({ ...partida.perfil, tesoro: { ...partida.perfil.tesoro, xp: 50 } });
+    await partida.elegirPerfil('leo');
+    await partida.elegirPerfil('ainoa');
+    expect(partida.perfil.tesoro.xp).toBe(50);
+    expect((await d.almacen.cargar('ainoa'))?.tesoro.xp).toBe(50);
+  });
+
+  it('crear añade un Perfil por personalizar y lo deja activo; nunca más de 4', async () => {
+    const { d, partida } = await conPerfiles('a', 'b', 'c');
+    const r = await partida.crearPerfil();
+    if (!r.ok) throw new Error(r.mensaje);
+    expect(r.perfil).toMatchObject({ id: 'perfil-1', porPersonalizar: true });
+    expect(partida.perfil.id).toBe('perfil-1');
+    expect(partida.perfil.grimoriosActivos).toEqual([base.id]);
+    expect(await d.almacen.ultimoUsado()).toBe('perfil-1');
+    const lleno = await partida.crearPerfil();
+    expect(lleno).toMatchObject({ ok: false, motivo: 'maximo' });
+    expect(partida.perfil.id).toBe('perfil-1');
+    expect((await d.almacen.listar()).length).toBe(4);
+  });
+
+  it('nombrar cambia el nombre de cualquier Perfil; vacío lo deja sin nombre', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    await partida.nombrarPerfil('ainoa', ' Ainoa ');
+    expect(partida.perfil.aprendiz.nombre).toBe('Ainoa');
+    await partida.nombrarPerfil('leo', '');
+    expect((await d.almacen.cargar('leo'))?.aprendiz.nombre).toBe(NOMBRE_PROVISIONAL);
+    expect(partida.perfil.id).toBe('ainoa');
+  });
+
+  it('borrar otro Perfil no toca el activo', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    await partida.borrarPerfil('leo');
+    expect(partida.perfil.id).toBe('ainoa');
+    expect((await d.almacen.listar()).map((p) => p.id)).toEqual(['ainoa']);
+  });
+
+  it('borrar el activo pasa a otro; si no queda ninguno, crea uno nuevo como en el primer arranque', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    await partida.borrarPerfil('ainoa');
+    expect(partida.perfil.id).toBe('leo');
+    expect(await d.almacen.ultimoUsado()).toBe('leo');
+    await partida.borrarPerfil('leo');
+    expect(partida.perfil).toMatchObject({ id: 'perfil-1', grimoriosActivos: [base.id] });
+    expect(partida.perfil.aprendiz.porPersonalizar).toBe(true);
+    expect((await d.almacen.listar()).map((p) => p.id)).toEqual(['perfil-1']);
+  });
+
+  it('importar una copia la añade con el Juego Base activo, sin cambiar el Perfil activo', async () => {
+    const { d, partida } = await conPerfiles('ainoa');
+    const r = await partida.importarPerfil({ ...crearPerfil('Leo', 'leo'), grimoriosActivos: [] });
+    expect(r).toMatchObject({ ok: true, perfil: { id: 'leo', nombre: 'Leo' } });
+    expect((await d.almacen.cargar('leo'))?.grimoriosActivos).toEqual([base.id]);
+    expect(partida.perfil.id).toBe('ainoa');
+  });
+
+  it('importar una copia de un Perfil que ya existe avisa y solo lo reemplaza si se pide', async () => {
+    const { d, partida } = await conPerfiles('ainoa', 'leo');
+    const copia = { ...crearPerfil('Ainoa', 'ainoa'), grimoriosActivos: [base.id], tesoro: { xp: 999, azules: 0, rojas: 0, accesorios: [] } };
+    const r = await partida.importarPerfil(copia);
+    expect(r).toMatchObject({ ok: false, motivo: 'existe', existente: { id: 'ainoa' } });
+    expect(partida.perfil.tesoro.xp).toBe(0);
+    const ok = await partida.importarPerfil(copia, { reemplazar: true });
+    expect(ok.ok).toBe(true);
+    expect(partida.perfil.tesoro.xp).toBe(999);
+    expect((await d.almacen.cargar('ainoa'))?.tesoro.xp).toBe(999);
+    expect((await d.almacen.cargar('leo'))?.aprendiz.nombre).toBe('leo');
+  });
+
+  it('importar respeta el máximo de Perfiles', async () => {
+    const { d, partida } = await conPerfiles('a', 'b', 'c', 'd');
+    const r = await partida.importarPerfil(crearPerfil('Leo', 'leo'));
+    expect(r).toMatchObject({ ok: false, motivo: 'maximo' });
+    expect((await d.almacen.listar()).length).toBe(4);
+    expect((await partida.importarPerfil(crearPerfil('A', 'a'), { reemplazar: true })).ok).toBe(true);
   });
 });
