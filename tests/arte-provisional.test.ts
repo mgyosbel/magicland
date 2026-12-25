@@ -9,10 +9,14 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
   '#142': ['bosque/fondo-isla-bosque.webp'],
   '#143': ['cria-luciernaga', 'cria-buho', 'huevo-bosque', 'huevo-bosque-agrietado'].map((n) => `criaturas/${n}.webp`),
-  '#144': ['sombrero-buho', 'sombrero-buho-ala', 'capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((n) => [
-    `accesorios/${n}-chica.webp`,
-    `accesorios/${n}-chico.webp`,
-  ]),
+  '#144': [
+    'accesorios/sombrero-buho-chico.webp',
+    'accesorios/sombrero-buho-ala-chico.webp',
+    ...['capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((n) => [
+      `accesorios/${n}-chica.webp`,
+      `accesorios/${n}-chico.webp`,
+    ]),
+  ],
   ...Object.fromEntries(
     (['dinosaurios', 'bosque'] as const).flatMap((isla, i) => [
       [

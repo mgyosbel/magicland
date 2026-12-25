@@ -10,7 +10,9 @@ export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
   'criaturas/huevo-bosque.webp',
   'criaturas/huevo-bosque-agrietado.webp',
   // #144 Accesorios del Bosque
-  ...['sombrero-buho', 'sombrero-buho-ala', 'capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((id) => [
+  'accesorios/sombrero-buho-chico.webp',
+  'accesorios/sombrero-buho-ala-chico.webp',
+  ...['capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((id) => [
     `accesorios/${id}-chica.webp`,
     `accesorios/${id}-chico.webp`,
   ]),
