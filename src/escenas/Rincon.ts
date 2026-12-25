@@ -74,15 +74,22 @@ export class EscenaRincon extends Phaser.Scene {
       ancho: 260, alto: 96, texto: '⬅ Volver', tamano: 40, color: 0x3f6fa0,
       alPulsar: () => irA(this, destinos.isla(this.isla.id)),
     });
-    new Boton(this, CENTRO, ALTO - 110, {
-      ancho: 460, alto: 120, texto: '🔦 Explorar', tamano: 56, color: 0xe08a1e,
+    const xExplorar = coleccion.completa ? CENTRO - 220 : CENTRO;
+    if (coleccion.completa) {
+      new Boton(this, CENTRO + 220, ALTO - 110, {
+        ancho: 400, alto: 120, texto: '📖 Historia', tamano: 56, color: 0x6b3fa0,
+        alPulsar: () => irA(this, destinos.historiaRincon(this.isla.id, destinos.rincon(this.isla.id))),
+      });
+    }
+    new Boton(this, xExplorar, ALTO - 110, {
+      ancho: coleccion.completa ? 400 : 460, alto: 120, texto: '🔦 Explorar', tamano: 56, color: 0xe08a1e,
       alPulsar: () => irA(this, destinos.mision({ exploracion: this.isla.id }, destinos.rincon(this.isla.id))),
     });
 
     this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 420, 'izquierda').setDepth(30);
     this.cuervo.decir(
       coleccion.completa
-        ? '¡Has encontrado todas las Estampas! Puedes seguir explorando cuando quieras.'
+        ? '¡Has encontrado todas las Estampas! Toca Historia para escucharla otra vez.'
         : 'Cada Exploración te da una Estampa nueva. ¡Vamos a buscarla!',
       null,
     );

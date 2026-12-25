@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
-import { irA, siguiente, type DatosBaul } from './navegacion';
+import { destinos, irA, siguiente, type DatosBaul } from './navegacion';
 import { RANURAS, type Accesorio, type Criatura, type Isla, type Ranura } from '../contenido';
 import { MISIONES_PARA_ECLOSIONAR } from '../domain/criaturas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { nombreAprendiz } from '../domain/perfil';
-import { cargarArte } from './recursos';
+import { cargarArte, claveArteGrimorio } from './recursos';
+import { albumDeRincones, type PaginaAlbum } from '../domain/rincones';
+import { acotarPagina, paginar } from './ui/paginar';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
@@ -33,7 +35,9 @@ interface SeccionBaul {
 const SECCIONES: readonly SeccionBaul[] = [
   { id: 'accesorios', titulo: '✨ Accesorios', pintar: (e, z) => e.pintarAccesorios(z) },
   { id: 'criaturas', titulo: '🦕 Criaturas', pintar: (e, z) => e.pintarCriaturas(z) },
+  { id: 'album', titulo: '📖 Álbum', pintar: (e, z) => e.pintarAlbum(z) },
 ];
+const LADO_ESTAMPA = 200;
 
 /** El Baúl del Aprendiz: lo que tiene, y qué lleva puesto. */
 export class EscenaBaul extends Phaser.Scene {
@@ -61,6 +65,12 @@ export class EscenaBaul extends Phaser.Scene {
     void cargarAccesorios(this, partida.genero, partida.accesoriosEquipados);
     cargarMiniaturas(this, partida.genero, partida.accesorios);
     cargarCriaturas(this, partida.islas);
+    for (const { rincon } of albumDeRincones(partida.perfil.tesoro, partida.islas)) {
+      for (const archivo of [rincon.llave.arte, ...rincon.estampas.map((e) => e.arte)]) {
+        const clave = claveArteGrimorio(archivo);
+        if (!this.textures.exists(clave)) this.load.image(clave, clave);
+      }
+    }
   }
 
   create(): void {
@@ -229,6 +239,70 @@ export class EscenaBaul extends Phaser.Scene {
     sonar(this, id ? 'estrella' : 'tecla');
     this.pintarCompa();
     this.pintarSeccion();
+  }
+
+  /** Una página por Rincón Secreto: sus Estampas (huecos las que faltan), su Llave Mágica y, completa, su historia. */
+  pintarAlbum(zona: Phaser.GameObjects.Container): void {
+    const paginas = paginar(albumDeRincones(this.partida.perfil.tesoro, this.partida.islas), 1);
+    const n = acotarPagina(this.datos.pagina ?? 0, paginas.length);
+    const pagina = paginas[n]![0];
+    if (!pagina) {
+      zona.add(this.add.text(ZONA.x, ZONA.y + 40, 'Aún no hay Rincones Secretos en tu Archipiélago.', estiloTexto(34, '#c8bff0')).setOrigin(0, 0.5));
+      return;
+    }
+    this.paginaAlbum(zona, pagina, n);
+    if (paginas.length > 1) {
+      const y = ALTO - 100;
+      const cambiar = (d: number) => () => this.scene.restart({ ...this.datos, seccion: 'album', pagina: acotarPagina(n + d, paginas.length) });
+      if (n > 0) zona.add(new Boton(this, ZONA.x + 70, y, { ancho: 120, alto: 110, texto: '◀', tamano: 50, color: 0x3f6fa0, alPulsar: cambiar(-1) }));
+      if (n < paginas.length - 1) zona.add(new Boton(this, ZONA.x + ZONA.ancho - 70, y, { ancho: 120, alto: 110, texto: '▶', tamano: 50, color: 0x3f6fa0, alPulsar: cambiar(1) }));
+      zona.add(this.add.text(ZONA.x + ZONA.ancho / 2, ZONA.y + 110 + 2 * (LADO_ESTAMPA + 30) + 10, `${n + 1} / ${paginas.length}`, estiloTexto(36, '#c8bff0')).setOrigin(0.5));
+    }
+  }
+
+  private paginaAlbum(zona: Phaser.GameObjects.Container, p: PaginaAlbum, n: number): void {
+    const visto = p.llave || p.ganadas > 0;
+    zona.add(this.add.text(ZONA.x, ZONA.y + 10, visto ? p.rincon.nombre : 'Rincón Secreto ???', estiloTexto(40, '#ffd45e')).setOrigin(0, 0.5));
+    zona.add(this.add.text(ZONA.x, ZONA.y + 60, `${p.isla.nombre} · Estampas: ${p.ganadas} de ${p.estampas.length}`, estiloTexto(28, '#c8bff0')).setOrigin(0, 0.5));
+
+    // La Llave Mágica, como recuerdo.
+    const xl = ZONA.x + ZONA.ancho - 110;
+    zona.add(panel(this, xl, ZONA.y + 40, 200, 120, p.llave ? 0x6b3fa0 : 0x2a1a5e));
+    const claveLlave = claveArteGrimorio(p.rincon.llave.arte);
+    if (p.llave && this.textures.exists(claveLlave)) {
+      const img = this.add.image(xl - 50, ZONA.y + 40, claveLlave);
+      img.setScale(Math.min(90 / img.width, 90 / img.height));
+      zona.add(img);
+    } else {
+      zona.add(this.add.text(xl - 50, ZONA.y + 40, '🗝️', { fontSize: '64px' }).setOrigin(0.5).setAlpha(p.llave ? 1 : 0.3));
+    }
+    zona.add(this.add.text(xl + 40, ZONA.y + 40, p.llave ? 'abierta' : '¿?', estiloTexto(28, p.llave ? '#d8ff7a' : '#8f86b8')).setOrigin(0.5));
+
+    const paso = LADO_ESTAMPA + 30;
+    const x0 = ZONA.x + ZONA.ancho / 2 - paso;
+    const y0 = ZONA.y + 130 + LADO_ESTAMPA / 2;
+    p.estampas.forEach(({ estampa, ganada }, i) => {
+      const x = x0 + (i % 3) * paso;
+      const y = y0 + Math.floor(i / 3) * paso;
+      zona.add(panel(this, x, y, LADO_ESTAMPA, LADO_ESTAMPA, ganada ? 0x6b3fa0 : 0x2a1a5e));
+      const clave = claveArteGrimorio(estampa.arte);
+      if (ganada && this.textures.exists(clave)) {
+        const img = this.add.image(x, y, clave);
+        img.setScale(Math.min((LADO_ESTAMPA - 20) / img.width, (LADO_ESTAMPA - 20) / img.height));
+        zona.add(img);
+      } else {
+        zona.add(this.add.text(x, y, '?', estiloTexto(100, '#8f7fc8')).setOrigin(0.5).setAlpha(0.6));
+      }
+    });
+
+    if (p.completa) {
+      zona.add(
+        new Boton(this, ZONA.x + ZONA.ancho / 2, ALTO - 100, {
+          ancho: 420, alto: 110, texto: '📖 Historia', tamano: 48, color: 0xe08a1e,
+          alPulsar: () => irA(this, destinos.historiaRincon(p.isla.id, { escena: 'Baul', datos: { ...this.datos, seccion: 'album', pagina: n } })),
+        }),
+      );
+    }
   }
 
   private volver(): void {
