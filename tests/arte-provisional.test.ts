@@ -10,7 +10,6 @@ const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
   '#142': ['bosque/fondo-isla-bosque.webp'],
   '#143': ['cria-luciernaga', 'cria-buho', 'huevo-bosque', 'huevo-bosque-agrietado'].map((n) => `criaturas/${n}.webp`),
   '#144': [
-    'accesorios/varita-rama-plateada-chico.webp',
     'accesorios/varita-luciernaga-chica.webp',
     'accesorios/varita-luciernaga-chico.webp',
   ],
