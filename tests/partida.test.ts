@@ -166,3 +166,21 @@ describe('Partida: Llave Mágica', () => {
     expect((await d.almacen.cargar(partida.perfil.id))?.tesoro).toMatchObject({ azules: 10, llaves: ['rincon-x'] });
   });
 });
+
+describe('Partida: Capítulo', () => {
+  it('se desbloquea al vencer al Jefe y queda escuchado y guardado', async () => {
+    const capitulo = { titulo: 'Luz', paginas: [{ arte: 'c.webp', frase: { texto: 'Hola.', idioma: 'es' as const } }] };
+    const conCapitulo = { ...base, islas: base.islas.map((i, n) => (n === 0 ? { ...i, capitulo } : i)) };
+    const isla = conCapitulo.islas[0]!;
+    const d = deps({ base: conCapitulo });
+    const partida = await Partida.abrir(d);
+    expect(partida.estadoCapitulo(isla.id)).toBe('bloqueado');
+    expect(partida.estadoCapitulo('no-existe')).toBe('ninguno');
+    partida.guardar({ ...partida.perfil, tesoro: { ...partida.perfil.tesoro, accesorios: [isla.jefe.accesorio] } });
+    expect(partida.estadoCapitulo(isla.id)).toBe('nuevo');
+    partida.escucharCapitulo(isla.id);
+    expect(partida.estadoCapitulo(isla.id)).toBe('escuchado');
+    await Promise.resolve();
+    expect((await d.almacen.cargar(partida.perfil.id))?.tesoro.capitulos).toEqual([isla.id]);
+  });
+});

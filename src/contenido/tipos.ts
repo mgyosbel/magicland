@@ -92,6 +92,19 @@ export interface Isla {
   huevo?: Huevo;
   /** Rincón Secreto de la Isla: aparece sellado tras vencer al Jefe. */
   rincon?: Rincon;
+  /** Historia narrada de la Isla: se escucha al vencer a su Jefe por primera vez. */
+  capitulo?: Capitulo;
+}
+
+export interface Capitulo {
+  titulo: string;
+  paginas: PaginaCapitulo[];
+}
+
+export interface PaginaCapitulo {
+  /** Archivo en public/arte. */
+  arte: string;
+  frase: Locucion;
 }
 
 /** Lugar oculto en el mapa de una Isla, abierto con una Llave Mágica, donde se ganan Estampas. */
