@@ -1,8 +1,9 @@
-// Escribe docs/contenido/bosque-listas.md a partir de src/contenido/listas/bosque.json, para que la familia revise las listas.
+// Escribe docs/contenido/bosque-listas.md a partir de las Habilidades de Lengua de grimorio-0.json, para que la familia revise las listas.
 // Uso: node scripts/contenido/listas-md.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const listas = JSON.parse(readFileSync('src/contenido/listas/bosque.json', 'utf8'));
+const grimorio = JSON.parse(readFileSync('src/contenido/grimorios/grimorio-0.json', 'utf8'));
+const listas = Object.fromEntries(grimorio.habilidades.filter((h) => h.materia === 'lengua').map((h) => [h.id, h.grados]));
 const NOMBRES = {
   'lengua.mayusculas': 'Mayúsculas en sustantivos comunes',
   'lengua.silabas': 'Sílabas',
@@ -15,7 +16,7 @@ const tonica = (r) => r.silabas.split('-').map((s, i) => (i === r.tonica ? `**${
 const out = [
   '# Listas de palabras del Bosque de las Luciérnagas',
   '',
-  'Borrador para la revisión de la familia (#140). Se genera desde `src/contenido/listas/bosque.json` con `node scripts/contenido/listas-md.mjs`; no lo edites a mano.',
+  'Listas aprobadas por la familia (#140). Se genera desde las Habilidades de Lengua de `src/contenido/grimorios/grimorio-0.json` con `node scripts/contenido/listas-md.mjs`; no lo edites a mano.',
   '',
   'Los tests (`tests/listas-bosque.test.ts`) ya comprueban: separación en sílabas, sílaba tónica y categoría coherentes; diptongos e hiatos coherentes; ninguna oración con tiempo compuesto (haber + participio); nada repetido dentro de una Habilidad.',
   '',

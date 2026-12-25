@@ -117,7 +117,8 @@ export class EscenaTienda extends Phaser.Scene {
     } else if (estado.tipo === 'tuyo') {
       c.add(this.add.text(0, abajo, '¡Ya es tuyo!', estiloTexto(44, '#ffd45e')).setOrigin(0.5));
     } else {
-      c.add(this.add.text(0, abajo - 10, '🔒 Solo lo da el\nGuardián del Templo', { ...estiloTexto(30, '#c8bff0'), align: 'center' }).setOrigin(0.5));
+      const jefe = this.partida.islas.find((i) => i.jefe.accesorio === a.id)?.jefe.nombre ?? 'un Jefe';
+      c.add(this.add.text(0, abajo - 10, `🔒 Solo lo da\n${jefe}`, { ...estiloTexto(30, '#c8bff0'), align: 'center', wordWrap: { width: w - 40 } }).setOrigin(0.5));
     }
     return c;
   }

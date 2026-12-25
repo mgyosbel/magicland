@@ -122,6 +122,20 @@ describe('Jefe y Desafío de Repaso', () => {
     }
   });
 
+  it('el Gran Farol Apagado: 8 Retos, se vence con 6 a la primera; con 5 no', () => {
+    const LENGUA = ['lengua.mayusculas', 'lengua.silabas', 'lengua.acentuacion', 'lengua.diptongos-hiatos', 'lengua.tiempos'];
+    for (const [fallos, vence] of [[2, true], [3, false]] as const) {
+      let perfil = dominando(LENGUA);
+      const inicio = iniciarJefe(catalogo, perfil, 'isla-bosque', crearRng(5));
+      if (!inicio.ok) throw new Error(inicio.motivo);
+      let sesion = inicio.sesion;
+      expect(sesion.plan.retos).toHaveLength(8);
+      let n = 0;
+      while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, n++ >= fallos));
+      expect(terminarMision(perfil, sesion).accesorio).toBe(vence ? 'varita-luciernaga' : undefined);
+    }
+  });
+
   it('vencer al Jefe otorga su Accesorio único una sola vez', () => {
     let perfil = dominando(TODAS);
     const inicio = iniciarJefe(catalogo, perfil, 'isla-dinosaurios', crearRng(3));

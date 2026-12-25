@@ -275,6 +275,2204 @@
           }
         }
       ]
+    },
+    {
+      "id": "lengua.mayusculas",
+      "nombre": "Pluma Minúscula",
+      "materia": "lengua",
+      "efecto": "Devuelve su minúscula a los sustantivos comunes de los carteles.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "Toca la palabra que no debería llevar mayúscula.",
+          "mecanica": "corregir",
+          "parametros": {
+            "carteles": [
+              {
+                "oracion": "El Búho duerme en la rama.",
+                "corregir": [
+                  "Búho"
+                ]
+              },
+              {
+                "oracion": "La Luna brilla mucho.",
+                "corregir": [
+                  "Luna"
+                ]
+              },
+              {
+                "oracion": "Veo una Seta roja.",
+                "corregir": [
+                  "Seta"
+                ]
+              },
+              {
+                "oracion": "El Zorro corre muy rápido.",
+                "corregir": [
+                  "Zorro"
+                ]
+              },
+              {
+                "oracion": "Hay un Farol en el camino.",
+                "corregir": [
+                  "Farol"
+                ]
+              },
+              {
+                "oracion": "La Ardilla come nueces.",
+                "corregir": [
+                  "Ardilla"
+                ]
+              },
+              {
+                "oracion": "Mi Capa es azul.",
+                "corregir": [
+                  "Capa"
+                ]
+              },
+              {
+                "oracion": "Se me rompió el Zapato.",
+                "corregir": [
+                  "Zapato"
+                ]
+              },
+              {
+                "oracion": "Una Estrella cae del cielo.",
+                "corregir": [
+                  "Estrella"
+                ]
+              },
+              {
+                "oracion": "El Puente es de madera.",
+                "corregir": [
+                  "Puente"
+                ]
+              },
+              {
+                "oracion": "El gato duerme en el Tejado.",
+                "corregir": [
+                  "Tejado"
+                ]
+              },
+              {
+                "oracion": "La rana salta al Agua.",
+                "corregir": [
+                  "Agua"
+                ]
+              },
+              {
+                "oracion": "Hay Hojas en el suelo.",
+                "corregir": [
+                  "Hojas"
+                ]
+              },
+              {
+                "oracion": "El Caldero está caliente.",
+                "corregir": [
+                  "Caldero"
+                ]
+              },
+              {
+                "oracion": "Mi Varita tiene una estrella.",
+                "corregir": [
+                  "Varita"
+                ]
+              },
+              {
+                "oracion": "La Luciérnaga da luz.",
+                "corregir": [
+                  "Luciérnaga"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Hay dos palabras con mayúscula de más.",
+          "mecanica": "corregir",
+          "parametros": {
+            "carteles": [
+              {
+                "oracion": "El Zorro come Moras.",
+                "corregir": [
+                  "Zorro",
+                  "Moras"
+                ]
+              },
+              {
+                "oracion": "Una Luciérnaga vuela de Noche.",
+                "corregir": [
+                  "Luciérnaga",
+                  "Noche"
+                ]
+              },
+              {
+                "oracion": "El Mapache lava la Fruta.",
+                "corregir": [
+                  "Mapache",
+                  "Fruta"
+                ]
+              },
+              {
+                "oracion": "La Lechuza mira la Luna.",
+                "corregir": [
+                  "Lechuza",
+                  "Luna"
+                ]
+              },
+              {
+                "oracion": "Mi Gato duerme en la Cama.",
+                "corregir": [
+                  "Gato",
+                  "Cama"
+                ]
+              },
+              {
+                "oracion": "El Sapo salta en el Charco.",
+                "corregir": [
+                  "Sapo",
+                  "Charco"
+                ]
+              },
+              {
+                "oracion": "Hay una Casa en el Árbol.",
+                "corregir": [
+                  "Casa",
+                  "Árbol"
+                ]
+              },
+              {
+                "oracion": "El Cuervo vuela sobre el Lago.",
+                "corregir": [
+                  "Cuervo",
+                  "Lago"
+                ]
+              },
+              {
+                "oracion": "Mi Abuela hace Galletas.",
+                "corregir": [
+                  "Abuela",
+                  "Galletas"
+                ]
+              },
+              {
+                "oracion": "El Viento mueve las Ramas.",
+                "corregir": [
+                  "Viento",
+                  "Ramas"
+                ]
+              },
+              {
+                "oracion": "Pongo la Seta en la Cesta.",
+                "corregir": [
+                  "Seta",
+                  "Cesta"
+                ]
+              },
+              {
+                "oracion": "El Conejo come una Zanahoria.",
+                "corregir": [
+                  "Conejo",
+                  "Zanahoria"
+                ]
+              },
+              {
+                "oracion": "La niña lleva un Farol y una Capa.",
+                "corregir": [
+                  "Farol",
+                  "Capa"
+                ]
+              },
+              {
+                "oracion": "La Magia sale de la Varita.",
+                "corregir": [
+                  "Magia",
+                  "Varita"
+                ]
+              },
+              {
+                "oracion": "El Ratón vive en una Cueva.",
+                "corregir": [
+                  "Ratón",
+                  "Cueva"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Cuidado: los nombres propios sí llevan mayúscula.",
+          "mecanica": "corregir",
+          "parametros": {
+            "carteles": [
+              {
+                "oracion": "Hoy Lucía ve un Búho en el Árbol.",
+                "corregir": [
+                  "Búho",
+                  "Árbol"
+                ]
+              },
+              {
+                "oracion": "Mi Perro se llama Toby.",
+                "corregir": [
+                  "Perro"
+                ]
+              },
+              {
+                "oracion": "De Noche brilla Lucecita.",
+                "corregir": [
+                  "Noche"
+                ]
+              },
+              {
+                "oracion": "En su Nido duerme Buhíto.",
+                "corregir": [
+                  "Nido"
+                ]
+              },
+              {
+                "oracion": "Zorrito busca Moras con Mapachito.",
+                "corregir": [
+                  "Moras"
+                ]
+              },
+              {
+                "oracion": "Ayer Pablo cruzó el Puente.",
+                "corregir": [
+                  "Puente"
+                ]
+              },
+              {
+                "oracion": "La Seta de Ana es roja.",
+                "corregir": [
+                  "Seta"
+                ]
+              },
+              {
+                "oracion": "Mi Hermana vive en Madrid.",
+                "corregir": [
+                  "Hermana"
+                ]
+              },
+              {
+                "oracion": "Lavo una Manzana con Mapachito.",
+                "corregir": [
+                  "Manzana"
+                ]
+              },
+              {
+                "oracion": "La Varita de Sofía es nueva.",
+                "corregir": [
+                  "Varita"
+                ]
+              },
+              {
+                "oracion": "El Gato de Leo come Pescado.",
+                "corregir": [
+                  "Gato",
+                  "Pescado"
+                ]
+              },
+              {
+                "oracion": "Mi Tía vive en Sevilla.",
+                "corregir": [
+                  "Tía"
+                ]
+              },
+              {
+                "oracion": "Hoy Hugo lleva una Linterna.",
+                "corregir": [
+                  "Linterna"
+                ]
+              },
+              {
+                "oracion": "Buhíto y Lucecita miran las Estrellas.",
+                "corregir": [
+                  "Estrellas"
+                ]
+              },
+              {
+                "oracion": "Vamos al Bosque con Marta.",
+                "corregir": [
+                  "Bosque"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "Tres palabras mal. ¡Encuéntralas todas!",
+          "mecanica": "corregir",
+          "parametros": {
+            "carteles": [
+              {
+                "oracion": "Es de Noche. El Búho mira la Luna.",
+                "corregir": [
+                  "Noche",
+                  "Búho",
+                  "Luna"
+                ]
+              },
+              {
+                "oracion": "Hace Frío. La Ardilla guarda Nueces.",
+                "corregir": [
+                  "Frío",
+                  "Ardilla",
+                  "Nueces"
+                ]
+              },
+              {
+                "oracion": "Mira el Cielo. Hay muchas Estrellas y una Luciérnaga.",
+                "corregir": [
+                  "Cielo",
+                  "Estrellas",
+                  "Luciérnaga"
+                ]
+              },
+              {
+                "oracion": "Llueve en el Bosque. El Sapo salta en el Charco.",
+                "corregir": [
+                  "Bosque",
+                  "Sapo",
+                  "Charco"
+                ]
+              },
+              {
+                "oracion": "Tengo una Capa. También tengo un Sombrero y una Varita.",
+                "corregir": [
+                  "Capa",
+                  "Sombrero",
+                  "Varita"
+                ]
+              },
+              {
+                "oracion": "El Zorro tiene Hambre. Busca Moras.",
+                "corregir": [
+                  "Zorro",
+                  "Hambre",
+                  "Moras"
+                ]
+              },
+              {
+                "oracion": "Mi Abuelo hace Pan. Lo comemos con Miel.",
+                "corregir": [
+                  "Abuelo",
+                  "Pan",
+                  "Miel"
+                ]
+              },
+              {
+                "oracion": "Cruzo el Puente. Al otro lado hay un Caldero y un Farol.",
+                "corregir": [
+                  "Puente",
+                  "Caldero",
+                  "Farol"
+                ]
+              },
+              {
+                "oracion": "La Lechuza canta. Su Nido está en el Tejado.",
+                "corregir": [
+                  "Lechuza",
+                  "Nido",
+                  "Tejado"
+                ]
+              },
+              {
+                "oracion": "Lucecita vuela. Ilumina el Camino del Bosque con su Luz.",
+                "corregir": [
+                  "Camino",
+                  "Bosque",
+                  "Luz"
+                ]
+              },
+              {
+                "oracion": "Mapachito tiene una Cesta. Dentro hay Fresas y Manzanas.",
+                "corregir": [
+                  "Cesta",
+                  "Fresas",
+                  "Manzanas"
+                ]
+              },
+              {
+                "oracion": "Hoy es mi Cumpleaños. Mamá hace una Tarta de Chocolate.",
+                "corregir": [
+                  "Cumpleaños",
+                  "Tarta",
+                  "Chocolate"
+                ]
+              },
+              {
+                "oracion": "El Viento sopla. Las Hojas vuelan hasta el Río.",
+                "corregir": [
+                  "Viento",
+                  "Hojas",
+                  "Río"
+                ]
+              },
+              {
+                "oracion": "Zorrito duerme en una Cueva. Sueña con Conejos y Setas.",
+                "corregir": [
+                  "Cueva",
+                  "Conejos",
+                  "Setas"
+                ]
+              },
+              {
+                "oracion": "Buhíto abre los Ojos. Ve un Ratón junto a la Piedra.",
+                "corregir": [
+                  "Ojos",
+                  "Ratón",
+                  "Piedra"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lengua.silabas",
+      "nombre": "Palmada Silábica",
+      "materia": "lengua",
+      "efecto": "Parte las palabras en sílabas para cruzar el puente colgante.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Cuántas sílabas tiene?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "2 sílabas",
+              "3 sílabas"
+            ],
+            "pista": "palmadas",
+            "retos": [
+              {
+                "texto": "luna",
+                "columna": "2 sílabas",
+                "silabas": "lu-na"
+              },
+              {
+                "texto": "casa",
+                "columna": "2 sílabas",
+                "silabas": "ca-sa"
+              },
+              {
+                "texto": "rama",
+                "columna": "2 sílabas",
+                "silabas": "ra-ma"
+              },
+              {
+                "texto": "seta",
+                "columna": "2 sílabas",
+                "silabas": "se-ta"
+              },
+              {
+                "texto": "lobo",
+                "columna": "2 sílabas",
+                "silabas": "lo-bo"
+              },
+              {
+                "texto": "nido",
+                "columna": "2 sílabas",
+                "silabas": "ni-do"
+              },
+              {
+                "texto": "sapo",
+                "columna": "2 sílabas",
+                "silabas": "sa-po"
+              },
+              {
+                "texto": "mesa",
+                "columna": "2 sílabas",
+                "silabas": "me-sa"
+              },
+              {
+                "texto": "gato",
+                "columna": "2 sílabas",
+                "silabas": "ga-to"
+              },
+              {
+                "texto": "hoja",
+                "columna": "2 sílabas",
+                "silabas": "ho-ja"
+              },
+              {
+                "texto": "capa",
+                "columna": "2 sílabas",
+                "silabas": "ca-pa"
+              },
+              {
+                "texto": "pato",
+                "columna": "2 sílabas",
+                "silabas": "pa-to"
+              },
+              {
+                "texto": "ardilla",
+                "columna": "3 sílabas",
+                "silabas": "ar-di-lla"
+              },
+              {
+                "texto": "camino",
+                "columna": "3 sílabas",
+                "silabas": "ca-mi-no"
+              },
+              {
+                "texto": "zapato",
+                "columna": "3 sílabas",
+                "silabas": "za-pa-to"
+              },
+              {
+                "texto": "paloma",
+                "columna": "3 sílabas",
+                "silabas": "pa-lo-ma"
+              },
+              {
+                "texto": "farola",
+                "columna": "3 sílabas",
+                "silabas": "fa-ro-la"
+              },
+              {
+                "texto": "conejo",
+                "columna": "3 sílabas",
+                "silabas": "co-ne-jo"
+              },
+              {
+                "texto": "tortuga",
+                "columna": "3 sílabas",
+                "silabas": "tor-tu-ga"
+              },
+              {
+                "texto": "varita",
+                "columna": "3 sílabas",
+                "silabas": "va-ri-ta"
+              },
+              {
+                "texto": "pelota",
+                "columna": "3 sílabas",
+                "silabas": "pe-lo-ta"
+              },
+              {
+                "texto": "galleta",
+                "columna": "3 sílabas",
+                "silabas": "ga-lle-ta"
+              },
+              {
+                "texto": "montaña",
+                "columna": "3 sílabas",
+                "silabas": "mon-ta-ña"
+              },
+              {
+                "texto": "tejado",
+                "columna": "3 sílabas",
+                "silabas": "te-ja-do"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Cuántas sílabas tiene?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "2 sílabas",
+              "3 sílabas",
+              "4 sílabas"
+            ],
+            "pista": "palmadas",
+            "retos": [
+              {
+                "texto": "noche",
+                "columna": "2 sílabas",
+                "silabas": "no-che"
+              },
+              {
+                "texto": "bota",
+                "columna": "2 sílabas",
+                "silabas": "bo-ta"
+              },
+              {
+                "texto": "piña",
+                "columna": "2 sílabas",
+                "silabas": "pi-ña"
+              },
+              {
+                "texto": "lago",
+                "columna": "2 sílabas",
+                "silabas": "la-go"
+              },
+              {
+                "texto": "tigre",
+                "columna": "2 sílabas",
+                "silabas": "ti-gre"
+              },
+              {
+                "texto": "plato",
+                "columna": "2 sílabas",
+                "silabas": "pla-to"
+              },
+              {
+                "texto": "ratón",
+                "columna": "2 sílabas",
+                "silabas": "ra-tón"
+              },
+              {
+                "texto": "árbol",
+                "columna": "2 sílabas",
+                "silabas": "ár-bol"
+              },
+              {
+                "texto": "castillo",
+                "columna": "3 sílabas",
+                "silabas": "cas-ti-llo"
+              },
+              {
+                "texto": "botella",
+                "columna": "3 sílabas",
+                "silabas": "bo-te-lla"
+              },
+              {
+                "texto": "caracol",
+                "columna": "3 sílabas",
+                "silabas": "ca-ra-col"
+              },
+              {
+                "texto": "sombrero",
+                "columna": "3 sílabas",
+                "silabas": "som-bre-ro"
+              },
+              {
+                "texto": "linterna",
+                "columna": "3 sílabas",
+                "silabas": "lin-ter-na"
+              },
+              {
+                "texto": "lechuza",
+                "columna": "3 sílabas",
+                "silabas": "le-chu-za"
+              },
+              {
+                "texto": "rápido",
+                "columna": "3 sílabas",
+                "silabas": "rá-pi-do"
+              },
+              {
+                "texto": "telaraña",
+                "columna": "4 sílabas",
+                "silabas": "te-la-ra-ña"
+              },
+              {
+                "texto": "caramelo",
+                "columna": "4 sílabas",
+                "silabas": "ca-ra-me-lo"
+              },
+              {
+                "texto": "chocolate",
+                "columna": "4 sílabas",
+                "silabas": "cho-co-la-te"
+              },
+              {
+                "texto": "calabaza",
+                "columna": "4 sílabas",
+                "silabas": "ca-la-ba-za"
+              },
+              {
+                "texto": "golondrina",
+                "columna": "4 sílabas",
+                "silabas": "go-lon-dri-na"
+              },
+              {
+                "texto": "pelícano",
+                "columna": "4 sílabas",
+                "silabas": "pe-lí-ca-no"
+              },
+              {
+                "texto": "tobogán",
+                "columna": "3 sílabas",
+                "silabas": "to-bo-gán"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Cuidado: dos vocales juntas pueden ir en la misma sílaba.",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "2 sílabas",
+              "3 sílabas",
+              "4 sílabas"
+            ],
+            "pista": "palmadas",
+            "retos": [
+              {
+                "texto": "huevo",
+                "columna": "2 sílabas",
+                "silabas": "hue-vo"
+              },
+              {
+                "texto": "cuento",
+                "columna": "2 sílabas",
+                "silabas": "cuen-to"
+              },
+              {
+                "texto": "nieve",
+                "columna": "2 sílabas",
+                "silabas": "nie-ve"
+              },
+              {
+                "texto": "viento",
+                "columna": "2 sílabas",
+                "silabas": "vien-to"
+              },
+              {
+                "texto": "fuego",
+                "columna": "2 sílabas",
+                "silabas": "fue-go"
+              },
+              {
+                "texto": "piedra",
+                "columna": "2 sílabas",
+                "silabas": "pie-dra"
+              },
+              {
+                "texto": "cielo",
+                "columna": "2 sílabas",
+                "silabas": "cie-lo"
+              },
+              {
+                "texto": "abuela",
+                "columna": "3 sílabas",
+                "silabas": "a-bue-la"
+              },
+              {
+                "texto": "ciruela",
+                "columna": "3 sílabas",
+                "silabas": "ci-rue-la"
+              },
+              {
+                "texto": "escuela",
+                "columna": "3 sílabas",
+                "silabas": "es-cue-la"
+              },
+              {
+                "texto": "caliente",
+                "columna": "3 sílabas",
+                "silabas": "ca-lien-te"
+              },
+              {
+                "texto": "cigüeña",
+                "columna": "3 sílabas",
+                "silabas": "ci-güe-ña"
+              },
+              {
+                "texto": "ruiseñor",
+                "columna": "3 sílabas",
+                "silabas": "rui-se-ñor"
+              },
+              {
+                "texto": "estudio",
+                "columna": "3 sílabas",
+                "silabas": "es-tu-dio"
+              },
+              {
+                "texto": "luciérnaga",
+                "columna": "4 sílabas",
+                "silabas": "lu-ciér-na-ga"
+              },
+              {
+                "texto": "murciélago",
+                "columna": "4 sílabas",
+                "silabas": "mur-cié-la-go"
+              },
+              {
+                "texto": "diccionario",
+                "columna": "4 sílabas",
+                "silabas": "dic-cio-na-rio"
+              },
+              {
+                "texto": "televisión",
+                "columna": "4 sílabas",
+                "silabas": "te-le-vi-sión"
+              },
+              {
+                "texto": "edificio",
+                "columna": "4 sílabas",
+                "silabas": "e-di-fi-cio"
+              },
+              {
+                "texto": "aguacate",
+                "columna": "4 sílabas",
+                "silabas": "a-gua-ca-te"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "¿Cuántas sílabas tiene?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "2 sílabas",
+              "3 sílabas",
+              "4 sílabas",
+              "5 sílabas"
+            ],
+            "pista": "palmadas",
+            "retos": [
+              {
+                "texto": "queso",
+                "columna": "2 sílabas",
+                "silabas": "que-so"
+              },
+              {
+                "texto": "pluma",
+                "columna": "2 sílabas",
+                "silabas": "plu-ma"
+              },
+              {
+                "texto": "flores",
+                "columna": "2 sílabas",
+                "silabas": "flo-res"
+              },
+              {
+                "texto": "puerta",
+                "columna": "2 sílabas",
+                "silabas": "puer-ta"
+              },
+              {
+                "texto": "lagarto",
+                "columna": "3 sílabas",
+                "silabas": "la-gar-to"
+              },
+              {
+                "texto": "ventana",
+                "columna": "3 sílabas",
+                "silabas": "ven-ta-na"
+              },
+              {
+                "texto": "cuaderno",
+                "columna": "3 sílabas",
+                "silabas": "cua-der-no"
+              },
+              {
+                "texto": "escoba",
+                "columna": "3 sílabas",
+                "silabas": "es-co-ba"
+              },
+              {
+                "texto": "dinosaurio",
+                "columna": "4 sílabas",
+                "silabas": "di-no-sau-rio"
+              },
+              {
+                "texto": "mariposa",
+                "columna": "4 sílabas",
+                "silabas": "ma-ri-po-sa"
+              },
+              {
+                "texto": "mariquita",
+                "columna": "4 sílabas",
+                "silabas": "ma-ri-qui-ta"
+              },
+              {
+                "texto": "cocodrilo",
+                "columna": "4 sílabas",
+                "silabas": "co-co-dri-lo"
+              },
+              {
+                "texto": "hipopótamo",
+                "columna": "5 sílabas",
+                "silabas": "hi-po-pó-ta-mo"
+              },
+              {
+                "texto": "helicóptero",
+                "columna": "5 sílabas",
+                "silabas": "he-li-cóp-te-ro"
+              },
+              {
+                "texto": "abecedario",
+                "columna": "5 sílabas",
+                "silabas": "a-be-ce-da-rio"
+              },
+              {
+                "texto": "maravilloso",
+                "columna": "5 sílabas",
+                "silabas": "ma-ra-vi-llo-so"
+              },
+              {
+                "texto": "caperucita",
+                "columna": "5 sílabas",
+                "silabas": "ca-pe-ru-ci-ta"
+              },
+              {
+                "texto": "matemáticas",
+                "columna": "5 sílabas",
+                "silabas": "ma-te-má-ti-cas"
+              },
+              {
+                "texto": "bicicleta",
+                "columna": "4 sílabas",
+                "silabas": "bi-ci-cle-ta"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lengua.acentuacion",
+      "nombre": "Eco Fuerte",
+      "materia": "lengua",
+      "efecto": "Encuentra la sílaba que suena más fuerte y enciende los faroles.",
+      "prerrequisitos": [
+        "lengua.silabas"
+      ],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "La sílaba que suena más fuerte, ¿es la última o la penúltima?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Aguda",
+              "Grave"
+            ],
+            "pista": "tonica",
+            "retos": [
+              {
+                "texto": "ratón",
+                "columna": "Aguda",
+                "silabas": "ra-tón",
+                "tonica": 1
+              },
+              {
+                "texto": "reloj",
+                "columna": "Aguda",
+                "silabas": "re-loj",
+                "tonica": 1
+              },
+              {
+                "texto": "papel",
+                "columna": "Aguda",
+                "silabas": "pa-pel",
+                "tonica": 1
+              },
+              {
+                "texto": "farol",
+                "columna": "Aguda",
+                "silabas": "fa-rol",
+                "tonica": 1
+              },
+              {
+                "texto": "camión",
+                "columna": "Aguda",
+                "silabas": "ca-mión",
+                "tonica": 1
+              },
+              {
+                "texto": "caracol",
+                "columna": "Aguda",
+                "silabas": "ca-ra-col",
+                "tonica": 2
+              },
+              {
+                "texto": "tambor",
+                "columna": "Aguda",
+                "silabas": "tam-bor",
+                "tonica": 1
+              },
+              {
+                "texto": "jabón",
+                "columna": "Aguda",
+                "silabas": "ja-bón",
+                "tonica": 1
+              },
+              {
+                "texto": "casa",
+                "columna": "Grave",
+                "silabas": "ca-sa",
+                "tonica": 0
+              },
+              {
+                "texto": "árbol",
+                "columna": "Grave",
+                "silabas": "ár-bol",
+                "tonica": 0
+              },
+              {
+                "texto": "lápiz",
+                "columna": "Grave",
+                "silabas": "lá-piz",
+                "tonica": 0
+              },
+              {
+                "texto": "mesa",
+                "columna": "Grave",
+                "silabas": "me-sa",
+                "tonica": 0
+              },
+              {
+                "texto": "zapato",
+                "columna": "Grave",
+                "silabas": "za-pa-to",
+                "tonica": 1
+              },
+              {
+                "texto": "ventana",
+                "columna": "Grave",
+                "silabas": "ven-ta-na",
+                "tonica": 1
+              },
+              {
+                "texto": "azúcar",
+                "columna": "Grave",
+                "silabas": "a-zú-car",
+                "tonica": 1
+              },
+              {
+                "texto": "cueva",
+                "columna": "Grave",
+                "silabas": "cue-va",
+                "tonica": 0
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Mira la tilde: ¿aguda o grave?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Aguda",
+              "Grave"
+            ],
+            "pista": "tonica",
+            "retos": [
+              {
+                "texto": "canción",
+                "columna": "Aguda",
+                "silabas": "can-ción",
+                "tonica": 1
+              },
+              {
+                "texto": "sofá",
+                "columna": "Aguda",
+                "silabas": "so-fá",
+                "tonica": 1
+              },
+              {
+                "texto": "café",
+                "columna": "Aguda",
+                "silabas": "ca-fé",
+                "tonica": 1
+              },
+              {
+                "texto": "colibrí",
+                "columna": "Aguda",
+                "silabas": "co-li-brí",
+                "tonica": 2
+              },
+              {
+                "texto": "melón",
+                "columna": "Aguda",
+                "silabas": "me-lón",
+                "tonica": 1
+              },
+              {
+                "texto": "limón",
+                "columna": "Aguda",
+                "silabas": "li-món",
+                "tonica": 1
+              },
+              {
+                "texto": "bebé",
+                "columna": "Aguda",
+                "silabas": "be-bé",
+                "tonica": 1
+              },
+              {
+                "texto": "menú",
+                "columna": "Aguda",
+                "silabas": "me-nú",
+                "tonica": 1
+              },
+              {
+                "texto": "difícil",
+                "columna": "Grave",
+                "silabas": "di-fí-cil",
+                "tonica": 1
+              },
+              {
+                "texto": "fácil",
+                "columna": "Grave",
+                "silabas": "fá-cil",
+                "tonica": 0
+              },
+              {
+                "texto": "móvil",
+                "columna": "Grave",
+                "silabas": "mó-vil",
+                "tonica": 0
+              },
+              {
+                "texto": "césped",
+                "columna": "Grave",
+                "silabas": "cés-ped",
+                "tonica": 0
+              },
+              {
+                "texto": "débil",
+                "columna": "Grave",
+                "silabas": "dé-bil",
+                "tonica": 0
+              },
+              {
+                "texto": "túnel",
+                "columna": "Grave",
+                "silabas": "tú-nel",
+                "tonica": 0
+              },
+              {
+                "texto": "ángel",
+                "columna": "Grave",
+                "silabas": "án-gel",
+                "tonica": 0
+              },
+              {
+                "texto": "cóndor",
+                "columna": "Grave",
+                "silabas": "cón-dor",
+                "tonica": 0
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Sin tilde: escucha la sílaba fuerte.",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Aguda",
+              "Grave"
+            ],
+            "pista": "tonica",
+            "retos": [
+              {
+                "texto": "pared",
+                "columna": "Aguda",
+                "silabas": "pa-red",
+                "tonica": 1
+              },
+              {
+                "texto": "nariz",
+                "columna": "Aguda",
+                "silabas": "na-riz",
+                "tonica": 1
+              },
+              {
+                "texto": "mantel",
+                "columna": "Aguda",
+                "silabas": "man-tel",
+                "tonica": 1
+              },
+              {
+                "texto": "señor",
+                "columna": "Aguda",
+                "silabas": "se-ñor",
+                "tonica": 1
+              },
+              {
+                "texto": "collar",
+                "columna": "Aguda",
+                "silabas": "co-llar",
+                "tonica": 1
+              },
+              {
+                "texto": "tenedor",
+                "columna": "Aguda",
+                "silabas": "te-ne-dor",
+                "tonica": 2
+              },
+              {
+                "texto": "motor",
+                "columna": "Aguda",
+                "silabas": "mo-tor",
+                "tonica": 1
+              },
+              {
+                "texto": "ciudad",
+                "columna": "Aguda",
+                "silabas": "ciu-dad",
+                "tonica": 1
+              },
+              {
+                "texto": "pelota",
+                "columna": "Grave",
+                "silabas": "pe-lo-ta",
+                "tonica": 1
+              },
+              {
+                "texto": "gato",
+                "columna": "Grave",
+                "silabas": "ga-to",
+                "tonica": 0
+              },
+              {
+                "texto": "ardilla",
+                "columna": "Grave",
+                "silabas": "ar-di-lla",
+                "tonica": 1
+              },
+              {
+                "texto": "bosque",
+                "columna": "Grave",
+                "silabas": "bos-que",
+                "tonica": 0
+              },
+              {
+                "texto": "montaña",
+                "columna": "Grave",
+                "silabas": "mon-ta-ña",
+                "tonica": 1
+              },
+              {
+                "texto": "cama",
+                "columna": "Grave",
+                "silabas": "ca-ma",
+                "tonica": 0
+              },
+              {
+                "texto": "flores",
+                "columna": "Grave",
+                "silabas": "flo-res",
+                "tonica": 0
+              },
+              {
+                "texto": "tortuga",
+                "columna": "Grave",
+                "silabas": "tor-tu-ga",
+                "tonica": 1
+              }
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "¿Aguda, grave o esdrújula?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Aguda",
+              "Grave",
+              "Esdrújula"
+            ],
+            "pista": "tonica",
+            "retos": [
+              {
+                "texto": "dragón",
+                "columna": "Aguda",
+                "silabas": "dra-gón",
+                "tonica": 1
+              },
+              {
+                "texto": "balcón",
+                "columna": "Aguda",
+                "silabas": "bal-cón",
+                "tonica": 1
+              },
+              {
+                "texto": "corazón",
+                "columna": "Aguda",
+                "silabas": "co-ra-zón",
+                "tonica": 2
+              },
+              {
+                "texto": "sillón",
+                "columna": "Aguda",
+                "silabas": "si-llón",
+                "tonica": 1
+              },
+              {
+                "texto": "champiñón",
+                "columna": "Aguda",
+                "silabas": "cham-pi-ñón",
+                "tonica": 2
+              },
+              {
+                "texto": "pantalón",
+                "columna": "Aguda",
+                "silabas": "pan-ta-lón",
+                "tonica": 2
+              },
+              {
+                "texto": "lechuza",
+                "columna": "Grave",
+                "silabas": "le-chu-za",
+                "tonica": 1
+              },
+              {
+                "texto": "estrella",
+                "columna": "Grave",
+                "silabas": "es-tre-lla",
+                "tonica": 1
+              },
+              {
+                "texto": "mochila",
+                "columna": "Grave",
+                "silabas": "mo-chi-la",
+                "tonica": 1
+              },
+              {
+                "texto": "cuaderno",
+                "columna": "Grave",
+                "silabas": "cua-der-no",
+                "tonica": 1
+              },
+              {
+                "texto": "fútbol",
+                "columna": "Grave",
+                "silabas": "fút-bol",
+                "tonica": 0
+              },
+              {
+                "texto": "cárcel",
+                "columna": "Grave",
+                "silabas": "cár-cel",
+                "tonica": 0
+              },
+              {
+                "texto": "pájaro",
+                "columna": "Esdrújula",
+                "silabas": "pá-ja-ro",
+                "tonica": 0
+              },
+              {
+                "texto": "murciélago",
+                "columna": "Esdrújula",
+                "silabas": "mur-cié-la-go",
+                "tonica": 1
+              },
+              {
+                "texto": "música",
+                "columna": "Esdrújula",
+                "silabas": "mú-si-ca",
+                "tonica": 0
+              },
+              {
+                "texto": "brújula",
+                "columna": "Esdrújula",
+                "silabas": "brú-ju-la",
+                "tonica": 0
+              },
+              {
+                "texto": "lámpara",
+                "columna": "Esdrújula",
+                "silabas": "lám-pa-ra",
+                "tonica": 0
+              },
+              {
+                "texto": "sábado",
+                "columna": "Esdrújula",
+                "silabas": "sá-ba-do",
+                "tonica": 0
+              },
+              {
+                "texto": "plátano",
+                "columna": "Esdrújula",
+                "silabas": "plá-ta-no",
+                "tonica": 0
+              },
+              {
+                "texto": "mágico",
+                "columna": "Esdrújula",
+                "silabas": "má-gi-co",
+                "tonica": 0
+              },
+              {
+                "texto": "rápido",
+                "columna": "Esdrújula",
+                "silabas": "rá-pi-do",
+                "tonica": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lengua.diptongos-hiatos",
+      "nombre": "Pócima de Vocales",
+      "materia": "lengua",
+      "efecto": "Mezcla vocales abiertas y cerradas en el caldero.",
+      "prerrequisitos": [
+        "lengua.silabas"
+      ],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿La vocal de esta palabra es abierta o cerrada?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Abierta",
+              "Cerrada"
+            ],
+            "pista": "vocales",
+            "retos": [
+              {
+                "texto": "sol",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "pan",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "mar",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "pez",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "red",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "flor",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "col",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "sal",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "tres",
+                "columna": "Abierta"
+              },
+              {
+                "texto": "luz",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "mil",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "gris",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "fin",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "cruz",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "sur",
+                "columna": "Cerrada"
+              },
+              {
+                "texto": "club",
+                "columna": "Cerrada"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Tiene diptongo?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Con diptongo",
+              "Sin diptongo"
+            ],
+            "pista": "vocales",
+            "retos": [
+              {
+                "texto": "huevo",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "peine",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "aire",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "nieve",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "agua",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "piano",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "cielo",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "jaula",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "bueno",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "reina",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "después",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "edificio",
+                "columna": "Con diptongo"
+              },
+              {
+                "texto": "luna",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "pelota",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "sapo",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "conejo",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "mesa",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "gato",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "ventana",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "tomate",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "caracol",
+                "columna": "Sin diptongo"
+              },
+              {
+                "texto": "varita",
+                "columna": "Sin diptongo"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "¿Diptongo o hiato?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Diptongo",
+              "Hiato"
+            ],
+            "pista": "vocales",
+            "retos": [
+              {
+                "texto": "cuento",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "viento",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "fuego",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "rueda",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "ciudad",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "tienda",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "hielo",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "puerta",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "estudio",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "dinosaurio",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "día",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "río",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "tía",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "búho",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "baúl",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "maíz",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "frío",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "país",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "oído",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "grúa",
+                "columna": "Hiato"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "¿Diptongo o hiato?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Diptongo",
+              "Hiato"
+            ],
+            "pista": "vocales",
+            "retos": [
+              {
+                "texto": "piedra",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "abuelo",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "cuerda",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "ruido",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "miedo",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "cuervo",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "paraguas",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "familia",
+                "columna": "Diptongo"
+              },
+              {
+                "texto": "leer",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "koala",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "poeta",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "león",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "océano",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "museo",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "canoa",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "teatro",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "aldea",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "sandía",
+                "columna": "Hiato"
+              },
+              {
+                "texto": "reír",
+                "columna": "Hiato"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lengua.tiempos",
+      "nombre": "Hechizo del Reloj",
+      "materia": "lengua",
+      "efecto": "Ordena el tiempo: antes, ahora o después.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "Busca la pista: ayer, hoy o mañana.",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Antes",
+              "Ahora",
+              "Después"
+            ],
+            "pista": "verbo",
+            "retos": [
+              {
+                "texto": "Ayer jugué en el bosque.",
+                "columna": "Antes",
+                "verbo": "jugué"
+              },
+              {
+                "texto": "Anoche brilló la luna.",
+                "columna": "Antes",
+                "verbo": "brilló"
+              },
+              {
+                "texto": "Ayer Buhíto cantó en la rama.",
+                "columna": "Antes",
+                "verbo": "cantó"
+              },
+              {
+                "texto": "Ayer pinté un farol.",
+                "columna": "Antes",
+                "verbo": "pinté"
+              },
+              {
+                "texto": "Anoche Zorrito saltó el tronco.",
+                "columna": "Antes",
+                "verbo": "saltó"
+              },
+              {
+                "texto": "Hoy juego con Zorrito.",
+                "columna": "Ahora",
+                "verbo": "juego"
+              },
+              {
+                "texto": "Ahora el búho canta.",
+                "columna": "Ahora",
+                "verbo": "canta"
+              },
+              {
+                "texto": "Ahora Lucecita brilla en el árbol.",
+                "columna": "Ahora",
+                "verbo": "brilla"
+              },
+              {
+                "texto": "Hoy como moras.",
+                "columna": "Ahora",
+                "verbo": "como"
+              },
+              {
+                "texto": "Ahora miro las estrellas.",
+                "columna": "Ahora",
+                "verbo": "miro"
+              },
+              {
+                "texto": "Mañana jugaré en el río.",
+                "columna": "Después",
+                "verbo": "jugaré"
+              },
+              {
+                "texto": "Mañana Mapachito lavará la fruta.",
+                "columna": "Después",
+                "verbo": "lavará"
+              },
+              {
+                "texto": "Mañana cruzaremos el puente.",
+                "columna": "Después",
+                "verbo": "cruzaremos"
+              },
+              {
+                "texto": "Mañana pintaré una seta.",
+                "columna": "Después",
+                "verbo": "pintaré"
+              },
+              {
+                "texto": "Mañana visitaremos la cueva.",
+                "columna": "Después",
+                "verbo": "visitaremos"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Mira el verbo: ¿antes, ahora o después?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Antes",
+              "Ahora",
+              "Después"
+            ],
+            "pista": "verbo",
+            "retos": [
+              {
+                "texto": "El zorro saltó el charco.",
+                "columna": "Antes",
+                "verbo": "saltó"
+              },
+              {
+                "texto": "Lucecita voló hasta la luna.",
+                "columna": "Antes",
+                "verbo": "voló"
+              },
+              {
+                "texto": "Mapachito lavó una manzana.",
+                "columna": "Antes",
+                "verbo": "lavó"
+              },
+              {
+                "texto": "Yo crucé el puente colgante.",
+                "columna": "Antes",
+                "verbo": "crucé"
+              },
+              {
+                "texto": "La ardilla guardó nueces.",
+                "columna": "Antes",
+                "verbo": "guardó"
+              },
+              {
+                "texto": "El búho mira la luna.",
+                "columna": "Ahora",
+                "verbo": "mira"
+              },
+              {
+                "texto": "Zorrito come moras.",
+                "columna": "Ahora",
+                "verbo": "come"
+              },
+              {
+                "texto": "Las luciérnagas brillan.",
+                "columna": "Ahora",
+                "verbo": "brillan"
+              },
+              {
+                "texto": "Yo camino por el bosque.",
+                "columna": "Ahora",
+                "verbo": "camino"
+              },
+              {
+                "texto": "El caldero burbujea.",
+                "columna": "Ahora",
+                "verbo": "burbujea"
+              },
+              {
+                "texto": "El sapo saltará al agua.",
+                "columna": "Después",
+                "verbo": "saltará"
+              },
+              {
+                "texto": "Buhíto dormirá en su nido.",
+                "columna": "Después",
+                "verbo": "dormirá"
+              },
+              {
+                "texto": "Lucecita volará muy alto.",
+                "columna": "Después",
+                "verbo": "volará"
+              },
+              {
+                "texto": "Yo encenderé el farol.",
+                "columna": "Después",
+                "verbo": "encenderé"
+              },
+              {
+                "texto": "La ardilla comerá nueces.",
+                "columna": "Después",
+                "verbo": "comerá"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Verbos traviesos: cambian mucho.",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Antes",
+              "Ahora",
+              "Después"
+            ],
+            "pista": "verbo",
+            "retos": [
+              {
+                "texto": "Zorrito fue al río.",
+                "columna": "Antes",
+                "verbo": "fue"
+              },
+              {
+                "texto": "Buhíto tuvo un sueño.",
+                "columna": "Antes",
+                "verbo": "tuvo"
+              },
+              {
+                "texto": "Yo hice una poción.",
+                "columna": "Antes",
+                "verbo": "hice"
+              },
+              {
+                "texto": "Mapachito puso la cesta en la mesa.",
+                "columna": "Antes",
+                "verbo": "puso"
+              },
+              {
+                "texto": "Lucecita vino a mi casa.",
+                "columna": "Antes",
+                "verbo": "vino"
+              },
+              {
+                "texto": "Yo dije una palabra mágica.",
+                "columna": "Antes",
+                "verbo": "dije"
+              },
+              {
+                "texto": "Zorrito va al río.",
+                "columna": "Ahora",
+                "verbo": "va"
+              },
+              {
+                "texto": "Yo tengo una varita.",
+                "columna": "Ahora",
+                "verbo": "tengo"
+              },
+              {
+                "texto": "Mapachito hace un pastel.",
+                "columna": "Ahora",
+                "verbo": "hace"
+              },
+              {
+                "texto": "Buhíto sabe muchos hechizos.",
+                "columna": "Ahora",
+                "verbo": "sabe"
+              },
+              {
+                "texto": "Lucecita es muy pequeña.",
+                "columna": "Ahora",
+                "verbo": "es"
+              },
+              {
+                "texto": "Yo pongo la seta en el caldero.",
+                "columna": "Ahora",
+                "verbo": "pongo"
+              },
+              {
+                "texto": "Zorrito irá al río.",
+                "columna": "Después",
+                "verbo": "irá"
+              },
+              {
+                "texto": "Yo haré una poción mágica.",
+                "columna": "Después",
+                "verbo": "haré"
+              },
+              {
+                "texto": "Buhíto tendrá un sombrero nuevo.",
+                "columna": "Después",
+                "verbo": "tendrá"
+              },
+              {
+                "texto": "Mapachito saldrá de noche.",
+                "columna": "Después",
+                "verbo": "saldrá"
+              },
+              {
+                "texto": "Lucecita podrá volar más alto.",
+                "columna": "Después",
+                "verbo": "podrá"
+              },
+              {
+                "texto": "Yo diré el hechizo.",
+                "columna": "Después",
+                "verbo": "diré"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 4,
+          "descripcion": "¿Antes, ahora o después? «Voy a…» también es después.",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Antes",
+              "Ahora",
+              "Después"
+            ],
+            "pista": "verbo",
+            "retos": [
+              {
+                "texto": "El búho voló sobre el lago.",
+                "columna": "Antes",
+                "verbo": "voló"
+              },
+              {
+                "texto": "Nosotros anduvimos por el bosque.",
+                "columna": "Antes",
+                "verbo": "anduvimos"
+              },
+              {
+                "texto": "Mapachito trajo fresas.",
+                "columna": "Antes",
+                "verbo": "trajo"
+              },
+              {
+                "texto": "Lucecita durmió en una flor.",
+                "columna": "Antes",
+                "verbo": "durmió"
+              },
+              {
+                "texto": "Zorrito encontró una llave.",
+                "columna": "Antes",
+                "verbo": "encontró"
+              },
+              {
+                "texto": "Buhíto lee un libro de hechizos.",
+                "columna": "Ahora",
+                "verbo": "lee"
+              },
+              {
+                "texto": "Yo oigo el viento.",
+                "columna": "Ahora",
+                "verbo": "oigo"
+              },
+              {
+                "texto": "Mapachito duerme en el árbol hueco.",
+                "columna": "Ahora",
+                "verbo": "duerme"
+              },
+              {
+                "texto": "Lucecita ilumina el camino.",
+                "columna": "Ahora",
+                "verbo": "ilumina"
+              },
+              {
+                "texto": "El caldero huele a fresas.",
+                "columna": "Ahora",
+                "verbo": "huele"
+              },
+              {
+                "texto": "Voy a encender el farol.",
+                "columna": "Después",
+                "verbo": "Voy a encender"
+              },
+              {
+                "texto": "Zorrito va a cruzar el puente.",
+                "columna": "Después",
+                "verbo": "va a cruzar"
+              },
+              {
+                "texto": "Vamos a buscar luciérnagas.",
+                "columna": "Después",
+                "verbo": "Vamos a buscar"
+              },
+              {
+                "texto": "Mapachito va a abrir el cofre.",
+                "columna": "Después",
+                "verbo": "va a abrir"
+              },
+              {
+                "texto": "Buhíto vendrá a la fiesta.",
+                "columna": "Después",
+                "verbo": "vendrá"
+              },
+              {
+                "texto": "Lucecita va a dormir pronto.",
+                "columna": "Después",
+                "verbo": "va a dormir"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "islas": [
@@ -288,13 +2486,43 @@
       },
       "bienvenida": "¡Te damos la bienvenida a la Isla de los Dinosaurios! Toca una parada que brille.",
       "paradas": [
-        { "id": "cofre", "arte": "cofre.webp", "altura": 120 },
-        { "id": "puente", "arte": "puente.webp", "altura": 120 },
-        { "id": "puerta", "arte": "puerta-runica.webp", "altura": 150 },
-        { "id": "braquiosaurio", "arte": "braquiosaurio.webp", "altura": 190, "orientable": true },
-        { "id": "triceratops", "arte": "triceratops.webp", "altura": 190, "orientable": true },
-        { "id": "nido", "arte": "nido-huevos.webp", "altura": 135 },
-        { "id": "volcan", "arte": "volcan.webp", "altura": 165 }
+        {
+          "id": "cofre",
+          "arte": "cofre.webp",
+          "altura": 120
+        },
+        {
+          "id": "puente",
+          "arte": "puente.webp",
+          "altura": 120
+        },
+        {
+          "id": "puerta",
+          "arte": "puerta-runica.webp",
+          "altura": 150
+        },
+        {
+          "id": "braquiosaurio",
+          "arte": "braquiosaurio.webp",
+          "altura": 190,
+          "orientable": true
+        },
+        {
+          "id": "triceratops",
+          "arte": "triceratops.webp",
+          "altura": 190,
+          "orientable": true
+        },
+        {
+          "id": "nido",
+          "arte": "nido-huevos.webp",
+          "altura": 135
+        },
+        {
+          "id": "volcan",
+          "arte": "volcan.webp",
+          "altura": 165
+        }
       ],
       "misiones": [
         {
@@ -389,6 +2617,7 @@
           }
         ],
         "accesorio": "capa-escamas-estelares",
+        "arte": "puerta-runica.webp",
         "posicion": {
           "x": 0.865,
           "y": 0.148
@@ -416,6 +2645,182 @@
         "nombre": "Huevo de Dinosaurio",
         "precio": {
           "azules": 30
+        }
+      }
+    },
+    {
+      "id": "isla-bosque",
+      "nombre": "El Bosque de las Luciérnagas",
+      "tema": {
+        "colorPrincipal": "#2f5a8f",
+        "colorAcento": "#e8ff7a",
+        "fondo": "bosque/fondo-isla-bosque.webp"
+      },
+      "bienvenida": "¡Te damos la bienvenida al Bosque de las Luciérnagas! Toca una parada que brille.",
+      "paradas": [
+        {
+          "id": "cartel",
+          "arte": "bosque/cartel.webp",
+          "altura": 140
+        },
+        {
+          "id": "puente-colgante",
+          "arte": "bosque/puente-colgante.webp",
+          "altura": 120
+        },
+        {
+          "id": "caldero",
+          "arte": "bosque/caldero.webp",
+          "altura": 130
+        },
+        {
+          "id": "maquina-tiempo",
+          "arte": "bosque/maquina-tiempo.webp",
+          "altura": 150
+        },
+        {
+          "id": "farol",
+          "arte": "bosque/farol.webp",
+          "altura": 160
+        },
+        {
+          "id": "tejado",
+          "arte": "bosque/tejado.webp",
+          "altura": 160
+        },
+        {
+          "id": "arbol-hueco",
+          "arte": "bosque/arbol-hueco.webp",
+          "altura": 190
+        }
+      ],
+      "misiones": [
+        {
+          "id": "bosque-cartel-mayusculas",
+          "nombre": "El cartel travieso",
+          "habilidad": "lengua.mayusculas",
+          "parada": "cartel",
+          "posicion": {
+            "x": 0.095,
+            "y": 0.756
+          }
+        },
+        {
+          "id": "bosque-puente-silabas",
+          "nombre": "El puente colgante",
+          "habilidad": "lengua.silabas",
+          "parada": "puente-colgante",
+          "posicion": {
+            "x": 0.3,
+            "y": 0.66
+          }
+        },
+        {
+          "id": "bosque-caldero-diptongos",
+          "nombre": "La pócima de vocales",
+          "habilidad": "lengua.diptongos-hiatos",
+          "parada": "caldero",
+          "posicion": {
+            "x": 0.5,
+            "y": 0.6
+          }
+        },
+        {
+          "id": "bosque-maquina-tiempos",
+          "nombre": "La Máquina del Tiempo",
+          "habilidad": "lengua.tiempos",
+          "parada": "maquina-tiempo",
+          "posicion": {
+            "x": 0.7,
+            "y": 0.66
+          }
+        },
+        {
+          "id": "bosque-farol-acentuacion",
+          "nombre": "Los faroles dormidos",
+          "habilidad": "lengua.acentuacion",
+          "parada": "farol",
+          "posicion": {
+            "x": 0.86,
+            "y": 0.55
+          }
+        },
+        {
+          "id": "bosque-tejado-mayusculas",
+          "nombre": "Las letras del tejado",
+          "habilidad": "lengua.mayusculas",
+          "parada": "tejado",
+          "posicion": {
+            "x": 0.62,
+            "y": 0.42
+          }
+        },
+        {
+          "id": "bosque-arbol-silabas",
+          "nombre": "El árbol hueco",
+          "habilidad": "lengua.silabas",
+          "parada": "arbol-hueco",
+          "posicion": {
+            "x": 0.38,
+            "y": 0.4
+          }
+        }
+      ],
+      "jefe": {
+        "nombre": "El Gran Farol Apagado",
+        "retos": [
+          {
+            "habilidad": "lengua.mayusculas",
+            "cantidad": 1
+          },
+          {
+            "habilidad": "lengua.silabas",
+            "cantidad": 1
+          },
+          {
+            "habilidad": "lengua.acentuacion",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "lengua.diptongos-hiatos",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "lengua.tiempos",
+            "cantidad": 2
+          }
+        ],
+        "aciertos": 6,
+        "accesorio": "varita-luciernaga",
+        "arte": "bosque/gran-farol.webp",
+        "altura": 200,
+        "posicion": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      },
+      "criaturas": [
+        {
+          "id": "cria-luciernaga",
+          "nombre": "Lucecita"
+        },
+        {
+          "id": "cria-buho",
+          "nombre": "Buhíto"
+        },
+        {
+          "id": "cria-zorro",
+          "nombre": "Zorrito"
+        },
+        {
+          "id": "cria-mapache",
+          "nombre": "Mapachito"
+        }
+      ],
+      "huevo": {
+        "nombre": "Huevo del Bosque",
+        "precio": {
+          "rojas": 30
         }
       }
     }
@@ -505,6 +2910,35 @@
       "id": "capa-escamas-estelares",
       "nombre": "Capa de Escamas Estelares",
       "ranura": "capa"
+    },
+    {
+      "id": "sombrero-buho",
+      "nombre": "Sombrero de Búho",
+      "ranura": "sombrero",
+      "precio": {
+        "rojas": 15
+      }
+    },
+    {
+      "id": "capa-musgo-lunar",
+      "nombre": "Capa de Musgo Lunar",
+      "ranura": "capa",
+      "precio": {
+        "rojas": 25
+      }
+    },
+    {
+      "id": "varita-rama-plateada",
+      "nombre": "Varita de Rama Plateada",
+      "ranura": "varita",
+      "precio": {
+        "rojas": 35
+      }
+    },
+    {
+      "id": "varita-luciernaga",
+      "nombre": "Varita de Luciérnaga",
+      "ranura": "varita"
     }
   ]
 }

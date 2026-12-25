@@ -267,11 +267,14 @@ class Validador {
       nombre: this.texto(o, 'nombre', ruta),
       retos: [],
       accesorio: this.texto(o, 'accesorio', ruta),
+      arte: '',
     };
     if (o.habilidad !== undefined || o.grado !== undefined) {
       this.error(ruta, 'formato antiguo: el Jefe ya no usa "habilidad" y "grado"; declara "retos": [{ "habilidad", "cantidad" }]');
       return jefe;
     }
+    jefe.arte = this.texto(o, 'arte', ruta);
+    if (o.altura !== undefined) jefe.altura = this.entero(o, 'altura', ruta, 1);
     const retos = this.lista(o, 'retos', ruta);
     if (Array.isArray(o.retos) && retos.length === 0) this.error(`${ruta}.retos`, 'debe tener al menos una Habilidad');
     retos.forEach((v, j) => {
@@ -279,6 +282,11 @@ class Validador {
       if (r) jefe.retos.push({ habilidad: this.texto(r, 'habilidad', `${ruta}.retos[${j}]`), cantidad: this.entero(r, 'cantidad', `${ruta}.retos[${j}]`, 1) });
     });
     if (o.posicion !== undefined) jefe.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
+    if (o.aciertos !== undefined) {
+      jefe.aciertos = this.entero(o, 'aciertos', ruta, 1);
+      const total = jefe.retos.reduce((a, r) => a + r.cantidad, 0);
+      if (jefe.aciertos > total) this.error(`${ruta}.aciertos`, `no puede pasar de sus ${total} Retos`);
+    }
     return jefe;
   }
 

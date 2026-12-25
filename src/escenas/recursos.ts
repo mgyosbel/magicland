@@ -14,7 +14,6 @@ export const ARTE = {
   'prologo-4': 'arte/prologo-4.webp',
   'prologo-5': 'arte/prologo-5.webp',
   'prologo-6': 'arte/prologo-6.webp',
-  puertaRunica: 'arte/puerta-runica.webp',
   medallon: 'arte/medallon.webp',
   bicicleta: 'arte/bicicleta.webp',
   tiendaClub: 'arte/tienda-club.webp',
@@ -32,9 +31,9 @@ export function cargarArte(escena: Phaser.Scene, claves: readonly ClaveArte[] = 
 /** Clave de textura de un archivo de public/arte que declara un Grimorio. */
 export const claveArteGrimorio = (archivo: string): string => `arte/${archivo}`;
 
-/** Carga el fondo de una Isla y, si se piden, el arte de sus Paradas. */
+/** Carga el fondo y la puerta del Jefe de una Isla y, si se piden, el arte de sus Paradas. */
 export function cargarArteIsla(escena: Phaser.Scene, isla: Isla, { paradas = false } = {}): void {
-  const archivos = [isla.tema.fondo, ...(paradas ? isla.paradas.map((p) => p.arte) : [])];
+  const archivos = [isla.tema.fondo, isla.jefe.arte, ...(paradas ? isla.paradas.map((p) => p.arte) : [])];
   for (const archivo of archivos) {
     const clave = claveArteGrimorio(archivo);
     if (!escena.textures.exists(clave)) escena.load.image(clave, clave);

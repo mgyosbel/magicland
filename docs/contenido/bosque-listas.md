@@ -1,6 +1,6 @@
 # Listas de palabras del Bosque de las Luciérnagas
 
-Borrador para la revisión de la familia (#140). Se genera desde `src/contenido/listas/bosque.json` con `node scripts/contenido/listas-md.mjs`; no lo edites a mano.
+Listas aprobadas por la familia (#140). Se genera desde las Habilidades de Lengua de `src/contenido/grimorios/grimorio-0.json` con `node scripts/contenido/listas-md.mjs`; no lo edites a mano.
 
 Los tests (`tests/listas-bosque.test.ts`) ya comprueban: separación en sílabas, sílaba tónica y categoría coherentes; diptongos e hiatos coherentes; ninguna oración con tiempo compuesto (haber + participio); nada repetido dentro de una Habilidad.
 
