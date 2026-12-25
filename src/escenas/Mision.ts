@@ -19,6 +19,7 @@ import {
 import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
+import type { Perfil } from '../domain/perfil';
 import { cargarArte, cargarArteIsla, cargarEco, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
 import { locucionesDeIsla } from '../contenido/locuciones';
 import type { Isla } from '../contenido';
@@ -33,6 +34,9 @@ import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
 import { EVENTO_RESPONDER, type Evaluacion } from '../mecanicas/contrato';
 import { EVENTO_PISTA } from './ui/OperacionVertical';
+// PROTOTIPO #100: variantes de Transformación (?variante=A|B|C). NO FUSIONAR.
+import { MundoPrototipo, montarSelectorVariantes, TRANSFORMACION_DE_PARADA, transformacionPedida, variantePedida, type Escenario } from './prototipo/transformacionPROTOTIPO';
+import { cargarAprendiz } from './ui/AprendizVisual';
 
 
 const SALUDOS: Record<TipoReto, string[]> = {
@@ -61,6 +65,9 @@ export class EscenaMision extends Phaser.Scene {
   private intentos = 0;
   private esperandoSeguir = false;
   private esperando = false;
+  /** PROTOTIPO #100 */
+  private mundo?: MundoPrototipo;
+  private velo!: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super('Mision');
@@ -73,6 +80,7 @@ export class EscenaMision extends Phaser.Scene {
     this.esperando = false;
     this.orbes = [];
     this.vista = undefined;
+    this.mundo = undefined;
   }
 
   private islaDeLaMision(partida: Partida): Isla | undefined {
@@ -96,30 +104,64 @@ export class EscenaMision extends Phaser.Scene {
     }
     cargarEco(this);
     cargarCriaturas(this, partida.islas);
+    if (variantePedida() && isla) {
+      cargarAprendiz(this);
+      cargarArteIsla(this, isla, { paradas: true });
+      const rincon = isla.rincon?.arte.sellado;
+      if (rincon && !this.textures.exists(claveArteGrimorio(rincon))) this.load.image(claveArteGrimorio(rincon), claveArteGrimorio(rincon));
+    }
+  }
+
+  /** PROTOTIPO #100: qué cambia en el mundo durante esta Misión. */
+  private escenarioPrototipo(isla: Isla | undefined): Escenario | null {
+    if (!isla) return null;
+    const imagen = (archivo: string) => () => this.add.image(0, 0, claveArteGrimorio(archivo));
+    const pasos = this.sesion.plan.retos.length;
+    if (this.sesion.tipo === 'jefe') return { crear: imagen(isla.jefe.arte), tipo: 'jefe', pasos: aciertosParaVencer(isla.jefe) };
+    if (this.sesion.tipo === 'repaso') return { crear: () => this.add.text(0, 0, '📖', { fontSize: '200px' }), tipo: 'iluminar', pasos };
+    if (this.sesion.tipo === 'exploracion') return isla.rincon ? { crear: imagen(isla.rincon.arte.sellado), tipo: 'iluminar', pasos } : null;
+    const mision = isla.misiones.find((m) => m.id === this.datos.mision);
+    const parada = isla.paradas.find((p) => p.id === mision?.parada);
+    return parada ? { crear: imagen(parada.arte), tipo: transformacionPedida() ?? TRANSFORMACION_DE_PARADA[parada.id] ?? 'iluminar', pasos } : null;
   }
 
   create(): void {
     this.partida = this.registry.get('partida') as Partida;
     const isla = this.islaDeLaMision(this.partida);
-    if (isla) this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(isla.tema.fondo)).setDisplaySize(ANCHO, ALTO);
-    this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
+    if (isla) this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(isla.tema.fondo)).setDisplaySize(ANCHO, ALTO).setDepth(-10);
+    this.velo = this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
     this.cuervo = new CuervoGuia(this, 150, ALTO + 22);
 
     this.rng = crearRng(Date.now() >>> 0);
     const { catalogo, perfil } = this.partida;
-    const inicio = this.datos.jefe
+    const iniciar = (perfil: Perfil) => this.datos.jefe
       ? iniciarJefe(catalogo, perfil, this.datos.jefe, this.rng)
       : this.datos.repaso
         ? iniciarRepaso(catalogo, perfil, this.datos.repaso, this.rng)
         : this.datos.exploracion
           ? iniciarExploracion(catalogo, perfil, this.datos.exploracion, this.rng)
           : iniciarMision(catalogo, perfil, this.datos.mision ?? '', this.rng);
+    let inicio = iniciar(perfil);
+    // PROTOTIPO #100: con ?variante se puede abrir cualquier Misión (como si todo estuviera Dominado) y no se guarda nada.
+    if (!inicio.ok && variantePedida()) {
+      const todo = Object.fromEntries(catalogo.grimorios.flatMap((g) => g.habilidades).map((h) => [h.id, { ...perfil.habilidades[h.id], dominada: true }]));
+      inicio = iniciar({ ...perfil, habilidades: todo });
+    }
     if (!inicio.ok) {
       this.cuervo.decir(`Esta Misión aún no está lista: ${inicio.motivo}.`, null);
       new Boton(this, ANCHO / 2, ALTO / 2, { ancho: 420, alto: 130, texto: 'Volver', alPulsar: () => this.volver() });
       return;
     }
     this.sesion = inicio.sesion;
+    const variante = variantePedida();
+    const escenario = variante && this.escenarioPrototipo(isla);
+    if (variante) montarSelectorVariantes(variante);
+    if (variante && escenario) {
+      this.mundo = new MundoPrototipo(this, {
+        variante, escenario, apariencia: this.partida.aprendiz.apariencia, equipados: this.partida.accesoriosEquipados,
+        cuervo: this.cuervo, velo: this.velo,
+      });
+    }
 
     this.add.text(60, 50, this.sesion.mision.nombre, estiloTexto(52, '#ffd45e')).setOrigin(0, 0.5);
     const subtitulo =
@@ -140,6 +182,10 @@ export class EscenaMision extends Phaser.Scene {
 
   private presentarJefe(): void {
     const jefe = this.sesion.isla!.jefe;
+    if (this.mundo) {
+      this.time.delayedCall(400, () => this.cuervo.decir(`¡${jefe.nombre} te reta! Resuelve ${aciertosParaVencer(jefe)} a la primera para vencerlo.`, null));
+      return;
+    }
     const puerta = this.add.image(1180, 1000, claveArteGrimorio(jefe.arte)).setOrigin(0.5, 1).setAlpha(0.9).setDepth(0);
     puerta.setScale(ALTURA_PUERTA_JEFE / puerta.height);
     this.tweens.add({ targets: puerta, alpha: 0.6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -183,10 +229,12 @@ export class EscenaMision extends Phaser.Scene {
     this.teclado.textoLanzar('¡Lanzar! ✨');
 
     const reto = retoActual(this.sesion);
-    if (!reto) return this.finalizar();
+    if (!reto && this.mundo) this.teclado.setVisible(false);
+    if (!reto) return this.mundo ? void this.time.delayedCall(1800, () => this.finalizar()) : this.finalizar();
     const habilidad = this.partida.catalogo.habilidad(reto.habilidad)!;
     const grado = habilidad.grados[reto.grado - 1] ?? habilidad.grados[habilidad.grados.length - 1]!;
-    const presentado = presentarRetoDeGrado(this, POS_OPERACION.x, POS_OPERACION.y, grado, this.rng);
+    const ajuste = this.mundo?.ajusteReto ?? { dx: 0, dy: 0, escala: 1, alpha: 1 };
+    const presentado = presentarRetoDeGrado(this, POS_OPERACION.x + ajuste.dx, POS_OPERACION.y + ajuste.dy, grado, this.rng);
     this.vista = presentado.vista;
     this.comprobar = presentado.comprobar;
     this.vista.on(EVENTO_PISTA, (texto: string) => this.cuervo.decir(texto));
@@ -194,14 +242,21 @@ export class EscenaMision extends Phaser.Scene {
     this.teclado.setVisible(this.vista.entrada !== 'toque');
     this.teclado.soloLanzar(false);
     this.vista.setScale(0.85).setAlpha(0);
-    this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
+    this.tweens.add({ targets: this.vista, scale: ajuste.escala, alpha: ajuste.alpha, duration: 350, ease: 'Back.out' });
     this.pintarOrbe(this.sesion.indice, 'actual');
     if (!(this.sesion.tipo === 'jefe' && this.sesion.indice === 0)) this.cuervo.decir(Phaser.Utils.Array.GetRandom(SALUDOS[reto.tipo]), null);
   }
 
   private lanzar(): void {
     if (!this.vista || this.esperando) return;
-    if (this.esperandoSeguir) return this.completarReto(false);
+    if (this.esperandoSeguir) {
+      if (this.mundo) {
+        this.esperando = true;
+        this.mundo.lanzar(false, () => this.time.delayedCall(500, () => this.completarReto(false)));
+        return;
+      }
+      return this.completarReto(false);
+    }
 
     const evaluacion = this.comprobar!();
     if (evaluacion.parcial) return;
@@ -210,10 +265,12 @@ export class EscenaMision extends Phaser.Scene {
       this.cuervo.decir(Phaser.Utils.Array.GetRandom(aLaPrimera ? ELOGIOS : ELOGIOS_CON_PISTA), 'acierto');
       this.celebrar();
       this.esperando = true;
+      this.mundo?.lanzar(this.sesion.tipo === 'jefe' ? aLaPrimera : true);
       this.time.delayedCall(1300, () => this.completarReto(aLaPrimera));
       return;
     }
     this.intentos += 1;
+    this.mundo?.fallo();
     if (this.intentos >= INTENTOS_ANTES_DE_AYUDA) {
       this.vista.mostrarSolucion();
       this.cuervo.decir('Mira, te enseño cómo se hace. ¡La próxima vez será tuya!');
@@ -231,7 +288,7 @@ export class EscenaMision extends Phaser.Scene {
     const indice = this.sesion.indice;
     const r = registrarReto(this.partida.catalogo, this.partida.perfil, this.sesion, aLaPrimera);
     this.sesion = r.sesion;
-    this.partida.guardar(r.perfil);
+    this.guardarPerfil(r.perfil);
     this.pintarOrbe(indice, aLaPrimera ? 'primera' : 'ayuda');
     if (r.evento.tipo !== 'ninguno') {
       this.anunciar(r.evento);
@@ -290,7 +347,7 @@ export class EscenaMision extends Phaser.Scene {
       catalogo: this.partida.catalogo,
       rng: this.rng,
     });
-    this.partida.guardar(perfil);
+    this.guardarPerfil(perfil);
     this.teclado.setVisible(false);
     const esJefe = this.sesion.tipo === 'jefe';
     const nombreAccesorio = accesorio && this.partida.catalogo.grimorios.flatMap((g) => g.accesorios).find((a) => a.id === accesorio)?.nombre;
@@ -391,6 +448,11 @@ export class EscenaMision extends Phaser.Scene {
     mostrarEclosion(this, isla.id, criatura, () => {
       this.cuervo.decir(`¡Ha nacido ${criatura.nombre}! Ya te acompaña en tus viajes.`, 'acierto');
     });
+  }
+
+  /** PROTOTIPO #100: en modo variante no se toca el Perfil guardado. */
+  private guardarPerfil(perfil: Perfil): void {
+    if (!variantePedida()) this.partida.guardar(perfil);
   }
 
   private volver(): void {

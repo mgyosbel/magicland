@@ -120,6 +120,11 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (parametros.has('baul')) return destinos.baul();
   const mision = parametros.get('mision');
   if (mision) return destinos.mision({ mision }, destinos.isla());
+  // PROTOTIPO #100: ?jefe=<islaId> y ?repaso=<islaId> abren esa Misión directamente.
+  const jefe = parametros.get('jefe');
+  if (jefe) return destinos.mision({ jefe }, destinos.isla(jefe));
+  const repaso = parametros.get('repaso');
+  if (repaso) return destinos.mision({ repaso }, destinos.isla(repaso));
   const exploracion = parametros.get('exploracion');
   if (exploracion) return destinos.mision({ exploracion }, destinos.isla(exploracion));
   const rincon = parametros.get('rincon');
