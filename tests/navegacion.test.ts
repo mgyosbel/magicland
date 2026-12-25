@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ARCHIPIELAGO, destinoPedido, destinos, destinoTrasArranque, irA, siguiente } from '../src/escenas/navegacion';
+import { ARCHIPIELAGO, destinoPedido, destinos, destinoTrasArranque, destinoTrasModoFamilia, irA, siguiente } from '../src/escenas/navegacion';
 
 const url = (q: string) => new URLSearchParams(q);
 
@@ -83,5 +83,23 @@ describe('irA', () => {
       ['Libro', { volver: { escena: 'Isla', datos: { isla: 'dinos' } } }],
       ['Arranque', {}],
     ]);
+  });
+});
+
+describe('destinoTrasModoFamilia', () => {
+  it('si el Perfil activo no cambió, recarga la escena actual', () => {
+    expect(destinoTrasModoFamilia(false, true, 3)).toBeNull();
+  });
+
+  it('si cambió y quedan 2 o más Perfiles, va al Selector', () => {
+    expect(destinoTrasModoFamilia(true, false, 2)).toEqual(destinos.selector());
+  });
+
+  it('si cambió al único Perfil y está por personalizar, Apariencia → Prólogo', () => {
+    expect(destinoTrasModoFamilia(true, true, 1)).toEqual(destinos.personalizacion(destinos.prologo(ARCHIPIELAGO)));
+  });
+
+  it('si cambió al único Perfil ya personalizado, al Archipiélago', () => {
+    expect(destinoTrasModoFamilia(true, false, 1)).toEqual(ARCHIPIELAGO);
   });
 });
