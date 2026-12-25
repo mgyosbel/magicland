@@ -24,6 +24,7 @@ export const GRADOS_MUESTRA: Grado[] = [
     parametros: {
       columnas: ['Aguda', 'Grave', 'Esdrújula'],
       pista: 'tonica',
+      resaltarTonica: true,
       retos: [
         { texto: 'camión', columna: 'Aguda', silabas: 'ca-mión', tonica: 1 },
         { texto: 'árbol', columna: 'Grave', silabas: 'ár-bol', tonica: 0 },

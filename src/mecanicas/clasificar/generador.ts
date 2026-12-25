@@ -21,6 +21,8 @@ export interface EntradaClasificar {
 export interface ParametrosClasificar {
   columnas: string[];
   pista: TipoPista;
+  /** Con pista `tonica`: el Reto aparece ya separado en sílabas y con la tónica resaltada. */
+  resaltarTonica?: boolean;
   retos: EntradaClasificar[];
 }
 
@@ -30,6 +32,7 @@ export interface RetoClasificar {
   /** Índice de la columna correcta. */
   correcta: number;
   pista: TipoPista;
+  resaltarTonica?: boolean;
   silabas?: string[];
   tonica?: number;
   verbo?: string;
@@ -51,11 +54,13 @@ const sinGuiones = (s: string) => s.replaceAll('-', '');
 
 function leerParametros(p: Record<string, unknown>): ResultadoParametros<ParametrosClasificar> {
   const errores: string[] = [];
-  const { columnas, pista, retos } = p;
+  const { columnas, pista, retos, resaltarTonica } = p;
   const columnasOk = Array.isArray(columnas) && columnas.length >= 2 && columnas.length <= 4 && columnas.every(esTexto);
   if (!columnasOk) errores.push('columnas: deben ser de 2 a 4 nombres');
   else if (new Set(columnas).size !== columnas.length) errores.push('columnas: no se pueden repetir');
   if (!TIPOS_PISTA.includes(pista as TipoPista)) errores.push(`pista: debe ser una de ${TIPOS_PISTA.join(', ')}`);
+  if (resaltarTonica !== undefined && (typeof resaltarTonica !== 'boolean' || pista !== 'tonica'))
+    errores.push('resaltarTonica: debe ser true o false y solo vale con pista tonica');
   if (!Array.isArray(retos) || retos.length === 0) errores.push('retos: debe haber al menos uno');
   else
     retos.forEach((r: unknown, i) => {
@@ -78,7 +83,15 @@ function leerParametros(p: Record<string, unknown>): ResultadoParametros<Paramet
       return undefined;
     });
   if (errores.length) return { ok: false, errores };
-  return { ok: true, parametros: { columnas: columnas as string[], pista: pista as TipoPista, retos: retos as EntradaClasificar[] } };
+  return {
+    ok: true,
+    parametros: {
+      columnas: columnas as string[],
+      pista: pista as TipoPista,
+      ...(resaltarTonica === true && { resaltarTonica: true }),
+      retos: retos as EntradaClasificar[],
+    },
+  };
 }
 
 /** Retos ya salidos con cada RNG: una Misión usa un único RNG, así no se repite ninguno hasta agotar la lista. */
@@ -97,12 +110,13 @@ function generar(p: ParametrosClasificar, rng: Rng): RetoClasificar {
   return construir(p, p.retos[indice]!);
 }
 
-export function construir(p: Pick<ParametrosClasificar, 'columnas' | 'pista'>, e: EntradaClasificar): RetoClasificar {
+export function construir(p: Pick<ParametrosClasificar, 'columnas' | 'pista' | 'resaltarTonica'>, e: EntradaClasificar): RetoClasificar {
   return {
     texto: e.texto,
     columnas: [...p.columnas],
     correcta: p.columnas.indexOf(e.columna),
     pista: p.pista,
+    ...(p.resaltarTonica && { resaltarTonica: true }),
     ...(e.silabas !== undefined && { silabas: e.silabas.split('-') }),
     ...(e.tonica !== undefined && { tonica: e.tonica }),
     ...(e.verbo !== undefined && { verbo: e.verbo }),
@@ -123,6 +137,11 @@ function evaluar(reto: RetoClasificar, respuesta: RespuestaClasificar): Evaluaci
 
 const ABIERTAS = 'aáàeéèoóò';
 const CERRADAS = 'iíìuúùü';
+
+/** Cómo se pinta el texto del Reto al aparecer. */
+export function segmentosIniciales(reto: RetoClasificar): Segmento[] {
+  return reto.resaltarTonica ? segmentosPista(reto) : [{ texto: reto.texto, marca: 'normal' }];
+}
 
 /** Cómo se pinta el texto del Reto cuando el Cuervo Guía enseña su pista. */
 export function segmentosPista(reto: RetoClasificar): Segmento[] {

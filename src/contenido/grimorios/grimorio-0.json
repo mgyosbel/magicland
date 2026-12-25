@@ -1247,6 +1247,7 @@
               "Grave"
             ],
             "pista": "tonica",
+            "resaltarTonica": true,
             "retos": [
               {
                 "texto": "ratón",
