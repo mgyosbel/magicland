@@ -149,6 +149,14 @@ export function destinoTrasArranque(porPersonalizar: boolean, pedido: Destino | 
   return destinoAlEntrar(porPersonalizar);
 }
 
+/**
+ * Escena al cerrar el Modo Familia. Si el Perfil activo sigue siendo el mismo, null: se recarga la escena actual.
+ * Si cambió (borraron el que se jugaba), el mismo camino que tras el Arranque.
+ */
+export function destinoTrasModoFamilia(cambioPerfil: boolean, porPersonalizar: boolean, perfiles: number): Destino | null {
+  return cambioPerfil ? destinoTrasArranque(porPersonalizar, null, perfiles) : null;
+}
+
 /** Lo mínimo de una escena de Phaser para navegar (evita importar Phaser aquí). */
 interface ConEscenas {
   scene: { start(clave: string, datos?: object): unknown };

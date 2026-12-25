@@ -139,7 +139,7 @@ describe('Modo Familia: Perfil activo al cerrar', () => {
     await partida.elegirPerfil('p1');
     const restaurar = recordarPerfilActivo(partida);
     await partida.elegirPerfil('p2');
-    await restaurar();
+    expect(await restaurar()).toBe(false);
     expect(partida.perfil.id).toBe('p1');
   });
 
@@ -150,7 +150,7 @@ describe('Modo Familia: Perfil activo al cerrar', () => {
     await partida.elegirPerfil('p1');
     const restaurar = recordarPerfilActivo(partida);
     await partida.borrarPerfil('p1');
-    await restaurar();
+    expect(await restaurar()).toBe(true);
     expect(partida.perfil.id).toBe('p2');
   });
 });

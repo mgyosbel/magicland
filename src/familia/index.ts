@@ -76,7 +76,8 @@ function leerArchivo(input: HTMLInputElement): Promise<string | undefined> {
 }
 
 /** Abre el Modo Familia sobre el juego. Devuelve una función para cerrarlo. */
-export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => void {
+/** `alCerrar` recibe true si el Perfil activo cambió (se borró el que se jugaba). */
+export function abrirModoFamilia(partida: Partida, alCerrar: (cambioPerfil: boolean) => void): () => void {
   if (!document.getElementById('familia-estilo')) {
     document.head.append(el('style', { id: 'familia-estilo', textContent: CSS }));
   }
@@ -95,10 +96,13 @@ export function abrirModoFamilia(partida: Partida, alCerrar: () => void): () => 
     if (cerrado) return;
     cerrado = true;
     void restaurarPerfil()
-      .catch((e) => console.error('No se pudo volver al Perfil activo', e))
-      .finally(() => {
+      .catch((e) => {
+        console.error('No se pudo volver al Perfil activo', e);
+        return true;
+      })
+      .then((cambioPerfil) => {
         raiz.remove();
-        alCerrar();
+        alCerrar(cambioPerfil);
       });
   };
   const botonCerrar = () => el('button', { clase: 'secundario', textContent: 'Volver al juego', onclick: cerrar });

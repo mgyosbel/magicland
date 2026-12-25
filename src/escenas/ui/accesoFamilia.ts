@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { abrirModoFamilia } from '../../familia';
 import type { Partida } from '../../partida';
+import { destinoTrasModoFamilia, irA } from '../navegacion';
 
 /** Pulsación necesaria para abrir el Modo Familia (discreta para la niña). */
 export const PULSACION_FAMILIA_MS = 1500;
@@ -29,8 +30,11 @@ export function instalarAccesoFamilia(escena: Phaser.Scene, zona: Phaser.GameObj
 export function abrir(escena: Phaser.Scene): void {
   const partida = escena.registry.get('partida') as Partida;
   escena.input.enabled = false;
-  abrirModoFamilia(partida, () => {
+  abrirModoFamilia(partida, async (cambioPerfil) => {
     escena.input.enabled = true;
-    escena.scene.restart();
+    const perfiles = cambioPerfil ? (await partida.listarPerfiles()).length : 1;
+    const destino = destinoTrasModoFamilia(cambioPerfil, partida.aprendiz.porPersonalizar, perfiles);
+    if (destino) irA(escena, destino);
+    else escena.scene.restart();
   });
 }
