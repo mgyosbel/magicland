@@ -8,7 +8,8 @@ import { cargarArte, cargarArteIsla, claveArteGrimorio } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 
-const LADO = 300;
+const LADO = 260;
+const CENTRO = ANCHO / 2 - 160;
 const COLUMNAS = 3;
 
 /** Pantalla de un Rincón Secreto abierto: sus Estampas (ganadas y por ganar) y la entrada a una Exploración. */
@@ -42,17 +43,17 @@ export class EscenaRincon extends Phaser.Scene {
 
     this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(this.isla.tema.fondo)).setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.7);
-    this.add.text(ANCHO / 2, 80, rincon.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0.5);
+    this.add.text(CENTRO, 80, rincon.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0.5);
 
     const coleccion = coleccionDelRincon(this.partida.perfil.tesoro, this.isla);
     const resumen = coleccion.completa
       ? '¡Colección completa!'
       : `Estampas: ${coleccion.ganadas} de ${coleccion.estampas.length}`;
-    this.add.text(ANCHO / 2, 160, resumen, estiloTexto(40, coleccion.completa ? '#d8ff7a' : PALETA.texto)).setOrigin(0.5);
+    this.add.text(CENTRO, 160, resumen, estiloTexto(40, coleccion.completa ? '#d8ff7a' : PALETA.texto)).setOrigin(0.5);
 
     const filas = Math.ceil(coleccion.estampas.length / COLUMNAS);
     const paso = LADO + 40;
-    const x0 = ANCHO / 2 - ((COLUMNAS - 1) * paso) / 2;
+    const x0 = CENTRO - ((COLUMNAS - 1) * paso) / 2;
     const y0 = 230 + LADO / 2 + (2 - filas) * (paso / 2);
     coleccion.estampas.forEach(({ estampa, ganada }, i) => {
       const x = x0 + (i % COLUMNAS) * paso;
@@ -73,12 +74,12 @@ export class EscenaRincon extends Phaser.Scene {
       ancho: 260, alto: 96, texto: '⬅ Volver', tamano: 40, color: 0x3f6fa0,
       alPulsar: () => irA(this, destinos.isla(this.isla.id)),
     });
-    new Boton(this, ANCHO / 2, ALTO - 90, {
+    new Boton(this, CENTRO, ALTO - 110, {
       ancho: 460, alto: 120, texto: '🔦 Explorar', tamano: 56, color: 0xe08a1e,
       alPulsar: () => irA(this, destinos.mision({ exploracion: this.isla.id }, destinos.rincon(this.isla.id))),
     });
 
-    this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 520, 'izquierda').setDepth(30);
+    this.cuervo = new CuervoGuia(this, ANCHO - 140, ALTO + 22, 420, 'izquierda').setDepth(30);
     this.cuervo.decir(
       coleccion.completa
         ? '¡Has encontrado todas las Estampas! Puedes seguir explorando cuando quieras.'
