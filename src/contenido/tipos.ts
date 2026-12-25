@@ -13,8 +13,16 @@ export interface Locucion {
 export type Ranura = 'varita' | 'sombrero' | 'capa' | 'bicicleta';
 export const RANURAS: readonly Ranura[] = ['varita', 'sombrero', 'capa', 'bicicleta'];
 
-export type Parada = 'puerta' | 'cofre' | 'puente' | 'dinosaurio' | 'nido' | 'volcan';
-export const PARADAS: readonly Parada[] = ['puerta', 'cofre', 'puente', 'dinosaurio', 'nido', 'volcan'];
+/** Tipo de lugar del camino de una Isla donde se colocan sus Misiones. */
+export interface Parada {
+  id: string;
+  /** Archivo en public/arte. */
+  arte: string;
+  /** Altura en píxeles del sprite sobre el fondo. */
+  altura: number;
+  /** Se voltea para mirar hacia el centro cuando está en la mitad derecha. */
+  orientable?: boolean;
+}
 
 /** Configuración de una Mecánica del motor para un Grado. */
 export interface Grado {
@@ -44,7 +52,8 @@ export interface Mision {
   id: string;
   nombre: string;
   habilidad: string;
-  parada: Parada;
+  /** Id de una Parada de su Isla. */
+  parada: string;
   posicion?: Posicion;
 }
 
@@ -65,7 +74,11 @@ export interface Jefe {
 export interface Isla {
   id: string;
   nombre: string;
-  tema: { colorPrincipal: string; colorAcento: string; fondo?: string };
+  /** `fondo`: archivo en public/arte. */
+  tema: { colorPrincipal: string; colorAcento: string; fondo: string };
+  /** Lo que dice el Cuervo Guía al llegar si queda algo por jugar. */
+  bienvenida: string;
+  paradas: Parada[];
   misiones: Mision[];
   jefe: Jefe;
   /** Compañeros coleccionables de la Isla; salen de su Huevo. */

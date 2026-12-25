@@ -138,13 +138,52 @@ describe('validarGrimorio', () => {
     });
   });
 
-  it('acepta las paradas nido y volcan en las Misiones', () => {
+  it('cada Isla declara su fondo, su bienvenida y sus Paradas', () => {
+    const isla = valido(grimorio0).islas[0]!;
+    expect(isla.tema.fondo).toBe('fondo-isla-dinosaurios.webp');
+    expect(isla.bienvenida).toMatch(/Isla de los Dinosaurios/);
+    expect(isla.paradas.find((p) => p.id === 'triceratops')).toEqual({ id: 'triceratops', arte: 'triceratops.webp', altura: 190, orientable: true });
+    expect(isla.misiones.find((m) => m.id === 'dino-triceratops')?.parada).toBe('triceratops');
+  });
+
+  it('una Misión puede usar cualquier Parada declarada en su Isla', () => {
     const d = copia();
-    d.islas[0].misiones[0].parada = 'nido';
-    d.islas[0].misiones[1].parada = 'volcan';
-    const g = valido(d);
-    expect(g.islas[0]?.misiones[0]?.parada).toBe('nido');
-    expect(g.islas[0]?.misiones[1]?.parada).toBe('volcan');
+    d.islas[0].paradas.push({ id: 'seta', arte: 'seta.webp', altura: 100 });
+    d.islas[0].misiones[0].parada = 'seta';
+    expect(valido(d).islas[0]?.misiones[0]?.parada).toBe('seta');
+  });
+
+  it('rechaza una Misión con una Parada que su Isla no declara', () => {
+    const d = copia();
+    d.islas[0].misiones[0].parada = 'seta';
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual(['islas[0].misiones[0].parada: la Isla no declara la Parada "seta"']);
+  });
+
+  it('rechaza una Isla sin bienvenida', () => {
+    const d = copia();
+    delete d.islas[0].bienvenida;
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual(['islas[0].bienvenida: falta o no es un texto']);
+  });
+
+  it('rechaza una Isla sin fondo', () => {
+    const d = copia();
+    delete d.islas[0].tema.fondo;
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual(['islas[0].tema.fondo: falta o no es un texto']);
+  });
+
+  it('valida las Paradas de una Isla', () => {
+    const d = copia();
+    d.islas[0].paradas.push({ id: 'cofre', arte: 'otro.webp', altura: 100 });
+    d.islas[0].paradas.push({ id: 'seta', altura: 0 });
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual([
+      'islas[0].paradas[8].arte: falta o no es un texto',
+      'islas[0].paradas[8].altura: debe ser un número entero mayor o igual que 1',
+      'islas[0].paradas: La Parada "cofre" está repetido',
+    ]);
   });
 });
 

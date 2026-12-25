@@ -284,8 +284,18 @@
       "tema": {
         "colorPrincipal": "#3f8f5a",
         "colorAcento": "#ffd45e",
-        "fondo": "fondoIsla"
+        "fondo": "fondo-isla-dinosaurios.webp"
       },
+      "bienvenida": "¡Te damos la bienvenida a la Isla de los Dinosaurios! Toca una parada que brille.",
+      "paradas": [
+        { "id": "cofre", "arte": "cofre.webp", "altura": 120 },
+        { "id": "puente", "arte": "puente.webp", "altura": 120 },
+        { "id": "puerta", "arte": "puerta-runica.webp", "altura": 150 },
+        { "id": "braquiosaurio", "arte": "braquiosaurio.webp", "altura": 190, "orientable": true },
+        { "id": "triceratops", "arte": "triceratops.webp", "altura": 190, "orientable": true },
+        { "id": "nido", "arte": "nido-huevos.webp", "altura": 135 },
+        { "id": "volcan", "arte": "volcan.webp", "altura": 165 }
+      ],
       "misiones": [
         {
           "id": "dino-cofre-eco",
@@ -321,7 +331,7 @@
           "id": "dino-braquio",
           "nombre": "La linterna del braquiosaurio",
           "habilidad": "mates.suma-3-cifras",
-          "parada": "dinosaurio",
+          "parada": "braquiosaurio",
           "posicion": {
             "x": 0.365,
             "y": 0.445
@@ -331,7 +341,7 @@
           "id": "dino-triceratops",
           "nombre": "El triceratops perdido",
           "habilidad": "mates.resta-3-cifras",
-          "parada": "dinosaurio",
+          "parada": "triceratops",
           "posicion": {
             "x": 0.847,
             "y": 0.534

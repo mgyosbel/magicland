@@ -17,7 +17,8 @@ import {
 import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
-import { cargarArte, cargarEco, texturaChispa } from './recursos';
+import { cargarArte, cargarArteIsla, cargarEco, claveArteGrimorio, texturaChispa } from './recursos';
+import type { Isla } from '../contenido';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { cargarCriaturas } from './ui/arteCriaturas';
@@ -67,15 +68,24 @@ export class EscenaMision extends Phaser.Scene {
     this.vista = undefined;
   }
 
+  private islaDeLaMision(partida: Partida): Isla | undefined {
+    const islas = partida.catalogo.grimorios.flatMap((g) => g.islas);
+    const id = this.datos.jefe ?? this.datos.repaso;
+    return id ? islas.find((i) => i.id === id) : islas.find((i) => i.misiones.some((m) => m.id === this.datos.mision));
+  }
+
   preload(): void {
-    cargarArte(this, ['fondoIsla', 'cuervo', 'puertaRunica']);
+    cargarArte(this, ['cuervo', 'puertaRunica']);
+    const isla = this.islaDeLaMision(this.registry.get('partida') as Partida);
+    if (isla) cargarArteIsla(this, isla);
     cargarEco(this);
     cargarCriaturas(this, (this.registry.get('partida') as Partida).islas);
   }
 
   create(): void {
     this.partida = this.registry.get('partida') as Partida;
-    this.add.image(ANCHO / 2, ALTO / 2, 'fondoIsla').setDisplaySize(ANCHO, ALTO);
+    const isla = this.islaDeLaMision(this.partida);
+    if (isla) this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(isla.tema.fondo)).setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
     this.cuervo = new CuervoGuia(this, 150, ALTO + 22);
 

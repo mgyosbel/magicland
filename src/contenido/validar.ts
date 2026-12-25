@@ -1,7 +1,6 @@
 import {
   IDIOMAS,
   MATERIAS,
-  PARADAS,
   RANURAS,
   type Accesorio,
   type Grado,
@@ -11,6 +10,7 @@ import {
   type Jefe,
   type Locucion,
   type Mision,
+  type Parada,
   type Posicion,
   type Precio,
   type Umbrales,
@@ -189,14 +189,24 @@ class Validador {
       .map((m, i) => this.mision(m, `${ruta}.misiones[${i}]`))
       .filter((m): m is Mision => !!m);
     if (misiones.length === 0) this.error(`${ruta}.misiones`, 'una Isla necesita al menos una Misión');
+    const paradas = this.lista(o, 'paradas', ruta)
+      .map((p, i) => this.parada(p, `${ruta}.paradas[${i}]`))
+      .filter((p): p is Parada => !!p);
+    this.unicos(paradas, `${ruta}.paradas`, 'La Parada');
+    const declaradas = new Set(paradas.map((p) => p.id));
+    misiones.forEach((m, i) => {
+      if (m.parada && !declaradas.has(m.parada)) this.error(`${ruta}.misiones[${i}].parada`, `la Isla no declara la Parada "${m.parada}"`);
+    });
     return {
       id: this.texto(o, 'id', ruta),
       nombre: this.texto(o, 'nombre', ruta),
       tema: {
         colorPrincipal: this.texto(tema, 'colorPrincipal', `${ruta}.tema`),
         colorAcento: this.texto(tema, 'colorAcento', `${ruta}.tema`),
-        ...(typeof tema.fondo === 'string' ? { fondo: tema.fondo } : {}),
+        fondo: this.texto(tema, 'fondo', `${ruta}.tema`),
       },
+      bienvenida: this.texto(o, 'bienvenida', ruta),
+      paradas,
       misiones,
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
       ...this.criaturas(o, ruta),
@@ -230,10 +240,18 @@ class Validador {
       id: this.texto(o, 'id', ruta),
       nombre: this.texto(o, 'nombre', ruta),
       habilidad: this.texto(o, 'habilidad', ruta),
-      parada: this.uno(o, 'parada', ruta, PARADAS),
+      parada: this.texto(o, 'parada', ruta),
     };
     if (o.posicion !== undefined) mision.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
     return mision;
+  }
+
+  private parada(valor: unknown, ruta: string): Parada | undefined {
+    const o = this.objeto(valor, ruta);
+    if (!o) return undefined;
+    const parada: Parada = { id: this.texto(o, 'id', ruta), arte: this.texto(o, 'arte', ruta), altura: this.entero(o, 'altura', ruta, 1) };
+    if (o.orientable !== undefined) parada.orientable = o.orientable === true;
+    return parada;
   }
 
   private posicion(valor: unknown, ruta: string): Posicion {

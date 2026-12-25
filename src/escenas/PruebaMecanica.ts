@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
 import type { DatosPruebaMecanica } from './navegacion';
 import grimorio0 from '../contenido/grimorios/grimorio-0.json';
-import type { Grado } from '../contenido';
+import type { Grado, Isla } from '../contenido';
 import { crearRng } from '../mecanicas/azar';
 import { ANCHO, ALTO } from './estilo';
-import { cargarArte, texturaChispa } from './recursos';
+import { cargarArte, cargarArteIsla, claveArteGrimorio, texturaChispa } from './recursos';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
@@ -13,6 +13,7 @@ import type { Evaluacion } from '../mecanicas/contrato';
 
 type Tipo = 'suma' | 'resta';
 
+const ISLA = grimorio0.islas[0] as Isla;
 const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
 /** Escena aislada para probar una Mecánica vertical: ?prueba=suma o ?prueba=resta. */
@@ -36,11 +37,12 @@ export class PruebaMecanica extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['fondoIsla', 'cuervo']);
+    cargarArte(this, ['cuervo']);
+    cargarArteIsla(this, ISLA);
   }
 
   create(): void {
-    this.add.image(ANCHO / 2, ALTO / 2, 'fondoIsla').setDisplaySize(ANCHO, ALTO);
+    this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(ISLA.tema.fondo)).setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
 
     const habilidad = grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
