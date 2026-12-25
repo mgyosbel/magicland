@@ -10,10 +10,9 @@ export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
   'criaturas/huevo-bosque.webp',
   'criaturas/huevo-bosque-agrietado.webp',
   // #144 Accesorios del Bosque
-  ...['capa-musgo-lunar', 'varita-rama-plateada', 'varita-luciernaga'].flatMap((id) => [
-    `accesorios/${id}-chica.webp`,
-    `accesorios/${id}-chico.webp`,
-  ]),
+  'accesorios/varita-rama-plateada-chico.webp',
+  'accesorios/varita-luciernaga-chica.webp',
+  'accesorios/varita-luciernaga-chico.webp',
 ]);
 
 /** Ruta en public/ de un archivo de arte, en provisional/ si aún no hay arte definitivo. */
