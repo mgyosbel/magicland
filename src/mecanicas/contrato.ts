@@ -7,6 +7,8 @@ export interface Evaluacion {
   correcta: boolean;
   /** Pista amable del Cuervo Guía cuando la respuesta no es correcta. */
   pista?: string;
+  /** Paso bueno que aún no completa el Reto (p. ej. una palabra corregida de varias): ni acierto ni fallo. */
+  parcial?: boolean;
 }
 
 /**

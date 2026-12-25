@@ -43,7 +43,7 @@ export interface DatosPrologo {
 }
 
 export interface DatosPruebaMecanica {
-  tipo?: 'suma' | 'resta' | 'clasificar';
+  tipo?: 'suma' | 'resta' | 'clasificar' | 'corregir';
 }
 
 export type Destino =
@@ -81,7 +81,7 @@ export function siguiente(pedido: Destino | undefined): Destino {
 /** Escena pedida en la URL (útil para desarrollo); null si no se pide ninguna. */
 export function destinoPedido(parametros: URLSearchParams): Destino | null {
   const prueba = parametros.get('prueba');
-  if (prueba === 'suma' || prueba === 'resta' || prueba === 'clasificar') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
+  if (prueba === 'suma' || prueba === 'resta' || prueba === 'clasificar' || prueba === 'corregir') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
   if (parametros.has('personalizar')) return destinos.personalizacion();
   if (parametros.has('prologo')) return destinos.prologo();
   if (parametros.has('libro')) return destinos.libro();
