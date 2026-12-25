@@ -72,3 +72,18 @@ export function ganarEstampa(tesoro: Tesoro, isla: Isla): ResultadoEstampa {
   const id = isla.rincon!.id;
   return { tesoro: { ...tesoro, estampas: { ...tesoro.estampas, [id]: [...idsGanados(tesoro, isla), estampa.id] } }, estampa };
 }
+
+export interface ColeccionRincon {
+  /** Todas las Estampas del Rincón en el orden del Grimorio. */
+  estampas: { estampa: Estampa; ganada: boolean }[];
+  ganadas: number;
+  completa: boolean;
+}
+
+/** Lo que muestra la pantalla del Rincón: sus Estampas ganadas y por ganar. */
+export function coleccionDelRincon(tesoro: Tesoro, isla: Isla): ColeccionRincon {
+  const ganadas = new Set(idsGanados(tesoro, isla));
+  const estampas = (isla.rincon?.estampas ?? []).map((estampa) => ({ estampa, ganada: ganadas.has(estampa.id) }));
+  const n = estampas.filter((e) => e.ganada).length;
+  return { estampas, ganadas: n, completa: estampas.length > 0 && n === estampas.length };
+}

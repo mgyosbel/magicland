@@ -43,6 +43,13 @@ describe('destinoPedido', () => {
   });
 });
 
+describe('Rincón Secreto', () => {
+  it('se abre desde su Isla y vuelve a ella', () => {
+    expect(destinos.rincon('isla-a')).toEqual({ escena: 'Rincon', datos: { isla: 'isla-a' } });
+    expect(destinoPedido(url('?rincon=isla-a'))).toEqual({ escena: 'Rincon', datos: { isla: 'isla-a' } });
+  });
+});
+
 describe('volver', () => {
   it('sin destino pedido, toda escena vuelve al Archipiélago', () => {
     expect(siguiente(undefined)).toEqual(ARCHIPIELAGO);
