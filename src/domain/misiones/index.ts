@@ -65,6 +65,26 @@ export function planificarMision({ habilidad, progreso, dominadasRepaso, rng }: 
   return { habilidad: id, retos: [...calentamientos, ...bloque, ...sonda] };
 }
 
+/** Retos de una Exploración en un Rincón Secreto. */
+export const MIN_RETOS_EXPLORACION = 3;
+export const MAX_RETOS_EXPLORACION = 5;
+
+/**
+ * Exploración: de 3 a 5 Retos que mezclan las Habilidades dadas (las Dominadas de la Isla) en su Grado máximo.
+ * Cada Habilidad sale al menos una vez si caben.
+ */
+export function planificarExploracion(habilidades: readonly Habilidad[], rng: Rng): PlanMision {
+  if (habilidades.length === 0) throw new Error('Una Exploración necesita alguna Habilidad Dominada');
+  const cantidad = MIN_RETOS_EXPLORACION + Math.floor(rng() * (MAX_RETOS_EXPLORACION - MIN_RETOS_EXPLORACION + 1));
+  const elegidas = Array.from({ length: cantidad }, (_, i) => (i < habilidades.length ? habilidades[i]! : elegir(rng, habilidades)));
+  for (let i = elegidas.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [elegidas[i], elegidas[j]] = [elegidas[j]!, elegidas[i]!];
+  }
+  const retos = elegidas.map((h): PlanReto => ({ habilidad: h.id, grado: maximoGrado(h), tipo: 'repaso' }));
+  return { habilidad: retos[retos.length - 1]!.habilidad, retos };
+}
+
 /** Plan del combate contra un Jefe: Retos al Grado del Jefe. */
 export interface RetosDeJefe {
   habilidad: string;

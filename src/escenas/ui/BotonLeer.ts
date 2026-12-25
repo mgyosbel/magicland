@@ -10,7 +10,7 @@ import { Boton } from './base';
 export class BotonLeer extends Boton {
   private readonly eco?: EcoDelMago;
 
-  constructor(escena: Phaser.Scene, x: number, y: number, texto: string) {
+  constructor(escena: Phaser.Scene, x: number, y: number, private readonly texto: string) {
     super(escena, x, y, { ancho: 120, alto: 110, texto: '🔊', tamano: 60, color: 0x3f6bb0, alPulsar: () => this.leer(texto) });
     const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context as AudioContext | undefined;
     const voz = globalThis.speechSynthesis as SpeechSynthesis | undefined;
@@ -19,7 +19,8 @@ export class BotonLeer extends Boton {
     this.once(Phaser.GameObjects.Events.DESTROY, () => this.eco?.callar());
   }
 
-  private leer(texto: string): void {
+  /** Lee el texto del botón, o el dado. */
+  leer(texto: string = this.texto): void {
     void this.eco?.decir({ texto, idioma: 'es' });
   }
 }

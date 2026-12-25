@@ -5,6 +5,7 @@ import type { TipoReto } from '../domain/misiones';
 import {
   aciertosParaVencer,
   INTENTOS_ANTES_DE_AYUDA,
+  iniciarExploracion,
   iniciarJefe,
   iniciarMision,
   iniciarRepaso,
@@ -20,7 +21,10 @@ import type { Partida } from '../partida';
 import { cargarArte, cargarArteIsla, cargarEco, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
 import { locucionesDeIsla } from '../contenido/locuciones';
 import type { Isla } from '../contenido';
+import type { Estampa } from '../contenido/tipos';
+import { siguienteEstampa } from '../domain/rincones';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
+import { BotonLeer } from './ui/BotonLeer';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { cargarCriaturas } from './ui/arteCriaturas';
 import { mostrarEclosion } from './ui/Eclosion';
@@ -72,7 +76,7 @@ export class EscenaMision extends Phaser.Scene {
 
   private islaDeLaMision(partida: Partida): Isla | undefined {
     const islas = partida.catalogo.grimorios.flatMap((g) => g.islas);
-    const id = this.datos.jefe ?? this.datos.repaso;
+    const id = this.datos.jefe ?? this.datos.repaso ?? this.datos.exploracion;
     return id ? islas.find((i) => i.id === id) : islas.find((i) => i.misiones.some((m) => m.id === this.datos.mision));
   }
 
@@ -82,7 +86,12 @@ export class EscenaMision extends Phaser.Scene {
     const isla = this.islaDeLaMision(partida);
     if (isla) {
       cargarArteIsla(this, isla);
-      cargarLocuciones(this, locucionesDeIsla(partida.catalogo.grimorios.flatMap((g) => g.habilidades), isla));
+      const estampa = this.datos.exploracion ? siguienteEstampa(partida.perfil.tesoro, isla) : undefined;
+      cargarLocuciones(this, [
+        ...locucionesDeIsla(partida.catalogo.grimorios.flatMap((g) => g.habilidades), isla),
+        ...(estampa ? [estampa.frase] : []),
+      ]);
+      if (estampa && !this.textures.exists(claveArteGrimorio(estampa.arte))) this.load.image(claveArteGrimorio(estampa.arte), claveArteGrimorio(estampa.arte));
     }
     cargarEco(this);
     cargarCriaturas(this, partida.islas);
@@ -101,7 +110,9 @@ export class EscenaMision extends Phaser.Scene {
       ? iniciarJefe(catalogo, perfil, this.datos.jefe, this.rng)
       : this.datos.repaso
         ? iniciarRepaso(catalogo, perfil, this.datos.repaso, this.rng)
-        : iniciarMision(catalogo, perfil, this.datos.mision ?? '', this.rng);
+        : this.datos.exploracion
+          ? iniciarExploracion(catalogo, perfil, this.datos.exploracion, this.rng)
+          : iniciarMision(catalogo, perfil, this.datos.mision ?? '', this.rng);
     if (!inicio.ok) {
       this.cuervo.decir(`Esta Misión aún no está lista: ${inicio.motivo}.`, null);
       new Boton(this, ANCHO / 2, ALTO / 2, { ancho: 420, alto: 130, texto: 'Volver', alPulsar: () => this.volver() });
@@ -111,7 +122,7 @@ export class EscenaMision extends Phaser.Scene {
 
     this.add.text(60, 50, this.sesion.mision.nombre, estiloTexto(52, '#ffd45e')).setOrigin(0, 0.5);
     const subtitulo =
-      this.sesion.tipo === 'repaso' ? 'Hechizos de tu Libro' : this.sesion.tipo === 'jefe' ? 'Combate de hechizos' : this.sesion.habilidad.nombre;
+      this.sesion.tipo === 'exploracion' ? 'Rincón Secreto' : this.sesion.tipo === 'repaso' ? 'Hechizos de tu Libro' : this.sesion.tipo === 'jefe' ? 'Combate de hechizos' : this.sesion.habilidad.nombre;
     this.add.text(60, 108, subtitulo, estiloTexto(34)).setOrigin(0, 0.5).setAlpha(0.85);
     if (this.sesion.tipo === 'jefe') this.presentarJefe();
     this.crearOrbes();
@@ -274,7 +285,7 @@ export class EscenaMision extends Phaser.Scene {
 
   private finalizar(): void {
     if (!misionTerminada(this.sesion)) return;
-    const { perfil, recompensa, accesorio, nacida } = terminarMision(this.partida.perfil, this.sesion, {
+    const { perfil, recompensa, accesorio, nacida, estampa, coleccionCompleta } = terminarMision(this.partida.perfil, this.sesion, {
       catalogo: this.partida.catalogo,
       rng: this.rng,
     });
@@ -287,7 +298,11 @@ export class EscenaMision extends Phaser.Scene {
         ? `¡Lo has vencido! Has ganado: ${nombreAccesorio}.`
         : esJefe
           ? `¡Qué valiente! ${this.sesion.isla?.jefe.nombre} te espera para otra ronda cuando quieras.`
-          : '¡Misión completada! Mira todo lo que has ganado.',
+          : this.sesion.tipo === 'exploracion'
+            ? estampa
+              ? '¡Exploración completada! Has encontrado una Estampa nueva.'
+              : '¡Exploración completada! Ya tienes todas las Estampas de este Rincón.'
+            : '¡Misión completada! Mira todo lo que has ganado.',
       'acierto',
     );
 
@@ -295,7 +310,15 @@ export class EscenaMision extends Phaser.Scene {
     const cy = ALTO / 2 - 20;
     const contenido = this.add.container(cx, cy).setDepth(5);
     contenido.add(panel(this, 0, 0, 820, 720));
-    const titulo = nombreAccesorio ? '¡Jefe vencido!' : esJefe ? '¡Buen combate!' : this.sesion.tipo === 'repaso' ? '¡Repaso completado!' : '¡Misión completada!';
+    const titulo = nombreAccesorio
+      ? '¡Jefe vencido!'
+      : esJefe
+        ? '¡Buen combate!'
+        : this.sesion.tipo === 'repaso'
+          ? '¡Repaso completado!'
+          : this.sesion.tipo === 'exploracion'
+            ? '¡Exploración completada!'
+            : '¡Misión completada!';
     contenido.add(this.add.text(0, -270, titulo, estiloTexto(80, '#ffd45e')).setOrigin(0.5));
     const total = this.sesion.plan.retos.length;
     const filas = [
@@ -303,9 +326,10 @@ export class EscenaMision extends Phaser.Scene {
       `+${recompensa.xp} XP`,
       recompensa.azules ? `+${recompensa.azules} Estrellas Azules` : recompensa.rojas ? `+${recompensa.rojas} Estrellas Rojas` : '',
       nombreAccesorio ? `🎁 ${nombreAccesorio}` : '',
+      coleccionCompleta ? '¡Colección completa!' : '',
     ].filter(Boolean);
     filas.forEach((f, i) => {
-      const t = this.add.text(0, -150 + i * 85, f, estiloTexto(f.startsWith('🎁') ? 52 : 56, f.startsWith('🎁') ? '#ffd45e' : PALETA.texto)).setOrigin(0.5).setAlpha(0);
+      const t = this.add.text(0, -150 + i * 85, f, estiloTexto(f.startsWith('🎁') ? 52 : 56, f.startsWith('🎁') || f === '¡Colección completa!' ? '#ffd45e' : PALETA.texto)).setOrigin(0.5).setAlpha(0);
       contenido.add(t);
       this.tweens.add({ targets: t, alpha: 1, x: { from: -60, to: 0 }, delay: 300 + i * 350, duration: 350, ease: 'Back.out', onStart: () => sonar(this, 'estrella') });
     });
@@ -315,6 +339,34 @@ export class EscenaMision extends Phaser.Scene {
     this.tweens.add({ targets: contenido, scale: 1, alpha: 1, duration: 450, ease: 'Back.out' });
     this.celebrar(cx, cy, 120);
     if (nacida) this.time.delayedCall(2200, () => this.eclosionar(nacida));
+    if (estampa) this.time.delayedCall(1600, () => this.revelarEstampa(estampa));
+  }
+
+  /** La Estampa ganada aparece sobre el resumen y el Eco del Mago narra su frase; un toque la cierra. */
+  private revelarEstampa(estampa: Estampa): void {
+    const capa = this.add.container(0, 0).setDepth(20);
+    const velo = this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.75).setInteractive();
+    capa.add(velo);
+    const tarjeta = this.add.container(ANCHO / 2, ALTO / 2);
+    capa.add(tarjeta);
+    tarjeta.add(panel(this, 0, 0, 760, 900, 0x6b3fa0));
+    tarjeta.add(this.add.text(-60, -380, '¡Estampa nueva!', estiloTexto(60, '#ffd45e')).setOrigin(0.5));
+    const clave = claveArteGrimorio(estampa.arte);
+    if (this.textures.exists(clave)) {
+      const img = this.add.image(0, -40, clave);
+      img.setScale(Math.min(600 / img.width, 520 / img.height));
+      tarjeta.add(img);
+    } else {
+      tarjeta.add(this.add.text(0, -40, '🖼️', { fontSize: '260px' }).setOrigin(0.5));
+    }
+    tarjeta.add(this.add.text(0, 300, estampa.frase.texto, { ...estiloTexto(40), wordWrap: { width: 600 }, align: 'center' }).setOrigin(0.5));
+    const leer = new BotonLeer(this, 290, -380, estampa.frase.texto);
+    tarjeta.add(leer);
+    tarjeta.add(new Boton(this, 0, 400, { ancho: 320, alto: 110, texto: '¡Genial!', tamano: 52, color: 0xe08a1e, alPulsar: () => capa.destroy() }));
+    tarjeta.setScale(0.2).setAlpha(0);
+    sonar(this, 'estrella');
+    this.tweens.add({ targets: tarjeta, scale: 1, alpha: 1, duration: 600, ease: 'Back.out', onComplete: () => leer.leer() });
+    this.celebrar(ANCHO / 2, ALTO / 2, 140);
   }
 
   /** El Huevo acaba de eclosionar: se muestra antes de volver a la Isla. */
