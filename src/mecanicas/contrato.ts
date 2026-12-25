@@ -25,6 +25,8 @@ export interface Mecanica<P, R, A> {
  * La vista nunca evalúa: eso lo hace la Mecánica.
  */
 export interface VistaReto<A> {
+  /** Cómo se responde: con el Teclado (por defecto) o tocando la propia vista, que emite EVENTO_RESPONDER. */
+  readonly entrada?: 'teclado' | 'toque';
   cifra(n: number): void;
   borrar(): void;
   limpiar(): void;
@@ -33,6 +35,9 @@ export interface VistaReto<A> {
   /** El Cuervo Guía enseña la solución y el Reto queda cerrado. */
   mostrarSolucion(): void;
 }
+
+/** Lo emite una vista de `entrada: 'toque'` cuando la niña ya ha respondido y hay que comprobar. */
+export const EVENTO_RESPONDER = 'responder';
 
 export interface RetoPresentado<V> {
   vista: V;

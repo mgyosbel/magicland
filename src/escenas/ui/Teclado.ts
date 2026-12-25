@@ -42,6 +42,11 @@ export class Teclado extends Phaser.GameObjects.Container {
     escena.add.existing(this);
   }
 
+  /** Con `soloLanzar` quedan ocultas las teclas y solo se ve el botón grande (p. ej. «Seguir ➜»). */
+  soloLanzar(si: boolean): void {
+    this.list.forEach((o) => { if (o !== this.lanzar) (o as Boton).setVisible(!si); });
+  }
+
   habilitar(si: boolean): void {
     this.lanzar.habilitar(si);
   }

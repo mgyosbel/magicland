@@ -9,14 +9,15 @@ import { Boton, estiloTexto, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
-import type { Evaluacion } from '../mecanicas/contrato';
+import { EVENTO_RESPONDER, type Evaluacion } from '../mecanicas/contrato';
+import { GRADOS_MUESTRA } from '../mecanicas/clasificar/muestra';
 
-type Tipo = 'suma' | 'resta';
+type Tipo = 'suma' | 'resta' | 'clasificar';
 
 const ISLA = grimorio0.islas[0] as Isla;
 const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
-/** Escena aislada para probar una Mecánica vertical: ?prueba=suma o ?prueba=resta. */
+/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta o ?prueba=clasificar. */
 export class PruebaMecanica extends Phaser.Scene {
   private tipo: Tipo = 'suma';
   private grado = 1;
@@ -27,6 +28,7 @@ export class PruebaMecanica extends Phaser.Scene {
   private estrellas = 0;
   private marcador!: Phaser.GameObjects.Text;
   private botonesGrado: Boton[] = [];
+  private teclado!: Teclado;
 
   constructor() {
     super('PruebaMecanica');
@@ -45,7 +47,10 @@ export class PruebaMecanica extends Phaser.Scene {
     this.add.image(ANCHO / 2, ALTO / 2, claveArteGrimorio(ISLA.tema.fondo)).setDisplaySize(ANCHO, ALTO);
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
 
-    const habilidad = grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
+    const habilidad =
+      this.tipo === 'clasificar'
+        ? { nombre: 'Clasificar', grados: GRADOS_MUESTRA }
+        : grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
     this.add.text(60, 50, habilidad.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0, 0.5);
     habilidad.grados.forEach((g, i) => {
       const b = new Boton(this, 120 + i * 130 + 430, 50, {
@@ -56,7 +61,7 @@ export class PruebaMecanica extends Phaser.Scene {
     });
     this.marcador = this.add.text(ANCHO - 60, 50, '★ 0', estiloTexto(60, '#ffd45e')).setOrigin(1, 0.5);
 
-    new Teclado(this, 1560, 460, {
+    this.teclado = new Teclado(this, 1560, 460, {
       cifra: (n) => this.vista?.cifra(n),
       borrar: () => this.vista?.borrar(),
       lanzar: () => this.lanzar(habilidad.grados as Grado[]),
@@ -74,6 +79,8 @@ export class PruebaMecanica extends Phaser.Scene {
     const reto = presentarRetoDeGrado(this, 700, 480, grado, rng);
     this.vista = reto.vista;
     this.comprobar = reto.comprobar;
+    this.vista.on(EVENTO_RESPONDER, () => this.lanzar(grados));
+    this.teclado.setVisible(this.vista.entrada !== 'toque');
     this.vista.setScale(0.9).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.cuervo.decir(grado.descripcion, null);
