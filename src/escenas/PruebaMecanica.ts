@@ -10,14 +10,20 @@ import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
 import { EVENTO_RESPONDER, type Evaluacion } from '../mecanicas/contrato';
-import { GRADOS_MUESTRA } from '../mecanicas/clasificar/muestra';
+import { GRADOS_MUESTRA as MUESTRA_CLASIFICAR } from '../mecanicas/clasificar/muestra';
+import { GRADOS_MUESTRA as MUESTRA_CORREGIR } from '../mecanicas/corregir/muestra';
 
-type Tipo = 'suma' | 'resta' | 'clasificar';
+type Tipo = 'suma' | 'resta' | 'clasificar' | 'corregir';
+
+const MUESTRAS: Partial<Record<Tipo, { nombre: string; grados: Grado[] }>> = {
+  clasificar: { nombre: 'Clasificar', grados: MUESTRA_CLASIFICAR },
+  corregir: { nombre: 'Corregir', grados: MUESTRA_CORREGIR },
+};
 
 const ISLA = grimorio0.islas[0] as Isla;
 const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
-/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta o ?prueba=clasificar. */
+/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta, ?prueba=clasificar o ?prueba=corregir. */
 export class PruebaMecanica extends Phaser.Scene {
   private tipo: Tipo = 'suma';
   private grado = 1;
@@ -48,9 +54,8 @@ export class PruebaMecanica extends Phaser.Scene {
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
 
     const habilidad =
-      this.tipo === 'clasificar'
-        ? { nombre: 'Clasificar', grados: GRADOS_MUESTRA }
-        : grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
+      MUESTRAS[this.tipo] ??
+      grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
     this.add.text(60, 50, habilidad.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0, 0.5);
     habilidad.grados.forEach((g, i) => {
       const b = new Boton(this, 120 + i * 130 + 430, 50, {
@@ -89,6 +94,7 @@ export class PruebaMecanica extends Phaser.Scene {
   private lanzar(grados: Grado[]): void {
     if (!this.comprobar) return;
     const evaluacion = this.comprobar();
+    if (evaluacion.parcial) return;
     if (!evaluacion.correcta) {
       this.cuervo.decir(evaluacion.pista ?? '¡Casi! Prueba otra vez.');
       return;

@@ -185,6 +185,7 @@ export class EscenaMision extends Phaser.Scene {
     if (this.esperandoSeguir) return this.completarReto(false);
 
     const evaluacion = this.comprobar!();
+    if (evaluacion.parcial) return;
     if (evaluacion.correcta) {
       const aLaPrimera = this.intentos === 0;
       this.cuervo.decir(Phaser.Utils.Array.GetRandom(aLaPrimera ? ELOGIOS : ELOGIOS_CON_PISTA), 'acierto');
