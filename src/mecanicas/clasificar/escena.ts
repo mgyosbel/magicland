@@ -3,7 +3,7 @@ import { estiloTexto, panel, sonar, Boton } from '../../escenas/ui/base';
 import { BotonLeer } from '../../escenas/ui/BotonLeer';
 import type { PresentacionMecanica } from '../../escenas/vistas';
 import { EVENTO_RESPONDER, type Evaluacion, type VistaReto } from '../contrato';
-import { clasificar, segmentosPista, type ParametrosClasificar, type RespuestaClasificar, type RetoClasificar, type Segmento } from './generador';
+import { clasificar, segmentosIniciales, segmentosPista, type ParametrosClasificar, type RespuestaClasificar, type RetoClasificar, type Segmento } from './generador';
 
 const ANCHO_PANEL = 1180;
 const Y_TEXTO = -200;
@@ -25,7 +25,7 @@ export class VistaClasificar extends Phaser.GameObjects.Container implements Vis
   constructor(escena: Phaser.Scene, x: number, y: number, private readonly reto: RetoClasificar) {
     super(escena, x, y);
     this.add(panel(escena, 0, -40, ANCHO_PANEL, 600));
-    this.palabra = this.pintarTexto([{ texto: reto.texto, marca: 'normal' }]);
+    this.palabra = this.pintarTexto(segmentosIniciales(reto), reto.resaltarTonica === true);
     this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, -270, reto.texto));
 
     const n = reto.columnas.length;

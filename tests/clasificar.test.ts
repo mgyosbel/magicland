@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { crearRng } from '../src/mecanicas/azar';
-import { clasificar, construir, segmentosPista, type ParametrosClasificar } from '../src/mecanicas/clasificar/generador';
+import { clasificar, construir, segmentosIniciales, segmentosPista, type ParametrosClasificar } from '../src/mecanicas/clasificar/generador';
 import { GRADOS_MUESTRA } from '../src/mecanicas/clasificar/muestra';
 import { MECANICAS_DISPONIBLES } from '../src/mecanicas/registro';
 
@@ -30,6 +30,8 @@ describe('clasificar', () => {
     ['sílabas que no cuadran', { columnas: ['A', 'B'], pista: 'palmadas', retos: [{ texto: 'luna', columna: 'A', silabas: 'lu-no' }] }, /silabas/],
     ['palmadas sin sílabas', { columnas: ['A', 'B'], pista: 'palmadas', retos: [{ texto: 'luna', columna: 'A' }] }, /silabas/],
     ['tónica fuera de rango', { columnas: ['A', 'B'], pista: 'tonica', retos: [{ texto: 'luna', columna: 'A', silabas: 'lu-na', tonica: 2 }] }, /tonica/],
+    ['resaltarTonica sin pista tonica', { columnas: ['A', 'B'], pista: 'palmadas', resaltarTonica: true, retos: [{ texto: 'luna', columna: 'A', silabas: 'lu-na' }] }, /resaltarTonica/],
+    ['resaltarTonica no booleano', { columnas: ['A', 'B'], pista: 'tonica', resaltarTonica: 'sí', retos: [{ texto: 'luna', columna: 'A', silabas: 'lu-na', tonica: 0 }] }, /resaltarTonica/],
     ['verbo que no aparece', { columnas: ['A', 'B'], pista: 'verbo', retos: [{ texto: 'Ayer jugué.', columna: 'A', verbo: 'juego' }] }, /verbo/],
   ])('rechaza %s', (_, p, error) => {
     const r = clasificar.leerParametros(p);
@@ -88,5 +90,27 @@ describe('segmentosPista', () => {
       { texto: 'jugué', marca: 'verbo' },
       { texto: ' mucho.', marca: 'normal' },
     ]);
+  });
+});
+
+describe('segmentosIniciales', () => {
+  const camion = { texto: 'camión', columna: 'A', silabas: 'ca-mión', tonica: 1 };
+
+  it('sin resaltarTonica muestra el texto entero', () => {
+    const p = leer({ columnas: ['A', 'B'], pista: 'tonica', retos: [camion] });
+    expect(segmentosIniciales(construir(p, camion))).toEqual([{ texto: 'camión', marca: 'normal' }]);
+  });
+
+  it('con resaltarTonica muestra las sílabas con la tónica resaltada desde el inicio', () => {
+    const p = leer({ columnas: ['A', 'B'], pista: 'tonica', resaltarTonica: true, retos: [camion] });
+    expect(segmentosIniciales(construir(p, camion)).map((x) => x.marca)).toEqual(['silaba', 'tonica']);
+  });
+});
+
+describe('Grimorio: Eco Fuerte', () => {
+  it('el Grado 1 resalta la tónica desde el inicio', async () => {
+    const g = (await import('../src/contenido/grimorios/grimorio-0.json')).default as { habilidades: { id: string; grados: { parametros: Record<string, unknown> }[] }[] };
+    const h = g.habilidades.find((x) => x.id === 'lengua.acentuacion')!;
+    expect(h.grados[0]!.parametros.resaltarTonica).toBe(true);
   });
 });
