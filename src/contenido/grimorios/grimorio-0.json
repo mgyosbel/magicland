@@ -2653,7 +2653,7 @@
         "nombre": "La Cueva de la Cascada",
         "arte": {
           "sellado": "rincones/dinosaurios/rincon-sellado.webp",
-          "abierto": "provisional/rincones/dinosaurios/rincon-abierto.webp"
+          "abierto": "rincones/dinosaurios/rincon-abierto.webp"
         },
         "posicion": {
           "x": 0.25,
@@ -2663,12 +2663,12 @@
           "precio": {
             "azules": 40
           },
-          "arte": "provisional/rincones/dinosaurios/llave.webp"
+          "arte": "rincones/dinosaurios/llave.webp"
         },
         "estampas": [
           {
             "id": "rincon-dinosaurios-estampa-1",
-            "arte": "provisional/rincones/dinosaurios/estampa-1.webp",
+            "arte": "rincones/dinosaurios/estampa-1.webp",
             "frase": {
               "texto": "Detrás de la cascada, encuentras una cueva escondida.",
               "idioma": "es"
@@ -2676,7 +2676,7 @@
           },
           {
             "id": "rincon-dinosaurios-estampa-2",
-            "arte": "provisional/rincones/dinosaurios/estampa-2.webp",
+            "arte": "rincones/dinosaurios/estampa-2.webp",
             "frase": {
               "texto": "Dentro, un huevo de piedra brilla entre los helechos gigantes.",
               "idioma": "es"
@@ -2684,7 +2684,7 @@
           },
           {
             "id": "rincon-dinosaurios-estampa-3",
-            "arte": "provisional/rincones/dinosaurios/estampa-3.webp",
+            "arte": "rincones/dinosaurios/estampa-3.webp",
             "frase": {
               "texto": "El huevo tiembla, cruje y se abre poco a poco.",
               "idioma": "es"
@@ -2692,7 +2692,7 @@
           },
           {
             "id": "rincon-dinosaurios-estampa-4",
-            "arte": "provisional/rincones/dinosaurios/estampa-4.webp",
+            "arte": "rincones/dinosaurios/estampa-4.webp",
             "frase": {
               "texto": "Sale una pequeña dinosauria de cristal que se llama Chispita.",
               "idioma": "es"
@@ -2700,7 +2700,7 @@
           },
           {
             "id": "rincon-dinosaurios-estampa-5",
-            "arte": "provisional/rincones/dinosaurios/estampa-5.webp",
+            "arte": "rincones/dinosaurios/estampa-5.webp",
             "frase": {
               "texto": "Chispita no encuentra a su mamá, así que Chispita y tú la buscan por la cueva.",
               "idioma": "es"
@@ -2708,7 +2708,7 @@
           },
           {
             "id": "rincon-dinosaurios-estampa-6",
-            "arte": "provisional/rincones/dinosaurios/estampa-6.webp",
+            "arte": "rincones/dinosaurios/estampa-6.webp",
             "frase": {
               "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! ¡Qué gran fiesta!",
               "idioma": "es"
