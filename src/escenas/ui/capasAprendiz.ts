@@ -1,5 +1,6 @@
 import type { Ranura } from '../../contenido';
 import type { Genero } from '../../domain/perfil';
+import { rutaArte } from './arteProvisional';
 
 /** Lo que lleva puesto el Aprendiz, por ranura (ids de Accesorio). */
 export type Equipados = Partial<Record<Ranura, string>>;
@@ -7,7 +8,7 @@ export type Equipados = Partial<Record<Ranura, string>>;
 /** Sombreros cuyo arte trae parte trasera del ala (se dibuja detrás de la cabeza). */
 export const SOMBREROS_CON_ALA: ReadonlySet<string> = new Set<string>(['sombrero-luciernagas', 'sombrero-luna-creciente', 'sombrero-cresta-dino', 'sombrero-buho']);
 
-const CARPETA = 'arte/accesorios';
+const CARPETA = 'accesorios';
 
 export const claveAccesorio = (id: string, genero: Genero): string => `accesorio-${id}-${genero}`;
 export const claveAlaSombrero = (id: string, genero: Genero): string => `accesorio-${id}-ala-${genero}`;
@@ -15,7 +16,7 @@ export const claveAccesorioBici = (id: string): string => `accesorio-${id}`;
 
 /** Textura (clave, archivo en public/) de un Accesorio; la de la Bicicleta no depende del Género. */
 export function archivoAccesorio(a: { id: string; ranura: Ranura }, genero: Genero): [string, string] {
-  return a.ranura === 'bicicleta' ? [claveAccesorioBici(a.id), `${CARPETA}/${a.id}.webp`] : [claveAccesorio(a.id, genero), `${CARPETA}/${a.id}-${genero}.webp`];
+  return a.ranura === 'bicicleta' ? [claveAccesorioBici(a.id), rutaArte(`${CARPETA}/${a.id}.webp`)] : [claveAccesorio(a.id, genero), rutaArte(`${CARPETA}/${a.id}-${genero}.webp`)];
 }
 
 /** Texturas (clave → archivo en public/) de lo Equipado; solo eso se carga. */
@@ -25,7 +26,7 @@ export function archivosAccesorios(genero: Genero, equipados: Equipados): [strin
     const id = equipados[ranura];
     if (!id) continue;
     archivos.push(archivoAccesorio({ id, ranura }, genero));
-    if (ranura === 'sombrero' && SOMBREROS_CON_ALA.has(id)) archivos.push([claveAlaSombrero(id, genero), `${CARPETA}/${id}-ala-${genero}.webp`]);
+    if (ranura === 'sombrero' && SOMBREROS_CON_ALA.has(id)) archivos.push([claveAlaSombrero(id, genero), rutaArte(`${CARPETA}/${id}-ala-${genero}.webp`)]);
   }
   if (equipados.bicicleta) archivos.push(archivoAccesorio({ id: equipados.bicicleta, ranura: 'bicicleta' }, genero));
   return archivos;

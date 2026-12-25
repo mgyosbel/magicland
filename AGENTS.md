@@ -42,5 +42,8 @@ src/
 - El trabajo se organiza en issues de GitHub (`mgyosbel/magicland`): épicas (label `epica`) e historias (label `historia`).
 - Una historia = una rama `historia/<numero>-<slug>` = un PR que cierra el issue (`Closes #N`).
 - Antes de abrir el PR: `npm run typecheck`, `npm test` y `npm run build` en verde.
-- El arte es lo más lento (cuota de generación limitada): ninguna historia espera por un issue de `arte`. Usa imágenes provisionales (placeholders) con el nombre y tamaño finales, de modo que el arte definitivo solo reemplace el archivo.
+- El arte es lo más lento (cuota de generación limitada): ninguna historia espera por un issue de `arte`. Usa imágenes provisionales (placeholders) en `public/arte/provisional/<ruta final>`, con el nombre y tamaño finales; nunca en la ruta final.
+  - El arte que declara el Grimorio (fondos, Paradas, Jefes, Rincones, Capítulos) apunta a `provisional/<ruta>`. El de Accesorios y Criaturas (rutas que construye el código) se registra en `ARTE_PROVISIONAL` (`src/escenas/ui/arteProvisional.ts`).
+  - El agente de arte externo solo genera imágenes en su worktree (`.worktrees/<n>-arte-*`), en las rutas finales y con las fuentes PNG en `docs/arte/fuentes/`; no hace commits ni PRs.
+  - Nosotros copiamos ese arte a las rutas finales y, en un PR de integración propio, reapuntamos a la ruta final (quitamos `provisional/` en el Grimorio o la entrada de `ARTE_PROVISIONAL`) y borramos los provisionales. `tests/arte-provisional.test.ts` lista las rutas finales pendientes de cada issue de `arte` abierto: actualízalo al integrar.
 - Respeta el "Fuera de alcance" de cada historia; si descubres trabajo nuevo, propón un issue en lugar de ampliarla.
