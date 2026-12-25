@@ -18,6 +18,8 @@ export interface DatosMision {
 
 export interface DatosLibro {
   volver?: Destino;
+  /** Página abierta en cada lado del Libro, para volver al mismo sitio. */
+  paginas?: { dominados: number; aprendiendo: number };
 }
 
 export interface DatosTienda {
