@@ -4,7 +4,8 @@ import grimorio0 from '../contenido/grimorios/grimorio-0.json';
 import type { Grado, Isla } from '../contenido';
 import { crearRng } from '../mecanicas/azar';
 import { ANCHO, ALTO } from './estilo';
-import { cargarArte, cargarArteIsla, claveArteGrimorio, texturaChispa } from './recursos';
+import { cargarArte, cargarArteIsla, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
+import { locucionesDeGrado } from '../contenido/locuciones';
 import { Boton, estiloTexto, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
 import { Teclado } from './ui/Teclado';
@@ -47,6 +48,7 @@ export class PruebaMecanica extends Phaser.Scene {
   preload(): void {
     cargarArte(this, ['cuervo']);
     cargarArteIsla(this, ISLA);
+    cargarLocuciones(this, (MUESTRAS[this.tipo]?.grados ?? []).flatMap(locucionesDeGrado));
   }
 
   create(): void {

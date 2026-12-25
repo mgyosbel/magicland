@@ -17,7 +17,8 @@ import {
 import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
-import { cargarArte, cargarArteIsla, cargarEco, claveArteGrimorio, texturaChispa } from './recursos';
+import { cargarArte, cargarArteIsla, cargarEco, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
+import { locucionesDeIsla } from '../contenido/locuciones';
 import type { Isla } from '../contenido';
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { CuervoGuia } from './ui/CuervoGuia';
@@ -76,10 +77,14 @@ export class EscenaMision extends Phaser.Scene {
 
   preload(): void {
     cargarArte(this, ['cuervo', 'puertaRunica']);
-    const isla = this.islaDeLaMision(this.registry.get('partida') as Partida);
-    if (isla) cargarArteIsla(this, isla);
+    const partida = this.registry.get('partida') as Partida;
+    const isla = this.islaDeLaMision(partida);
+    if (isla) {
+      cargarArteIsla(this, isla);
+      cargarLocuciones(this, locucionesDeIsla(partida.catalogo.grimorios.flatMap((g) => g.habilidades), isla));
+    }
     cargarEco(this);
-    cargarCriaturas(this, (this.registry.get('partida') as Partida).islas);
+    cargarCriaturas(this, partida.islas);
   }
 
   create(): void {

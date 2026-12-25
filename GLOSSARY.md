@@ -123,7 +123,7 @@ Habilidad pasiva de comprender números dictados sin lápiz.
 La voz del mundo que dicta números y dice Locuciones al Aprendiz.
 
 **Locución**:
-Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego.
+Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego. Cada palabra u oración de un Reto de Lengua (`clasificar`, `corregir`) es también una Locución, que el Eco del Mago lee con el botón 🔊.
 _Avoid_: Audio, clip, frase, diálogo (como término técnico)
 
 ## Recompensas

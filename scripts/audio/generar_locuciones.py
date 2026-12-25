@@ -1,6 +1,6 @@
 """Pregraba las Locuciones de todos los Grimorios en public/audio/locuciones/<id>.mp3 y escribe el manifiesto.
 
-Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (hoy, la lista `audio`; igual que
+Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (la lista `audio` y los textos de los Grados de `clasificar` y `corregir`; igual que
 `locucionesDe` en src/contenido/locuciones.ts) y genera solo los clips que faltan.
 También narra el Prólogo (src/contenido/prologo.json) con la voz del narrador en public/audio/prologo.
 
@@ -58,9 +58,24 @@ def id_locucion(texto: str, idioma: str) -> str:
     return f"{idioma}-{legible}-{h}" if legible else f"{idioma}-{h}"
 
 
+def _textos(lista, campo: str) -> list[str]:
+    if not isinstance(lista, list):
+        return []
+    return [x[campo] for x in lista if isinstance(x, dict) and isinstance(x.get(campo), str) and x[campo].strip()]
+
+
+def locuciones_de_grado(grado: dict) -> list[dict]:
+    """Igual que `locucionesDeGrado` en src/contenido/locuciones.ts: lo que lee el botón 🔊 en Lengua."""
+    p = grado.get("parametros") or {}
+    mecanica = grado.get("mecanica")
+    lista = _textos(p.get("retos"), "texto") if mecanica == "clasificar" else _textos(p.get("carteles"), "oracion") if mecanica == "corregir" else []
+    return [{"texto": t, "idioma": "es"} for t in lista]
+
+
 def locuciones_de(grimorio: dict) -> dict[str, dict]:
     resultado: dict[str, dict] = {}
-    for l in grimorio.get("audio") or []:
+    de_grados = [l for h in grimorio.get("habilidades") or [] for g in h.get("grados") or [] for l in locuciones_de_grado(g)]
+    for l in (grimorio.get("audio") or []) + de_grados:
         texto, idioma = normalizar_texto(l["texto"]), l["idioma"]
         if idioma not in VOCES:
             raise SystemExit(f"Idioma desconocido en {grimorio.get('id')}: {idioma}")

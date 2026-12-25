@@ -1,4 +1,4 @@
-import type { Grimorio, Locucion } from './tipos';
+import type { Grado, Grimorio, Habilidad, Isla, Locucion } from './tipos';
 
 /**
  * Identificadores estables de las Locuciones. scripts/audio/generar_locuciones.py calcula
@@ -39,13 +39,38 @@ export function idLocucion({ texto, idioma }: Locucion): string {
   return legible ? `${idioma}-${legible}-${hash}` : `${idioma}-${hash}`;
 }
 
-/** Todas las Locuciones de un Grimorio, sin repetidas. Hoy solo la lista `audio`; futuras Mecánicas añadirán más fuentes. */
-export function locucionesDe(grimorio: Grimorio): Locucion[] {
+const textos = (lista: unknown, campo: string): string[] =>
+  Array.isArray(lista)
+    ? lista.map((x) => (x as Record<string, unknown> | null)?.[campo]).filter((t): t is string => typeof t === 'string' && t.trim() !== '')
+    : [];
+
+/**
+ * Lo que el Eco del Mago lee con el botón 🔊 en un Grado de Lengua: cada palabra u oración de `clasificar`
+ * y cada cartel de `corregir` tal como se muestra. Nunca su clasificación ni su corrección.
+ */
+export function locucionesDeGrado(grado: Grado): Locucion[] {
+  const p = grado.parametros;
+  const lista = grado.mecanica === 'clasificar' ? textos(p.retos, 'texto') : grado.mecanica === 'corregir' ? textos(p.carteles, 'oracion') : [];
+  return lista.map((texto) => ({ texto: normalizarTexto(texto), idioma: 'es' }));
+}
+
+function sinRepetidas(locuciones: Iterable<Locucion>): Locucion[] {
   const vistas = new Map<string, Locucion>();
-  for (const l of grimorio.audio ?? []) {
+  for (const l of locuciones) {
     const locucion = { texto: normalizarTexto(l.texto), idioma: l.idioma };
     const id = idLocucion(locucion);
     if (!vistas.has(id)) vistas.set(id, locucion);
   }
   return [...vistas.values()];
+}
+
+/** Todas las Locuciones de un Grimorio, sin repetidas: la lista `audio` y los textos de sus Grados de Lengua. */
+export function locucionesDe(grimorio: Grimorio): Locucion[] {
+  return sinRepetidas([...(grimorio.audio ?? []), ...grimorio.habilidades.flatMap((h) => h.grados.flatMap(locucionesDeGrado))]);
+}
+
+/** Locuciones de los Grados de las Habilidades que se juegan en una Isla (sus Misiones y su Jefe). */
+export function locucionesDeIsla(habilidades: readonly Habilidad[], isla: Isla): Locucion[] {
+  const ids = new Set([...isla.misiones.map((m) => m.habilidad), ...isla.jefe.retos.map((r) => r.habilidad)]);
+  return sinRepetidas(habilidades.filter((h) => ids.has(h.id)).flatMap((h) => h.grados.flatMap(locucionesDeGrado)));
 }
