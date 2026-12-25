@@ -5,8 +5,16 @@ Juego educativo de rol en un archipiélago mágico donde una aprendiza consolida
 ## Jugadora y personaje
 
 **Perfil**:
-Una jugadora concreta con su propia partida guardada en el dispositivo; puede haber varios.
+Una jugadora concreta con su propia partida guardada en el dispositivo; puede haber hasta cuatro. Se reconoce por el retrato de su Aprendiz y, si un adulto se lo puso, por su nombre.
 _Avoid_: Usuario, cuenta
+
+**Perfil activo**:
+El Perfil con el que se está jugando ahora; todo lo que se gana o se gasta es suyo.
+_Avoid_: Perfil actual, usuario conectado
+
+**Selector de Perfiles**:
+Pantalla donde se elige con qué Perfil jugar o se crea uno nuevo; solo aparece cuando hay más de un Perfil.
+_Avoid_: Login, pantalla de usuarios, Puerta del Club
 
 **Partida**:
 El juego en curso en el dispositivo: el Perfil activo con sus Grimorios cargados; cada cambio se guarda sin perder nunca progreso.
@@ -193,6 +201,9 @@ _Avoid_: Panel de padres, modo adulto, admin
 ## Relaciones
 
 - Un **Perfil** tiene exactamente un **Aprendiz**, con una **Apariencia** y Accesorios equipados.
+- Cualquiera puede crear un **Perfil** desde el **Selector de Perfiles**; solo el **Modo Familia** puede borrarlo o ponerle nombre.
+- Importar una copia de seguridad añade un **Perfil**; nunca sustituye a otro sin preguntar.
+- Los **Grimorios** activos son de cada **Perfil**.
 - Al crear un **Perfil** se elige la **Apariencia** y después se escucha el **Prólogo**.
 - Un **Grimorio** aporta una o más **Islas** y **Habilidades**; las Habilidades pueden tener **Prerrequisitos** de otros Grimorios.
 - Una **Isla** contiene **Misiones**, un **Desafío de Repaso** opcional y un **Jefe**.
