@@ -10,8 +10,10 @@ import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizV
 import { Boton, estiloTexto, panel, sonar } from './ui/base';
 import { cargarCriaturas, claveHuevo, imagenCriatura } from './ui/arteCriaturas';
 import { cargarMiniaturas, miniaturaAccesorio } from './ui/MiniaturaAccesorio';
+import { acotarPagina, paginar } from './ui/paginar';
 
 const COLUMNAS = 4;
+const FILAS = 2;
 const ANCHO_TARJETA = 430;
 const ALTO_TARJETA = 280;
 const SEPARACION = 24;
@@ -34,6 +36,7 @@ export class EscenaTienda extends Phaser.Scene {
   private tarjetas?: Phaser.GameObjects.Container;
   private estrellas!: Record<Moneda, Phaser.GameObjects.Text>;
   private celebrando = false;
+  private pagina = 0;
 
   constructor() {
     super('Tienda');
@@ -42,6 +45,7 @@ export class EscenaTienda extends Phaser.Scene {
   init(datos: DatosTienda): void {
     this.datos = datos;
     this.celebrando = false;
+    this.pagina = 0;
   }
 
   preload(): void {
@@ -79,17 +83,36 @@ export class EscenaTienda extends Phaser.Scene {
     const accesorios: Articulo[] = [...this.partida.accesorios]
       .sort((a, b) => ordenPrecio(a) - ordenPrecio(b))
       .map((accesorio) => ({ tipo: 'accesorio', accesorio }));
-    const articulos = [...huevos, ...accesorios];
-    const filas = Math.ceil(articulos.length / COLUMNAS);
+    const paginas = paginar([...huevos, ...accesorios], COLUMNAS * FILAS);
+    this.pagina = acotarPagina(this.pagina, paginas.length);
     const anchoTotal = COLUMNAS * ANCHO_TARJETA + (COLUMNAS - 1) * SEPARACION;
-    const arriba = 170 + ALTO_TARJETA / 2;
-    const paso = Math.min(ALTO_TARJETA + SEPARACION, (ALTO - 40 - arriba - ALTO_TARJETA / 2) / Math.max(1, filas - 1));
+    const arriba = 200 + ALTO_TARJETA / 2;
+    const paso = ALTO_TARJETA + SEPARACION;
     this.tarjetas = this.add.container(0, 0);
-    articulos.forEach((a, i) => {
+    paginas[this.pagina]!.forEach((a, i) => {
       const x = (ANCHO - anchoTotal) / 2 + ANCHO_TARJETA / 2 + (i % COLUMNAS) * (ANCHO_TARJETA + SEPARACION);
       const y = arriba + Math.floor(i / COLUMNAS) * paso;
       this.tarjetas!.add(a.tipo === 'huevo' ? this.tarjetaHuevo(a.isla, x, y) : this.tarjeta(a.accesorio, x, y));
     });
+    if (paginas.length > 1) this.controles(paginas.length, arriba + (FILAS - 1) * paso + ALTO_TARJETA / 2 + 110);
+  }
+
+  /** Flechas y puntos de página bajo las tarjetas; solo si hay más de una página. */
+  private controles(total: number, y: number): void {
+    const ir = (dir: 1 | -1) => {
+      if (this.celebrando) return;
+      this.pagina = acotarPagina(this.pagina + dir, total);
+      this.pintarTarjetas();
+    };
+    const anterior = new Boton(this, ANCHO / 2 - 300, y, { ancho: 140, alto: 110, texto: '◀', tamano: 52, color: 0x6b3fa0, alPulsar: () => ir(-1) });
+    const posterior = new Boton(this, ANCHO / 2 + 300, y, { ancho: 140, alto: 110, texto: '▶', tamano: 52, color: 0x6b3fa0, alPulsar: () => ir(1) });
+    anterior.habilitar(this.pagina > 0);
+    posterior.habilitar(this.pagina < total - 1);
+    this.tarjetas!.add([anterior, posterior]);
+    for (let i = 0; i < total; i++) {
+      const activo = i === this.pagina;
+      this.tarjetas!.add(this.add.circle(ANCHO / 2 + (i - (total - 1) / 2) * 44, y, activo ? 14 : 10, activo ? 0xffd45e : 0xc9b8e0));
+    }
   }
 
   private tarjeta(a: Accesorio, x: number, y: number): Phaser.GameObjects.Container {
