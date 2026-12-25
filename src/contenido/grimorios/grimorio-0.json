@@ -2646,6 +2646,74 @@
         "precio": {
           "azules": 30
         }
+      },
+      "rincon": {
+        "id": "rincon-dinosaurios",
+        "nombre": "La Cueva de la Cascada",
+        "arte": {
+          "sellado": "rincones/dinosaurios/rincon-sellado.webp",
+          "abierto": "rincones/dinosaurios/rincon-abierto.webp"
+        },
+        "posicion": {
+          "x": 0.1,
+          "y": 0.5
+        },
+        "llave": {
+          "precio": {
+            "azules": 40
+          },
+          "arte": "rincones/dinosaurios/llave.webp"
+        },
+        "estampas": [
+          {
+            "id": "rincon-dinosaurios-estampa-1",
+            "arte": "rincones/dinosaurios/estampa-1.webp",
+            "frase": {
+              "texto": "Detrás de la cascada, encuentras una cueva escondida.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-dinosaurios-estampa-2",
+            "arte": "rincones/dinosaurios/estampa-2.webp",
+            "frase": {
+              "texto": "Dentro, un huevo de piedra brilla entre los helechos gigantes.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-dinosaurios-estampa-3",
+            "arte": "rincones/dinosaurios/estampa-3.webp",
+            "frase": {
+              "texto": "El huevo tiembla, cruje y se abre poco a poco.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-dinosaurios-estampa-4",
+            "arte": "rincones/dinosaurios/estampa-4.webp",
+            "frase": {
+              "texto": "Sale una pequeña dinosauria de cristal que se llama Chispita.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-dinosaurios-estampa-5",
+            "arte": "rincones/dinosaurios/estampa-5.webp",
+            "frase": {
+              "texto": "Chispita no encuentra a su mamá, así que Chispita y tú la buscan por la cueva.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-dinosaurios-estampa-6",
+            "arte": "rincones/dinosaurios/estampa-6.webp",
+            "frase": {
+              "texto": "¡Mamá Braquiosaurio aparece y Chispita salta de alegría! ¡Qué gran fiesta!",
+              "idioma": "es"
+            }
+          }
+        ]
       }
     },
     {
@@ -2822,6 +2890,74 @@
         "precio": {
           "rojas": 30
         }
+      },
+      "rincon": {
+        "id": "rincon-bosque",
+        "nombre": "El Árbol Hueco de las Luciérnagas",
+        "arte": {
+          "sellado": "rincones/bosque/rincon-sellado.webp",
+          "abierto": "rincones/bosque/rincon-abierto.webp"
+        },
+        "posicion": {
+          "x": 0.17,
+          "y": 0.45
+        },
+        "llave": {
+          "precio": {
+            "rojas": 40
+          },
+          "arte": "rincones/bosque/llave.webp"
+        },
+        "estampas": [
+          {
+            "id": "rincon-bosque-estampa-1",
+            "arte": "rincones/bosque/estampa-1.webp",
+            "frase": {
+              "texto": "En el corazón del bosque, un árbol hueco tiene una puertecita redonda.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-bosque-estampa-2",
+            "arte": "rincones/bosque/estampa-2.webp",
+            "frase": {
+              "texto": "Dentro vive Lumi, una luciérnaga que perdió su luz.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-bosque-estampa-3",
+            "arte": "rincones/bosque/estampa-3.webp",
+            "frase": {
+              "texto": "Lumi está triste porque esta noche es la fiesta de los faroles.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-bosque-estampa-4",
+            "arte": "rincones/bosque/estampa-4.webp",
+            "frase": {
+              "texto": "Tú lees un hechizo de palabras con tu varita.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-bosque-estampa-5",
+            "arte": "rincones/bosque/estampa-5.webp",
+            "frase": {
+              "texto": "Las letras brillan como estrellas y la luz de Lumi vuelve a encenderse.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-bosque-estampa-6",
+            "arte": "rincones/bosque/estampa-6.webp",
+            "frase": {
+              "texto": "Esa noche, Lumi guía a todas las luciérnagas y el bosque entero se ilumina.",
+              "idioma": "es"
+            }
+          }
+        ]
       }
     }
   ],

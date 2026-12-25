@@ -181,6 +181,23 @@ describe('validarGrimorio', () => {
         expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
   });
 
+  it('cada Isla del Grimorio 0 tiene su Rincón Secreto con 6 Estampas y su Llave de 40 Estrellas', () => {
+    const [dinos, bosque] = valido(grimorio0).islas;
+    expect(dinos?.rincon?.llave.precio).toEqual({ azules: 40 });
+    expect(bosque?.rincon?.llave.precio).toEqual({ rojas: 40 });
+    for (const isla of [dinos!, bosque!]) {
+      const r = isla.rincon!;
+      expect(r.estampas).toHaveLength(6);
+      for (const archivo of [r.arte.sellado, r.arte.abierto, r.llave.arte, ...r.estampas.map((e) => e.arte)])
+        expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
+      for (const e of r.estampas) {
+        expect(e.frase.idioma).toBe('es');
+        expect(e.frase.texto, 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
+        expect(e.frase.texto, 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
+      }
+    }
+  });
+
   it('cada Isla declara su fondo, su bienvenida y sus Paradas', () => {
     const isla = valido(grimorio0).islas[0]!;
     expect(isla.tema.fondo).toBe('fondo-isla-dinosaurios.webp');
