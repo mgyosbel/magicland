@@ -38,7 +38,9 @@ export interface DatosCapitulo {
 export interface DatosLibro {
   volver?: Destino;
   /** Página abierta en cada lado del Libro, para volver al mismo sitio. */
-  paginas?: { dominados: number; aprendiendo: number };
+  paginas?: { dominados: number; aprendiendo: number; capitulos?: number };
+  /** Sección abierta: los hechizos (por defecto) o los Capítulos. */
+  seccion?: 'hechizos' | 'capitulos';
 }
 
 export interface DatosTienda {

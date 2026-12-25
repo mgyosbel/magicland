@@ -3,7 +3,7 @@ import { validarGrimorio, type Grimorio, type Isla } from '../src/contenido';
 import { locucionesDe } from '../src/contenido/locuciones';
 import { crearPerfil, deserializar, serializar } from '../src/domain/perfil';
 import { TESORO_INICIAL, type Tesoro } from '../src/domain/recompensas';
-import { capituloTrasJefe, escucharCapitulo, estadoCapitulo, paginasDelCapitulo } from '../src/domain/capitulos';
+import { capitulosDelLibro, capituloTrasJefe, escucharCapitulo, estadoCapitulo, paginasDelCapitulo } from '../src/domain/capitulos';
 import { cargarGrimorioBase } from '../src/partida';
 
 const capitulo = {
@@ -87,4 +87,21 @@ describe('Capítulo en el Grimorio', () => {
     expect(validarGrimorio(conCapitulo({ paginas: capitulo.paginas })).ok).toBe(false);
     expect(validarGrimorio(conCapitulo({ titulo: 'x', paginas: [{ arte: 'a.webp' }] })).ok).toBe(false);
   });
+});
+
+describe('capitulosDelLibro', () => {
+  const otra = { ...isla, id: 'isla-b', nombre: 'Isla B', jefe: { accesorio: 'corona' } } as unknown as Isla;
+  const conNombre = { ...isla, nombre: 'Isla A' } as Isla;
+  it('el Prólogo va primero y siempre está disponible', () =>
+    expect(capitulosDelLibro(t(), [])).toEqual([{ tipo: 'prologo' }]));
+  it('una entrada por Isla con Capítulo, en orden; las Islas sin Capítulo no aparecen', () => {
+    const lista = capitulosDelLibro(vencido(), [conNombre, { ...sinCapitulo, id: 'x' } as Isla, otra]);
+    expect(lista).toEqual([
+      { tipo: 'prologo' },
+      { tipo: 'isla', isla: 'isla-a', nombreIsla: 'Isla A', titulo: 'La luz vuelve', estado: 'nuevo' },
+      { tipo: 'isla', isla: 'isla-b', nombreIsla: 'Isla B', titulo: 'La luz vuelve', estado: 'bloqueado' },
+    ]);
+  });
+  it('tras escucharlo deja de ser nuevo', () =>
+    expect(capitulosDelLibro(escucharCapitulo(vencido(), conNombre), [conNombre])[1]).toMatchObject({ estado: 'escuchado' }));
 });

@@ -32,3 +32,18 @@ export function escucharCapitulo(tesoro: Tesoro, isla: Isla): Tesoro {
 export function capituloTrasJefe(tesoro: Tesoro, isla: Isla, accesorioGanado: string | undefined): boolean {
   return accesorioGanado === isla.jefe.accesorio && estadoCapitulo(tesoro, isla) === 'nuevo';
 }
+
+export type EntradaCapitulos =
+  | { tipo: 'prologo' }
+  | { tipo: 'isla'; isla: string; nombreIsla: string; titulo: string; estado: Exclude<EstadoCapitulo, 'ninguno'> };
+
+/** La sección «Capítulos» del Libro de Hechizos: el Prólogo y luego un Capítulo por Isla que lo tenga. */
+export function capitulosDelLibro(tesoro: Tesoro, islas: readonly Isla[]): EntradaCapitulos[] {
+  const entradas: EntradaCapitulos[] = [{ tipo: 'prologo' }];
+  for (const isla of islas) {
+    const estado = estadoCapitulo(tesoro, isla);
+    if (estado === 'ninguno') continue;
+    entradas.push({ tipo: 'isla', isla: isla.id, nombreIsla: isla.nombre, titulo: isla.capitulo!.titulo, estado });
+  }
+  return entradas;
+}
