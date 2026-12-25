@@ -10,3 +10,9 @@ export function paginar<T>(lista: readonly T[], porPagina: number): T[][] {
 export function acotarPagina(pagina: number, total: number): number {
   return Math.min(Math.max(0, Math.trunc(pagina) || 0), Math.max(0, total - 1));
 }
+
+/** La página (de `porPagina` elementos) donde está el primer elemento que cumple `es`; 0 si ninguno. */
+export function paginaDe<T>(lista: readonly T[], porPagina: number, es: (x: T) => boolean): number {
+  const i = lista.findIndex(es);
+  return i < 0 ? 0 : Math.floor(i / porPagina);
+}

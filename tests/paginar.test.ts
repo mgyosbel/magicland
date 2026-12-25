@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acotarPagina, paginar } from '../src/escenas/ui/paginar';
+import { acotarPagina, paginaDe, paginar } from '../src/escenas/ui/paginar';
 
 describe('paginar', () => {
   it('reparte la lista en páginas del tamaño pedido', () => {
@@ -26,5 +26,16 @@ describe('acotarPagina', () => {
     expect(acotarPagina(5, 3)).toBe(2);
     expect(acotarPagina(2, 0)).toBe(0);
     expect(acotarPagina(Number.NaN, 3)).toBe(0);
+  });
+});
+
+describe('paginaDe', () => {
+  it('da la página que contiene el primer elemento que cumple la condición', () => {
+    expect(paginaDe(['a', 'b', 'c', 'd', 'e'], 3, (x) => x === 'e')).toBe(1);
+    expect(paginaDe(['a', 'b', 'c', 'd', 'e'], 3, (x) => x === 'c')).toBe(0);
+  });
+
+  it('sin ningún elemento que la cumpla, empieza en la primera página', () => {
+    expect(paginaDe(['a', 'b', 'c', 'd'], 3, () => false)).toBe(0);
   });
 });
