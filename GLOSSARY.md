@@ -139,7 +139,7 @@ Mejora cosmética para la varita, el sombrero, la capa o la Bicicleta Voladora.
 _Avoid_: Ítem, objeto, equipo
 
 **Tienda del Club**:
-Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Solo vende: lo comprado se lleva al Baúl del Aprendiz.
+Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Cada precio va en una sola moneda (Estrellas Azules o Rojas). Solo vende: lo comprado se lleva al Baúl del Aprendiz.
 _Avoid_: Tienda, mercado
 
 **Baúl del Aprendiz**:

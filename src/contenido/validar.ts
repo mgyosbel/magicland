@@ -223,11 +223,7 @@ class Validador {
     }
     if (o.huevo !== undefined) {
       const h = this.objeto(o.huevo, `${ruta}.huevo`) ?? {};
-      const p = this.objeto(h.precio, `${ruta}.huevo.precio`) ?? {};
-      const precio: Precio = {};
-      if (p.azules !== undefined) precio.azules = this.entero(p, 'azules', `${ruta}.huevo.precio`);
-      if (p.rojas !== undefined) precio.rojas = this.entero(p, 'rojas', `${ruta}.huevo.precio`);
-      r.huevo = { nombre: this.texto(h, 'nombre', `${ruta}.huevo`), precio };
+      r.huevo = { nombre: this.texto(h, 'nombre', `${ruta}.huevo`), precio: this.precio(h.precio, `${ruta}.huevo.precio`) };
       if (!r.criaturas?.length) this.error(`${ruta}.huevo`, 'la Isla necesita al menos una Criatura para tener Huevo');
     }
     return r;
@@ -294,13 +290,18 @@ class Validador {
       nombre: this.texto(o, 'nombre', ruta),
       ranura: this.uno(o, 'ranura', ruta, RANURAS),
     };
-    if (o.precio !== undefined) {
-      const p = this.objeto(o.precio, `${ruta}.precio`) ?? {};
-      accesorio.precio = {};
-      if (p.azules !== undefined) accesorio.precio.azules = this.entero(p, 'azules', `${ruta}.precio`);
-      if (p.rojas !== undefined) accesorio.precio.rojas = this.entero(p, 'rojas', `${ruta}.precio`);
-    }
+    if (o.precio !== undefined) accesorio.precio = this.precio(o.precio, `${ruta}.precio`);
     return accesorio;
+  }
+
+  /** Un precio se paga en una sola moneda: Estrellas Azules o Rojas. */
+  private precio(valor: unknown, ruta: string): Precio {
+    const p = this.objeto(valor, ruta) ?? {};
+    const precio: Precio = {};
+    if (p.azules !== undefined) precio.azules = this.entero(p, 'azules', ruta);
+    if (p.rojas !== undefined) precio.rojas = this.entero(p, 'rojas', ruta);
+    if ((p.azules === undefined) === (p.rojas === undefined)) this.error(ruta, 'debe tener exactamente una moneda: azules o rojas');
+    return precio;
   }
 
   private locucion(valor: unknown, ruta: string): Locucion | undefined {

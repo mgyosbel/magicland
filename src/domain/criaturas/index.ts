@@ -1,7 +1,7 @@
 import type { Criatura, Isla } from '../../contenido/tipos';
 import { elegir, type Rng } from '../../mecanicas/azar';
 import type { Perfil } from '../perfil';
-import type { Tesoro } from '../recompensas';
+import { costeEnTienda, pagar, type CosteEnTienda, type Tesoro } from '../recompensas';
 
 /** Misiones cualesquiera que hay que completar para que un Huevo eclosione. */
 export const MISIONES_PARA_ECLOSIONAR = 3;
@@ -16,8 +16,7 @@ export function criaturasQueFaltan(tesoro: Tesoro, isla: Isla): Criatura[] {
 
 /** Cómo se muestra el Huevo de una Isla en la Tienda del Club; nunca con mensajes negativos. */
 export type EstadoHuevo =
-  | { tipo: 'comprable'; precio: number }
-  | { tipo: 'faltan'; precio: number; faltan: number }
+  | CosteEnTienda
   | { tipo: 'incubando' }
   | { tipo: 'completa' }
   | { tipo: 'sin-huevo' };
@@ -26,9 +25,7 @@ export function estadoHuevoEnTienda(tesoro: Tesoro, isla: Isla): EstadoHuevo {
   if (!isla.huevo) return { tipo: 'sin-huevo' };
   if (criaturasQueFaltan(tesoro, isla).length === 0) return { tipo: 'completa' };
   if (tesoro.huevo) return { tipo: 'incubando' };
-  const precio = Math.max(0, Math.floor(isla.huevo.precio.azules ?? 0));
-  const faltan = precio - tesoro.azules;
-  return faltan > 0 ? { tipo: 'faltan', precio, faltan } : { tipo: 'comprable', precio };
+  return costeEnTienda(tesoro, isla.huevo.precio);
 }
 
 export type ResultadoCompraHuevo =
@@ -46,7 +43,7 @@ const MENSAJES: Record<Exclude<EstadoHuevo['tipo'], 'comprable'>, string> = {
 export function comprarHuevo(tesoro: Tesoro, isla: Isla): ResultadoCompraHuevo {
   const estado = estadoHuevoEnTienda(tesoro, isla);
   if (estado.tipo !== 'comprable') return { ok: false, motivo: estado.tipo, mensaje: MENSAJES[estado.tipo] };
-  return { ok: true, tesoro: { ...tesoro, azules: tesoro.azules - estado.precio, huevo: { isla: isla.id, misiones: 0 } } };
+  return { ok: true, tesoro: { ...pagar(tesoro, estado), huevo: { isla: isla.id, misiones: 0 } } };
 }
 
 export interface ResultadoIncubacion {

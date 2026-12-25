@@ -12,7 +12,8 @@ import {
 } from '../src/domain/recompensas';
 import type { Accesorio } from '../src/contenido';
 
-const capa: Accesorio = { id: 'capa', nombre: 'Capa', ranura: 'capa', precio: { azules: 3, rojas: 2 } };
+const capa: Accesorio = { id: 'capa', nombre: 'Capa', ranura: 'capa', precio: { azules: 3 } };
+const capaRoja: Accesorio = { id: 'capa-roja', nombre: 'Capa Roja', ranura: 'capa', precio: { rojas: 4 } };
 const deJefe: Accesorio = { id: 'corona', nombre: 'Corona', ranura: 'sombrero' };
 
 describe('recompensaMision', () => {
@@ -72,10 +73,19 @@ describe('Tienda del Club', () => {
   it('compra con saldo suficiente sin tocar la XP', () => {
     const r = comprarAccesorio(rico, capa);
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 2, rojas: 3, accesorios: ['capa'] });
+    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 2, rojas: 5, accesorios: ['capa'] });
+  });
+  it('compra en Estrellas Rojas sin tocar las Azules', () => {
+    const r = comprarAccesorio(rico, capaRoja);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 5, rojas: 1, accesorios: ['capa-roja'] });
   });
   it('rechaza saldo insuficiente', () => {
-    const r = comprarAccesorio({ ...rico, rojas: 1 }, capa);
+    const r = comprarAccesorio({ ...rico, azules: 1 }, capa);
+    expect(r.ok === false && r.motivo).toBe('saldo-insuficiente');
+  });
+  it('rechaza Rojas insuficientes aunque sobren Azules', () => {
+    const r = comprarAccesorio({ ...rico, azules: 99, rojas: 3 }, capaRoja);
     expect(r.ok === false && r.motivo).toBe('saldo-insuficiente');
   });
   it('rechaza repetidos', () => {
@@ -96,10 +106,19 @@ describe('Tienda del Club', () => {
 describe('estadoEnTienda', () => {
   const sombrero: Accesorio = { id: 'sombrero', nombre: 'Sombrero', ranura: 'sombrero', precio: { azules: 15 } };
   it('comprable con Estrellas suficientes', () => {
-    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 15 }, sombrero)).toEqual({ tipo: 'comprable', precio: 15 });
+    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 15 }, sombrero)).toEqual({ tipo: 'comprable', precio: 15, moneda: 'azules' });
   });
   it('dice cuántas faltan', () => {
-    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 4 }, sombrero)).toEqual({ tipo: 'faltan', precio: 15, faltan: 11 });
+    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 4 }, sombrero)).toEqual({ tipo: 'faltan', precio: 15, moneda: 'azules', faltan: 11 });
+  });
+  it('precio en Rojas: cuenta solo las Rojas', () => {
+    expect(estadoEnTienda({ ...TESORO_INICIAL, azules: 99, rojas: 1 }, capaRoja)).toEqual({
+      tipo: 'faltan',
+      precio: 4,
+      moneda: 'rojas',
+      faltan: 3,
+    });
+    expect(estadoEnTienda({ ...TESORO_INICIAL, rojas: 4 }, capaRoja)).toEqual({ tipo: 'comprable', precio: 4, moneda: 'rojas' });
   });
   it('ya comprado es tuyo', () => {
     expect(estadoEnTienda({ ...TESORO_INICIAL, accesorios: ['sombrero'] }, sombrero)).toEqual({ tipo: 'tuyo' });

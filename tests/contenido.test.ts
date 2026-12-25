@@ -60,6 +60,22 @@ describe('validarGrimorio', () => {
     expect(validarGrimorio(d).ok).toBe(false);
   });
 
+  it('un precio lleva exactamente una moneda', () => {
+    const d = copia();
+    const i = d.accesorios.findIndex((a: any) => a.precio);
+    d.accesorios[i].precio = { azules: 5, rojas: 5 };
+    d.islas[0].huevo.precio = {};
+    const r = validarGrimorio(d);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.errores).toContain(`accesorios[${i}].precio: debe tener exactamente una moneda: azules o rojas`);
+      expect(r.errores).toContain('islas[0].huevo.precio: debe tener exactamente una moneda: azules o rojas');
+    }
+    const ok = copia();
+    ok.accesorios[i].precio = { rojas: 5 };
+    expect(valido(ok).accesorios[i]?.precio).toEqual({ rojas: 5 });
+  });
+
   it('comprueba el Accesorio y los Retos del Jefe', () => {
     const d = copia();
     d.islas[0].jefe.accesorio = 'no-existe';
