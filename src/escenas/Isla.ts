@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { a } from '../domain/gramatica';
 import { destinos, irA, type DatosIsla } from './navegacion';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
@@ -216,7 +217,7 @@ export class EscenaIsla extends Phaser.Scene {
       if (estado.tipo === 'cerrado') {
         this.cuervo.decir(`${jefe.nombre} espera a que domines ${enumerar(estado.faltan)}. ¡Sigue entrenando!`);
       } else {
-        if (estado.tipo === 'vencido') this.cuervo.decir(`¡Ya venciste a ${jefe.nombre}! Puedes volver a retarlo cuando quieras.`, null);
+        if (estado.tipo === 'vencido') this.cuervo.decir(`¡Ya venciste ${a(jefe.nombre)}! Puedes volver a retarlo cuando quieras.`, null);
         this.entrar({ x, y: y + 60 }, { jefe: this.isla.id });
       }
     });

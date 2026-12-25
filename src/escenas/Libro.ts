@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { destinos, irA, siguiente, type DatosLibro } from './navegacion';
 import type { Habilidad } from '../contenido';
 import { capitulosDelLibro, type EntradaCapitulos } from '../domain/capitulos';
+import { de } from '../domain/gramatica';
 import { gradoActual } from '../domain/grados';
 import { calcularEstados, crearArbol, type EstadoHabilidad } from '../domain/habilidades';
 import { nombreAprendiz } from '../domain/perfil';
@@ -20,6 +21,9 @@ const ALTO_CARTA = 230;
 const SEPARACION = 18;
 const POR_PAGINA = 3;
 const Y_PRIMERA_CARTA = 250 + ALTO_CARTA / 2;
+/** Las cartas de Capítulo son más bajas para no quedar bajo el botón del Baúl. */
+const ALTO_CAPITULO = 196;
+const Y_PRIMER_CAPITULO = 250 + ALTO_CAPITULO / 2;
 const PAGINAS = { dominados: ANCHO / 2 - 435, aprendiendo: ANCHO / 2 + 435, capitulos: ANCHO / 2 - 435 } as const;
 
 type LadoLibro = keyof typeof PAGINAS;
@@ -172,7 +176,7 @@ export class EscenaLibro extends Phaser.Scene {
       const carta = 'tipo' in e
         ? this.cartaCapitulo(e)
         : this.carta(e, this.estados.get(e.id)!, gradoActual(this.partida.perfil.habilidades[e.id]), this.partida);
-      carta.setPosition(0, Y_PRIMERA_CARTA + i * (ALTO_CARTA + SEPARACION));
+      carta.setPosition(0, 'tipo' in e ? Y_PRIMER_CAPITULO + i * (ALTO_CAPITULO + SEPARACION) : Y_PRIMERA_CARTA + i * (ALTO_CARTA + SEPARACION));
       lado.cartas.add(carta);
     });
   }
@@ -285,12 +289,12 @@ export class EscenaLibro extends Phaser.Scene {
   private cartaCapitulo(e: EntradaCapitulos): Phaser.GameObjects.Container {
     const c = this.add.container(0, 0);
     if (e.tipo === 'isla' && e.estado === 'bloqueado') {
-      c.add(panel(this, 0, 0, ANCHO_CARTA, ALTO_CARTA, 0x1a0f3d));
+      c.add(panel(this, 0, 0, ANCHO_CARTA, ALTO_CAPITULO, 0x1a0f3d));
       c.setAlpha(0.8);
       c.add(this.add.text(0, -50, '🔒 ???', estiloTexto(48, '#9a8fc8')).setOrigin(0.5));
       c.add(
         this.add
-          .text(0, 40, `Vence al Jefe de ${e.nombreIsla} para descubrirlo`, { ...estiloTexto(30, '#c8bff0', 0), align: 'center', wordWrap: { width: ANCHO_CARTA - 60 } })
+          .text(0, 40, `Vence al Jefe ${de(e.nombreIsla)} para descubrirlo`, { ...estiloTexto(30, '#c8bff0', 0), align: 'center', wordWrap: { width: ANCHO_CARTA - 60 } })
           .setOrigin(0.5),
       );
       return c;
@@ -299,13 +303,13 @@ export class EscenaLibro extends Phaser.Scene {
     const titulo = e.tipo === 'prologo' ? '🌙 Prólogo' : `📜 ${e.titulo}`;
     const subtitulo = e.tipo === 'prologo' ? 'Cómo empezó todo' : e.nombreIsla;
     const destino = e.tipo === 'prologo' ? destinos.prologo(aqui) : destinos.capitulo(e.isla, aqui);
-    c.add(new Boton(this, 0, 0, { ancho: ANCHO_CARTA, alto: ALTO_CARTA, texto: '', color: 0x4b2f8f, alPulsar: () => irA(this, destino) }));
+    c.add(new Boton(this, 0, 0, { ancho: ANCHO_CARTA, alto: ALTO_CAPITULO, texto: '', color: 0x4b2f8f, alPulsar: () => irA(this, destino) }));
     c.add(this.add.text(0, -40, titulo, { ...estiloTexto(44, '#ffd45e'), align: 'center', wordWrap: { width: ANCHO_CARTA - 120 } }).setOrigin(0.5));
     c.add(this.add.text(0, 40, subtitulo, estiloTexto(32, PALETA.texto)).setOrigin(0.5));
     c.add(this.add.text(ANCHO_CARTA / 2 - 50, 75, '▶', estiloTexto(40, '#ffd45e')).setOrigin(0.5));
     if (e.tipo === 'isla' && e.estado === 'nuevo') {
       const nuevo = this.add
-        .text(ANCHO_CARTA / 2 - 90, -ALTO_CARTA / 2 + 10, '¡Nuevo!', { ...estiloTexto(34, '#1a0f3d', 0), backgroundColor: '#ffd45e', padding: { x: 14, y: 6 } })
+        .text(ANCHO_CARTA / 2 - 90, -ALTO_CAPITULO / 2 + 10, '¡Nuevo!', { ...estiloTexto(34, '#1a0f3d', 0), backgroundColor: '#ffd45e', padding: { x: 14, y: 6 } })
         .setOrigin(0.5)
         .setAngle(8);
       this.tweens.add({ targets: nuevo, scale: 1.12, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
