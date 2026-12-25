@@ -25,7 +25,7 @@ import { cargarCriaturas } from './ui/arteCriaturas';
 import { mostrarEclosion } from './ui/Eclosion';
 import { Teclado } from './ui/Teclado';
 import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
-import type { Evaluacion } from '../mecanicas/contrato';
+import { EVENTO_RESPONDER, type Evaluacion } from '../mecanicas/contrato';
 import { EVENTO_PISTA } from './ui/OperacionVertical';
 
 
@@ -171,6 +171,9 @@ export class EscenaMision extends Phaser.Scene {
     this.vista = presentado.vista;
     this.comprobar = presentado.comprobar;
     this.vista.on(EVENTO_PISTA, (texto: string) => this.cuervo.decir(texto));
+    this.vista.on(EVENTO_RESPONDER, () => this.lanzar());
+    this.teclado.setVisible(this.vista.entrada !== 'toque');
+    this.teclado.soloLanzar(false);
     this.vista.setScale(0.85).setAlpha(0);
     this.tweens.add({ targets: this.vista, scale: 1, alpha: 1, duration: 350, ease: 'Back.out' });
     this.pintarOrbe(this.sesion.indice, 'actual');
@@ -195,6 +198,8 @@ export class EscenaMision extends Phaser.Scene {
       this.vista.mostrarSolucion();
       this.cuervo.decir('Mira, te enseño cómo se hace. ¡La próxima vez será tuya!');
       this.esperandoSeguir = true;
+      this.teclado.setVisible(true);
+      if (this.vista.entrada === 'toque') this.teclado.soloLanzar(true);
       this.teclado.textoLanzar('Seguir ➜', 0x3f8a6b);
       return;
     }
