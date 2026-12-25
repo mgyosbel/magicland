@@ -42,4 +42,5 @@ src/
 - El trabajo se organiza en issues de GitHub (`mgyosbel/magicland`): épicas (label `epica`) e historias (label `historia`).
 - Una historia = una rama `historia/<numero>-<slug>` = un PR que cierra el issue (`Closes #N`).
 - Antes de abrir el PR: `npm run typecheck`, `npm test` y `npm run build` en verde.
+- El arte es lo más lento (cuota de generación limitada): ninguna historia espera por un issue de `arte`. Usa imágenes provisionales (placeholders) con el nombre y tamaño finales, de modo que el arte definitivo solo reemplace el archivo.
 - Respeta el "Fuera de alcance" de cada historia; si descubres trabajo nuevo, propón un issue en lugar de ampliarla.
