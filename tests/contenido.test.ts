@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
@@ -16,7 +17,11 @@ function valido(datos: unknown): Grimorio {
 describe('validarGrimorio', () => {
   it('acepta el Grimorio 0', () => {
     const g = valido(grimorio0);
-    expect(g.habilidades.map((h) => h.nombre)).toEqual(['Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas', 'Multiplicación Mágica']);
+    expect(g.habilidades.map((h) => h.nombre)).toEqual([
+      'Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas', 'Multiplicación Mágica',
+      'Pluma Minúscula', 'Palmada Silábica', 'Eco Fuerte', 'Pócima de Vocales', 'Hechizo del Reloj',
+    ]);
+    expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
   });
 
@@ -89,6 +94,17 @@ describe('validarGrimorio', () => {
     }
   });
 
+  it('el Jefe declara su arte y no exige más aciertos que Retos', () => {
+    const d = copia();
+    delete d.islas[0].jefe.arte;
+    d.islas[0].jefe.aciertos = 99;
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual([
+      expect.stringMatching(/^islas\[0\]\.jefe\.arte/),
+      expect.stringMatching(/^islas\[0\]\.jefe\.aciertos.*Retos/),
+    ]);
+  });
+
   it('rechaza el formato antiguo del Jefe con un error claro', () => {
     const d = copia();
     d.islas[0].jefe = { nombre: 'J', habilidad: 'mates.suma-3-cifras', grado: 4, accesorio: 'capa-escamas-estelares' };
@@ -128,16 +144,17 @@ describe('validarGrimorio', () => {
     expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
   });
 
-  it('el catálogo del Grimorio 0 tiene 10 Accesorios a la venta en azules (10–40) y la capa del Jefe', () => {
+  it('el catálogo del Grimorio 0: 10 Accesorios en azules, 3 del Bosque en rojas (10–40) y los de los Jefes', () => {
     const g = valido(grimorio0);
     const enVenta = g.accesorios.filter((a) => a.precio);
-    expect(enVenta).toHaveLength(10);
+    expect(enVenta.filter((a) => a.precio!.azules)).toHaveLength(10);
+    expect(enVenta.filter((a) => a.precio!.rojas).map((a) => a.id)).toEqual(['sombrero-buho', 'capa-musgo-lunar', 'varita-rama-plateada']);
     for (const a of enVenta) {
-      expect(a.precio!.rojas).toBeUndefined();
-      expect(a.precio!.azules).toBeGreaterThanOrEqual(10);
-      expect(a.precio!.azules).toBeLessThanOrEqual(40);
+      const precio = a.precio!.azules ?? a.precio!.rojas!;
+      expect(precio).toBeGreaterThanOrEqual(10);
+      expect(precio).toBeLessThanOrEqual(40);
     }
-    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares']);
+    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga']);
     const ranuras = Object.fromEntries(g.accesorios.map((a) => [a.id, a.ranura]));
     expect(ranuras).toEqual({
       'farol-bicicleta': 'bicicleta',
@@ -151,7 +168,17 @@ describe('validarGrimorio', () => {
       'capa-aurora': 'capa',
       'varita-cola-cometa': 'varita',
       'capa-escamas-estelares': 'capa',
+      'sombrero-buho': 'sombrero',
+      'capa-musgo-lunar': 'capa',
+      'varita-rama-plateada': 'varita',
+      'varita-luciernaga': 'varita',
     });
+  });
+
+  it('todo el arte que declaran las Islas existe en public/arte', () => {
+    for (const isla of valido(grimorio0).islas)
+      for (const archivo of [isla.tema.fondo, isla.jefe.arte, ...isla.paradas.map((p) => p.arte)])
+        expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
   });
 
   it('cada Isla declara su fondo, su bienvenida y sus Paradas', () => {

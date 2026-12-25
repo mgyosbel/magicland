@@ -5,7 +5,7 @@ import type { Genero } from '../../domain/perfil';
 export type Equipados = Partial<Record<Ranura, string>>;
 
 /** Sombreros cuyo arte trae parte trasera del ala (se dibuja detrás de la cabeza). */
-export const SOMBREROS_CON_ALA: ReadonlySet<string> = new Set<string>(['sombrero-luciernagas', 'sombrero-luna-creciente', 'sombrero-cresta-dino']);
+export const SOMBREROS_CON_ALA: ReadonlySet<string> = new Set<string>(['sombrero-luciernagas', 'sombrero-luna-creciente', 'sombrero-cresta-dino', 'sombrero-buho']);
 
 const CARPETA = 'arte/accesorios';
 

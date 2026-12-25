@@ -43,7 +43,7 @@ export class EscenaIsla extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['cuervo', 'baul', 'puertaRunica', 'medallon']);
+    cargarArte(this, ['cuervo', 'baul', 'medallon']);
     cargarAprendiz(this);
     const partida = this.registry.get('partida') as Partida;
     cargarArteIsla(this, this.islaElegida(partida, this.sys.settings.data as DatosIsla), { paradas: true });
@@ -193,6 +193,10 @@ export class EscenaIsla extends Phaser.Scene {
     const { x, y } = this.pos(jefe);
     const estado = disponibilidadJefe(this.partida.catalogo, this.partida.perfil, this.isla);
     const abierto = estado.tipo === 'abierto';
+    if (jefe.altura) {
+      const puerta = this.add.image(x, y + 60, claveArteGrimorio(jefe.arte)).setOrigin(0.5, 1).setDepth(2);
+      puerta.setScale(jefe.altura / puerta.height);
+    }
     const halo = this.add.circle(x, y, 110, abierto ? PALETA.luciernaga : PALETA.luzCalida, abierto ? 0.3 : 0.12).setDepth(1);
     this.tweens.add({ targets: halo, scale: abierto ? 1.4 : 1.25, alpha: 0.03, duration: abierto ? 900 : 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     const insignia = estado.tipo === 'vencido' ? ' ★' : abierto ? ' ⚔' : ' 🔒';
@@ -203,9 +207,9 @@ export class EscenaIsla extends Phaser.Scene {
     this.add.zone(x, y, 220, 260).setInteractive({ useHandCursor: true }).setDepth(25).on('pointerdown', () => {
       if (this.viajando) return;
       if (estado.tipo === 'cerrado') {
-        this.cuervo.decir(`El Guardián del Templo espera a que domines ${enumerar(estado.faltan)}. ¡Sigue entrenando!`);
+        this.cuervo.decir(`${jefe.nombre} espera a que domines ${enumerar(estado.faltan)}. ¡Sigue entrenando!`);
       } else {
-        if (estado.tipo === 'vencido') this.cuervo.decir('¡Ya venciste al Guardián! Puedes volver a retarlo cuando quieras.', null);
+        if (estado.tipo === 'vencido') this.cuervo.decir(`¡Ya venciste a ${jefe.nombre}! Puedes volver a retarlo cuando quieras.`, null);
         this.entrar({ x, y: y + 60 }, { jefe: this.isla.id });
       }
     });

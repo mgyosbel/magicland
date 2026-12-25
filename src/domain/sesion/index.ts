@@ -1,4 +1,4 @@
-import type { Grimorio, Habilidad, Isla, Mision } from '../../contenido/tipos';
+import type { Grimorio, Habilidad, Isla, Jefe, Mision } from '../../contenido/tipos';
 import type { Rng } from '../../mecanicas/azar';
 import { registrarResultado, umbralesDe, type EventoGrado } from '../grados';
 import { crearArbol, estadoDe, libroDeHechizos } from '../habilidades';
@@ -9,8 +9,9 @@ import { completarMision, otorgarAccesorioDeJefe, recompensaMision, type Recompe
 
 /** Intentos con pista antes de que el Cuervo Guía muestre la solución. */
 export const INTENTOS_ANTES_DE_AYUDA = 3;
-/** Retos del Jefe que hay que resolver a la primera para vencerlo. */
+/** Retos del Jefe que hay que resolver a la primera para vencerlo, si su Grimorio no dice otra cosa. */
 export const ACIERTOS_PARA_VENCER_JEFE = 5;
+export const aciertosParaVencer = (jefe: Jefe): number => jefe.aciertos ?? ACIERTOS_PARA_VENCER_JEFE;
 /** Retos del Desafío de Repaso. */
 export const RETOS_REPASO = 5;
 
@@ -188,7 +189,7 @@ export function terminarMision(perfil: Perfil, sesion: SesionMision, incubacion?
   let tesoro = completarMision(perfil.tesoro, sesion.habilidad.materia, sesion.aciertos);
   const jefe = sesion.tipo === 'jefe' ? sesion.isla?.jefe : undefined;
   let accesorio: string | undefined;
-  if (jefe && sesion.aciertos >= ACIERTOS_PARA_VENCER_JEFE && !tesoro.accesorios.includes(jefe.accesorio)) {
+  if (jefe && sesion.aciertos >= aciertosParaVencer(jefe) && !tesoro.accesorios.includes(jefe.accesorio)) {
     tesoro = otorgarAccesorioDeJefe(tesoro, jefe.accesorio);
     accesorio = jefe.accesorio;
   }

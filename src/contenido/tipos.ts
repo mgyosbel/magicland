@@ -67,7 +67,13 @@ export interface Jefe {
   nombre: string;
   /** En el orden del Grimorio; la última cierra el combate. */
   retos: RetosJefe[];
+  /** Aciertos a la primera para vencerlo (por defecto, ACIERTOS_PARA_VENCER_JEFE). */
+  aciertos?: number;
   accesorio: string;
+  /** Archivo en public/arte de la puerta del Jefe (se ve durante el combate). */
+  arte: string;
+  /** Si se da, también se dibuja sobre el mapa de la Isla con esta altura en píxeles; si no, ya está pintada en el fondo. */
+  altura?: number;
   posicion?: Posicion;
 }
 

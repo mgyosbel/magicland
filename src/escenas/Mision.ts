@@ -3,7 +3,7 @@ import { irA, siguiente, type DatosMision } from './navegacion';
 import type { EventoGrado } from '../domain/grados';
 import type { TipoReto } from '../domain/misiones';
 import {
-  ACIERTOS_PARA_VENCER_JEFE,
+  aciertosParaVencer,
   INTENTOS_ANTES_DE_AYUDA,
   iniciarJefe,
   iniciarMision,
@@ -40,6 +40,7 @@ const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia ta
 const ELOGIOS_CON_PISTA = ['¡Bien hecho! Lo encontraste.', '¡Eso es! Paso a paso.', '¡Muy bien, no te rendiste!'];
 
 const POS_OPERACION = { x: 700, y: 528 } as const;
+const ALTURA_PUERTA_JEFE = 165;
 
 /** Escena de Misión: encadena los Retos del plan, guarda tras cada uno y celebra al final. */
 export class EscenaMision extends Phaser.Scene {
@@ -76,7 +77,7 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   preload(): void {
-    cargarArte(this, ['cuervo', 'puertaRunica']);
+    cargarArte(this, ['cuervo']);
     const partida = this.registry.get('partida') as Partida;
     const isla = this.islaDeLaMision(partida);
     if (isla) {
@@ -126,11 +127,12 @@ export class EscenaMision extends Phaser.Scene {
   }
 
   private presentarJefe(): void {
-    const puerta = this.add.image(1150, 180, 'puertaRunica').setOrigin(0.5, 1).setScale(0.55).setAlpha(0.9);
-    puerta.setPosition(1180, 1000).setDepth(0);
+    const jefe = this.sesion.isla!.jefe;
+    const puerta = this.add.image(1180, 1000, claveArteGrimorio(jefe.arte)).setOrigin(0.5, 1).setAlpha(0.9).setDepth(0);
+    puerta.setScale(ALTURA_PUERTA_JEFE / puerta.height);
     this.tweens.add({ targets: puerta, alpha: 0.6, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.time.delayedCall(400, () =>
-      this.cuervo.decir(`¡El Guardián del Templo te reta! Resuelve ${ACIERTOS_PARA_VENCER_JEFE} a la primera para vencerme.`, null),
+      this.cuervo.decir(`¡${jefe.nombre} te reta! Resuelve ${aciertosParaVencer(jefe)} a la primera para vencerlo.`, null),
     );
   }
 
@@ -282,9 +284,9 @@ export class EscenaMision extends Phaser.Scene {
     const nombreAccesorio = accesorio && this.partida.catalogo.grimorios.flatMap((g) => g.accesorios).find((a) => a.id === accesorio)?.nombre;
     this.cuervo.decir(
       nombreAccesorio
-        ? `¡La puerta del templo se abre! Has ganado: ${nombreAccesorio}.`
+        ? `¡Lo has vencido! Has ganado: ${nombreAccesorio}.`
         : esJefe
-          ? '¡Qué valiente! El Guardián te espera para otra ronda cuando quieras.'
+          ? `¡Qué valiente! ${this.sesion.isla?.jefe.nombre} te espera para otra ronda cuando quieras.`
           : '¡Misión completada! Mira todo lo que has ganado.',
       'acierto',
     );
@@ -293,7 +295,7 @@ export class EscenaMision extends Phaser.Scene {
     const cy = ALTO / 2 - 20;
     const contenido = this.add.container(cx, cy).setDepth(5);
     contenido.add(panel(this, 0, 0, 820, 720));
-    const titulo = nombreAccesorio ? '¡Guardián vencido!' : esJefe ? '¡Buen combate!' : this.sesion.tipo === 'repaso' ? '¡Repaso completado!' : '¡Misión completada!';
+    const titulo = nombreAccesorio ? '¡Jefe vencido!' : esJefe ? '¡Buen combate!' : this.sesion.tipo === 'repaso' ? '¡Repaso completado!' : '¡Misión completada!';
     contenido.add(this.add.text(0, -270, titulo, estiloTexto(80, '#ffd45e')).setOrigin(0.5));
     const total = this.sesion.plan.retos.length;
     const filas = [

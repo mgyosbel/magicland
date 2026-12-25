@@ -1,4 +1,1277 @@
 {
   "version": 1,
-  "locuciones": {}
+  "locuciones": {
+    "es-abecedario-050616fc": {
+      "idioma": "es",
+      "texto": "abecedario"
+    },
+    "es-abuela-f60b3293": {
+      "idioma": "es",
+      "texto": "abuela"
+    },
+    "es-abuelo-040b489d": {
+      "idioma": "es",
+      "texto": "abuelo"
+    },
+    "es-agua-11d7944b": {
+      "idioma": "es",
+      "texto": "agua"
+    },
+    "es-aguacate-ee9c7cc8": {
+      "idioma": "es",
+      "texto": "aguacate"
+    },
+    "es-ahora-el-buho-canta-0b6758f4": {
+      "idioma": "es",
+      "texto": "Ahora el búho canta."
+    },
+    "es-ahora-lucecita-brilla-en-704c9cd1": {
+      "idioma": "es",
+      "texto": "Ahora Lucecita brilla en el árbol."
+    },
+    "es-ahora-miro-las-estrellas-dd5f794e": {
+      "idioma": "es",
+      "texto": "Ahora miro las estrellas."
+    },
+    "es-aire-15413892": {
+      "idioma": "es",
+      "texto": "aire"
+    },
+    "es-aldea-bcb1e862": {
+      "idioma": "es",
+      "texto": "aldea"
+    },
+    "es-angel-48aa60f3": {
+      "idioma": "es",
+      "texto": "ángel"
+    },
+    "es-anoche-brillo-la-luna-3040c76d": {
+      "idioma": "es",
+      "texto": "Anoche brilló la luna."
+    },
+    "es-anoche-zorrito-salto-el-fd3b9a6a": {
+      "idioma": "es",
+      "texto": "Anoche Zorrito saltó el tronco."
+    },
+    "es-arbol-46f8ccce": {
+      "idioma": "es",
+      "texto": "árbol"
+    },
+    "es-ardilla-0c4a4a6c": {
+      "idioma": "es",
+      "texto": "ardilla"
+    },
+    "es-ayer-buhito-canto-en-la-8e5f3fd3": {
+      "idioma": "es",
+      "texto": "Ayer Buhíto cantó en la rama."
+    },
+    "es-ayer-jugue-en-el-bosque-26410810": {
+      "idioma": "es",
+      "texto": "Ayer jugué en el bosque."
+    },
+    "es-ayer-pablo-cruzo-el-puen-e89a7690": {
+      "idioma": "es",
+      "texto": "Ayer Pablo cruzó el Puente."
+    },
+    "es-ayer-pinte-un-farol-fb5126cc": {
+      "idioma": "es",
+      "texto": "Ayer pinté un farol."
+    },
+    "es-azucar-696d61a7": {
+      "idioma": "es",
+      "texto": "azúcar"
+    },
+    "es-balcon-85f65cf7": {
+      "idioma": "es",
+      "texto": "balcón"
+    },
+    "es-baul-389b6e1f": {
+      "idioma": "es",
+      "texto": "baúl"
+    },
+    "es-bebe-18fe7376": {
+      "idioma": "es",
+      "texto": "bebé"
+    },
+    "es-bicicleta-b4b89335": {
+      "idioma": "es",
+      "texto": "bicicleta"
+    },
+    "es-bosque-3c04828c": {
+      "idioma": "es",
+      "texto": "bosque"
+    },
+    "es-bota-444562d1": {
+      "idioma": "es",
+      "texto": "bota"
+    },
+    "es-botella-b4c65234": {
+      "idioma": "es",
+      "texto": "botella"
+    },
+    "es-brujula-a06eab8e": {
+      "idioma": "es",
+      "texto": "brújula"
+    },
+    "es-bueno-ea57fd50": {
+      "idioma": "es",
+      "texto": "bueno"
+    },
+    "es-buhito-abre-los-ojos-ve-9798b3fe": {
+      "idioma": "es",
+      "texto": "Buhíto abre los Ojos. Ve un Ratón junto a la Piedra."
+    },
+    "es-buhito-dormira-en-su-nid-306ba1b7": {
+      "idioma": "es",
+      "texto": "Buhíto dormirá en su nido."
+    },
+    "es-buhito-lee-un-libro-de-h-9bd355a8": {
+      "idioma": "es",
+      "texto": "Buhíto lee un libro de hechizos."
+    },
+    "es-buhito-sabe-muchos-hechi-39060b14": {
+      "idioma": "es",
+      "texto": "Buhíto sabe muchos hechizos."
+    },
+    "es-buhito-tendra-un-sombrer-917fbb41": {
+      "idioma": "es",
+      "texto": "Buhíto tendrá un sombrero nuevo."
+    },
+    "es-buhito-tuvo-un-sueno-2b41b4c0": {
+      "idioma": "es",
+      "texto": "Buhíto tuvo un sueño."
+    },
+    "es-buhito-vendra-a-la-fiest-0051993c": {
+      "idioma": "es",
+      "texto": "Buhíto vendrá a la fiesta."
+    },
+    "es-buhito-y-lucecita-miran-81ec3ee6": {
+      "idioma": "es",
+      "texto": "Buhíto y Lucecita miran las Estrellas."
+    },
+    "es-buho-8903da31": {
+      "idioma": "es",
+      "texto": "búho"
+    },
+    "es-cafe-bea3f90d": {
+      "idioma": "es",
+      "texto": "café"
+    },
+    "es-calabaza-69771a52": {
+      "idioma": "es",
+      "texto": "calabaza"
+    },
+    "es-caliente-fc75dd5a": {
+      "idioma": "es",
+      "texto": "caliente"
+    },
+    "es-cama-ae3fc993": {
+      "idioma": "es",
+      "texto": "cama"
+    },
+    "es-camino-67d643d0": {
+      "idioma": "es",
+      "texto": "camino"
+    },
+    "es-camion-8d35c1ad": {
+      "idioma": "es",
+      "texto": "camión"
+    },
+    "es-cancion-fd443ba7": {
+      "idioma": "es",
+      "texto": "canción"
+    },
+    "es-canoa-68f02099": {
+      "idioma": "es",
+      "texto": "canoa"
+    },
+    "es-capa-ba88d292": {
+      "idioma": "es",
+      "texto": "capa"
+    },
+    "es-caperucita-cebf2ddc": {
+      "idioma": "es",
+      "texto": "caperucita"
+    },
+    "es-caracol-4a04b076": {
+      "idioma": "es",
+      "texto": "caracol"
+    },
+    "es-caramelo-ff548a47": {
+      "idioma": "es",
+      "texto": "caramelo"
+    },
+    "es-carcel-63669d28": {
+      "idioma": "es",
+      "texto": "cárcel"
+    },
+    "es-casa-e28b5021": {
+      "idioma": "es",
+      "texto": "casa"
+    },
+    "es-castillo-6b29df02": {
+      "idioma": "es",
+      "texto": "castillo"
+    },
+    "es-cesped-29d31488": {
+      "idioma": "es",
+      "texto": "césped"
+    },
+    "es-champinon-5d29a909": {
+      "idioma": "es",
+      "texto": "champiñón"
+    },
+    "es-chocolate-9d00529d": {
+      "idioma": "es",
+      "texto": "chocolate"
+    },
+    "es-cielo-1a06aba1": {
+      "idioma": "es",
+      "texto": "cielo"
+    },
+    "es-ciguena-c783b8c7": {
+      "idioma": "es",
+      "texto": "cigüeña"
+    },
+    "es-ciruela-702eaf48": {
+      "idioma": "es",
+      "texto": "ciruela"
+    },
+    "es-ciudad-10862929": {
+      "idioma": "es",
+      "texto": "ciudad"
+    },
+    "es-club-597b0021": {
+      "idioma": "es",
+      "texto": "club"
+    },
+    "es-cocodrilo-9a593e03": {
+      "idioma": "es",
+      "texto": "cocodrilo"
+    },
+    "es-col-bb9b8dfd": {
+      "idioma": "es",
+      "texto": "col"
+    },
+    "es-colibri-7ad6a444": {
+      "idioma": "es",
+      "texto": "colibrí"
+    },
+    "es-collar-9083c21c": {
+      "idioma": "es",
+      "texto": "collar"
+    },
+    "es-condor-a79753ab": {
+      "idioma": "es",
+      "texto": "cóndor"
+    },
+    "es-conejo-65d61c61": {
+      "idioma": "es",
+      "texto": "conejo"
+    },
+    "es-corazon-656293d4": {
+      "idioma": "es",
+      "texto": "corazón"
+    },
+    "es-cruz-b3c2d53b": {
+      "idioma": "es",
+      "texto": "cruz"
+    },
+    "es-cruzo-el-puente-al-otro-10f3afc4": {
+      "idioma": "es",
+      "texto": "Cruzo el Puente. Al otro lado hay un Caldero y un Farol."
+    },
+    "es-cuaderno-b37b9550": {
+      "idioma": "es",
+      "texto": "cuaderno"
+    },
+    "es-cuento-31f25a2b": {
+      "idioma": "es",
+      "texto": "cuento"
+    },
+    "es-cuerda-8356fd71": {
+      "idioma": "es",
+      "texto": "cuerda"
+    },
+    "es-cuervo-9d79b8a1": {
+      "idioma": "es",
+      "texto": "cuervo"
+    },
+    "es-cueva-9bd0b6ed": {
+      "idioma": "es",
+      "texto": "cueva"
+    },
+    "es-de-noche-brilla-lucecita-ed63a3bf": {
+      "idioma": "es",
+      "texto": "De Noche brilla Lucecita."
+    },
+    "es-debil-f116b662": {
+      "idioma": "es",
+      "texto": "débil"
+    },
+    "es-despues-70272471": {
+      "idioma": "es",
+      "texto": "después"
+    },
+    "es-dia-c96743e6": {
+      "idioma": "es",
+      "texto": "día"
+    },
+    "es-diccionario-3a76df29": {
+      "idioma": "es",
+      "texto": "diccionario"
+    },
+    "es-dificil-0d701f2c": {
+      "idioma": "es",
+      "texto": "difícil"
+    },
+    "es-dinosaurio-f59437ae": {
+      "idioma": "es",
+      "texto": "dinosaurio"
+    },
+    "es-dragon-cec5b379": {
+      "idioma": "es",
+      "texto": "dragón"
+    },
+    "es-edificio-a0ac427b": {
+      "idioma": "es",
+      "texto": "edificio"
+    },
+    "es-el-buho-duerme-en-la-ram-2d1d15f5": {
+      "idioma": "es",
+      "texto": "El Búho duerme en la rama."
+    },
+    "es-el-buho-mira-la-luna-648f92d8": {
+      "idioma": "es",
+      "texto": "El búho mira la luna."
+    },
+    "es-el-buho-volo-sobre-el-la-780c7590": {
+      "idioma": "es",
+      "texto": "El búho voló sobre el lago."
+    },
+    "es-el-caldero-burbujea-6bba02a6": {
+      "idioma": "es",
+      "texto": "El caldero burbujea."
+    },
+    "es-el-caldero-esta-caliente-59d09e5f": {
+      "idioma": "es",
+      "texto": "El Caldero está caliente."
+    },
+    "es-el-caldero-huele-a-fresa-275d3740": {
+      "idioma": "es",
+      "texto": "El caldero huele a fresas."
+    },
+    "es-el-conejo-come-una-zanah-1b56726d": {
+      "idioma": "es",
+      "texto": "El Conejo come una Zanahoria."
+    },
+    "es-el-cuervo-vuela-sobre-el-cd895b3a": {
+      "idioma": "es",
+      "texto": "El Cuervo vuela sobre el Lago."
+    },
+    "es-el-gato-de-leo-come-pesc-ed402389": {
+      "idioma": "es",
+      "texto": "El Gato de Leo come Pescado."
+    },
+    "es-el-gato-duerme-en-el-tej-0b3046d6": {
+      "idioma": "es",
+      "texto": "El gato duerme en el Tejado."
+    },
+    "es-el-mapache-lava-la-fruta-8d483d6a": {
+      "idioma": "es",
+      "texto": "El Mapache lava la Fruta."
+    },
+    "es-el-puente-es-de-madera-0dc1e182": {
+      "idioma": "es",
+      "texto": "El Puente es de madera."
+    },
+    "es-el-raton-vive-en-una-cue-dbccfc68": {
+      "idioma": "es",
+      "texto": "El Ratón vive en una Cueva."
+    },
+    "es-el-sapo-salta-en-el-char-dba60a42": {
+      "idioma": "es",
+      "texto": "El Sapo salta en el Charco."
+    },
+    "es-el-sapo-saltara-al-agua-e46d8689": {
+      "idioma": "es",
+      "texto": "El sapo saltará al agua."
+    },
+    "es-el-viento-mueve-las-rama-45699aef": {
+      "idioma": "es",
+      "texto": "El Viento mueve las Ramas."
+    },
+    "es-el-viento-sopla-las-hoja-ff549363": {
+      "idioma": "es",
+      "texto": "El Viento sopla. Las Hojas vuelan hasta el Río."
+    },
+    "es-el-zorro-come-moras-6e562050": {
+      "idioma": "es",
+      "texto": "El Zorro come Moras."
+    },
+    "es-el-zorro-corre-muy-rapid-1170d79e": {
+      "idioma": "es",
+      "texto": "El Zorro corre muy rápido."
+    },
+    "es-el-zorro-salto-el-charco-19f24ab3": {
+      "idioma": "es",
+      "texto": "El zorro saltó el charco."
+    },
+    "es-el-zorro-tiene-hambre-bu-128f9180": {
+      "idioma": "es",
+      "texto": "El Zorro tiene Hambre. Busca Moras."
+    },
+    "es-en-su-nido-duerme-buhito-72a74580": {
+      "idioma": "es",
+      "texto": "En su Nido duerme Buhíto."
+    },
+    "es-es-de-noche-el-buho-mira-3f679110": {
+      "idioma": "es",
+      "texto": "Es de Noche. El Búho mira la Luna."
+    },
+    "es-escoba-1a7511ea": {
+      "idioma": "es",
+      "texto": "escoba"
+    },
+    "es-escuela-d1b68b6f": {
+      "idioma": "es",
+      "texto": "escuela"
+    },
+    "es-estrella-8cff6f09": {
+      "idioma": "es",
+      "texto": "estrella"
+    },
+    "es-estudio-27aa407a": {
+      "idioma": "es",
+      "texto": "estudio"
+    },
+    "es-facil-81aa7443": {
+      "idioma": "es",
+      "texto": "fácil"
+    },
+    "es-familia-222615ac": {
+      "idioma": "es",
+      "texto": "familia"
+    },
+    "es-farol-54eb7a11": {
+      "idioma": "es",
+      "texto": "farol"
+    },
+    "es-farola-1eb1be50": {
+      "idioma": "es",
+      "texto": "farola"
+    },
+    "es-fin-f8c56fb6": {
+      "idioma": "es",
+      "texto": "fin"
+    },
+    "es-flor-1ce8c062": {
+      "idioma": "es",
+      "texto": "flor"
+    },
+    "es-flores-c208cac2": {
+      "idioma": "es",
+      "texto": "flores"
+    },
+    "es-frio-71b8f40e": {
+      "idioma": "es",
+      "texto": "frío"
+    },
+    "es-fuego-dca620fd": {
+      "idioma": "es",
+      "texto": "fuego"
+    },
+    "es-futbol-bbb329b9": {
+      "idioma": "es",
+      "texto": "fútbol"
+    },
+    "es-galleta-8a9036db": {
+      "idioma": "es",
+      "texto": "galleta"
+    },
+    "es-gato-ff3fc250": {
+      "idioma": "es",
+      "texto": "gato"
+    },
+    "es-golondrina-05032e18": {
+      "idioma": "es",
+      "texto": "golondrina"
+    },
+    "es-gris-6b027160": {
+      "idioma": "es",
+      "texto": "gris"
+    },
+    "es-grua-e5ef2250": {
+      "idioma": "es",
+      "texto": "grúa"
+    },
+    "es-hace-frio-la-ardilla-gua-33ed3e36": {
+      "idioma": "es",
+      "texto": "Hace Frío. La Ardilla guarda Nueces."
+    },
+    "es-hay-hojas-en-el-suelo-a3b6e434": {
+      "idioma": "es",
+      "texto": "Hay Hojas en el suelo."
+    },
+    "es-hay-un-farol-en-el-camin-40b6f643": {
+      "idioma": "es",
+      "texto": "Hay un Farol en el camino."
+    },
+    "es-hay-una-casa-en-el-arbol-56d209e6": {
+      "idioma": "es",
+      "texto": "Hay una Casa en el Árbol."
+    },
+    "es-helicoptero-71d27a68": {
+      "idioma": "es",
+      "texto": "helicóptero"
+    },
+    "es-hielo-0afced98": {
+      "idioma": "es",
+      "texto": "hielo"
+    },
+    "es-hipopotamo-fde6ea1c": {
+      "idioma": "es",
+      "texto": "hipopótamo"
+    },
+    "es-hoja-f72f2dc1": {
+      "idioma": "es",
+      "texto": "hoja"
+    },
+    "es-hoy-como-moras-f1926275": {
+      "idioma": "es",
+      "texto": "Hoy como moras."
+    },
+    "es-hoy-es-mi-cumpleanos-mam-9fcf62d3": {
+      "idioma": "es",
+      "texto": "Hoy es mi Cumpleaños. Mamá hace una Tarta de Chocolate."
+    },
+    "es-hoy-hugo-lleva-una-linte-f4ea27ab": {
+      "idioma": "es",
+      "texto": "Hoy Hugo lleva una Linterna."
+    },
+    "es-hoy-juego-con-zorrito-05e1b5ec": {
+      "idioma": "es",
+      "texto": "Hoy juego con Zorrito."
+    },
+    "es-hoy-lucia-ve-un-buho-en-e14b18d3": {
+      "idioma": "es",
+      "texto": "Hoy Lucía ve un Búho en el Árbol."
+    },
+    "es-huevo-07123b02": {
+      "idioma": "es",
+      "texto": "huevo"
+    },
+    "es-jabon-0a9f3c16": {
+      "idioma": "es",
+      "texto": "jabón"
+    },
+    "es-jaula-40055330": {
+      "idioma": "es",
+      "texto": "jaula"
+    },
+    "es-koala-ebe56495": {
+      "idioma": "es",
+      "texto": "koala"
+    },
+    "es-la-ardilla-come-nueces-bf34e80a": {
+      "idioma": "es",
+      "texto": "La Ardilla come nueces."
+    },
+    "es-la-ardilla-comera-nueces-c064393a": {
+      "idioma": "es",
+      "texto": "La ardilla comerá nueces."
+    },
+    "es-la-ardilla-guardo-nueces-b6b58623": {
+      "idioma": "es",
+      "texto": "La ardilla guardó nueces."
+    },
+    "es-la-lechuza-canta-su-nido-eac2983a": {
+      "idioma": "es",
+      "texto": "La Lechuza canta. Su Nido está en el Tejado."
+    },
+    "es-la-lechuza-mira-la-luna-78342322": {
+      "idioma": "es",
+      "texto": "La Lechuza mira la Luna."
+    },
+    "es-la-luciernaga-da-luz-5adebbda": {
+      "idioma": "es",
+      "texto": "La Luciérnaga da luz."
+    },
+    "es-la-luna-brilla-mucho-62c94fde": {
+      "idioma": "es",
+      "texto": "La Luna brilla mucho."
+    },
+    "es-la-magia-sale-de-la-vari-eda6ce13": {
+      "idioma": "es",
+      "texto": "La Magia sale de la Varita."
+    },
+    "es-la-nina-lleva-un-farol-y-693270c7": {
+      "idioma": "es",
+      "texto": "La niña lleva un Farol y una Capa."
+    },
+    "es-la-rana-salta-al-agua-334539ba": {
+      "idioma": "es",
+      "texto": "La rana salta al Agua."
+    },
+    "es-la-seta-de-ana-es-roja-82184c12": {
+      "idioma": "es",
+      "texto": "La Seta de Ana es roja."
+    },
+    "es-la-varita-de-sofia-es-nu-49cea98e": {
+      "idioma": "es",
+      "texto": "La Varita de Sofía es nueva."
+    },
+    "es-lagarto-81edfe29": {
+      "idioma": "es",
+      "texto": "lagarto"
+    },
+    "es-lago-ecc474b8": {
+      "idioma": "es",
+      "texto": "lago"
+    },
+    "es-lampara-316bf410": {
+      "idioma": "es",
+      "texto": "lámpara"
+    },
+    "es-lapiz-f29578a2": {
+      "idioma": "es",
+      "texto": "lápiz"
+    },
+    "es-las-luciernagas-brillan-4129c41c": {
+      "idioma": "es",
+      "texto": "Las luciérnagas brillan."
+    },
+    "es-lavo-una-manzana-con-map-0f79562b": {
+      "idioma": "es",
+      "texto": "Lavo una Manzana con Mapachito."
+    },
+    "es-lechuza-9b8f9cf5": {
+      "idioma": "es",
+      "texto": "lechuza"
+    },
+    "es-leer-3f56b7b9": {
+      "idioma": "es",
+      "texto": "leer"
+    },
+    "es-leon-1a289a86": {
+      "idioma": "es",
+      "texto": "león"
+    },
+    "es-limon-9ab04cff": {
+      "idioma": "es",
+      "texto": "limón"
+    },
+    "es-linterna-b3a0737e": {
+      "idioma": "es",
+      "texto": "linterna"
+    },
+    "es-llueve-en-el-bosque-el-s-0cf8effa": {
+      "idioma": "es",
+      "texto": "Llueve en el Bosque. El Sapo salta en el Charco."
+    },
+    "es-lobo-1823ca9b": {
+      "idioma": "es",
+      "texto": "lobo"
+    },
+    "es-lucecita-durmio-en-una-f-898041a8": {
+      "idioma": "es",
+      "texto": "Lucecita durmió en una flor."
+    },
+    "es-lucecita-es-muy-pequena-a015abc5": {
+      "idioma": "es",
+      "texto": "Lucecita es muy pequeña."
+    },
+    "es-lucecita-ilumina-el-cami-0d541c8a": {
+      "idioma": "es",
+      "texto": "Lucecita ilumina el camino."
+    },
+    "es-lucecita-podra-volar-mas-e7de7dcc": {
+      "idioma": "es",
+      "texto": "Lucecita podrá volar más alto."
+    },
+    "es-lucecita-va-a-dormir-pro-e30cdd4c": {
+      "idioma": "es",
+      "texto": "Lucecita va a dormir pronto."
+    },
+    "es-lucecita-vino-a-mi-casa-0bb3e256": {
+      "idioma": "es",
+      "texto": "Lucecita vino a mi casa."
+    },
+    "es-lucecita-volara-muy-alto-d7010308": {
+      "idioma": "es",
+      "texto": "Lucecita volará muy alto."
+    },
+    "es-lucecita-volo-hasta-la-l-56425924": {
+      "idioma": "es",
+      "texto": "Lucecita voló hasta la luna."
+    },
+    "es-lucecita-vuela-ilumina-e-1ec3d882": {
+      "idioma": "es",
+      "texto": "Lucecita vuela. Ilumina el Camino del Bosque con su Luz."
+    },
+    "es-luciernaga-57fdbd95": {
+      "idioma": "es",
+      "texto": "luciérnaga"
+    },
+    "es-luna-7c9451e3": {
+      "idioma": "es",
+      "texto": "luna"
+    },
+    "es-luz-ace1cd2c": {
+      "idioma": "es",
+      "texto": "luz"
+    },
+    "es-magico-1ca5a242": {
+      "idioma": "es",
+      "texto": "mágico"
+    },
+    "es-maiz-86d16c3b": {
+      "idioma": "es",
+      "texto": "maíz"
+    },
+    "es-manana-cruzaremos-el-pue-3f11d0fe": {
+      "idioma": "es",
+      "texto": "Mañana cruzaremos el puente."
+    },
+    "es-manana-jugare-en-el-rio-cee95501": {
+      "idioma": "es",
+      "texto": "Mañana jugaré en el río."
+    },
+    "es-manana-mapachito-lavara-24b2c7a0": {
+      "idioma": "es",
+      "texto": "Mañana Mapachito lavará la fruta."
+    },
+    "es-manana-pintare-una-seta-324ab14e": {
+      "idioma": "es",
+      "texto": "Mañana pintaré una seta."
+    },
+    "es-manana-visitaremos-la-cu-09b7c066": {
+      "idioma": "es",
+      "texto": "Mañana visitaremos la cueva."
+    },
+    "es-mantel-0cb2c34c": {
+      "idioma": "es",
+      "texto": "mantel"
+    },
+    "es-mapachito-duerme-en-el-a-a27319e4": {
+      "idioma": "es",
+      "texto": "Mapachito duerme en el árbol hueco."
+    },
+    "es-mapachito-hace-un-pastel-47da567c": {
+      "idioma": "es",
+      "texto": "Mapachito hace un pastel."
+    },
+    "es-mapachito-lavo-una-manza-350a080e": {
+      "idioma": "es",
+      "texto": "Mapachito lavó una manzana."
+    },
+    "es-mapachito-puso-la-cesta-a12c45d7": {
+      "idioma": "es",
+      "texto": "Mapachito puso la cesta en la mesa."
+    },
+    "es-mapachito-saldra-de-noch-c49ea763": {
+      "idioma": "es",
+      "texto": "Mapachito saldrá de noche."
+    },
+    "es-mapachito-tiene-una-cest-3bce3a94": {
+      "idioma": "es",
+      "texto": "Mapachito tiene una Cesta. Dentro hay Fresas y Manzanas."
+    },
+    "es-mapachito-trajo-fresas-780e479f": {
+      "idioma": "es",
+      "texto": "Mapachito trajo fresas."
+    },
+    "es-mapachito-va-a-abrir-el-c4903d65": {
+      "idioma": "es",
+      "texto": "Mapachito va a abrir el cofre."
+    },
+    "es-mar-3a3274ff": {
+      "idioma": "es",
+      "texto": "mar"
+    },
+    "es-maravilloso-750aa3ea": {
+      "idioma": "es",
+      "texto": "maravilloso"
+    },
+    "es-mariposa-0e052cfb": {
+      "idioma": "es",
+      "texto": "mariposa"
+    },
+    "es-mariquita-e7858ab8": {
+      "idioma": "es",
+      "texto": "mariquita"
+    },
+    "es-matematicas-582b7b65": {
+      "idioma": "es",
+      "texto": "matemáticas"
+    },
+    "es-melon-da27d3e7": {
+      "idioma": "es",
+      "texto": "melón"
+    },
+    "es-menu-5491cc8a": {
+      "idioma": "es",
+      "texto": "menú"
+    },
+    "es-mesa-5ae3326b": {
+      "idioma": "es",
+      "texto": "mesa"
+    },
+    "es-mi-abuela-hace-galletas-6dfd267f": {
+      "idioma": "es",
+      "texto": "Mi Abuela hace Galletas."
+    },
+    "es-mi-abuelo-hace-pan-lo-co-7ad972f6": {
+      "idioma": "es",
+      "texto": "Mi Abuelo hace Pan. Lo comemos con Miel."
+    },
+    "es-mi-capa-es-azul-dc9fe6e6": {
+      "idioma": "es",
+      "texto": "Mi Capa es azul."
+    },
+    "es-mi-gato-duerme-en-la-cam-d95d485c": {
+      "idioma": "es",
+      "texto": "Mi Gato duerme en la Cama."
+    },
+    "es-mi-hermana-vive-en-madri-f328b86d": {
+      "idioma": "es",
+      "texto": "Mi Hermana vive en Madrid."
+    },
+    "es-mi-perro-se-llama-toby-ff0e1a3e": {
+      "idioma": "es",
+      "texto": "Mi Perro se llama Toby."
+    },
+    "es-mi-tia-vive-en-sevilla-6ef24fb9": {
+      "idioma": "es",
+      "texto": "Mi Tía vive en Sevilla."
+    },
+    "es-mi-varita-tiene-una-estr-add69601": {
+      "idioma": "es",
+      "texto": "Mi Varita tiene una estrella."
+    },
+    "es-miedo-6bc87983": {
+      "idioma": "es",
+      "texto": "miedo"
+    },
+    "es-mil-501d7ce9": {
+      "idioma": "es",
+      "texto": "mil"
+    },
+    "es-mira-el-cielo-hay-muchas-ca9584cc": {
+      "idioma": "es",
+      "texto": "Mira el Cielo. Hay muchas Estrellas y una Luciérnaga."
+    },
+    "es-mochila-1bee8ea2": {
+      "idioma": "es",
+      "texto": "mochila"
+    },
+    "es-montana-681eeb61": {
+      "idioma": "es",
+      "texto": "montaña"
+    },
+    "es-motor-2a79162e": {
+      "idioma": "es",
+      "texto": "motor"
+    },
+    "es-movil-d6dd6d71": {
+      "idioma": "es",
+      "texto": "móvil"
+    },
+    "es-murcielago-9ce15ada": {
+      "idioma": "es",
+      "texto": "murciélago"
+    },
+    "es-museo-e4916678": {
+      "idioma": "es",
+      "texto": "museo"
+    },
+    "es-musica-64e2d0f5": {
+      "idioma": "es",
+      "texto": "música"
+    },
+    "es-nariz-49b3ef69": {
+      "idioma": "es",
+      "texto": "nariz"
+    },
+    "es-nido-54e6769d": {
+      "idioma": "es",
+      "texto": "nido"
+    },
+    "es-nieve-0f6b544e": {
+      "idioma": "es",
+      "texto": "nieve"
+    },
+    "es-noche-e50e9cc8": {
+      "idioma": "es",
+      "texto": "noche"
+    },
+    "es-nosotros-anduvimos-por-e-5cdf7b19": {
+      "idioma": "es",
+      "texto": "Nosotros anduvimos por el bosque."
+    },
+    "es-oceano-fe450fad": {
+      "idioma": "es",
+      "texto": "océano"
+    },
+    "es-oido-2be92b5f": {
+      "idioma": "es",
+      "texto": "oído"
+    },
+    "es-pais-18e897a7": {
+      "idioma": "es",
+      "texto": "país"
+    },
+    "es-pajaro-b16858b9": {
+      "idioma": "es",
+      "texto": "pájaro"
+    },
+    "es-paloma-fe38a289": {
+      "idioma": "es",
+      "texto": "paloma"
+    },
+    "es-pan-1b1a3ba0": {
+      "idioma": "es",
+      "texto": "pan"
+    },
+    "es-pantalon-648d41c3": {
+      "idioma": "es",
+      "texto": "pantalón"
+    },
+    "es-papel-4632edd3": {
+      "idioma": "es",
+      "texto": "papel"
+    },
+    "es-paraguas-8cc18683": {
+      "idioma": "es",
+      "texto": "paraguas"
+    },
+    "es-pared-68f0cc25": {
+      "idioma": "es",
+      "texto": "pared"
+    },
+    "es-pato-798cce33": {
+      "idioma": "es",
+      "texto": "pato"
+    },
+    "es-peine-e9be1180": {
+      "idioma": "es",
+      "texto": "peine"
+    },
+    "es-pelicano-51a90dfd": {
+      "idioma": "es",
+      "texto": "pelícano"
+    },
+    "es-pelota-328178a8": {
+      "idioma": "es",
+      "texto": "pelota"
+    },
+    "es-pez-272348e0": {
+      "idioma": "es",
+      "texto": "pez"
+    },
+    "es-piano-67e6d2ea": {
+      "idioma": "es",
+      "texto": "piano"
+    },
+    "es-piedra-0c9a5d1a": {
+      "idioma": "es",
+      "texto": "piedra"
+    },
+    "es-pina-de4aa081": {
+      "idioma": "es",
+      "texto": "piña"
+    },
+    "es-platano-bde0a951": {
+      "idioma": "es",
+      "texto": "plátano"
+    },
+    "es-plato-89c3f6b5": {
+      "idioma": "es",
+      "texto": "plato"
+    },
+    "es-pluma-05712222": {
+      "idioma": "es",
+      "texto": "pluma"
+    },
+    "es-poeta-fe41dfb4": {
+      "idioma": "es",
+      "texto": "poeta"
+    },
+    "es-pongo-la-seta-en-la-cest-b71f75f8": {
+      "idioma": "es",
+      "texto": "Pongo la Seta en la Cesta."
+    },
+    "es-puerta-caee667e": {
+      "idioma": "es",
+      "texto": "puerta"
+    },
+    "es-queso-c168aec0": {
+      "idioma": "es",
+      "texto": "queso"
+    },
+    "es-rama-96b13722": {
+      "idioma": "es",
+      "texto": "rama"
+    },
+    "es-rapido-e2c59ff7": {
+      "idioma": "es",
+      "texto": "rápido"
+    },
+    "es-raton-349f4cbc": {
+      "idioma": "es",
+      "texto": "ratón"
+    },
+    "es-red-f9b40258": {
+      "idioma": "es",
+      "texto": "red"
+    },
+    "es-reina-57b96926": {
+      "idioma": "es",
+      "texto": "reina"
+    },
+    "es-reir-b5efa866": {
+      "idioma": "es",
+      "texto": "reír"
+    },
+    "es-reloj-65428a35": {
+      "idioma": "es",
+      "texto": "reloj"
+    },
+    "es-rio-6417051a": {
+      "idioma": "es",
+      "texto": "río"
+    },
+    "es-rueda-87fa8404": {
+      "idioma": "es",
+      "texto": "rueda"
+    },
+    "es-ruido-e90dfb9a": {
+      "idioma": "es",
+      "texto": "ruido"
+    },
+    "es-ruisenor-af5b7ac2": {
+      "idioma": "es",
+      "texto": "ruiseñor"
+    },
+    "es-sabado-5e84c60e": {
+      "idioma": "es",
+      "texto": "sábado"
+    },
+    "es-sal-a7668323": {
+      "idioma": "es",
+      "texto": "sal"
+    },
+    "es-sandia-aea8a446": {
+      "idioma": "es",
+      "texto": "sandía"
+    },
+    "es-sapo-f25655a8": {
+      "idioma": "es",
+      "texto": "sapo"
+    },
+    "es-se-me-rompio-el-zapato-3fe42fec": {
+      "idioma": "es",
+      "texto": "Se me rompió el Zapato."
+    },
+    "es-senor-679bfd24": {
+      "idioma": "es",
+      "texto": "señor"
+    },
+    "es-seta-4e023eba": {
+      "idioma": "es",
+      "texto": "seta"
+    },
+    "es-sillon-7b12bda7": {
+      "idioma": "es",
+      "texto": "sillón"
+    },
+    "es-sofa-799967ff": {
+      "idioma": "es",
+      "texto": "sofá"
+    },
+    "es-sol-ab43f72d": {
+      "idioma": "es",
+      "texto": "sol"
+    },
+    "es-sombrero-97a02a42": {
+      "idioma": "es",
+      "texto": "sombrero"
+    },
+    "es-sur-8d846f49": {
+      "idioma": "es",
+      "texto": "sur"
+    },
+    "es-tambor-6d6b442c": {
+      "idioma": "es",
+      "texto": "tambor"
+    },
+    "es-teatro-6e59d684": {
+      "idioma": "es",
+      "texto": "teatro"
+    },
+    "es-tejado-9d6bd0ca": {
+      "idioma": "es",
+      "texto": "tejado"
+    },
+    "es-telarana-ead34e27": {
+      "idioma": "es",
+      "texto": "telaraña"
+    },
+    "es-television-70360844": {
+      "idioma": "es",
+      "texto": "televisión"
+    },
+    "es-tenedor-42f83350": {
+      "idioma": "es",
+      "texto": "tenedor"
+    },
+    "es-tengo-una-capa-tambien-t-fbf0c457": {
+      "idioma": "es",
+      "texto": "Tengo una Capa. También tengo un Sombrero y una Varita."
+    },
+    "es-tia-183359f6": {
+      "idioma": "es",
+      "texto": "tía"
+    },
+    "es-tienda-95b221e2": {
+      "idioma": "es",
+      "texto": "tienda"
+    },
+    "es-tigre-ad4f146e": {
+      "idioma": "es",
+      "texto": "tigre"
+    },
+    "es-tobogan-73d7b0fe": {
+      "idioma": "es",
+      "texto": "tobogán"
+    },
+    "es-tomate-c80a42ed": {
+      "idioma": "es",
+      "texto": "tomate"
+    },
+    "es-tortuga-4af78d79": {
+      "idioma": "es",
+      "texto": "tortuga"
+    },
+    "es-tres-3290e2d7": {
+      "idioma": "es",
+      "texto": "tres"
+    },
+    "es-tunel-6600ee2d": {
+      "idioma": "es",
+      "texto": "túnel"
+    },
+    "es-una-estrella-cae-del-cie-5ecfc4eb": {
+      "idioma": "es",
+      "texto": "Una Estrella cae del cielo."
+    },
+    "es-una-luciernaga-vuela-de-9e9d073a": {
+      "idioma": "es",
+      "texto": "Una Luciérnaga vuela de Noche."
+    },
+    "es-vamos-a-buscar-luciernag-19d4a6b9": {
+      "idioma": "es",
+      "texto": "Vamos a buscar luciérnagas."
+    },
+    "es-vamos-al-bosque-con-mart-a784f1ba": {
+      "idioma": "es",
+      "texto": "Vamos al Bosque con Marta."
+    },
+    "es-varita-3a2413da": {
+      "idioma": "es",
+      "texto": "varita"
+    },
+    "es-ventana-503fc83c": {
+      "idioma": "es",
+      "texto": "ventana"
+    },
+    "es-veo-una-seta-roja-da38803a": {
+      "idioma": "es",
+      "texto": "Veo una Seta roja."
+    },
+    "es-viento-f8cb5cba": {
+      "idioma": "es",
+      "texto": "viento"
+    },
+    "es-voy-a-encender-el-farol-7781a51b": {
+      "idioma": "es",
+      "texto": "Voy a encender el farol."
+    },
+    "es-yo-camino-por-el-bosque-c4b89cbd": {
+      "idioma": "es",
+      "texto": "Yo camino por el bosque."
+    },
+    "es-yo-cruce-el-puente-colga-368ef845": {
+      "idioma": "es",
+      "texto": "Yo crucé el puente colgante."
+    },
+    "es-yo-dije-una-palabra-magi-a578b3af": {
+      "idioma": "es",
+      "texto": "Yo dije una palabra mágica."
+    },
+    "es-yo-dire-el-hechizo-6642855b": {
+      "idioma": "es",
+      "texto": "Yo diré el hechizo."
+    },
+    "es-yo-encendere-el-farol-80d9c0b6": {
+      "idioma": "es",
+      "texto": "Yo encenderé el farol."
+    },
+    "es-yo-hare-una-pocion-magic-9a14ee22": {
+      "idioma": "es",
+      "texto": "Yo haré una poción mágica."
+    },
+    "es-yo-hice-una-pocion-9c6387c9": {
+      "idioma": "es",
+      "texto": "Yo hice una poción."
+    },
+    "es-yo-oigo-el-viento-7fd069b1": {
+      "idioma": "es",
+      "texto": "Yo oigo el viento."
+    },
+    "es-yo-pongo-la-seta-en-el-c-4dadaf1a": {
+      "idioma": "es",
+      "texto": "Yo pongo la seta en el caldero."
+    },
+    "es-yo-tengo-una-varita-d84b60b9": {
+      "idioma": "es",
+      "texto": "Yo tengo una varita."
+    },
+    "es-zapato-04c85556": {
+      "idioma": "es",
+      "texto": "zapato"
+    },
+    "es-zorrito-busca-moras-con-5569a8ae": {
+      "idioma": "es",
+      "texto": "Zorrito busca Moras con Mapachito."
+    },
+    "es-zorrito-come-moras-990259b0": {
+      "idioma": "es",
+      "texto": "Zorrito come moras."
+    },
+    "es-zorrito-duerme-en-una-cu-63c3941b": {
+      "idioma": "es",
+      "texto": "Zorrito duerme en una Cueva. Sueña con Conejos y Setas."
+    },
+    "es-zorrito-encontro-una-lla-33312c4d": {
+      "idioma": "es",
+      "texto": "Zorrito encontró una llave."
+    },
+    "es-zorrito-fue-al-rio-ecc61372": {
+      "idioma": "es",
+      "texto": "Zorrito fue al río."
+    },
+    "es-zorrito-ira-al-rio-7b3ada67": {
+      "idioma": "es",
+      "texto": "Zorrito irá al río."
+    },
+    "es-zorrito-va-a-cruzar-el-p-9d5d2e8b": {
+      "idioma": "es",
+      "texto": "Zorrito va a cruzar el puente."
+    },
+    "es-zorrito-va-al-rio-fb29b8a9": {
+      "idioma": "es",
+      "texto": "Zorrito va al río."
+    }
+  }
 }

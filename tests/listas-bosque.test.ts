@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Grado } from '../src/contenido';
 import { acentuacion, encuentrosVocalicos, silabaTonica, silabear, tieneTiempoCompuesto, tieneTilde } from '../src/contenido/lengua';
-import listasJson from '../src/contenido/listas/bosque.json';
+import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import type { EntradaClasificar } from '../src/mecanicas/clasificar/generador';
 import type { CartelCorregir } from '../src/mecanicas/corregir/generador';
 import { MECANICAS } from '../src/mecanicas/registro';
 
-const listas = listasJson as Record<string, Grado[]>;
+const listas: Record<string, Grado[]> = Object.fromEntries(
+  (grimorio0.habilidades as { id: string; materia: string; grados: Grado[] }[]).filter((h) => h.materia === 'lengua').map((h) => [h.id, h.grados]),
+);
 const grados = (habilidad: string) => listas[habilidad]!;
 const retos = (g: Grado) => g.parametros.retos as EntradaClasificar[];
 const carteles = (g: Grado) => g.parametros.carteles as CartelCorregir[];
