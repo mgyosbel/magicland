@@ -71,6 +71,7 @@ export interface DatosPruebaMecanica {
 
 export type Destino =
   | { escena: 'Arranque'; datos?: Record<string, never> }
+  | { escena: 'Selector'; datos?: Record<string, never> }
   | { escena: 'Archipielago'; datos?: Record<string, never> }
   | { escena: 'Isla'; datos?: DatosIsla }
   | { escena: 'Mision'; datos: DatosMision }
@@ -90,6 +91,7 @@ export const ARCHIPIELAGO: Destino = { escena: 'Archipielago', datos: {} };
 
 export const destinos = {
   archipielago: (): Destino => ARCHIPIELAGO,
+  selector: (): Destino => ({ escena: 'Selector', datos: {} }),
   isla: (isla?: string): Destino => ({ escena: 'Isla', datos: isla ? { isla } : {} }),
   mision: (datos: Omit<DatosMision, 'volver'>, volver?: Destino): Destino => ({ escena: 'Mision', datos: { ...datos, volver } }),
   rincon: (isla: string): Destino => ({ escena: 'Rincon', datos: { isla } }),
@@ -126,18 +128,25 @@ export function destinoPedido(parametros: URLSearchParams): Destino | null {
   if (historia) return destinos.historiaRincon(historia);
   const capitulo = parametros.get('capitulo');
   if (capitulo) return destinos.capitulo(capitulo);
+  if (parametros.has('selector')) return destinos.selector();
   if (parametros.has('directo')) return ARCHIPIELAGO;
   return null;
 }
 
-/**
- * Escena tras la pantalla de inicio. Un Perfil por personalizar pasa una vez por
- * Personalización → Prólogo → Archipiélago; un destino pedido explícitamente en la URL manda.
- */
-export function destinoTrasArranque(porPersonalizar: boolean, pedido: Destino | null): Destino {
-  if (pedido) return pedido;
+/** Adónde va un Perfil al entrar: si está por personalizar, una vez por Personalización → Prólogo → Archipiélago. */
+export function destinoAlEntrar(porPersonalizar: boolean): Destino {
   if (!porPersonalizar) return ARCHIPIELAGO;
   return destinos.personalizacion(destinos.prologo(ARCHIPIELAGO));
+}
+
+/**
+ * Escena tras la pantalla de inicio. Con 2 o más Perfiles, el Selector de Perfiles; con uno se entra directo.
+ * Un destino pedido explícitamente en la URL manda.
+ */
+export function destinoTrasArranque(porPersonalizar: boolean, pedido: Destino | null, perfiles = 1): Destino {
+  if (pedido) return pedido;
+  if (perfiles >= 2) return destinos.selector();
+  return destinoAlEntrar(porPersonalizar);
 }
 
 /** Lo mínimo de una escena de Phaser para navegar (evita importar Phaser aquí). */

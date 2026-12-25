@@ -6,7 +6,7 @@ import type { Partida } from '../partida';
 import { cargarArte, texturaChispa } from './recursos';
 import { AprendizVisual, cargarAccesorios, cargarAprendiz } from './ui/AprendizVisual';
 import { cargarCriaturas, crearAcompanante } from './ui/arteCriaturas';
-import { estiloTexto, sonar } from './ui/base';
+import { Boton, estiloTexto, sonar } from './ui/base';
 import { mostrarAvisoVersion } from './ui/AvisoVersion';
 import { crearMarcador } from './ui/Marcador';
 import { BicicletaVisual } from './ui/BicicletaVisual';
@@ -62,7 +62,21 @@ export class EscenaArchipielago extends Phaser.Scene {
     this.crearMarcador();
     crearBotonBaul(this, 150, 190, destinos.archipielago(), () => !this.volando).setDepth(40);
     mostrarAvisoVersion(this, ANCHO / 2, 70);
+    void this.crearCambiar();
     this.cameras.main.fadeIn(400, 11, 6, 32);
+  }
+
+  /** Botón pequeño para volver al Selector de Perfiles; solo si hay 2 o más Perfiles. */
+  private async crearCambiar(): Promise<void> {
+    const perfiles = await this.partida.listarPerfiles();
+    if (perfiles.length < 2 || !this.scene.isActive()) return;
+    new Boton(this, 150, ALTO - 80, {
+      ancho: 220,
+      alto: 90,
+      texto: 'cambiar',
+      tamano: 40,
+      alPulsar: () => !this.volando && irA(this, destinos.selector()),
+    }).setDepth(40);
   }
 
   private aPantalla(p: Punto): Punto {

@@ -18,6 +18,7 @@ import { EscenaTienda } from './escenas/Tienda';
 import { EscenaRincon } from './escenas/Rincon';
 import { EscenaHistoriaRincon } from './escenas/HistoriaRincon';
 import { EscenaBaul } from './escenas/Baul';
+import { EscenaSelector } from './escenas/Selector';
 import { ANCHO, ALTO, PALETA } from './escenas/estilo';
 import { aplicarResolucion, mostrarDiagnostico, opcionesDiagnostico } from './diagnostico';
 import { crearAvisoVersion } from './actualizacion';
@@ -40,7 +41,8 @@ async function iniciar(): Promise<void> {
   ]);
 
   const parametros = new URLSearchParams(location.search);
-  const destino = destinoTrasArranque(partida.aprendiz.porPersonalizar, destinoPedido(parametros));
+  const perfiles = await partida.listarPerfiles();
+  const destino = destinoTrasArranque(partida.aprendiz.porPersonalizar, destinoPedido(parametros), perfiles.length);
   const diagnostico = opcionesDiagnostico(parametros);
   const juego = new Phaser.Game({
     type: diagnostico.forzarCanvas ? Phaser.CANVAS : Phaser.AUTO,
@@ -48,7 +50,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO * diagnostico.resolucion, height: ALTO * diagnostico.resolucion },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica, EscenaTienda, EscenaBaul, EscenaRincon, EscenaHistoriaRincon, EscenaCapitulo],
+    scene: [Arranque, EscenaSelector, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica, EscenaTienda, EscenaBaul, EscenaRincon, EscenaHistoriaRincon, EscenaCapitulo],
   });
   aplicarResolucion(juego, diagnostico.resolucion, ANCHO, ALTO);
   if (diagnostico.mostrar) mostrarDiagnostico(juego);

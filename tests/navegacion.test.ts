@@ -4,6 +4,20 @@ import { ARCHIPIELAGO, destinoPedido, destinos, destinoTrasArranque, irA, siguie
 const url = (q: string) => new URLSearchParams(q);
 
 describe('destinoTrasArranque', () => {
+  it('con 2 o más Perfiles va al Selector de Perfiles', () => {
+    expect(destinoTrasArranque(false, null, 2)).toEqual({ escena: 'Selector', datos: {} });
+    expect(destinoTrasArranque(true, null, 4)).toEqual({ escena: 'Selector', datos: {} });
+  });
+
+  it('con un Perfil entra directo', () => {
+    expect(destinoTrasArranque(false, null, 1)).toEqual(ARCHIPIELAGO);
+  });
+
+  it('un destino pedido manda aunque haya varios Perfiles', () => {
+    const pedido = destinos.libro();
+    expect(destinoTrasArranque(false, pedido, 3)).toBe(pedido);
+  });
+
   it('un Perfil por personalizar pasa por Personalización, luego Prólogo y acaba en el Archipiélago', () => {
     expect(destinoTrasArranque(true, null)).toEqual({
       escena: 'Personalizacion',
