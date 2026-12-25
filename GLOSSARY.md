@@ -175,7 +175,7 @@ _Avoid_: Cromo, pegatina, sticker
 Sección del Baúl del Aprendiz donde se ven las Estampas de todos los Rincones Secretos y se vuelve a escuchar la historia de cada Rincón completo.
 
 **Capítulo**:
-Historia narrada, al estilo del Prólogo, que se desbloquea al vencer a un Jefe y se puede volver a escuchar.
+Historia narrada de una Isla, al estilo del Prólogo, que continúa la historia del Reino: al vencer a su Jefe, la Isla devuelve su energía al Gran Reloj del Sol. Se escucha justo después de vencer al Jefe y se puede volver a escuchar en el Libro de Hechizos.
 
 ## Contenido
 
