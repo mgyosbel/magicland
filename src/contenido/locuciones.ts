@@ -64,12 +64,13 @@ function sinRepetidas(locuciones: Iterable<Locucion>): Locucion[] {
   return [...vistas.values()];
 }
 
-/** Todas las Locuciones de un Grimorio, sin repetidas: la lista `audio`, los textos de sus Grados de Lengua y las frases de sus Estampas. */
+/** Todas las Locuciones de un Grimorio, sin repetidas: la lista `audio`, los textos de sus Grados de Lengua las frases de sus Estampas y de sus Capítulos. */
 export function locucionesDe(grimorio: Grimorio): Locucion[] {
   return sinRepetidas([
     ...(grimorio.audio ?? []),
     ...grimorio.habilidades.flatMap((h) => h.grados.flatMap(locucionesDeGrado)),
     ...grimorio.islas.flatMap((i) => i.rincon?.estampas.map((e) => e.frase) ?? []),
+    ...grimorio.islas.flatMap((i) => i.capitulo?.paginas.map((p) => p.frase) ?? []),
   ]);
 }
 

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { irA, siguiente, type DatosMision } from './navegacion';
+import { destinos, irA, siguiente, type DatosMision } from './navegacion';
+import { capituloTrasJefe } from '../domain/capitulos';
 import type { EventoGrado } from '../domain/grados';
 import type { TipoReto } from '../domain/misiones';
 import {
@@ -333,8 +334,21 @@ export class EscenaMision extends Phaser.Scene {
       contenido.add(t);
       this.tweens.add({ targets: t, alpha: 1, x: { from: -60, to: 0 }, delay: 300 + i * 350, duration: 350, ease: 'Back.out', onStart: () => sonar(this, 'estrella') });
     });
-    contenido.add(new Boton(this, -190, 250, { ancho: 340, alto: 130, texto: 'Otra vez', tamano: 56, color: 0x4b2f8f, alPulsar: () => this.scene.restart(this.datos) }));
-    contenido.add(new Boton(this, 190, 250, { ancho: 340, alto: 130, texto: 'Volver', tamano: 56, color: 0xe08a1e, alPulsar: () => this.volver() }));
+    const isla = this.sesion.isla;
+    if (isla && capituloTrasJefe(perfil.tesoro, isla, accesorio)) {
+      // La primera victoria sobre el Jefe sigue con su Capítulo y luego vuelve a la Isla.
+      let iniciado = false;
+      const escuchar = (): void => {
+        if (iniciado) return;
+        iniciado = true;
+        irA(this, destinos.capitulo(isla.id, destinos.isla(isla.id)));
+      };
+      contenido.add(new Boton(this, 0, 250, { ancho: 480, alto: 130, texto: 'Continuar ▶', tamano: 56, color: 0xe08a1e, alPulsar: escuchar }));
+      this.time.delayedCall(6000, escuchar);
+    } else {
+      contenido.add(new Boton(this, -190, 250, { ancho: 340, alto: 130, texto: 'Otra vez', tamano: 56, color: 0x4b2f8f, alPulsar: () => this.scene.restart(this.datos) }));
+      contenido.add(new Boton(this, 190, 250, { ancho: 340, alto: 130, texto: 'Volver', tamano: 56, color: 0xe08a1e, alPulsar: () => this.volver() }));
+    }
     contenido.setScale(0.6).setAlpha(0);
     this.tweens.add({ targets: contenido, scale: 1, alpha: 1, duration: 450, ease: 'Back.out' });
     this.celebrar(cx, cy, 120);

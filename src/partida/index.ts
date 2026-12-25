@@ -31,6 +31,7 @@ import {
   type ResultadoCompraLlave,
 } from '../domain/rincones';
 import { crearCatalogo, type Catalogo } from '../domain/sesion';
+import { escucharCapitulo, estadoCapitulo, type EstadoCapitulo } from '../domain/capitulos';
 import { prepararImportacion, type ResultadoImportacion } from '../familia/grimorios';
 import { MECANICAS_DISPONIBLES } from '../mecanicas/registro';
 import type { AlmacenGrimorios, AlmacenPerfiles } from '../persistencia';
@@ -248,6 +249,19 @@ export class Partida {
     const r = comprarLlave(this.actual.tesoro, isla);
     if (r.ok) this.guardar({ ...this.actual, tesoro: r.tesoro });
     return r;
+  }
+
+  estadoCapitulo(islaId: string): EstadoCapitulo {
+    const isla = this.catalogo.isla(islaId);
+    return isla ? estadoCapitulo(this.actual.tesoro, isla) : 'ninguno';
+  }
+
+  /** Apunta el Capítulo de la Isla como escuchado (deja de ser «¡Nuevo!»). */
+  escucharCapitulo(islaId: string): void {
+    const isla = this.catalogo.isla(islaId);
+    if (!isla) return;
+    const tesoro = escucharCapitulo(this.actual.tesoro, isla);
+    if (tesoro !== this.actual.tesoro) this.guardar({ ...this.actual, tesoro });
   }
 
   /** Elige la Criatura acompañante (null: ninguna). */

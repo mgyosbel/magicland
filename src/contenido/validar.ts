@@ -13,6 +13,7 @@ import {
   type Parada,
   type Posicion,
   type Precio,
+  type Capitulo,
   type Rincon,
   type Umbrales,
 } from './tipos';
@@ -213,7 +214,20 @@ class Validador {
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
       ...this.criaturas(o, ruta),
       ...(o.rincon !== undefined ? { rincon: this.rincon(o.rincon, `${ruta}.rincon`) } : {}),
+      ...(o.capitulo !== undefined ? { capitulo: this.capitulo(o.capitulo, `${ruta}.capitulo`) } : {}),
     };
+  }
+
+  private capitulo(valor: unknown, ruta: string): Capitulo {
+    const o = this.objeto(valor, ruta) ?? {};
+    const paginas = this.lista(o, 'paginas', ruta).flatMap((v, i) => {
+      const r = `${ruta}.paginas[${i}]`;
+      const p = this.objeto(v, r);
+      const frase = p && this.locucion(p.frase, `${r}.frase`);
+      return p && frase ? [{ arte: this.texto(p, 'arte', r), frase }] : [];
+    });
+    if (Array.isArray(o.paginas) && o.paginas.length === 0) this.error(`${ruta}.paginas`, 'un Capítulo necesita al menos una página');
+    return { titulo: this.texto(o, 'titulo', ruta), paginas };
   }
 
   private rincon(valor: unknown, ruta: string): Rincon {

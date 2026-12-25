@@ -121,6 +121,7 @@ export function validar(d: Record<string, unknown>): string[] {
     if (h !== undefined && (!esObjeto(h) || typeof h.isla !== 'string' || !esNoNeg(h.misiones)))
       e.push('tesoro.huevo: debe ser { isla: texto, misiones: número ≥ 0 }');
     if (t.llaves !== undefined && !esListaTextos(t.llaves)) e.push('tesoro.llaves: debe ser una lista de textos');
+    if (t.capitulos !== undefined && !esListaTextos(t.capitulos)) e.push('tesoro.capitulos: debe ser una lista de textos');
     if (t.estampas !== undefined && (!esObjeto(t.estampas) || !Object.values(t.estampas).every(esListaTextos)))
       e.push('tesoro.estampas: debe ser un objeto Rincón → lista de ids de Estampa');
   }

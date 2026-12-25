@@ -11,6 +11,7 @@ import { EscenaPersonalizacion } from './escenas/Personalizacion';
 import { destinoPedido, destinoTrasArranque, irA } from './escenas/navegacion';
 import { cargarGrimorioBase, Partida } from './partida';
 import { abrirAlmacenes } from './persistencia';
+import { EscenaCapitulo } from './escenas/Capitulo';
 import { EscenaPrologo } from './escenas/Prologo';
 import { PruebaMecanica } from './escenas/PruebaMecanica';
 import { EscenaTienda } from './escenas/Tienda';
@@ -47,7 +48,7 @@ async function iniciar(): Promise<void> {
     backgroundColor: PALETA.noche,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: ANCHO * diagnostico.resolucion, height: ALTO * diagnostico.resolucion },
     input: { activePointers: 3 },
-    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica, EscenaTienda, EscenaBaul, EscenaRincon, EscenaHistoriaRincon],
+    scene: [Arranque, EscenaArchipielago, EscenaIsla, EscenaMision, EscenaLibro, EscenaPersonalizacion, EscenaPrologo, PruebaMecanica, EscenaTienda, EscenaBaul, EscenaRincon, EscenaHistoriaRincon, EscenaCapitulo],
   });
   aplicarResolucion(juego, diagnostico.resolucion, ANCHO, ALTO);
   if (diagnostico.mostrar) mostrarDiagnostico(juego);

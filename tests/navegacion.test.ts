@@ -48,6 +48,7 @@ describe('Rincón Secreto', () => {
     expect(destinos.rincon('isla-a')).toEqual({ escena: 'Rincon', datos: { isla: 'isla-a' } });
     expect(destinoPedido(url('?rincon=isla-a'))).toEqual({ escena: 'Rincon', datos: { isla: 'isla-a' } });
     expect(destinoPedido(url('?historia=isla-a'))).toEqual({ escena: 'HistoriaRincon', datos: { isla: 'isla-a', volver: undefined } });
+    expect(destinoPedido(url('?capitulo=isla-a'))).toEqual({ escena: 'Capitulo', datos: { isla: 'isla-a', volver: undefined } });
   });
 });
 

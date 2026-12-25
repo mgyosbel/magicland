@@ -13,6 +13,8 @@ export interface Tesoro {
   llaves?: string[];
   /** Estampas ganadas por id de Rincón, en el orden en que se ganaron. */
   estampas?: Record<string, string[]>;
+  /** Islas cuyo Capítulo ya se ha escuchado (ids de Isla). */
+  capitulos?: string[];
 }
 
 export interface HuevoIncubando {
