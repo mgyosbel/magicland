@@ -2,8 +2,9 @@ import type { Rng } from '../azar';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
 /** Ayuda visual del Cuervo Guía tras el primer fallo. */
-export type TipoPista = 'palmadas' | 'tonica' | 'vocales' | 'verbo';
-export const TIPOS_PISTA: readonly TipoPista[] = ['palmadas', 'tonica', 'vocales', 'verbo'];
+/** `ninguna`: sin ayuda visual, solo el ánimo genérico (p. ej. en Ciencias). */
+export type TipoPista = 'palmadas' | 'tonica' | 'vocales' | 'verbo' | 'ninguna';
+export const TIPOS_PISTA: readonly TipoPista[] = ['palmadas', 'tonica', 'vocales', 'verbo', 'ninguna'];
 
 /** Una palabra u oración de la lista del Grado, con su columna y los datos de su pista. */
 export interface EntradaClasificar {
@@ -128,6 +129,7 @@ const PISTAS: Record<TipoPista, string> = {
   tonica: '¡Casi! Fíjate en la sílaba que suena más fuerte.',
   vocales: '¡Casi! Mira los colores: a, e, o son vocales abiertas; i, u son cerradas.',
   verbo: '¡Casi! Mira el verbo: ¿pasó antes, pasa ahora o pasará después?',
+  ninguna: '¡Casi! Prueba otra vez.',
 };
 
 function evaluar(reto: RetoClasificar, respuesta: RespuestaClasificar): Evaluacion {
@@ -146,6 +148,8 @@ export function segmentosIniciales(reto: RetoClasificar): Segmento[] {
 /** Cómo se pinta el texto del Reto cuando el Cuervo Guía enseña su pista. */
 export function segmentosPista(reto: RetoClasificar): Segmento[] {
   switch (reto.pista) {
+    case 'ninguna':
+      return [{ texto: reto.texto, marca: 'normal' }];
     case 'palmadas':
     case 'tonica':
       return (reto.silabas ?? [reto.texto]).map((s, i) => ({ texto: s, marca: reto.pista === 'tonica' && i === reto.tonica ? 'tonica' : 'silaba' }));

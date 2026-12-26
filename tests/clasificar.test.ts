@@ -20,6 +20,13 @@ describe('clasificar', () => {
     expect(GRADOS_MUESTRA.map((g) => g.parametros.pista)).toEqual(['palmadas', 'tonica', 'vocales', 'verbo']);
   });
 
+  it('con pista ninguna solo anima y no cambia el texto', () => {
+    const p = leer({ columnas: ['Sólido', 'Gas'], pista: 'ninguna', retos: [{ texto: 'la piedra', columna: 'Sólido' }] });
+    const reto = clasificar.generar(p, crearRng(1));
+    expect(clasificar.evaluar(reto, { columna: 1 })).toEqual({ correcta: false, pista: '¡Casi! Prueba otra vez.' });
+    expect(segmentosPista(reto)).toEqual([{ texto: 'la piedra', marca: 'normal' }]);
+  });
+
   it.each([
     ['menos de 2 columnas', { columnas: ['A'], pista: 'vocales', retos: [{ texto: 'a', columna: 'A' }] }, /columnas/],
     ['más de 4 columnas', { columnas: ['A', 'B', 'C', 'D', 'E'], pista: 'vocales', retos: [{ texto: 'a', columna: 'A' }] }, /columnas/],
