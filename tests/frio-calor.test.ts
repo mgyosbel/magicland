@@ -67,6 +67,7 @@ describe('frio-calor', () => {
         { desde: HIELO, hacia: AGUA, accion: 'calor' },
         { desde: AGUA, hacia: VAPOR, accion: 'calor' },
         { desde: AGUA, hacia: HIELO, accion: 'frio' },
+        { desde: NIEVE, hacia: AGUA, accion: 'calor' },
       ],
     });
 
@@ -90,6 +91,34 @@ describe('frio-calor', () => {
       expect(ev.correcta).toBe(false);
       expect(ev.pista).toBe(reto.accion === 'frio' ? PISTA_FRIO : PISTA_CALOR);
     });
+  });
+
+  describe('distractores de predecir', () => {
+    const casos = [
+      { desde: HIELO, hacia: AGUA, accion: 'calor' },
+      { desde: AGUA, hacia: VAPOR, accion: 'calor' },
+      { desde: AGUA, hacia: HIELO, accion: 'frio' },
+      { desde: NIEVE, hacia: AGUA, accion: 'calor' },
+    ];
+
+    it('nunca ofrece un estado al que se llega con la misma acción en varios pasos', () => {
+      const p = leer({ modo: 'predecir', casos });
+      for (let s = 1; s < 40; s++) {
+        const reto = frioCalor.generar(p, crearRng(s));
+        if (reto.desde.nombre === 'hielo' && reto.accion === 'calor') expect(reto.opciones.map((o) => o.nombre)).not.toContain('vapor');
+        if (reto.desde.nombre === 'nieve') expect(reto.opciones.map((o) => o.nombre)).not.toContain('vapor');
+      }
+    });
+
+    it('rechaza un caso sin distractores válidos', () => {
+      const r = frioCalor.leerParametros({ modo: 'predecir', casos: casos.slice(0, 2) });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errores.join()).toMatch(/casos\[0\].*misma acción/);
+    });
+  });
+
+  it('las pistas no nombran ningún estado', () => {
+    for (const pista of [PISTA_FRIO, PISTA_CALOR]) expect(pista).not.toMatch(/agua|hielo|vapor|nieve/i);
   });
 
   it('no repite caso con el mismo RNG hasta agotar la lista', () => {

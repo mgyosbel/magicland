@@ -55,9 +55,24 @@ function leerSustancia(s: unknown, ruta: string, errores: string[]): void {
   if (!esTexto(emoji)) errores.push(`${ruta}.emoji: es obligatorio`);
 }
 
-/** Resultados alternativos para un caso: las demás sustancias de la lista, sin la de partida ni la correcta. */
+/** Sustancias a las que se llega desde `desde` aplicando `accion` una o más veces (hielo + calor → agua, vapor). */
+export function alcanzables(desde: string, accion: Accion, casos: CasoFrioCalor[]): Set<string> {
+  const r = new Set<string>();
+  const pendientes = [desde];
+  while (pendientes.length) {
+    const actual = pendientes.pop()!;
+    for (const c of casos)
+      if (c.accion === accion && c.desde.nombre === actual && !r.has(c.hacia.nombre)) {
+        r.add(c.hacia.nombre);
+        pendientes.push(c.hacia.nombre);
+      }
+  }
+  return r;
+}
+
+/** Resultados alternativos para un caso: las demás sustancias de la lista, sin la de partida ni ninguna a la que se llegue con la misma acción. */
 function alternativas(c: CasoFrioCalor, casos: CasoFrioCalor[]): Sustancia[] {
-  const vistas = new Set([c.desde.nombre, c.hacia.nombre]);
+  const vistas = new Set([c.desde.nombre, c.hacia.nombre, ...alcanzables(c.desde.nombre, c.accion, casos)]);
   const r: Sustancia[] = [];
   for (const s of casos.flatMap((x) => [x.hacia, x.desde])) {
     if (vistas.has(s.nombre)) continue;
@@ -88,7 +103,7 @@ function leerParametros(p: Record<string, unknown>): ResultadoParametros<Paramet
   if (parametros.modo === 'predecir')
     parametros.casos.forEach((c, i) => {
       if (alternativas(c, parametros.casos).length === 0)
-        errores.push(`casos[${i}]: en predecir hacen falta otras sustancias en la lista para dar opciones`);
+        errores.push(`casos[${i}]: en predecir hacen falta otras sustancias en la lista para dar opciones (que no se alcancen con la misma acción)`);
     });
   if (errores.length) return { ok: false, errores };
   return { ok: true, parametros };
@@ -135,8 +150,8 @@ function generar(p: ParametrosFrioCalor, rng: Rng): RetoFrioCalor {
   return { ...caso, modo: p.modo, consigna: consigna(p.modo, caso), opciones, correcta };
 }
 
-export const PISTA_FRIO = '¡Casi! Con frío el agua se congela y el vapor vuelve a ser agua. ¿Qué pasa al enfriar?';
-export const PISTA_CALOR = '¡Casi! Con calor el hielo se derrite y el agua se evapora. ¿Qué pasa al calentar?';
+export const PISTA_FRIO = 'Piensa: el frío congela.';
+export const PISTA_CALOR = 'Piensa: el calor derrite y calienta.';
 
 function evaluar(reto: RetoFrioCalor, r: RespuestaFrioCalor): Evaluacion {
   const correcta = reto.modo === 'convertir' ? r.accion === reto.accion : r.opcion === reto.correcta;
