@@ -7,12 +7,8 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
-  ...Object.fromEntries(
-    (['dinosaurios', 'bosque'] as const).map((isla, i) => [
-      ['#174', '#175'][i],
-      [1, 2, 3, 4, 5, 6, 7].map((n) => `capitulos/${isla}/pagina-${n}.webp`),
-    ]),
-  ),
+  '#174': [5, 6, 7].map((n) => `capitulos/dinosaurios/pagina-${n}.webp`),
+  '#175': [1, 2, 3, 4, 5, 6, 7].map((n) => `capitulos/bosque/pagina-${n}.webp`),
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
