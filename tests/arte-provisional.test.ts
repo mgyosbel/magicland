@@ -7,6 +7,28 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
+  '#217': [
+    'observatorio/fondo-isla-observatorio.webp',
+    'observatorio/caldero-helado.webp',
+    'observatorio/telescopio.webp',
+    'observatorio/planetario.webp',
+    'observatorio/reloj-de-sol.webp',
+    'observatorio/esfera-armilar.webp',
+    'observatorio/madriguera.webp',
+    'observatorio/charca.webp',
+    'observatorio/gran-reloj-helado.webp',
+    'accesorios/capa-reloj-helado-chica.webp',
+    'accesorios/capa-reloj-helado-chico.webp',
+    'accesorios/varita-telescopio-chica.webp',
+    'accesorios/varita-telescopio-chico.webp',
+    'accesorios/sombrero-astronomo-chica.webp',
+    'accesorios/sombrero-astronomo-chico.webp',
+    'accesorios/sombrero-astronomo-ala-chica.webp',
+    'accesorios/sombrero-astronomo-ala-chico.webp',
+    'accesorios/capa-planetas-chica.webp',
+    'accesorios/capa-planetas-chico.webp',
+    'accesorios/cometa-bicicleta.webp',
+  ],
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
