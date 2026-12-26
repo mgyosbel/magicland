@@ -13,18 +13,20 @@ import { presentarRetoDeGrado, type VistaDeReto } from './vistas';
 import { EVENTO_RESPONDER, type Evaluacion } from '../mecanicas/contrato';
 import { GRADOS_MUESTRA as MUESTRA_CLASIFICAR } from '../mecanicas/clasificar/muestra';
 import { GRADOS_MUESTRA as MUESTRA_CORREGIR } from '../mecanicas/corregir/muestra';
+import { GRADOS_MUESTRA as MUESTRA_ELEGIR } from '../mecanicas/elegir/muestra';
 
-type Tipo = 'suma' | 'resta' | 'clasificar' | 'corregir';
+type Tipo = 'suma' | 'resta' | 'clasificar' | 'corregir' | 'elegir';
 
 const MUESTRAS: Partial<Record<Tipo, { nombre: string; grados: Grado[] }>> = {
   clasificar: { nombre: 'Clasificar', grados: MUESTRA_CLASIFICAR },
   corregir: { nombre: 'Corregir', grados: MUESTRA_CORREGIR },
+  elegir: { nombre: 'Elegir', grados: MUESTRA_ELEGIR },
 };
 
 const ISLA = grimorio0.islas[0] as Isla;
 const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
-/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta, ?prueba=clasificar o ?prueba=corregir. */
+/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta, ?prueba=clasificar, ?prueba=corregir o ?prueba=elegir. */
 export class PruebaMecanica extends Phaser.Scene {
   private tipo: Tipo = 'suma';
   private grado = 1;

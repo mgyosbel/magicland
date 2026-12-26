@@ -44,13 +44,23 @@ const textos = (lista: unknown, campo: string): string[] =>
     ? lista.map((x) => (x as Record<string, unknown> | null)?.[campo]).filter((t): t is string => typeof t === 'string' && t.trim() !== '')
     : [];
 
+/** El enunciado de cada pregunta de `elegir` seguido de sus opciones. */
+const textosElegir = (preguntas: unknown): string[] =>
+  Array.isArray(preguntas)
+    ? preguntas.flatMap((q) => [...textos([q], 'enunciado'), ...textos((q as Record<string, unknown> | null)?.opciones, 'texto')])
+    : [];
+
 /**
- * Lo que el Eco del Mago lee con el botón 🔊 en un Grado de Lengua: cada palabra u oración de `clasificar`
- * y cada cartel de `corregir` tal como se muestra. Nunca su clasificación ni su corrección.
+ * Lo que el Eco del Mago lee con el botón 🔊 en un Grado: cada palabra u oración de `clasificar`,
+ * cada cartel de `corregir` y cada enunciado y opción de `elegir`, tal como se muestran. Nunca su clasificación ni su corrección.
  */
 export function locucionesDeGrado(grado: Grado): Locucion[] {
   const p = grado.parametros;
-  const lista = grado.mecanica === 'clasificar' ? textos(p.retos, 'texto') : grado.mecanica === 'corregir' ? textos(p.carteles, 'oracion') : [];
+  const lista =
+    grado.mecanica === 'clasificar' ? textos(p.retos, 'texto')
+    : grado.mecanica === 'corregir' ? textos(p.carteles, 'oracion')
+    : grado.mecanica === 'elegir' ? textosElegir(p.preguntas)
+    : [];
   return lista.map((texto) => ({ texto: normalizarTexto(texto), idioma: 'es' }));
 }
 
