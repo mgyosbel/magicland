@@ -207,8 +207,8 @@ describe('validarGrimorio', () => {
     }
   });
 
-  it('cada Isla del Grimorio 0 con Capítulo tiene de 6 a 8 páginas (el Observatorio aún no lo tiene)', () => {
-    for (const isla of valido(grimorio0).islas.filter((i) => i.id !== 'isla-observatorio')) {
+  it('cada Isla del Grimorio 0 con Capítulo tiene de 6 a 8 páginas', () => {
+    for (const isla of valido(grimorio0).islas) {
       const c = isla.capitulo!;
       expect(c.titulo, isla.id).toBeTruthy();
       expect(c.paginas.length, isla.id).toBeGreaterThanOrEqual(6);
