@@ -41,6 +41,7 @@ describe('destinoPedido', () => {
   });
   it('traduce cada parámetro de prueba a su escena', () => {
     expect(destinoPedido(url('?prueba=resta'))).toEqual({ escena: 'PruebaMecanica', datos: { tipo: 'resta' } });
+    expect(destinoPedido(url('?prueba=frio-calor'))).toEqual({ escena: 'PruebaMecanica', datos: { tipo: 'frio-calor' } });
     expect(destinoPedido(url('?prueba=otra'))).toBeNull();
     expect(destinoPedido(url('?personalizar'))?.escena).toBe('Personalizacion');
     expect(destinoPedido(url('?prologo'))?.escena).toBe('Prologo');
