@@ -23,7 +23,7 @@ El progreso académico se representa directamente como evolución de personaje. 
 El sistema RPG se articula en cuatro componentes interconectados (los términos siguen `GLOSSARY.md`):
 
 1. **Experiencia (XP) y Nivel de Aprendiz:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiz, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
-2. **Doble moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, y las de Lengua y Ciencias otorgan **Estrellas Rojas**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
+2. **Triple moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, las de Lengua **Estrellas Rojas** y las de Ciencias **Estrellas Verdes**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
 3. **Árbol de Habilidades:** Cada Habilidad es una competencia académica real. Forman un grafo global de **Prerrequisitos** que puede cruzar materias y Grimorios (ver ADR 0001).
 4. **Tienda del Club y Baúl del Aprendiz:** La Tienda del Club es una parada del Archipiélago (no es una Isla) donde las Estrellas se canjean por Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios; los del Juego Base cuestan entre 10 y 40 Estrellas Azules (una Misión da de 1 a 5). El **Jefe** de cada Isla otorga uno único no comprable.
    * La Tienda **solo vende**: lo comprado queda en el **Baúl del Aprendiz** y se Equipa al comprarlo. Ganar el Accesorio de un Jefe no lo Equipa: se Equipa desde el Baúl.
@@ -96,9 +96,16 @@ El Juego Base cubre los contenidos del trimestre de invierno. Cada materia debe 
 
 ### Ciencias (El Observatorio del Sol y el Hielo)
 
-* **Estados y cambios de la materia:** Simulaciones simples donde aplicar frío o calor convierte agua en hielo, derrite nieve o genera vapor.
-* **Astronomía y ciclo anual:** Preguntas visuales sobre la rotación y traslación de la Tierra alrededor del Sol en **365 días**, la llegada del **solsticio de invierno**, el fenómeno de **noches largas y días cortos** y el comportamiento de los animales que deben **hibernar**.
-* **Insectos y naturaleza:** Fichas interactivas breves sobre insectos como las **luciérnagas** que alumbran de noche.
+Cuatro Habilidades **independientes** (sin Prerrequisitos), con 3 Grados cada una. Usan las Mecánicas **Clasificar**, **Frío o calor** y **Elegir** (modo única, «Elige una», o múltiple, «Elige varias»). Enunciados y opciones con botón de leer y Locución pregrabada; opciones con texto + emoji.
+
+| Habilidad | G1 | G2 | G3 |
+|---|---|---|---|
+| **Estados de la materia** | Clasificar (sólido/líquido/gas) | Frío o calor (agua→hielo, nieve→agua, agua→vapor) | Elegir |
+| **El universo** (galaxias, estrellas, Sistema Solar) | Elegir una | Clasificar (estrella/planeta/satélite…) | Elegir varias |
+| **La Tierra y el Sol** (rotación y traslación; día/noche, **365 días**, estaciones, **solsticio de invierno**, **noches largas y días cortos**) | Elegir una | Clasificar (¿de la rotación o de la traslación?) | Elegir varias |
+| **Tipos de animales** (vertebrados/invertebrados; mamíferos, aves, peces, reptiles, anfibios; insectos, arácnidos, moluscos, gusanos; **hibernación**) | Clasificar (vertebrado/invertebrado) | Clasificar (grupos) | Elegir varias |
+
+La Isla tiene **7 Paradas** (1 de Estados de la materia y 2 de cada una de las otras Habilidades) y un Jefe que combina las cuatro Habilidades en su Grado máximo. Las Misiones de Ciencias otorgan Estrellas Verdes.
 
 ### Inglés (La Torre del Portal Inglés)
 

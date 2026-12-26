@@ -124,6 +124,13 @@ _Avoid_: Boss, enemigo
 Tipo de interacción con la que se resuelve un Reto (suma vertical, dictado, clasificación de sílabas…).
 _Avoid_: Minijuego, tipo de ejercicio
 
+**Elegir**:
+Mecánica de trivia: un enunciado y varias opciones (texto + emoji). En modo **única** («Elige una») hay una sola correcta; en modo **múltiple** («Elige varias», sin decir cuántas) el Reto es correcto solo si se marcan exactamente las correctas. Al fallar, el Cuervo Guía solo da ánimo genérico, sin pista específica.
+_Avoid_: Test, quiz, opción múltiple
+
+**Frío o calor**:
+Mecánica de Ciencias en la que se aplica ❄️ o 🔥 a un elemento y se ve su cambio de estado (agua→hielo, nieve→agua, agua→vapor).
+
 **Oído de Mago**:
 Habilidad pasiva de comprender números dictados sin lápiz.
 
@@ -140,14 +147,17 @@ _Avoid_: Audio, clip, frase, diálogo (como término técnico)
 Moneda obtenida en Misiones de Matemáticas.
 
 **Estrella Roja**:
-Moneda obtenida en Misiones de Lengua y Ciencias.
+Moneda obtenida en Misiones de Lengua.
+
+**Estrella Verde**:
+Moneda obtenida en Misiones de Ciencias.
 
 **Accesorio**:
 Mejora cosmética para la varita, el sombrero, la capa o la Bicicleta Voladora.
 _Avoid_: Ítem, objeto, equipo
 
 **Tienda del Club**:
-Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Cada precio va en una sola moneda (Estrellas Azules o Rojas). Solo vende: lo comprado se lleva al Baúl del Aprendiz.
+Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Cada precio va en una sola moneda (Estrellas Azules, Rojas o Verdes). Solo vende: lo comprado se lleva al Baúl del Aprendiz.
 _Avoid_: Tienda, mercado
 
 **Baúl del Aprendiz**:
