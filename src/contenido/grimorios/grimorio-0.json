@@ -7767,7 +7767,7 @@
           "parada": "telescopio",
           "posicion": {
             "x": 0.3,
-            "y": 0.66
+            "y": 0.68
           }
         },
         {
@@ -7796,7 +7796,7 @@
           "habilidad": "ciencias.tierra-sol",
           "parada": "esfera-armilar",
           "posicion": {
-            "x": 0.7,
+            "x": 0.67,
             "y": 0.44
           }
         },

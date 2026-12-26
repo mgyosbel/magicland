@@ -15,7 +15,7 @@ export interface IslaEnMapa {
 export const HUECOS: readonly Punto[] = [
   { x: 0.15, y: 0.55 },
   { x: 0.4, y: 0.5 },
-  { x: 0.65, y: 0.56 },
+  { x: 0.65, y: 0.49 },
   { x: 0.87, y: 0.52 },
 ];
 
