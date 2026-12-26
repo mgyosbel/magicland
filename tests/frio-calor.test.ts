@@ -26,7 +26,7 @@ describe('frio-calor', () => {
     ['sin casos', { modo: 'convertir', casos: [] }, /casos/],
     ['modo desconocido', { modo: 'mezclar', casos: [{ desde: AGUA, hacia: HIELO, accion: 'frio' }] }, /modo/],
     ['acción desconocida', { modo: 'convertir', casos: [{ desde: AGUA, hacia: HIELO, accion: 'viento' }] }, /accion/],
-    ['sustancia sin emoji', { modo: 'convertir', casos: [{ desde: { nombre: 'agua', articulo: 'el' }, hacia: HIELO, accion: 'frio' }] }, /emoji/],
+    ['emoji vacío', { modo: 'convertir', casos: [{ desde: { nombre: 'agua', articulo: 'el', emoji: '' }, hacia: HIELO, accion: 'frio' }] }, /emoji/],
     ['sustancia sin nombre', { modo: 'convertir', casos: [{ desde: AGUA, hacia: { articulo: 'el', emoji: '🧊' }, accion: 'frio' }] }, /nombre/],
     ['mismo estado de partida y de llegada', { modo: 'convertir', casos: [{ desde: AGUA, hacia: AGUA, accion: 'frio' }] }, /distint/],
     ['predecir sin resultados alternativos', { modo: 'predecir', casos: [{ desde: AGUA, hacia: HIELO, accion: 'frio' }] }, /opciones/],

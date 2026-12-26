@@ -5,11 +5,11 @@ export type Accion = 'frio' | 'calor';
 /** convertir: «Convierte el agua en hielo» (se aplica ❄️ o 🔥); predecir: «¿Qué pasa si calientas el hielo?» (se elige el resultado). */
 export type ModoFrioCalor = 'convertir' | 'predecir';
 
-/** Una sustancia en un estado, tal como se muestra: «el agua» 💧. */
+/** Una sustancia en un estado, tal como se muestra: «el agua», con emoji opcional. */
 export interface Sustancia {
   nombre: string;
   articulo: 'el' | 'la';
-  emoji: string;
+  emoji?: string;
 }
 
 /** Un cambio de estado que declara el Grimorio: aplicar `accion` a `desde` da `hacia`. */
@@ -52,7 +52,7 @@ function leerSustancia(s: unknown, ruta: string, errores: string[]): void {
   const { nombre, articulo, emoji } = s as Record<string, unknown>;
   if (!esTexto(nombre)) errores.push(`${ruta}.nombre: es obligatorio`);
   if (articulo !== 'el' && articulo !== 'la') errores.push(`${ruta}.articulo: debe ser "el" o "la"`);
-  if (!esTexto(emoji)) errores.push(`${ruta}.emoji: es obligatorio`);
+  if (emoji !== undefined && !esTexto(emoji)) errores.push(`${ruta}.emoji: debe ser un texto`);
 }
 
 /** Sustancias a las que se llega desde `desde` aplicando `accion` una o más veces (hielo + calor → agua, vapor). */

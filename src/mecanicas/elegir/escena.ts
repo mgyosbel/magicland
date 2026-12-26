@@ -12,7 +12,7 @@ const COLOR_OPCION = 0x3f6bb0;
 const COLOR_MARCADA = 0xe0a21e;
 const COLOR_SOLUCION = 0x3f8a6b;
 
-/** Elegir: un enunciado, un rótulo («Elige una» / «Elige varias») y opciones con emoji; se marca y se lanza. */
+/** Elegir: un enunciado, un rótulo («Elige una» / «Elige varias») y opciones (con emoji si lo trae); se marca y se lanza. */
 export class VistaElegir extends Phaser.GameObjects.Container implements VistaReto<RespuestaElegir> {
   readonly entrada = 'toque';
   private readonly marcadas = new Set<number>();
@@ -42,7 +42,7 @@ export class VistaElegir extends Phaser.GameObjects.Container implements VistaRe
       const enFila = Math.min(porFila, n - fila * porFila);
       const bx = (i % porFila - (enFila - 1) / 2) * (ancho + hueco);
       const by = yInicio + fila * (alto + 18);
-      const texto = filas === 1 ? `${o.emoji}\n${o.texto}` : `${o.emoji} ${o.texto}`;
+      const texto = o.emoji === undefined ? o.texto : filas === 1 ? `${o.emoji}\n${o.texto}` : `${o.emoji} ${o.texto}`;
       const b = new Boton(escena, bx, by, {
         ancho, alto, texto, tamano: o.texto.length > 12 ? 38 : 46, color: COLOR_OPCION, alPulsar: () => this.tocar(i),
       });

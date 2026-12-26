@@ -7,10 +7,10 @@ export const MODOS_ELEGIR: readonly ModoElegir[] = ['unica', 'multiple'];
 
 export const MAXIMO_OPCIONES = 6;
 
-/** Una opción tal como se ve: texto y emoji; `imagen` (ruta de arte) queda para un issue de arte posterior. */
+/** Una opción tal como se ve: texto y, opcionalmente, emoji; `imagen` (ruta de arte) queda para un issue de arte posterior. */
 export interface OpcionElegir {
   texto: string;
-  emoji: string;
+  emoji?: string;
   imagen?: string;
 }
 
@@ -65,7 +65,7 @@ function leerParametros(p: Record<string, unknown>): ResultadoParametros<Paramet
         if (typeof o !== 'object' || o === null) return errores.push(`${r}: debe ser un objeto`);
         const { texto, emoji, imagen, correcta } = o as Record<string, unknown>;
         if (!esTexto(texto)) errores.push(`${r}.texto: es obligatorio`);
-        if (!esTexto(emoji)) errores.push(`${r}.emoji: es obligatorio`);
+        if (emoji !== undefined && !esTexto(emoji)) errores.push(`${r}.emoji: debe ser un texto`);
         if (imagen !== undefined && !esTexto(imagen)) errores.push(`${r}.imagen: debe ser una ruta de arte`);
         if (correcta !== undefined && typeof correcta !== 'boolean') errores.push(`${r}.correcta: debe ser true o false`);
         if (correcta === true) correctas += 1;
@@ -113,7 +113,7 @@ export function construir(modo: ModoElegir, q: PreguntaElegir, ordenar: (n: numb
   const orden = ordenar(q.opciones.length);
   const opciones = orden.map((i) => {
     const { texto, emoji, imagen } = q.opciones[i]!;
-    return { texto, emoji, ...(imagen !== undefined && { imagen }) };
+    return { texto, ...(emoji !== undefined && { emoji }), ...(imagen !== undefined && { imagen }) };
   });
   const correctas = orden.flatMap((i, pos) => (q.opciones[i]!.correcta ? [pos] : []));
   return { enunciado: q.enunciado, modo, opciones, correctas };
