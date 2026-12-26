@@ -2762,7 +2762,7 @@
             }
           },
           {
-            "arte": "provisional/capitulos/dinosaurios/pagina-7.webp",
+            "arte": "capitulos/dinosaurios/pagina-7.webp",
             "frase": {
               "texto": "¡Lo lograste! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio.",
               "idioma": "es"
@@ -3018,21 +3018,21 @@
         "titulo": "El Bosque Vuelve a Brillar",
         "paginas": [
           {
-            "arte": "provisional/capitulos/bosque/pagina-1.webp",
+            "arte": "capitulos/bosque/pagina-1.webp",
             "frase": {
               "texto": "El Gran Farol Apagado se enciende y su luz cálida corre entre los árboles.",
               "idioma": "es"
             }
           },
           {
-            "arte": "provisional/capitulos/bosque/pagina-2.webp",
+            "arte": "capitulos/bosque/pagina-2.webp",
             "frase": {
               "texto": "Una luciérnaga brilla, luego otra… ¡y luego mil! El Bosque de las Luciérnagas despierta.",
               "idioma": "es"
             }
           },
           {
-            "arte": "provisional/capitulos/bosque/pagina-3.webp",
+            "arte": "capitulos/bosque/pagina-3.webp",
             "frase": {
               "texto": "Los letreros del camino muestran otra vez sus letras, y las linternas se encienden una a una.",
               "idioma": "es"
