@@ -213,6 +213,10 @@
       "idioma": "es",
       "texto": "Azúcar"
     },
+    "es-bajo-la-nieve-del-observ-1acb9458": {
+      "idioma": "es",
+      "texto": "Bajo la nieve del Observatorio, una puerta de hielo azul brilla."
+    },
     "es-balcon-85f65cf7": {
       "idioma": "es",
       "texto": "balcón"
@@ -777,6 +781,10 @@
       "idioma": "es",
       "texto": "Dentro, un huevo de piedra brilla entre los helechos gigantes."
     },
+    "es-dentro-una-estrellita-ll-415ea55a": {
+      "idioma": "es",
+      "texto": "Dentro, una estrellita llamada Nevi cayó del cielo y está atrapada en el hielo."
+    },
     "es-dentro-vive-lumi-una-luc-2523579a": {
       "idioma": "es",
       "texto": "Dentro vive Lumi, una luciérnaga que perdió su luz."
@@ -1056,6 +1064,10 @@
     "es-el-hielo-5a922a27": {
       "idioma": "es",
       "texto": "el hielo"
+    },
+    "es-el-hielo-se-derrite-gota-69cff050": {
+      "idioma": "es",
+      "texto": "El hielo se derrite, gota a gota, y Nevi queda libre."
     },
     "es-el-huevo-tiembla-cruje-y-9f5d3d20": {
       "idioma": "es",
@@ -2621,6 +2633,14 @@
       "idioma": "es",
       "texto": "Neptuno"
     },
+    "es-nevi-quiere-volver-al-ci-450119df": {
+      "idioma": "es",
+      "texto": "Nevi quiere volver al cielo, pero tiene mucho frío."
+    },
+    "es-nevi-sube-por-el-telesco-cdbb5b1d": {
+      "idioma": "es",
+      "texto": "Nevi sube por el telescopio y vuelve a brillar entre las estrellas."
+    },
     "es-nido-54e6769d": {
       "idioma": "es",
       "texto": "nido"
@@ -3736,6 +3756,10 @@
     "es-tu-lees-un-hechizo-de-pa-ac569a87": {
       "idioma": "es",
       "texto": "Tú lees un hechizo de palabras con tu varita."
+    },
+    "es-tu-mueves-tu-varita-y-un-de8b7202": {
+      "idioma": "es",
+      "texto": "Tú mueves tu varita y un rayo de sol calienta el hielo."
     },
     "es-tu-sombra-cambia-durante-ca619a5c": {
       "idioma": "es",
