@@ -49,6 +49,15 @@ export function transformacionPedida(): TipoTransformacion | null {
   return t === 'abrir' || t === 'construir' || t === 'despertar' || t === 'iluminar' || t === 'crecer' ? t : null;
 }
 
+export type Hechizo = '1' | '2' | '3';
+export const HECHIZOS: readonly Hechizo[] = ['1', '2', '3'];
+export const NOMBRES_HECHIZO: Record<Hechizo, string> = { '1': 'Proyectil mágico', '2': 'Remolino de estrellas', '3': 'Floritura y lluvia' };
+/** `?hechizo=1|2|3`: efecto del lanzamiento (por defecto 1). */
+export function hechizoPedido(): Hechizo {
+  const h = new URLSearchParams(location.search).get('hechizo');
+  return h === '2' || h === '3' ? h : '1';
+}
+
 /** Barra flotante ◀ etiqueta ▶ (HTML, fuera del lienzo). Solo existe si la URL trae `?variante=`. */
 export function montarSelectorVariantes(actual: Variante): void {
   if (document.getElementById('prototipo-variantes')) return;
@@ -57,30 +66,42 @@ export function montarSelectorVariantes(actual: Variante): void {
   barra.style.cssText =
     'position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;' +
     'background:#111;color:#fff;font:600 16px system-ui;padding:6px 14px;border-radius:999px;box-shadow:0 4px 16px #0008;border:2px solid #ff0';
-  const ir = (paso: number): void => {
-    const i = (VARIANTES.indexOf(actual) + paso + VARIANTES.length) % VARIANTES.length;
+  const cambiar = (param: string, valores: readonly string[], actualValor: string, paso: number): void => {
+    const i = (valores.indexOf(actualValor) + paso + valores.length) % valores.length;
     const url = new URL(location.href);
-    url.searchParams.set('variante', VARIANTES[i]!);
+    url.searchParams.set(param, valores[i]!);
     location.replace(url.toString());
   };
-  const boton = (t: string, paso: number): HTMLButtonElement => {
+  const ir = (paso: number): void => cambiar('variante', VARIANTES, actual, paso);
+  const hechizo = hechizoPedido();
+  const irHechizo = (paso: number): void => cambiar('hechizo', HECHIZOS, hechizo, paso);
+  const boton = (t: string, accion: () => void): HTMLButtonElement => {
     const b = document.createElement('button');
     b.textContent = t;
     b.style.cssText = 'background:none;border:0;color:#ff0;font:inherit;font-size:20px;cursor:pointer';
-    b.onclick = () => ir(paso);
+    b.onclick = accion;
     return b;
   };
   const etiqueta = document.createElement('span');
   etiqueta.textContent = `PROTOTIPO ${actual} (${NOMBRES_VARIANTE[actual]})`;
-  barra.append(boton('◀', -1), etiqueta, boton('▶', 1));
+  const etiquetaHechizo = document.createElement('span');
+  etiquetaHechizo.textContent = `Hechizo ${hechizo} (${NOMBRES_HECHIZO[hechizo]})`;
+  const separador = document.createElement('span');
+  separador.textContent = '|';
+  barra.append(boton('◀', () => ir(-1)), etiqueta, boton('▶', () => ir(1)), separador, boton('▲', () => irHechizo(-1)), etiquetaHechizo, boton('▼', () => irHechizo(1)));
   document.body.append(barra);
   window.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement | null;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     if (e.key === 'ArrowLeft') ir(-1);
     if (e.key === 'ArrowRight') ir(1);
+    if (e.key === 'ArrowUp') irHechizo(-1);
+    if (e.key === 'ArrowDown') irHechizo(1);
   });
 }
+
+type P = { x: number; y: number };
+const TINTES_HECHIZO = [0xffd45e, 0xff9ad5, 0xd8ff7a, 0xffe9a8];
 
 type Visual = Phaser.GameObjects.Image | Phaser.GameObjects.Text;
 
@@ -395,29 +416,135 @@ export class MundoPrototipo {
 
   /** Rayo de la Varita a la Parada; al llegar, avanza la Transformación. */
   lanzar(pleno: boolean, alLlegar?: () => void): void {
-    const { escena } = this;
     const desde = this.varita();
     const hasta = this.objetivo;
-    escena.tweens.add({ targets: this.aprendiz, angle: this.aprendiz.miraIzquierda ? -8 : 8, duration: 120, yoyo: true });
-    const g = escena.add.graphics().setDepth(8).setBlendMode(Phaser.BlendModes.ADD);
+    this.escena.tweens.add({ targets: this.aprendiz, angle: this.aprendiz.miraIzquierda ? -8 : 8, duration: 120, yoyo: true });
+    const llegar = (): void => {
+      this.t.paso(pleno);
+      this.pasoDelMundo(pleno);
+      alLlegar?.();
+    };
+    const h = hechizoPedido();
+    if (h === '1') this.proyectil(desde, hasta, pleno, llegar);
+    else if (h === '2') this.remolino(desde, hasta, pleno, llegar);
+    else this.lluvia(desde, hasta, pleno, llegar);
+  }
+
+  private chispero(x: number, y: number, cfg: Phaser.Types.GameObjects.Particles.ParticleEmitterConfig): Phaser.GameObjects.Particles.ParticleEmitter {
+    return this.escena.add.particles(x, y, texturaChispa(this.escena), { blendMode: Phaser.BlendModes.ADD, ...cfg }).setDepth(8);
+  }
+
+  private estallido(x: number, y: number, pleno: boolean, n = 40): void {
+    const em = this.chispero(x, y, {
+      speed: { min: 120, max: pleno ? 520 : 260 }, scale: { start: pleno ? 1.3 : 0.8, end: 0 }, lifespan: 800,
+      tint: pleno ? TINTES_HECHIZO : [0xc8c0e8], alpha: { start: pleno ? 1 : 0.6, end: 0 }, emitting: false,
+    });
+    em.explode(pleno ? n : Math.round(n / 4));
+    this.escena.time.delayedCall(900, () => em.destroy());
+  }
+
+  /** 1: un orbe brillante vuela en arco (Bézier) con estela de chispas y estalla al llegar. */
+  private proyectil(desde: P, hasta: P, pleno: boolean, llegar: () => void): void {
+    const { escena } = this;
+    const control = { x: (desde.x + hasta.x) / 2, y: Math.min(desde.y, hasta.y) - 320 };
+    const curva = new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(desde.x, desde.y), new Phaser.Math.Vector2(control.x, control.y), new Phaser.Math.Vector2(hasta.x, hasta.y));
+    const orbe = escena.add.image(desde.x, desde.y, texturaChispa(escena)).setBlendMode(Phaser.BlendModes.ADD).setDepth(9).setScale(pleno ? 2.6 : 1.4).setTint(pleno ? 0xfff0b0 : 0xd8d0ff).setAlpha(pleno ? 1 : 0.7);
+    const nucleo = escena.add.image(desde.x, desde.y, texturaChispa(escena)).setBlendMode(Phaser.BlendModes.ADD).setDepth(9).setScale(pleno ? 1.2 : 0.7);
+    const estela = this.chispero(0, 0, {
+      follow: orbe, speed: { min: 10, max: 60 }, scale: { start: pleno ? 1 : 0.5, end: 0 }, lifespan: pleno ? 600 : 350,
+      frequency: pleno ? 12 : 40, tint: pleno ? TINTES_HECHIZO : [0xc8c0e8], alpha: { start: pleno ? 0.9 : 0.5, end: 0 },
+    });
+    this.estallido(desde.x, desde.y, pleno, 10);
+    escena.tweens.add({ targets: orbe, scale: orbe.scale * 1.25, duration: 90, yoyo: true, repeat: -1 });
     const avance = { t: 0 };
-    const color = pleno ? PALETA.luzCalida : 0xc8c0e8;
     escena.tweens.add({
-      targets: avance, t: 1, duration: 320, ease: 'Quad.in',
+      targets: avance, t: 1, duration: 650, ease: 'Sine.inOut',
       onUpdate: () => {
-        g.clear();
-        const x = Phaser.Math.Linear(desde.x, hasta.x, avance.t);
-        const y = Phaser.Math.Linear(desde.y, hasta.y, avance.t) - Math.sin(avance.t * Math.PI) * 120;
-        g.lineStyle(pleno ? 18 : 8, color, 0.35).lineBetween(desde.x, desde.y, x, y);
-        g.lineStyle(pleno ? 6 : 3, 0xffffff, 0.9).lineBetween(desde.x, desde.y, x, y);
-        g.fillStyle(color, 0.8).fillCircle(x, y, pleno ? 26 : 14);
+        const v = curva.getPoint(avance.t);
+        orbe.setPosition(v.x, v.y);
+        nucleo.setPosition(v.x, v.y);
       },
       onComplete: () => {
-        escena.tweens.add({ targets: g, alpha: 0, duration: 300, onComplete: () => g.destroy() });
-        this.t.paso(pleno);
-        this.pasoDelMundo(pleno);
-        alLlegar?.();
+        estela.stop();
+        escena.time.delayedCall(700, () => estela.destroy());
+        orbe.destroy();
+        nucleo.destroy();
+        this.estallido(hasta.x, hasta.y, pleno, 60);
+        llegar();
       },
+    });
+  }
+
+  /** 2: varias estrellitas salen en espiral de la Varita y vuelan ondulando hasta converger en la Parada. */
+  private remolino(desde: P, hasta: P, pleno: boolean, llegar: () => void): void {
+    const { escena } = this;
+    const n = pleno ? 7 : 3;
+    const dx = hasta.x - desde.x;
+    const dy = hasta.y - desde.y;
+    const largo = Math.hypot(dx, dy);
+    const nx = -dy / largo;
+    const ny = dx / largo;
+    let llegadas = 0;
+    for (let i = 0; i < n; i++) {
+      const fase = (i / n) * Math.PI * 2;
+      const estrella = escena.add.text(desde.x, desde.y, '✦', estiloTexto(pleno ? 44 : 30, '#fff6dc', 4)).setOrigin(0.5).setDepth(9).setAlpha(pleno ? 1 : 0.6);
+      estrella.setTint(TINTES_HECHIZO[i % TINTES_HECHIZO.length]!);
+      const estela = this.chispero(0, 0, {
+        follow: estrella, speed: 20, scale: { start: pleno ? 0.6 : 0.35, end: 0 }, lifespan: 400, frequency: pleno ? 30 : 70,
+        tint: TINTES_HECHIZO[i % TINTES_HECHIZO.length], alpha: { start: pleno ? 0.8 : 0.4, end: 0 },
+      });
+      const avance = { t: 0 };
+      escena.tweens.add({
+        targets: avance, t: 1, duration: 850 + i * 40, delay: i * 50, ease: 'Sine.in',
+        onUpdate: () => {
+          const t = avance.t;
+          // Espiral que se abre al salir y se cierra al llegar, con ondas a lo largo del camino.
+          const radio = Math.sin(t * Math.PI) * (pleno ? 110 : 70);
+          const giro = fase + t * Math.PI * 4;
+          const onda = Math.sin(giro) * radio;
+          estrella.setPosition(desde.x + dx * t + nx * onda, desde.y + dy * t + ny * onda + Math.cos(giro) * radio * 0.4);
+          estrella.setAngle(t * 720).setScale(0.6 + Math.sin(t * Math.PI) * 0.6);
+        },
+        onComplete: () => {
+          estrella.destroy();
+          estela.stop();
+          escena.time.delayedCall(450, () => estela.destroy());
+          llegadas += 1;
+          if (llegadas === n) {
+            this.estallido(hasta.x, hasta.y, pleno, 60);
+            llegar();
+          }
+        },
+      });
+    }
+  }
+
+  /** 3: un círculo de chispas gira en la punta de la Varita y luego llueve purpurina mágica sobre la Parada. */
+  private lluvia(desde: P, hasta: P, pleno: boolean, llegar: () => void): void {
+    const { escena } = this;
+    const aro = this.chispero(desde.x, desde.y, {
+      emitZone: { type: 'edge', source: new Phaser.Geom.Circle(0, 0, pleno ? 46 : 30), quantity: pleno ? 24 : 10 },
+      speed: 0, scale: { start: pleno ? 0.9 : 0.5, end: 0 }, lifespan: 450, frequency: 20, quantity: 1,
+      tint: pleno ? TINTES_HECHIZO : [0xc8c0e8], alpha: { start: pleno ? 1 : 0.5, end: 0 },
+    });
+    const varita = escena.add.image(desde.x, desde.y, texturaChispa(escena)).setBlendMode(Phaser.BlendModes.ADD).setDepth(9).setScale(0.3).setTint(0xfff0b0);
+    escena.tweens.add({ targets: varita, scale: pleno ? 2.4 : 1.4, duration: 250, yoyo: true, repeat: 1, onComplete: () => varita.destroy() });
+    escena.time.delayedCall(380, () => {
+      aro.stop();
+      escena.time.delayedCall(500, () => aro.destroy());
+      const ancho = 220;
+      const lluvia = this.chispero(hasta.x, hasta.y - 360, {
+        x: { min: -ancho, max: ancho }, speedY: { min: 280, max: 480 }, speedX: { min: -20, max: 20 }, gravityY: 300,
+        scale: { start: pleno ? 0.9 : 0.5, end: 0.1 }, lifespan: 1100, frequency: pleno ? 8 : 35, quantity: pleno ? 2 : 1,
+        tint: pleno ? TINTES_HECHIZO : [0xc8c0e8], alpha: { start: pleno ? 1 : 0.5, end: 0 },
+        rotate: { min: 0, max: 360 },
+      });
+      escena.time.delayedCall(520, () => {
+        lluvia.stop();
+        escena.time.delayedCall(1200, () => lluvia.destroy());
+        this.estallido(hasta.x, hasta.y, pleno, 30);
+        llegar();
+      });
     });
   }
 
