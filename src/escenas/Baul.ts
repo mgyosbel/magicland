@@ -4,7 +4,6 @@ import { RANURAS, type Accesorio, type Criatura, type Isla, type Ranura } from '
 import { MISIONES_PARA_ECLOSIONAR } from '../domain/criaturas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
-import { nombreAprendiz } from '../domain/perfil';
 import { cargarArte, claveArteGrimorio } from './recursos';
 import { albumDeRincones, type PaginaAlbum } from '../domain/rincones';
 import { acotarPagina, paginaDe, paginar } from './ui/paginar';
@@ -44,7 +43,7 @@ const SECCIONES: readonly SeccionBaul[] = [
 ];
 const LADO_ESTAMPA = 200;
 
-/** El Baúl del Aprendiz: lo que tiene, y qué lleva puesto. */
+/** El Baúl: lo que tiene, y qué lleva puesto. */
 export class EscenaBaul extends Phaser.Scene {
   private datos: DatosBaul = {};
   private partida!: Partida;
@@ -89,7 +88,7 @@ export class EscenaBaul extends Phaser.Scene {
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.6);
 
     new Boton(this, 170, 76, { ancho: 260, alto: 120, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
-    this.add.text(ANCHO / 2, 76, `🧳  Baúl del ${nombreAprendiz(this.partida.genero)}`, estiloTexto(72, '#ffd45e')).setOrigin(0.5);
+    this.add.text(ANCHO / 2, 76, '🧳  Tu Baúl', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
 
     this.add.existing(panel(this, 400, 590, 680, 860, 0x2a1a5e));
     const equipados = this.partida.accesoriosEquipados;

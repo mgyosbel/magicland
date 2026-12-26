@@ -24,7 +24,7 @@
       "arte": "prologo-5",
       "nombre": true,
       "aprendiz": true,
-      "texto": "Por eso el Club de la Varita te ha {elegido a ti, nuestra nueva aprendiza|elegido a ti, nuestro nuevo aprendiz}. No irás {sola|solo}: el Cuervo Guía y la Bicicleta Voladora te acompañarán.",
+      "texto": "Por eso el Club de la Varita te ha elegido a ti. No irás sin compañía: el Cuervo Guía y la Bicicleta Voladora te acompañarán.",
       "animacion": "luciernagas"
     },
     {
