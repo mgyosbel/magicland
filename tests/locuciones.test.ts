@@ -67,6 +67,14 @@ describe('Locuciones del Grimorio', () => {
     expect(locucionesDeGrado({ numero: 1, descripcion: '', mecanica: 'suma-vertical', parametros: {} })).toEqual([]);
   });
 
+  it('lee la consigna de cada caso de frio-calor', () => {
+    const agua = { nombre: 'agua', articulo: 'el', emoji: '💧' };
+    const hielo = { nombre: 'hielo', articulo: 'el', emoji: '🧊' };
+    const grado = (modo: string): Grado => ({ numero: 1, descripcion: '', mecanica: 'frio-calor', parametros: { modo, casos: [{ desde: agua, hacia: hielo, accion: 'frio' }] } });
+    expect(locucionesDeGrado(grado('convertir'))).toEqual([{ texto: 'Convierte el agua en hielo.', idioma: 'es' }]);
+    expect(locucionesDeGrado(grado('predecir'))).toEqual([{ texto: '¿Qué pasa si enfrías el agua?', idioma: 'es' }]);
+  });
+
   it('las Locuciones del Grimorio incluyen las de sus Grados de Lengua', () => {
     const r = validarGrimorio(grimorioPrueba);
     if (!r.ok) throw new Error();

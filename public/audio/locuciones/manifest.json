@@ -1,6 +1,42 @@
 {
   "version": 1,
   "locuciones": {
+    "es-100-c611a208": {
+      "idioma": "es",
+      "texto": "100"
+    },
+    "es-12-02973e0e": {
+      "idioma": "es",
+      "texto": "12"
+    },
+    "es-24-769eb06f": {
+      "idioma": "es",
+      "texto": "24"
+    },
+    "es-30-0c9bcafa": {
+      "idioma": "es",
+      "texto": "30"
+    },
+    "es-365-2431fc87": {
+      "idioma": "es",
+      "texto": "365"
+    },
+    "es-365-dias-3e72aa13": {
+      "idioma": "es",
+      "texto": "365 días"
+    },
+    "es-4-79965227": {
+      "idioma": "es",
+      "texto": "4"
+    },
+    "es-7-7a9653ba": {
+      "idioma": "es",
+      "texto": "7"
+    },
+    "es-a-la-luna-ac587b77": {
+      "idioma": "es",
+      "texto": "A la Luna"
+    },
     "es-abecedario-050616fc": {
       "idioma": "es",
       "texto": "abecedario"
@@ -13,9 +49,33 @@
       "idioma": "es",
       "texto": "abuelo"
     },
+    "es-agosto-a5f5832a": {
+      "idioma": "es",
+      "texto": "Agosto"
+    },
     "es-agua-11d7944b": {
       "idioma": "es",
       "texto": "agua"
+    },
+    "es-agua-91a9b52b": {
+      "idioma": "es",
+      "texto": "Agua"
+    },
+    "es-agua-en-forma-de-gas-d16d6eb7": {
+      "idioma": "es",
+      "texto": "Agua en forma de gas"
+    },
+    "es-agua-en-forma-de-hielo-8f826b7d": {
+      "idioma": "es",
+      "texto": "Agua en forma de hielo"
+    },
+    "es-agua-helada-687bb332": {
+      "idioma": "es",
+      "texto": "Agua helada"
+    },
+    "es-agua-liquida-que-cae-de-3616f0c9": {
+      "idioma": "es",
+      "texto": "Agua líquida que cae de las nubes"
     },
     "es-aguacate-ee9c7cc8": {
       "idioma": "es",
@@ -37,9 +97,45 @@
       "idioma": "es",
       "texto": "aire"
     },
+    "es-al-aire-como-vapor-f98aeff7": {
+      "idioma": "es",
+      "texto": "Al aire, como vapor"
+    },
+    "es-al-mediodia-5539f641": {
+      "idioma": "es",
+      "texto": "Al mediodía"
+    },
     "es-aldea-bcb1e862": {
       "idioma": "es",
       "texto": "aldea"
+    },
+    "es-algodon-7eff1b92": {
+      "idioma": "es",
+      "texto": "Algodón"
+    },
+    "es-alrededor-de-la-luna-d02bbcb5": {
+      "idioma": "es",
+      "texto": "Alrededor de la Luna"
+    },
+    "es-alrededor-de-que-giran-l-4f405b79": {
+      "idioma": "es",
+      "texto": "¿Alrededor de qué giran los planetas del Sistema Solar?"
+    },
+    "es-alrededor-de-un-cohete-1a62ca6d": {
+      "idioma": "es",
+      "texto": "Alrededor de un cohete"
+    },
+    "es-alrededor-del-sol-7990ef6c": {
+      "idioma": "es",
+      "texto": "Alrededor del Sol"
+    },
+    "es-amanece-8c3e9887": {
+      "idioma": "es",
+      "texto": "amanece"
+    },
+    "es-andromeda-576c2fb3": {
+      "idioma": "es",
+      "texto": "Andrómeda"
     },
     "es-angel-48aa60f3": {
       "idioma": "es",
@@ -53,6 +149,10 @@
       "idioma": "es",
       "texto": "Anoche Zorrito saltó el tronco."
     },
+    "es-anochece-e8a33757": {
+      "idioma": "es",
+      "texto": "anochece"
+    },
     "es-antes-una-semilla-pequen-41c18db5": {
       "idioma": "es",
       "texto": "Antes, una semilla pequeña; ahora, un árbol alto; después, ¡muchas flores de colores!"
@@ -61,9 +161,33 @@
       "idioma": "es",
       "texto": "árbol"
     },
+    "es-arboles-6ccb7086": {
+      "idioma": "es",
+      "texto": "Árboles"
+    },
     "es-ardilla-0c4a4a6c": {
       "idioma": "es",
       "texto": "ardilla"
+    },
+    "es-arena-d6def6d4": {
+      "idioma": "es",
+      "texto": "Arena"
+    },
+    "es-arena-muy-fina-4ee6c58f": {
+      "idioma": "es",
+      "texto": "Arena muy fina"
+    },
+    "es-arena-que-cae-del-cielo-4404833d": {
+      "idioma": "es",
+      "texto": "Arena que cae del cielo"
+    },
+    "es-asi-ahorra-energia-cuand-8c509d2a": {
+      "idioma": "es",
+      "texto": "Así ahorra energía cuando hay poca comida"
+    },
+    "es-astronauta-42100433": {
+      "idioma": "es",
+      "texto": "Astronauta"
     },
     "es-ayer-buhito-canto-en-la-8e5f3fd3": {
       "idioma": "es",
@@ -85,6 +209,10 @@
       "idioma": "es",
       "texto": "azúcar"
     },
+    "es-azucar-895157c7": {
+      "idioma": "es",
+      "texto": "Azúcar"
+    },
     "es-balcon-85f65cf7": {
       "idioma": "es",
       "texto": "balcón"
@@ -100,6 +228,10 @@
     "es-bicicleta-b4b89335": {
       "idioma": "es",
       "texto": "bicicleta"
+    },
+    "es-bombero-1a87f76b": {
+      "idioma": "es",
+      "texto": "Bombero"
     },
     "es-bosque-3c04828c": {
       "idioma": "es",
@@ -157,6 +289,10 @@
       "idioma": "es",
       "texto": "búho"
     },
+    "es-caben-en-una-mochila-80531392": {
+      "idioma": "es",
+      "texto": "Caben en una mochila"
+    },
     "es-cafe-bea3f90d": {
       "idioma": "es",
       "texto": "café"
@@ -168,6 +304,10 @@
     "es-caliente-fc75dd5a": {
       "idioma": "es",
       "texto": "caliente"
+    },
+    "es-calor-fca85572": {
+      "idioma": "es",
+      "texto": "Calor"
     },
     "es-cama-ae3fc993": {
       "idioma": "es",
@@ -237,6 +377,10 @@
       "idioma": "es",
       "texto": "cielo"
     },
+    "es-cien-f490651a": {
+      "idioma": "es",
+      "texto": "Cien"
+    },
     "es-ciguena-c783b8c7": {
       "idioma": "es",
       "texto": "cigüeña"
@@ -269,6 +413,22 @@
       "idioma": "es",
       "texto": "collar"
     },
+    "es-como-se-llama-el-giro-de-35ebdac1": {
+      "idioma": "es",
+      "texto": "¿Cómo se llama el giro de la Tierra sobre sí misma?"
+    },
+    "es-como-se-llama-el-viaje-d-ed3e01e3": {
+      "idioma": "es",
+      "texto": "¿Cómo se llama el viaje de la Tierra alrededor del Sol?"
+    },
+    "es-como-se-llama-nuestra-ga-cbeeea60": {
+      "idioma": "es",
+      "texto": "¿Cómo se llama nuestra galaxia?"
+    },
+    "es-como-se-llama-quien-viaj-73c12913": {
+      "idioma": "es",
+      "texto": "¿Cómo se llama quien viaja al espacio?"
+    },
     "es-condor-a79753ab": {
       "idioma": "es",
       "texto": "cóndor"
@@ -277,9 +437,113 @@
       "idioma": "es",
       "texto": "conejo"
     },
+    "es-convierte-el-agua-en-hie-b7d161c5": {
+      "idioma": "es",
+      "texto": "Convierte el agua en hielo."
+    },
+    "es-convierte-el-agua-en-vap-6fb447c6": {
+      "idioma": "es",
+      "texto": "Convierte el agua en vapor."
+    },
+    "es-convierte-el-charco-en-h-7f880d15": {
+      "idioma": "es",
+      "texto": "Convierte el charco en hielo."
+    },
+    "es-convierte-el-charco-en-v-6c20e1b6": {
+      "idioma": "es",
+      "texto": "Convierte el charco en vapor."
+    },
+    "es-convierte-el-chocolate-l-5e6dfc99": {
+      "idioma": "es",
+      "texto": "Convierte el chocolate líquido en chocolate sólido."
+    },
+    "es-convierte-el-chocolate-s-34890fb3": {
+      "idioma": "es",
+      "texto": "Convierte el chocolate sólido en chocolate líquido."
+    },
+    "es-convierte-el-cubito-de-h-64e14492": {
+      "idioma": "es",
+      "texto": "Convierte el cubito de hielo en agua."
+    },
+    "es-convierte-el-helado-en-h-a4bee45a": {
+      "idioma": "es",
+      "texto": "Convierte el helado en helado derretido."
+    },
+    "es-convierte-el-hielo-en-ag-dfc264ff": {
+      "idioma": "es",
+      "texto": "Convierte el hielo en agua."
+    },
+    "es-convierte-el-hierro-fund-77303f68": {
+      "idioma": "es",
+      "texto": "Convierte el hierro fundido en hierro sólido."
+    },
+    "es-convierte-el-hierro-soli-6e9d0384": {
+      "idioma": "es",
+      "texto": "Convierte el hierro sólido en hierro fundido."
+    },
+    "es-convierte-el-muneco-de-n-5fd3eda1": {
+      "idioma": "es",
+      "texto": "Convierte el muñeco de nieve en agua."
+    },
+    "es-convierte-el-polo-de-hie-d813ff0c": {
+      "idioma": "es",
+      "texto": "Convierte el polo de hielo en polo derretido."
+    },
+    "es-convierte-el-queso-en-qu-5e2d5953": {
+      "idioma": "es",
+      "texto": "Convierte el queso en queso fundido."
+    },
+    "es-convierte-el-queso-fundi-b623689d": {
+      "idioma": "es",
+      "texto": "Convierte el queso fundido en queso."
+    },
+    "es-convierte-el-vapor-en-ag-b23811b4": {
+      "idioma": "es",
+      "texto": "Convierte el vapor en agua."
+    },
+    "es-convierte-el-zumo-en-pol-6fbe1a6b": {
+      "idioma": "es",
+      "texto": "Convierte el zumo en polo de hielo."
+    },
+    "es-convierte-la-cera-liquid-7ad7479f": {
+      "idioma": "es",
+      "texto": "Convierte la cera líquida en cera sólida."
+    },
+    "es-convierte-la-cera-solida-196418c9": {
+      "idioma": "es",
+      "texto": "Convierte la cera sólida en cera líquida."
+    },
+    "es-convierte-la-lava-en-roc-ce31febf": {
+      "idioma": "es",
+      "texto": "Convierte la lava en roca."
+    },
+    "es-convierte-la-mantequilla-58959c7f": {
+      "idioma": "es",
+      "texto": "Convierte la mantequilla líquida en mantequilla sólida."
+    },
+    "es-convierte-la-mantequilla-738c1e1f": {
+      "idioma": "es",
+      "texto": "Convierte la mantequilla sólida en mantequilla líquida."
+    },
+    "es-convierte-la-nieve-en-ag-3672b35b": {
+      "idioma": "es",
+      "texto": "Convierte la nieve en agua."
+    },
+    "es-convierte-la-roca-en-lav-f4babdaf": {
+      "idioma": "es",
+      "texto": "Convierte la roca en lava."
+    },
     "es-corazon-656293d4": {
       "idioma": "es",
       "texto": "corazón"
+    },
+    "es-cortas-df58e1fd": {
+      "idioma": "es",
+      "texto": "Cortas"
+    },
+    "es-cortos-df67ec87": {
+      "idioma": "es",
+      "texto": "Cortos"
     },
     "es-cruz-b3c2d53b": {
       "idioma": "es",
@@ -292,6 +556,146 @@
     "es-cuaderno-b37b9550": {
       "idioma": "es",
       "texto": "cuaderno"
+    },
+    "es-cuadrada-como-una-caja-8f4e2f87": {
+      "idioma": "es",
+      "texto": "Cuadrada, como una caja"
+    },
+    "es-cual-de-estos-es-un-gas-84dd72b6": {
+      "idioma": "es",
+      "texto": "¿Cuál de estos es un gas?"
+    },
+    "es-cual-de-estos-es-un-liqu-13ba03f5": {
+      "idioma": "es",
+      "texto": "¿Cuál de estos es un líquido?"
+    },
+    "es-cual-de-estos-es-un-soli-ead98a9a": {
+      "idioma": "es",
+      "texto": "¿Cuál de estos es un sólido?"
+    },
+    "es-cual-de-estos-llena-todo-40fc3bde": {
+      "idioma": "es",
+      "texto": "¿Cuál de estos llena todo el globo, sin forma propia?"
+    },
+    "es-cual-de-estos-moja-si-se-f34a0b79": {
+      "idioma": "es",
+      "texto": "¿Cuál de estos moja si se derrama?"
+    },
+    "es-cual-es-el-planeta-mas-g-d2b76f18": {
+      "idioma": "es",
+      "texto": "¿Cuál es el planeta más grande?"
+    },
+    "es-cuales-son-anfibios-b6a1ce90": {
+      "idioma": "es",
+      "texto": "¿Cuáles son anfibios?"
+    },
+    "es-cuales-son-aracnidos-9e6e7694": {
+      "idioma": "es",
+      "texto": "¿Cuáles son arácnidos?"
+    },
+    "es-cuales-son-aves-9fcab20a": {
+      "idioma": "es",
+      "texto": "¿Cuáles son aves?"
+    },
+    "es-cuales-son-estaciones-de-64c8d5e0": {
+      "idioma": "es",
+      "texto": "¿Cuáles son estaciones del año?"
+    },
+    "es-cuales-son-estrellas-3aacdbbc": {
+      "idioma": "es",
+      "texto": "¿Cuáles son estrellas?"
+    },
+    "es-cuales-son-galaxias-6b1bde7f": {
+      "idioma": "es",
+      "texto": "¿Cuáles son galaxias?"
+    },
+    "es-cuales-son-gusanos-280425cb": {
+      "idioma": "es",
+      "texto": "¿Cuáles son gusanos?"
+    },
+    "es-cuales-son-insectos-8da27b61": {
+      "idioma": "es",
+      "texto": "¿Cuáles son insectos?"
+    },
+    "es-cuales-son-invertebrados-0fd7521f": {
+      "idioma": "es",
+      "texto": "¿Cuáles son invertebrados?"
+    },
+    "es-cuales-son-mamiferos-3b5c2de7": {
+      "idioma": "es",
+      "texto": "¿Cuáles son mamíferos?"
+    },
+    "es-cuales-son-moluscos-6759aaf2": {
+      "idioma": "es",
+      "texto": "¿Cuáles son moluscos?"
+    },
+    "es-cuales-son-peces-382c2d9b": {
+      "idioma": "es",
+      "texto": "¿Cuáles son peces?"
+    },
+    "es-cuales-son-planetas-a4a45d0d": {
+      "idioma": "es",
+      "texto": "¿Cuáles son planetas?"
+    },
+    "es-cuales-son-planetas-giga-e2a35b97": {
+      "idioma": "es",
+      "texto": "¿Cuáles son planetas gigantes?"
+    },
+    "es-cuales-son-reptiles-cdeb4e2b": {
+      "idioma": "es",
+      "texto": "¿Cuáles son reptiles?"
+    },
+    "es-cuales-son-satelites-f5b92300": {
+      "idioma": "es",
+      "texto": "¿Cuáles son satélites?"
+    },
+    "es-cuales-son-vertebrados-c51f952c": {
+      "idioma": "es",
+      "texto": "¿Cuáles son vertebrados?"
+    },
+    "es-cuando-puedes-ver-las-es-94daad6a": {
+      "idioma": "es",
+      "texto": "¿Cuándo puedes ver las estrellas?"
+    },
+    "es-cuantas-estaciones-tiene-c17433c9": {
+      "idioma": "es",
+      "texto": "¿Cuántas estaciones tiene un año?"
+    },
+    "es-cuantas-horas-dura-un-di-b0673b15": {
+      "idioma": "es",
+      "texto": "¿Cuántas horas dura un día completo?"
+    },
+    "es-cuantas-vueltas-al-sol-d-d899e569": {
+      "idioma": "es",
+      "texto": "¿Cuántas vueltas al Sol da la Tierra en un año?"
+    },
+    "es-cuanto-tarda-la-tierra-e-0baa8a2e": {
+      "idioma": "es",
+      "texto": "¿Cuánto tarda la Tierra en dar una vuelta sobre sí misma?"
+    },
+    "es-cuanto-tarda-la-tierra-e-7ff888bc": {
+      "idioma": "es",
+      "texto": "¿Cuánto tarda la Tierra en dar una vuelta alrededor del Sol?"
+    },
+    "es-cuantos-dias-tiene-un-an-2ce9ab65": {
+      "idioma": "es",
+      "texto": "¿Cuántos días tiene un año?"
+    },
+    "es-cuantos-meses-tiene-un-a-a9f6f27c": {
+      "idioma": "es",
+      "texto": "¿Cuántos meses tiene un año?"
+    },
+    "es-cuantos-planetas-tiene-e-bfc5350e": {
+      "idioma": "es",
+      "texto": "¿Cuántos planetas tiene el Sistema Solar?"
+    },
+    "es-cuantos-satelites-natura-44d60dae": {
+      "idioma": "es",
+      "texto": "¿Cuántos satélites naturales tiene la Tierra?"
+    },
+    "es-cuatro-d5288baf": {
+      "idioma": "es",
+      "texto": "Cuatro"
     },
     "es-cuento-31f25a2b": {
       "idioma": "es",
@@ -309,13 +713,65 @@
       "idioma": "es",
       "texto": "cueva"
     },
+    "es-da-su-propia-luz-y-calor-2ed32ac8": {
+      "idioma": "es",
+      "texto": "da su propia luz y calor"
+    },
+    "es-dan-su-propia-luz-5f43b34c": {
+      "idioma": "es",
+      "texto": "Dan su propia luz"
+    },
+    "es-de-gas-muy-caliente-7c460ad5": {
+      "idioma": "es",
+      "texto": "De gas muy caliente"
+    },
+    "es-de-hielo-d61bfc61": {
+      "idioma": "es",
+      "texto": "De hielo"
+    },
+    "es-de-noche-08c12b4d": {
+      "idioma": "es",
+      "texto": "De noche"
+    },
     "es-de-noche-brilla-lucecita-ed63a3bf": {
       "idioma": "es",
       "texto": "De Noche brilla Lucecita."
     },
+    "es-de-noche-ves-las-estrell-e6969c36": {
+      "idioma": "es",
+      "texto": "de noche ves las estrellas"
+    },
+    "es-de-que-color-se-ve-marte-a9432339": {
+      "idioma": "es",
+      "texto": "¿De qué color se ve Marte?"
+    },
+    "es-de-que-esta-hecho-el-sol-dac86f74": {
+      "idioma": "es",
+      "texto": "¿De qué está hecho el Sol?"
+    },
+    "es-de-queso-77f5f78d": {
+      "idioma": "es",
+      "texto": "De queso"
+    },
+    "es-de-un-cubo-siempre-5f122837": {
+      "idioma": "es",
+      "texto": "de un cubo siempre"
+    },
+    "es-de-una-estrella-3cbddec8": {
+      "idioma": "es",
+      "texto": "de una estrella"
+    },
     "es-debil-f116b662": {
       "idioma": "es",
       "texto": "débil"
+    },
+    "es-del-vaso-que-lo-contiene-b503bed8": {
+      "idioma": "es",
+      "texto": "del vaso que lo contiene"
+    },
+    "es-dentro-de-una-piedra-34529c4f": {
+      "idioma": "es",
+      "texto": "Dentro de una piedra"
     },
     "es-dentro-un-huevo-de-piedr-a6f1b3ae": {
       "idioma": "es",
@@ -341,6 +797,10 @@
       "idioma": "es",
       "texto": "día"
     },
+    "es-dias-cortos-16bcb5d3": {
+      "idioma": "es",
+      "texto": "Días cortos"
+    },
     "es-diccionario-3a76df29": {
       "idioma": "es",
       "texto": "diccionario"
@@ -353,13 +813,125 @@
       "idioma": "es",
       "texto": "dinosaurio"
     },
+    "es-doce-f2dc555c": {
+      "idioma": "es",
+      "texto": "Doce"
+    },
+    "es-donde-se-convierte-el-ag-884f9bc2": {
+      "idioma": "es",
+      "texto": "¿Dónde se convierte el agua en hielo?"
+    },
+    "es-dos-b2243801": {
+      "idioma": "es",
+      "texto": "Dos"
+    },
     "es-dragon-cec5b379": {
       "idioma": "es",
       "texto": "dragón"
     },
+    "es-dura-24-horas-bfb9e36e": {
+      "idioma": "es",
+      "texto": "dura 24 horas"
+    },
+    "es-dura-365-dias-b5c5f9f7": {
+      "idioma": "es",
+      "texto": "dura 365 días"
+    },
+    "es-dura-365-dias-c5c69b17": {
+      "idioma": "es",
+      "texto": "Dura 365 días"
+    },
+    "es-dura-un-ano-d9a9451a": {
+      "idioma": "es",
+      "texto": "Dura un año"
+    },
+    "es-dura-un-dia-6bca8f6d": {
+      "idioma": "es",
+      "texto": "Dura un día"
+    },
+    "es-duran-un-minuto-c782ac38": {
+      "idioma": "es",
+      "texto": "Duran un minuto"
+    },
     "es-edificio-a0ac427b": {
       "idioma": "es",
       "texto": "edificio"
+    },
+    "es-el-aceite-1e1062cd": {
+      "idioma": "es",
+      "texto": "el aceite"
+    },
+    "es-el-agua-4cda41c6": {
+      "idioma": "es",
+      "texto": "el agua"
+    },
+    "es-el-agua-c88bf1a6": {
+      "idioma": "es",
+      "texto": "El agua"
+    },
+    "es-el-agua-del-mar-0186e247": {
+      "idioma": "es",
+      "texto": "el agua del mar"
+    },
+    "es-el-agua-se-evapora-y-la-5f13426a": {
+      "idioma": "es",
+      "texto": "El agua se evapora y la ropa se seca"
+    },
+    "es-el-aguila-3563d3ec": {
+      "idioma": "es",
+      "texto": "El águila"
+    },
+    "es-el-aguila-c20a79cc": {
+      "idioma": "es",
+      "texto": "el águila"
+    },
+    "es-el-aire-3a9b555b": {
+      "idioma": "es",
+      "texto": "el aire"
+    },
+    "es-el-aire-b64e983b": {
+      "idioma": "es",
+      "texto": "El aire"
+    },
+    "es-el-aire-de-la-rueda-21afef6e": {
+      "idioma": "es",
+      "texto": "el aire de la rueda"
+    },
+    "es-el-aire-del-balon-e5eb7a1f": {
+      "idioma": "es",
+      "texto": "el aire del balón"
+    },
+    "es-el-aire-que-respiras-e651c97b": {
+      "idioma": "es",
+      "texto": "el aire que respiras"
+    },
+    "es-el-animal-duerme-durante-0f217c10": {
+      "idioma": "es",
+      "texto": "El animal duerme durante el invierno"
+    },
+    "es-el-animal-se-va-a-la-pla-2f1f6d84": {
+      "idioma": "es",
+      "texto": "El animal se va a la playa"
+    },
+    "es-el-arcoiris-25257a0d": {
+      "idioma": "es",
+      "texto": "El arcoíris"
+    },
+    "es-el-atun-8aedb71a": {
+      "idioma": "es",
+      "texto": "el atún"
+    },
+    "es-el-avestruz-cd7e922a": {
+      "idioma": "es",
+      "texto": "el avestruz"
+    },
+    "es-el-buho-16da22d6": {
+      "idioma": "es",
+      "texto": "el búho"
+    },
+    "es-el-buho-c627e876": {
+      "idioma": "es",
+      "texto": "El búho"
     },
     "es-el-buho-duerme-en-la-ram-2d1d15f5": {
       "idioma": "es",
@@ -373,6 +945,14 @@
       "idioma": "es",
       "texto": "El búho voló sobre el lago."
     },
+    "es-el-caballo-0c73994e": {
+      "idioma": "es",
+      "texto": "el caballo"
+    },
+    "es-el-caballo-c78476ae": {
+      "idioma": "es",
+      "texto": "El caballo"
+    },
     "es-el-caldero-burbujea-6bba02a6": {
       "idioma": "es",
       "texto": "El caldero burbujea."
@@ -385,6 +965,38 @@
       "idioma": "es",
       "texto": "El caldero huele a fresas."
     },
+    "es-el-camaleon-200a462f": {
+      "idioma": "es",
+      "texto": "el camaleón"
+    },
+    "es-el-caracol-31d628f1": {
+      "idioma": "es",
+      "texto": "El caracol"
+    },
+    "es-el-caracol-744ae291": {
+      "idioma": "es",
+      "texto": "el caracol"
+    },
+    "es-el-carnaval-fe0e6d2a": {
+      "idioma": "es",
+      "texto": "El Carnaval"
+    },
+    "es-el-centro-del-sistema-so-d542864d": {
+      "idioma": "es",
+      "texto": "el centro del Sistema Solar"
+    },
+    "es-el-cocodrilo-01dc8bec": {
+      "idioma": "es",
+      "texto": "El cocodrilo"
+    },
+    "es-el-cocodrilo-56d3ef8c": {
+      "idioma": "es",
+      "texto": "el cocodrilo"
+    },
+    "es-el-conejo-72df5f24": {
+      "idioma": "es",
+      "texto": "El conejo"
+    },
     "es-el-conejo-come-una-zanah-1b56726d": {
       "idioma": "es",
       "texto": "El Conejo come una Zanahoria."
@@ -392,6 +1004,42 @@
     "es-el-cuervo-vuela-sobre-el-cd895b3a": {
       "idioma": "es",
       "texto": "El Cuervo vuela sobre el Lago."
+    },
+    "es-el-delfin-37fa74fd": {
+      "idioma": "es",
+      "texto": "El delfín"
+    },
+    "es-el-delfin-420059dd": {
+      "idioma": "es",
+      "texto": "el delfín"
+    },
+    "es-el-dia-y-la-noche-91b8efe4": {
+      "idioma": "es",
+      "texto": "el día y la noche"
+    },
+    "es-el-dia-y-la-noche-c0811f04": {
+      "idioma": "es",
+      "texto": "El día y la noche"
+    },
+    "es-el-erizo-933ae0e5": {
+      "idioma": "es",
+      "texto": "El erizo"
+    },
+    "es-el-escorpion-5d5d4219": {
+      "idioma": "es",
+      "texto": "El escorpión"
+    },
+    "es-el-gas-del-globo-9f96f1bf": {
+      "idioma": "es",
+      "texto": "el gas del globo"
+    },
+    "es-el-gato-1370b07d": {
+      "idioma": "es",
+      "texto": "el gato"
+    },
+    "es-el-gato-a870a85d": {
+      "idioma": "es",
+      "texto": "El gato"
     },
     "es-el-gato-de-leo-come-pesc-ed402389": {
       "idioma": "es",
@@ -405,21 +1053,137 @@
       "idioma": "es",
       "texto": "El Gran Farol Apagado se enciende y su luz cálida corre entre los árboles."
     },
+    "es-el-hielo-5a922a27": {
+      "idioma": "es",
+      "texto": "el hielo"
+    },
     "es-el-huevo-tiembla-cruje-y-9f5d3d20": {
       "idioma": "es",
       "texto": "El huevo tiembla, cruje y se abre poco a poco."
+    },
+    "es-el-invierno-b621225e": {
+      "idioma": "es",
+      "texto": "El invierno"
+    },
+    "es-el-lagarto-f91c4e0e": {
+      "idioma": "es",
+      "texto": "el lagarto"
+    },
+    "es-el-lapiz-2434b19f": {
+      "idioma": "es",
+      "texto": "el lápiz"
+    },
+    "es-el-leon-2097aded": {
+      "idioma": "es",
+      "texto": "El león"
+    },
+    "es-el-libro-2da4c2a0": {
+      "idioma": "es",
+      "texto": "el libro"
+    },
+    "es-el-loro-59a7cbba": {
+      "idioma": "es",
+      "texto": "el loro"
+    },
+    "es-el-loro-d2e0a59a": {
+      "idioma": "es",
+      "texto": "El loro"
     },
     "es-el-mapache-lava-la-fruta-8d483d6a": {
       "idioma": "es",
       "texto": "El Mapache lava la Fruta."
     },
+    "es-el-murcielago-54ddb041": {
+      "idioma": "es",
+      "texto": "El murciélago"
+    },
+    "es-el-murcielago-d753a621": {
+      "idioma": "es",
+      "texto": "el murciélago"
+    },
+    "es-el-oso-56917137": {
+      "idioma": "es",
+      "texto": "El oso"
+    },
+    "es-el-oso-b53edcd7": {
+      "idioma": "es",
+      "texto": "el oso"
+    },
+    "es-el-otono-521ae7c9": {
+      "idioma": "es",
+      "texto": "El otoño"
+    },
+    "es-el-pato-0673d626": {
+      "idioma": "es",
+      "texto": "el pato"
+    },
+    "es-el-pato-7facb006": {
+      "idioma": "es",
+      "texto": "El pato"
+    },
+    "es-el-perro-b8d19268": {
+      "idioma": "es",
+      "texto": "El perro"
+    },
+    "es-el-perro-dd9ee708": {
+      "idioma": "es",
+      "texto": "el perro"
+    },
+    "es-el-pez-0435b257": {
+      "idioma": "es",
+      "texto": "el pez"
+    },
+    "es-el-pez-a802afb7": {
+      "idioma": "es",
+      "texto": "El pez"
+    },
+    "es-el-pez-payaso-b1ea99ca": {
+      "idioma": "es",
+      "texto": "el pez payaso"
+    },
+    "es-el-pinguino-45705a91": {
+      "idioma": "es",
+      "texto": "El pingüino"
+    },
+    "es-el-pinguino-8fd075f1": {
+      "idioma": "es",
+      "texto": "el pingüino"
+    },
+    "es-el-planeta-de-los-anillo-50f345fe": {
+      "idioma": "es",
+      "texto": "el planeta de los anillos brillantes"
+    },
+    "es-el-planeta-rojo-3447ca5f": {
+      "idioma": "es",
+      "texto": "el planeta rojo"
+    },
     "es-el-puente-es-de-madera-0dc1e182": {
       "idioma": "es",
       "texto": "El Puente es de madera."
     },
+    "es-el-pulpo-42d5e514": {
+      "idioma": "es",
+      "texto": "El pulpo"
+    },
+    "es-el-pulpo-4e5817b4": {
+      "idioma": "es",
+      "texto": "el pulpo"
+    },
     "es-el-raton-vive-en-una-cue-dbccfc68": {
       "idioma": "es",
       "texto": "El Ratón vive en una Cueva."
+    },
+    "es-el-salmon-43bed36d": {
+      "idioma": "es",
+      "texto": "el salmón"
+    },
+    "es-el-saltamontes-3a36d3f9": {
+      "idioma": "es",
+      "texto": "el saltamontes"
+    },
+    "es-el-sapo-82dc6f2d": {
+      "idioma": "es",
+      "texto": "El sapo"
     },
     "es-el-sapo-salta-en-el-char-dba60a42": {
       "idioma": "es",
@@ -429,6 +1193,98 @@
       "idioma": "es",
       "texto": "El sapo saltará al agua."
     },
+    "es-el-satelite-de-la-tierra-c94b9977": {
+      "idioma": "es",
+      "texto": "el satélite de la Tierra"
+    },
+    "es-el-sistema-solar-94099ad1": {
+      "idioma": "es",
+      "texto": "El Sistema Solar"
+    },
+    "es-el-sol-3e92d732": {
+      "idioma": "es",
+      "texto": "El Sol"
+    },
+    "es-el-sol-brilla-en-tu-vent-bc6d9b19": {
+      "idioma": "es",
+      "texto": "El Sol brilla en tu ventana"
+    },
+    "es-el-sol-d3364192": {
+      "idioma": "es",
+      "texto": "el Sol"
+    },
+    "es-el-sol-es-una-de-ellas-bd81a8cc": {
+      "idioma": "es",
+      "texto": "El Sol es una de ellas"
+    },
+    "es-el-sol-esta-en-el-centro-ff47e20b": {
+      "idioma": "es",
+      "texto": "El Sol está en el centro"
+    },
+    "es-el-sol-gira-alrededor-de-a1b89ed6": {
+      "idioma": "es",
+      "texto": "El Sol gira alrededor de la Tierra"
+    },
+    "es-el-sol-ilumina-la-tierra-d4b53d91": {
+      "idioma": "es",
+      "texto": "El Sol ilumina la Tierra"
+    },
+    "es-el-sol-parece-moverse-po-06e0224b": {
+      "idioma": "es",
+      "texto": "el Sol parece moverse por el cielo"
+    },
+    "es-el-sol-sale-cada-manana-1aa5e6a0": {
+      "idioma": "es",
+      "texto": "El Sol sale cada mañana"
+    },
+    "es-el-sol-sale-por-la-manan-fa7e4647": {
+      "idioma": "es",
+      "texto": "el Sol sale por la mañana"
+    },
+    "es-el-sol-se-esconde-por-la-1177cfa7": {
+      "idioma": "es",
+      "texto": "el Sol se esconde por la tarde"
+    },
+    "es-el-sol-seca-un-charco-do-5a2838fa": {
+      "idioma": "es",
+      "texto": "El sol seca un charco. ¿Dónde va el agua?"
+    },
+    "es-el-solsticio-de-invierno-399b6506": {
+      "idioma": "es",
+      "texto": "el solsticio de invierno"
+    },
+    "es-el-tiburon-92004e04": {
+      "idioma": "es",
+      "texto": "El tiburón"
+    },
+    "es-el-tiburon-e4984964": {
+      "idioma": "es",
+      "texto": "el tiburón"
+    },
+    "es-el-tiempo-que-hace-6b78378c": {
+      "idioma": "es",
+      "texto": "El tiempo que hace"
+    },
+    "es-el-vapor-9902dcc2": {
+      "idioma": "es",
+      "texto": "El vapor"
+    },
+    "es-el-vapor-de-agua-3ce928a1": {
+      "idioma": "es",
+      "texto": "el vapor de agua"
+    },
+    "es-el-vapor-de-la-ducha-cace0f2f": {
+      "idioma": "es",
+      "texto": "el vapor de la ducha"
+    },
+    "es-el-vapor-toca-un-cristal-7fb7d16c": {
+      "idioma": "es",
+      "texto": "El vapor toca un cristal frío. ¿Qué aparece?"
+    },
+    "es-el-verano-e7a084e3": {
+      "idioma": "es",
+      "texto": "El verano"
+    },
     "es-el-viento-mueve-las-rama-45699aef": {
       "idioma": "es",
       "texto": "El Viento mueve las Ramas."
@@ -436,6 +1292,14 @@
     "es-el-viento-sopla-las-hoja-ff549363": {
       "idioma": "es",
       "texto": "El Viento sopla. Las Hojas vuelan hasta el Río."
+    },
+    "es-el-vinagre-07f198f4": {
+      "idioma": "es",
+      "texto": "el vinagre"
+    },
+    "es-el-zapato-41d49a3f": {
+      "idioma": "es",
+      "texto": "el zapato"
     },
     "es-el-zorro-come-moras-6e562050": {
       "idioma": "es",
@@ -453,17 +1317,221 @@
       "idioma": "es",
       "texto": "El Zorro tiene Hambre. Busca Moras."
     },
+    "es-el-zumo-47279709": {
+      "idioma": "es",
+      "texto": "el zumo"
+    },
+    "es-el-zumo-c05edde9": {
+      "idioma": "es",
+      "texto": "El zumo"
+    },
+    "es-en-abril-f9605bcc": {
+      "idioma": "es",
+      "texto": "En abril"
+    },
+    "es-en-agosto-30a9b495": {
+      "idioma": "es",
+      "texto": "En agosto"
+    },
+    "es-en-barco-5eea9645": {
+      "idioma": "es",
+      "texto": "En barco"
+    },
+    "es-en-bicicleta-ab4a1fc4": {
+      "idioma": "es",
+      "texto": "En bicicleta"
+    },
+    "es-en-diciembre-aa4b4556": {
+      "idioma": "es",
+      "texto": "En diciembre"
+    },
+    "es-en-el-congelador-17877ad9": {
+      "idioma": "es",
+      "texto": "En el congelador"
+    },
     "es-en-el-corazon-del-bosque-1e11a9d4": {
       "idioma": "es",
       "texto": "En el corazón del bosque, un árbol hueco tiene una puertecita redonda."
+    },
+    "es-en-el-horno-fad53c01": {
+      "idioma": "es",
+      "texto": "En el horno"
+    },
+    "es-en-espana-es-de-dia-y-en-351adbbc": {
+      "idioma": "es",
+      "texto": "en España es de día y en otro país es de noche"
+    },
+    "es-en-invierno-8442abdc": {
+      "idioma": "es",
+      "texto": "En invierno"
+    },
+    "es-en-invierno-como-son-las-f05c2b73": {
+      "idioma": "es",
+      "texto": "En invierno, ¿cómo son las noches?"
+    },
+    "es-en-invierno-como-son-los-fad7c81d": {
+      "idioma": "es",
+      "texto": "En invierno, ¿cómo son los días?"
+    },
+    "es-en-invierno-las-noches-s-94226b84": {
+      "idioma": "es",
+      "texto": "en invierno las noches son largas"
+    },
+    "es-en-la-luna-77143b31": {
+      "idioma": "es",
+      "texto": "En la Luna"
+    },
+    "es-en-la-tierra-8776656e": {
+      "idioma": "es",
+      "texto": "En la Tierra"
+    },
+    "es-en-la-tostadora-4e22eda0": {
+      "idioma": "es",
+      "texto": "En la tostadora"
+    },
+    "es-en-marte-e5594eed": {
+      "idioma": "es",
+      "texto": "En Marte"
+    },
+    "es-en-otono-97344333": {
+      "idioma": "es",
+      "texto": "En otoño"
+    },
+    "es-en-otono-se-caen-las-hoj-4e334235": {
+      "idioma": "es",
+      "texto": "en otoño se caen las hojas"
+    },
+    "es-en-primavera-8e778b91": {
+      "idioma": "es",
+      "texto": "En primavera"
+    },
+    "es-en-que-estacion-hace-mas-d834b161": {
+      "idioma": "es",
+      "texto": "¿En qué estación hace más calor?"
+    },
+    "es-en-que-estacion-hace-mas-f317fd69": {
+      "idioma": "es",
+      "texto": "¿En qué estación hace más frío?"
+    },
+    "es-en-que-estacion-salen-mu-6d922d3c": {
+      "idioma": "es",
+      "texto": "¿En qué estación salen muchas flores?"
+    },
+    "es-en-que-estacion-se-caen-62c82480": {
+      "idioma": "es",
+      "texto": "¿En qué estación se caen las hojas de muchos árboles?"
+    },
+    "es-en-que-estado-esta-el-ag-9288d55d": {
+      "idioma": "es",
+      "texto": "¿En qué estado está el agua de un charco?"
+    },
+    "es-en-que-estado-esta-el-ai-6fa7bc06": {
+      "idioma": "es",
+      "texto": "¿En qué estado está el aire?"
+    },
+    "es-en-que-estado-esta-una-p-b3ea7133": {
+      "idioma": "es",
+      "texto": "¿En qué estado está una piedra?"
+    },
+    "es-en-que-mes-llega-el-sols-d5ac0e91": {
+      "idioma": "es",
+      "texto": "¿En qué mes llega el solsticio de invierno?"
+    },
+    "es-en-que-planeta-vivimos-edcf9766": {
+      "idioma": "es",
+      "texto": "¿En qué planeta vivimos?"
+    },
+    "es-en-que-viajan-los-astron-9be72035": {
+      "idioma": "es",
+      "texto": "¿En qué viajan los astronautas al espacio?"
     },
     "es-en-su-nido-duerme-buhito-72a74580": {
       "idioma": "es",
       "texto": "En su Nido duerme Buhíto."
     },
+    "es-en-un-cohete-56a81129": {
+      "idioma": "es",
+      "texto": "En un cohete"
+    },
+    "es-en-verano-533d0fe5": {
+      "idioma": "es",
+      "texto": "En verano"
+    },
+    "es-en-verano-como-son-los-d-bf968e6c": {
+      "idioma": "es",
+      "texto": "En verano, ¿cómo son los días?"
+    },
+    "es-en-verano-los-dias-son-l-6a1a5fff": {
+      "idioma": "es",
+      "texto": "en verano los días son largos"
+    },
+    "es-enero-8ddae872": {
+      "idioma": "es",
+      "texto": "Enero"
+    },
+    "es-es-de-noche-eeff5c37": {
+      "idioma": "es",
+      "texto": "Es de noche"
+    },
     "es-es-de-noche-el-buho-mira-3f679110": {
       "idioma": "es",
       "texto": "Es de Noche. El Búho mira la Luna."
+    },
+    "es-es-el-dia-mas-largo-del-5e86d169": {
+      "idioma": "es",
+      "texto": "Es el día más largo del año"
+    },
+    "es-es-el-giro-de-la-tierra-b19387a9": {
+      "idioma": "es",
+      "texto": "Es el giro de la Tierra sobre sí misma"
+    },
+    "es-es-el-mas-cercano-al-sol-1744d04a": {
+      "idioma": "es",
+      "texto": "Es el más cercano al Sol"
+    },
+    "es-es-el-planeta-mas-grande-e655fb86": {
+      "idioma": "es",
+      "texto": "Es el planeta más grande"
+    },
+    "es-es-el-viaje-de-la-tierra-469c2d21": {
+      "idioma": "es",
+      "texto": "Es el viaje de la Tierra alrededor del Sol"
+    },
+    "es-es-en-verano-42a816eb": {
+      "idioma": "es",
+      "texto": "Es en verano"
+    },
+    "es-es-la-estacion-mas-fria-6da1a064": {
+      "idioma": "es",
+      "texto": "Es la estación más fría"
+    },
+    "es-es-la-noche-mas-larga-de-f7d32585": {
+      "idioma": "es",
+      "texto": "Es la noche más larga del año"
+    },
+    "es-es-mediodia-e51f3550": {
+      "idioma": "es",
+      "texto": "Es mediodía"
+    },
+    "es-es-un-planeta-41fa0199": {
+      "idioma": "es",
+      "texto": "Es un planeta"
+    },
+    "es-es-un-planeta-gigante-21538084": {
+      "idioma": "es",
+      "texto": "Es un planeta gigante"
+    },
+    "es-es-un-satelite-f76fead0": {
+      "idioma": "es",
+      "texto": "Es un satélite"
+    },
+    "es-es-una-estrella-d7549b09": {
+      "idioma": "es",
+      "texto": "Es una estrella"
+    },
+    "es-es-una-galaxia-6a1ce6fc": {
+      "idioma": "es",
+      "texto": "Es una galaxia"
     },
     "es-esa-noche-lumi-guia-a-to-b41fcbbb": {
       "idioma": "es",
@@ -477,13 +1545,33 @@
       "idioma": "es",
       "texto": "escuela"
     },
+    "es-esta-en-llamas-6c17e5e4": {
+      "idioma": "es",
+      "texto": "Está en llamas"
+    },
+    "es-esta-oscuro-58f3e4f8": {
+      "idioma": "es",
+      "texto": "Está oscuro"
+    },
+    "es-esta-quieta-9989efce": {
+      "idioma": "es",
+      "texto": "Está quieta"
+    },
     "es-estrella-8cff6f09": {
       "idioma": "es",
       "texto": "estrella"
     },
+    "es-estrellas-0c67e76e": {
+      "idioma": "es",
+      "texto": "Estrellas"
+    },
     "es-estudio-27aa407a": {
       "idioma": "es",
       "texto": "estudio"
+    },
+    "es-excursion-8ab5d04a": {
+      "idioma": "es",
+      "texto": "Excursión"
     },
     "es-facil-81aa7443": {
       "idioma": "es",
@@ -501,6 +1589,10 @@
       "idioma": "es",
       "texto": "farola"
     },
+    "es-febrero-9d963f34": {
+      "idioma": "es",
+      "texto": "Febrero"
+    },
     "es-fin-f8c56fb6": {
       "idioma": "es",
       "texto": "fin"
@@ -513,9 +1605,29 @@
       "idioma": "es",
       "texto": "flores"
     },
+    "es-fobos-la-luna-de-marte-113e5123": {
+      "idioma": "es",
+      "texto": "Fobos, la luna de Marte"
+    },
+    "es-forma-de-cubo-806088b4": {
+      "idioma": "es",
+      "texto": "Forma de cubo"
+    },
+    "es-forma-de-estrella-bdfca76f": {
+      "idioma": "es",
+      "texto": "Forma de estrella"
+    },
     "es-frio-71b8f40e": {
       "idioma": "es",
       "texto": "frío"
+    },
+    "es-frio-8e9848ae": {
+      "idioma": "es",
+      "texto": "Frío"
+    },
+    "es-fuego-36eaaf5d": {
+      "idioma": "es",
+      "texto": "Fuego"
     },
     "es-fuego-dca620fd": {
       "idioma": "es",
@@ -529,13 +1641,41 @@
       "idioma": "es",
       "texto": "galleta"
     },
+    "es-ganimedes-la-luna-de-jup-b9250973": {
+      "idioma": "es",
+      "texto": "Ganimedes, la luna de Júpiter"
+    },
+    "es-gas-0e6d49c6": {
+      "idioma": "es",
+      "texto": "Gas"
+    },
     "es-gato-ff3fc250": {
       "idioma": "es",
       "texto": "gato"
     },
+    "es-gira-alrededor-de-la-tie-885431e3": {
+      "idioma": "es",
+      "texto": "Gira alrededor de la Tierra"
+    },
+    "es-gira-alrededor-de-un-pla-09aab9a7": {
+      "idioma": "es",
+      "texto": "gira alrededor de un planeta"
+    },
+    "es-gira-alrededor-del-sol-f1b7ba23": {
+      "idioma": "es",
+      "texto": "Gira alrededor del Sol"
+    },
+    "es-gira-sobre-si-misma-a55add1d": {
+      "idioma": "es",
+      "texto": "Gira sobre sí misma"
+    },
     "es-golondrina-05032e18": {
       "idioma": "es",
       "texto": "golondrina"
+    },
+    "es-gotitas-de-agua-c7fd8c27": {
+      "idioma": "es",
+      "texto": "Gotitas de agua"
     },
     "es-gracias-a-ti-el-bosque-b-6479bfa3": {
       "idioma": "es",
@@ -549,13 +1689,33 @@
       "idioma": "es",
       "texto": "grúa"
     },
+    "es-guardar-comida-a24c9714": {
+      "idioma": "es",
+      "texto": "Guardar comida"
+    },
+    "es-hace-calor-2cbf68bb": {
+      "idioma": "es",
+      "texto": "Hace calor"
+    },
+    "es-hace-frio-200e155f": {
+      "idioma": "es",
+      "texto": "Hace frío"
+    },
     "es-hace-frio-la-ardilla-gua-33ed3e36": {
       "idioma": "es",
       "texto": "Hace Frío. La Ardilla guarda Nueces."
     },
+    "es-hacer-munecos-de-nieve-d4869e96": {
+      "idioma": "es",
+      "texto": "Hacer muñecos de nieve"
+    },
     "es-hay-hojas-en-el-suelo-a3b6e434": {
       "idioma": "es",
       "texto": "Hay Hojas en el suelo."
+    },
+    "es-hay-luz-del-sol-5c4e0109": {
+      "idioma": "es",
+      "texto": "Hay luz del Sol"
     },
     "es-hay-un-farol-en-el-camin-40b6f643": {
       "idioma": "es",
@@ -569,9 +1729,21 @@
       "idioma": "es",
       "texto": "helicóptero"
     },
+    "es-hibernar-a6e88bc0": {
+      "idioma": "es",
+      "texto": "Hibernar"
+    },
     "es-hielo-0afced98": {
       "idioma": "es",
       "texto": "hielo"
+    },
+    "es-hielo-65417bf8": {
+      "idioma": "es",
+      "texto": "Hielo"
+    },
+    "es-hierve-f38c1048": {
+      "idioma": "es",
+      "texto": "Hierve"
     },
     "es-hipopotamo-fde6ea1c": {
       "idioma": "es",
@@ -605,6 +1777,14 @@
       "idioma": "es",
       "texto": "huevo"
     },
+    "es-ir-a-la-playa-d64f9e4d": {
+      "idioma": "es",
+      "texto": "Ir a la playa"
+    },
+    "es-ir-a-la-playa-o-a-la-pis-0ef6193f": {
+      "idioma": "es",
+      "texto": "Ir a la playa o a la piscina"
+    },
     "es-jabon-0a9f3c16": {
       "idioma": "es",
       "texto": "jabón"
@@ -613,9 +1793,41 @@
       "idioma": "es",
       "texto": "jaula"
     },
+    "es-julio-56a29644": {
+      "idioma": "es",
+      "texto": "Julio"
+    },
+    "es-jupiter-82de0292": {
+      "idioma": "es",
+      "texto": "Júpiter"
+    },
     "es-koala-ebe56495": {
       "idioma": "es",
       "texto": "koala"
+    },
+    "es-la-abeja-010441d5": {
+      "idioma": "es",
+      "texto": "la abeja"
+    },
+    "es-la-abeja-f8dd5135": {
+      "idioma": "es",
+      "texto": "La abeja"
+    },
+    "es-la-almeja-6919d1fc": {
+      "idioma": "es",
+      "texto": "La almeja"
+    },
+    "es-la-almeja-9bed631c": {
+      "idioma": "es",
+      "texto": "la almeja"
+    },
+    "es-la-arana-4e07cfb7": {
+      "idioma": "es",
+      "texto": "la araña"
+    },
+    "es-la-arana-f33d5cd7": {
+      "idioma": "es",
+      "texto": "La araña"
     },
     "es-la-ardilla-come-nueces-bf34e80a": {
       "idioma": "es",
@@ -629,6 +1841,74 @@
       "idioma": "es",
       "texto": "La ardilla guardó nueces."
     },
+    "es-la-ballena-8dec3113": {
+      "idioma": "es",
+      "texto": "la ballena"
+    },
+    "es-la-ballena-fea95373": {
+      "idioma": "es",
+      "texto": "La ballena"
+    },
+    "es-la-casa-del-sistema-sola-71c2bf02": {
+      "idioma": "es",
+      "texto": "la casa del Sistema Solar"
+    },
+    "es-la-colonia-bff01f0f": {
+      "idioma": "es",
+      "texto": "la colonia"
+    },
+    "es-la-cuchara-1c9f5f71": {
+      "idioma": "es",
+      "texto": "la cuchara"
+    },
+    "es-la-estrella-de-mar-bb8c62fd": {
+      "idioma": "es",
+      "texto": "la estrella de mar"
+    },
+    "es-la-estrella-polar-4a388092": {
+      "idioma": "es",
+      "texto": "La Estrella Polar"
+    },
+    "es-la-estrella-polar-e33b9332": {
+      "idioma": "es",
+      "texto": "la Estrella Polar"
+    },
+    "es-la-forma-de-la-botella-dbe67862": {
+      "idioma": "es",
+      "texto": "La forma de la botella"
+    },
+    "es-la-gallina-0c1080b0": {
+      "idioma": "es",
+      "texto": "la gallina"
+    },
+    "es-la-gallina-29037010": {
+      "idioma": "es",
+      "texto": "La gallina"
+    },
+    "es-la-hormiga-40eefdfd": {
+      "idioma": "es",
+      "texto": "la hormiga"
+    },
+    "es-la-hormiga-b1ac205d": {
+      "idioma": "es",
+      "texto": "La hormiga"
+    },
+    "es-la-iguana-e2ccd919": {
+      "idioma": "es",
+      "texto": "la iguana"
+    },
+    "es-la-lagartija-0ba2a597": {
+      "idioma": "es",
+      "texto": "la lagartija"
+    },
+    "es-la-leche-75f92335": {
+      "idioma": "es",
+      "texto": "La leche"
+    },
+    "es-la-leche-809a7cd5": {
+      "idioma": "es",
+      "texto": "la leche"
+    },
     "es-la-lechuza-canta-su-nido-eac2983a": {
       "idioma": "es",
       "texto": "La Lechuza canta. Su Nido está en el Tejado."
@@ -637,45 +1917,265 @@
       "idioma": "es",
       "texto": "La Lechuza mira la Luna."
     },
+    "es-la-llave-722ae96c": {
+      "idioma": "es",
+      "texto": "la llave"
+    },
+    "es-la-lluvia-f5823aff": {
+      "idioma": "es",
+      "texto": "la lluvia"
+    },
+    "es-la-lombriz-8ce58025": {
+      "idioma": "es",
+      "texto": "La lombriz"
+    },
+    "es-la-lombriz-9c31a1c5": {
+      "idioma": "es",
+      "texto": "la lombriz"
+    },
+    "es-la-luciernaga-034d2480": {
+      "idioma": "es",
+      "texto": "la luciérnaga"
+    },
     "es-la-luciernaga-da-luz-5adebbda": {
       "idioma": "es",
       "texto": "La Luciérnaga da luz."
+    },
+    "es-la-luna-4cf3830c": {
+      "idioma": "es",
+      "texto": "La Luna"
+    },
+    "es-la-luna-53d1756c": {
+      "idioma": "es",
+      "texto": "la Luna"
     },
     "es-la-luna-brilla-mucho-62c94fde": {
       "idioma": "es",
       "texto": "La Luna brilla mucho."
     },
+    "es-la-luna-esta-en-el-centr-1c8c3f05": {
+      "idioma": "es",
+      "texto": "La Luna está en el centro"
+    },
     "es-la-luz-dorada-sube-por-e-24fb6b60": {
       "idioma": "es",
       "texto": "La luz dorada sube por el cielo hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!"
+    },
+    "es-la-madera-6ba9e4d6": {
+      "idioma": "es",
+      "texto": "la madera"
     },
     "es-la-magia-sale-de-la-vari-eda6ce13": {
       "idioma": "es",
       "texto": "La Magia sale de la Varita."
     },
+    "es-la-manzana-46a1bfea": {
+      "idioma": "es",
+      "texto": "la manzana"
+    },
     "es-la-maquina-del-tiempo-zu-86075c3f": {
       "idioma": "es",
       "texto": "La Máquina del Tiempo zumba y pone cada momento en su lugar: antes, ahora y después."
+    },
+    "es-la-mariposa-06df6d38": {
+      "idioma": "es",
+      "texto": "la mariposa"
+    },
+    "es-la-mariposa-737dee18": {
+      "idioma": "es",
+      "texto": "La mariposa"
+    },
+    "es-la-mariquita-ba1809f5": {
+      "idioma": "es",
+      "texto": "la mariquita"
+    },
+    "es-la-mariquita-da17b855": {
+      "idioma": "es",
+      "texto": "La mariquita"
+    },
+    "es-la-medusa-8bbceadf": {
+      "idioma": "es",
+      "texto": "La medusa"
+    },
+    "es-la-medusa-94cbd3ff": {
+      "idioma": "es",
+      "texto": "la medusa"
+    },
+    "es-la-merluza-084209cc": {
+      "idioma": "es",
+      "texto": "la merluza"
+    },
+    "es-la-mesa-4c1425ec": {
+      "idioma": "es",
+      "texto": "la mesa"
+    },
+    "es-la-moneda-48f685fc": {
+      "idioma": "es",
+      "texto": "la moneda"
+    },
+    "es-la-mosca-67e93113": {
+      "idioma": "es",
+      "texto": "La mosca"
+    },
+    "es-la-mosca-701021b3": {
+      "idioma": "es",
+      "texto": "la mosca"
+    },
+    "es-la-navidad-f2feccb7": {
+      "idioma": "es",
+      "texto": "La Navidad"
     },
     "es-la-nina-lleva-un-farol-y-693270c7": {
       "idioma": "es",
       "texto": "La niña lleva un Farol y una Capa."
     },
+    "es-la-noche-4230c4c9": {
+      "idioma": "es",
+      "texto": "La noche"
+    },
+    "es-la-osa-mayor-1a018337": {
+      "idioma": "es",
+      "texto": "La Osa Mayor"
+    },
+    "es-la-piedra-26bad895": {
+      "idioma": "es",
+      "texto": "la piedra"
+    },
+    "es-la-primavera-ed847a95": {
+      "idioma": "es",
+      "texto": "La primavera"
+    },
     "es-la-puerta-del-templo-run-6bb52255": {
       "idioma": "es",
       "texto": "La Puerta del Templo Rúnico se abre y una luz dorada llena toda la Isla de los Dinosaurios."
+    },
+    "es-la-que-mira-al-sol-b1efee49": {
+      "idioma": "es",
+      "texto": "La que mira al Sol"
+    },
+    "es-la-que-no-mira-al-sol-b2fd19b4": {
+      "idioma": "es",
+      "texto": "La que no mira al Sol"
+    },
+    "es-la-rana-f05ce536": {
+      "idioma": "es",
+      "texto": "La rana"
+    },
+    "es-la-rana-f6e0ac56": {
+      "idioma": "es",
+      "texto": "la rana"
     },
     "es-la-rana-salta-al-agua-334539ba": {
       "idioma": "es",
       "texto": "La rana salta al Agua."
     },
+    "es-la-ropa-se-congela-248e06ed": {
+      "idioma": "es",
+      "texto": "La ropa se congela"
+    },
+    "es-la-ropa-se-moja-mas-b07480f5": {
+      "idioma": "es",
+      "texto": "La ropa se moja más"
+    },
+    "es-la-sanguijuela-8c2244ea": {
+      "idioma": "es",
+      "texto": "La sanguijuela"
+    },
+    "es-la-sardina-280a0ac6": {
+      "idioma": "es",
+      "texto": "la sardina"
+    },
+    "es-la-sardina-eebd9326": {
+      "idioma": "es",
+      "texto": "La sardina"
+    },
+    "es-la-serpiente-77a9a543": {
+      "idioma": "es",
+      "texto": "la serpiente"
+    },
+    "es-la-serpiente-ff80d6a3": {
+      "idioma": "es",
+      "texto": "La serpiente"
+    },
     "es-la-seta-de-ana-es-roja-82184c12": {
       "idioma": "es",
       "texto": "La Seta de Ana es roja."
     },
+    "es-la-sopa-82bdbafb": {
+      "idioma": "es",
+      "texto": "la sopa"
+    },
+    "es-la-tierra-80c39e57": {
+      "idioma": "es",
+      "texto": "La Tierra"
+    },
+    "es-la-tierra-e9804fb7": {
+      "idioma": "es",
+      "texto": "la Tierra"
+    },
+    "es-la-tierra-esta-siempre-q-70575da7": {
+      "idioma": "es",
+      "texto": "La Tierra está siempre quieta"
+    },
+    "es-la-tierra-gira-alrededor-633b96df": {
+      "idioma": "es",
+      "texto": "La Tierra gira alrededor del Sol"
+    },
+    "es-la-tierra-gira-como-una-3e3693b7": {
+      "idioma": "es",
+      "texto": "la Tierra gira como una peonza"
+    },
+    "es-la-tierra-gira-sobre-si-17585f79": {
+      "idioma": "es",
+      "texto": "la Tierra gira sobre sí misma"
+    },
+    "es-la-tierra-viaja-alrededo-144c0965": {
+      "idioma": "es",
+      "texto": "La Tierra viaja alrededor del Sol"
+    },
+    "es-la-tierra-viaja-alrededo-7beb1205": {
+      "idioma": "es",
+      "texto": "la Tierra viaja alrededor del Sol"
+    },
+    "es-la-tinta-18814fba": {
+      "idioma": "es",
+      "texto": "la tinta"
+    },
+    "es-la-tortuga-1597dbdc": {
+      "idioma": "es",
+      "texto": "La tortuga"
+    },
+    "es-la-tortuga-a4dab97c": {
+      "idioma": "es",
+      "texto": "la tortuga"
+    },
+    "es-la-trucha-80ab6b2b": {
+      "idioma": "es",
+      "texto": "la trucha"
+    },
+    "es-la-tuya-d6c8402b": {
+      "idioma": "es",
+      "texto": "La tuya"
+    },
+    "es-la-vaca-a10c881b": {
+      "idioma": "es",
+      "texto": "La vaca"
+    },
+    "es-la-vaca-a7904f3b": {
+      "idioma": "es",
+      "texto": "la vaca"
+    },
     "es-la-varita-de-sofia-es-nu-49cea98e": {
       "idioma": "es",
       "texto": "La Varita de Sofía es nueva."
+    },
+    "es-la-via-lactea-536d161e": {
+      "idioma": "es",
+      "texto": "La Vía Láctea"
+    },
+    "es-la-via-lactea-6083c93e": {
+      "idioma": "es",
+      "texto": "la Vía Láctea"
     },
     "es-lagarto-81edfe29": {
       "idioma": "es",
@@ -693,9 +2193,37 @@
       "idioma": "es",
       "texto": "lápiz"
     },
+    "es-largas-cdb70575": {
+      "idioma": "es",
+      "texto": "Largas"
+    },
+    "es-largos-cd9d6d8f": {
+      "idioma": "es",
+      "texto": "Largos"
+    },
+    "es-las-burbujas-del-refresc-23c95ae5": {
+      "idioma": "es",
+      "texto": "las burbujas del refresco"
+    },
     "es-las-cerraduras-runicas-b-fca5ac96": {
       "idioma": "es",
       "texto": "Las cerraduras rúnicas brillan y hacen ¡clic! Las cuentas ya están bien."
+    },
+    "es-las-estaciones-b79a32f3": {
+      "idioma": "es",
+      "texto": "Las estaciones"
+    },
+    "es-las-estaciones-del-ano-83b9305e": {
+      "idioma": "es",
+      "texto": "las estaciones del año"
+    },
+    "es-las-estrellas-46340486": {
+      "idioma": "es",
+      "texto": "Las estrellas"
+    },
+    "es-las-hojas-de-los-arboles-0a118d9e": {
+      "idioma": "es",
+      "texto": "Las hojas de los árboles"
     },
     "es-las-letras-brillan-como-9bbdeb2e": {
       "idioma": "es",
@@ -705,9 +2233,25 @@
       "idioma": "es",
       "texto": "Las luciérnagas brillan."
     },
+    "es-las-noches-son-largas-44b96d4b": {
+      "idioma": "es",
+      "texto": "Las noches son largas"
+    },
+    "es-las-noches-son-muy-larga-feee73e4": {
+      "idioma": "es",
+      "texto": "Las noches son muy largas"
+    },
+    "es-las-vacaciones-de-verano-b91cf98b": {
+      "idioma": "es",
+      "texto": "Las vacaciones de verano"
+    },
     "es-lavo-una-manzana-con-map-0f79562b": {
       "idioma": "es",
       "texto": "Lavo una Manzana con Mapachito."
+    },
+    "es-le-llega-la-luz-del-sol-a6c5c0e8": {
+      "idioma": "es",
+      "texto": "Le llega la luz del Sol"
     },
     "es-lechuza-9b8f9cf5": {
       "idioma": "es",
@@ -729,17 +2273,77 @@
       "idioma": "es",
       "texto": "linterna"
     },
+    "es-liquido-0c74adf1": {
+      "idioma": "es",
+      "texto": "Líquido"
+    },
+    "es-llega-despues-del-invier-7d3ab641": {
+      "idioma": "es",
+      "texto": "Llega después del invierno"
+    },
+    "es-llega-despues-del-verano-0a631a8c": {
+      "idioma": "es",
+      "texto": "Llega después del verano"
+    },
+    "es-llega-el-invierno-88167889": {
+      "idioma": "es",
+      "texto": "llega el invierno"
+    },
+    "es-llega-el-mediodia-e4d0c68c": {
+      "idioma": "es",
+      "texto": "llega el mediodía"
+    },
+    "es-llega-el-otono-28d390ea": {
+      "idioma": "es",
+      "texto": "llega el otoño"
+    },
+    "es-llega-el-verano-77b75264": {
+      "idioma": "es",
+      "texto": "llega el verano"
+    },
+    "es-llega-en-diciembre-d129167f": {
+      "idioma": "es",
+      "texto": "Llega en diciembre"
+    },
+    "es-llega-la-primavera-81d99ea8": {
+      "idioma": "es",
+      "texto": "llega la primavera"
+    },
+    "es-llevar-ropa-fresca-b99c390d": {
+      "idioma": "es",
+      "texto": "Llevar ropa fresca"
+    },
     "es-llueve-en-el-bosque-el-s-0cf8effa": {
       "idioma": "es",
       "texto": "Llueve en el Bosque. El Sapo salta en el Charco."
+    },
+    "es-lluvia-fb17ed14": {
+      "idioma": "es",
+      "texto": "Lluvia"
     },
     "es-lo-lograste-pero-el-gran-4db8a671": {
       "idioma": "es",
       "texto": "¡Lo lograste! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio."
     },
+    "es-lo-que-hay-dentro-de-tu-b931adcc": {
+      "idioma": "es",
+      "texto": "Lo que hay dentro de tu mochila"
+    },
     "es-lobo-1823ca9b": {
       "idioma": "es",
       "texto": "lobo"
+    },
+    "es-los-dias-de-la-semana-605adf96": {
+      "idioma": "es",
+      "texto": "Los días de la semana"
+    },
+    "es-los-dias-son-largos-a94d0aad": {
+      "idioma": "es",
+      "texto": "Los días son largos"
+    },
+    "es-los-dias-son-muy-largos-f08765ea": {
+      "idioma": "es",
+      "texto": "Los días son muy largos"
     },
     "es-los-dinosaurios-guardian-e19e1309": {
       "idioma": "es",
@@ -789,9 +2393,17 @@
       "idioma": "es",
       "texto": "Lucecita vuela. Ilumina el Camino del Bosque con su Luz."
     },
+    "es-lucecitas-pegadas-al-cie-b3af3fe6": {
+      "idioma": "es",
+      "texto": "Lucecitas pegadas al cielo"
+    },
     "es-luciernaga-57fdbd95": {
       "idioma": "es",
       "texto": "luciérnaga"
+    },
+    "es-luciernagas-39fd2f32": {
+      "idioma": "es",
+      "texto": "Luciérnagas"
     },
     "es-lumi-esta-triste-porque-b5ccb859": {
       "idioma": "es",
@@ -800,6 +2412,14 @@
     "es-luna-7c9451e3": {
       "idioma": "es",
       "texto": "luna"
+    },
+    "es-lunes-f1122d34": {
+      "idioma": "es",
+      "texto": "Lunes"
+    },
+    "es-luz-47dccc8c": {
+      "idioma": "es",
+      "texto": "Luz"
     },
     "es-luz-ace1cd2c": {
       "idioma": "es",
@@ -889,6 +2509,10 @@
       "idioma": "es",
       "texto": "mariquita"
     },
+    "es-marte-9fa40fbc": {
+      "idioma": "es",
+      "texto": "Marte"
+    },
     "es-matematicas-582b7b65": {
       "idioma": "es",
       "texto": "matemáticas"
@@ -900,6 +2524,10 @@
     "es-menu-5491cc8a": {
       "idioma": "es",
       "texto": "menú"
+    },
+    "es-mercurio-bf299f87": {
+      "idioma": "es",
+      "texto": "Mercurio"
     },
     "es-mesa-5ae3326b": {
       "idioma": "es",
@@ -957,6 +2585,10 @@
       "idioma": "es",
       "texto": "montaña"
     },
+    "es-morado-3a690fc9": {
+      "idioma": "es",
+      "texto": "Morado"
+    },
     "es-motor-2a79162e": {
       "idioma": "es",
       "texto": "motor"
@@ -964,6 +2596,10 @@
     "es-movil-d6dd6d71": {
       "idioma": "es",
       "texto": "móvil"
+    },
+    "es-muchos-tienen-alas-af1e4ae2": {
+      "idioma": "es",
+      "texto": "Muchos tienen alas"
     },
     "es-murcielago-9ce15ada": {
       "idioma": "es",
@@ -981,6 +2617,10 @@
       "idioma": "es",
       "texto": "nariz"
     },
+    "es-neptuno-210fca80": {
+      "idioma": "es",
+      "texto": "Neptuno"
+    },
     "es-nido-54e6769d": {
       "idioma": "es",
       "texto": "nido"
@@ -989,21 +2629,81 @@
       "idioma": "es",
       "texto": "nieve"
     },
+    "es-ninguna-12077ad7": {
+      "idioma": "es",
+      "texto": "Ninguna"
+    },
+    "es-ninguna-parte-0200ff33": {
+      "idioma": "es",
+      "texto": "Ninguna parte"
+    },
+    "es-ninguno-08076b19": {
+      "idioma": "es",
+      "texto": "Ninguno"
+    },
+    "es-no-cambia-nada-b68d45e3": {
+      "idioma": "es",
+      "texto": "No cambia nada"
+    },
+    "es-no-hay-dias-58d93224": {
+      "idioma": "es",
+      "texto": "No hay días"
+    },
+    "es-no-hay-noches-7e8c56d4": {
+      "idioma": "es",
+      "texto": "No hay noches"
+    },
+    "es-no-sale-el-sol-9c472bf4": {
+      "idioma": "es",
+      "texto": "No sale el Sol"
+    },
     "es-noche-e50e9cc8": {
       "idioma": "es",
       "texto": "noche"
+    },
+    "es-noches-largas-b0bc772b": {
+      "idioma": "es",
+      "texto": "Noches largas"
+    },
+    "es-nos-da-luz-y-calor-2d01d2af": {
+      "idioma": "es",
+      "texto": "Nos da luz y calor"
     },
     "es-nosotros-anduvimos-por-e-5cdf7b19": {
       "idioma": "es",
       "texto": "Nosotros anduvimos por el bosque."
     },
+    "es-nosotros-vivimos-en-una-3d2fe532": {
+      "idioma": "es",
+      "texto": "Nosotros vivimos en una"
+    },
+    "es-nuestra-galaxia-86dee9ba": {
+      "idioma": "es",
+      "texto": "nuestra galaxia"
+    },
+    "es-nuestra-galaxia-d495b09a": {
+      "idioma": "es",
+      "texto": "Nuestra galaxia"
+    },
+    "es-nunca-17185e0e": {
+      "idioma": "es",
+      "texto": "Nunca"
+    },
     "es-oceano-fe450fad": {
       "idioma": "es",
       "texto": "océano"
     },
+    "es-ocho-0be5a91a": {
+      "idioma": "es",
+      "texto": "Ocho"
+    },
     "es-oido-2be92b5f": {
       "idioma": "es",
       "texto": "oído"
+    },
+    "es-otono-58d4c478": {
+      "idioma": "es",
+      "texto": "Otoño"
     },
     "es-pais-18e897a7": {
       "idioma": "es",
@@ -1021,6 +2721,10 @@
       "idioma": "es",
       "texto": "pan"
     },
+    "es-panadero-465353ab": {
+      "idioma": "es",
+      "texto": "Panadero"
+    },
     "es-pantalon-648d41c3": {
       "idioma": "es",
       "texto": "pantalón"
@@ -1036,6 +2740,22 @@
     "es-pared-68f0cc25": {
       "idioma": "es",
       "texto": "pared"
+    },
+    "es-pasa-de-solido-a-liquido-32bf7b95": {
+      "idioma": "es",
+      "texto": "Pasa de sólido a líquido"
+    },
+    "es-pasa-solo-una-noche-34bfcafc": {
+      "idioma": "es",
+      "texto": "Pasa solo una noche"
+    },
+    "es-pasan-365-dias-2c8e5e7c": {
+      "idioma": "es",
+      "texto": "Pasan 365 días"
+    },
+    "es-pasan-las-cuatro-estacio-8ba94410": {
+      "idioma": "es",
+      "texto": "Pasan las cuatro estaciones"
     },
     "es-pato-798cce33": {
       "idioma": "es",
@@ -1065,9 +2785,21 @@
       "idioma": "es",
       "texto": "piedra"
     },
+    "es-piedras-b95ea4ab": {
+      "idioma": "es",
+      "texto": "Piedras"
+    },
     "es-pina-de4aa081": {
       "idioma": "es",
       "texto": "piña"
+    },
+    "es-plana-como-un-plato-b3614648": {
+      "idioma": "es",
+      "texto": "Plana, como un plato"
+    },
+    "es-planetas-b694b273": {
+      "idioma": "es",
+      "texto": "Planetas"
     },
     "es-platano-bde0a951": {
       "idioma": "es",
@@ -1076,6 +2808,10 @@
     "es-plato-89c3f6b5": {
       "idioma": "es",
       "texto": "plato"
+    },
+    "es-playas-llenas-de-gente-a2e8e244": {
+      "idioma": "es",
+      "texto": "Playas llenas de gente"
     },
     "es-pluma-05712222": {
       "idioma": "es",
@@ -1089,9 +2825,541 @@
       "idioma": "es",
       "texto": "Pongo la Seta en la Cesta."
     },
+    "es-por-el-viaje-de-la-tierr-4a237b5a": {
+      "idioma": "es",
+      "texto": "Por el viaje de la Tierra alrededor del Sol"
+    },
+    "es-por-que-hay-dia-y-noche-00337aa1": {
+      "idioma": "es",
+      "texto": "¿Por qué hay día y noche?"
+    },
+    "es-por-que-hay-estaciones-9822fd6a": {
+      "idioma": "es",
+      "texto": "¿Por qué hay estaciones?"
+    },
+    "es-por-que-la-luna-brilla-d-7e456867": {
+      "idioma": "es",
+      "texto": "¿Por qué la Luna brilla de noche?"
+    },
+    "es-porque-el-sol-se-apaga-5b54a49e": {
+      "idioma": "es",
+      "texto": "Porque el Sol se apaga"
+    },
+    "es-porque-la-luna-cambia-ba8a21d5": {
+      "idioma": "es",
+      "texto": "Porque la Luna cambia"
+    },
+    "es-porque-la-luna-tapa-el-s-2b6bdd2b": {
+      "idioma": "es",
+      "texto": "Porque la Luna tapa el Sol"
+    },
+    "es-porque-la-tierra-gira-so-38ce9831": {
+      "idioma": "es",
+      "texto": "Porque la Tierra gira sobre sí misma"
+    },
+    "es-porque-llueve-71524ed6": {
+      "idioma": "es",
+      "texto": "Porque llueve"
+    },
+    "es-primavera-9168544c": {
+      "idioma": "es",
+      "texto": "Primavera"
+    },
+    "es-puedes-ver-las-estrellas-fa832a6b": {
+      "idioma": "es",
+      "texto": "Puedes ver las estrellas"
+    },
     "es-puerta-caee667e": {
       "idioma": "es",
       "texto": "puerta"
+    },
+    "es-que-animales-hibernan-en-2bb8f59b": {
+      "idioma": "es",
+      "texto": "¿Qué animales hibernan en invierno?"
+    },
+    "es-que-animales-ponen-huevo-8d9e2b5d": {
+      "idioma": "es",
+      "texto": "¿Qué animales ponen huevos?"
+    },
+    "es-que-animales-respiran-co-4f504a27": {
+      "idioma": "es",
+      "texto": "¿Qué animales respiran con branquias?"
+    },
+    "es-que-animales-tienen-conc-c15a7da0": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen concha?"
+    },
+    "es-que-animales-tienen-el-c-eea29159": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen el cuerpo blando y sin huesos?"
+    },
+    "es-que-animales-tienen-esca-c9f64f41": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen escamas?"
+    },
+    "es-que-animales-tienen-hues-6d841bc6": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen huesos por dentro?"
+    },
+    "es-que-animales-tienen-ocho-1eb00164": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen ocho patas?"
+    },
+    "es-que-animales-tienen-pelo-8190e6c0": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen pelo?"
+    },
+    "es-que-animales-tienen-plum-a025b576": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen plumas y pico?"
+    },
+    "es-que-animales-tienen-plum-d7b0a21c": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen plumas?"
+    },
+    "es-que-animales-tienen-seis-96283e49": {
+      "idioma": "es",
+      "texto": "¿Qué animales tienen seis patas?"
+    },
+    "es-que-animales-toman-leche-dfa1eafc": {
+      "idioma": "es",
+      "texto": "¿Qué animales toman leche de su madre de pequeños?"
+    },
+    "es-que-animales-viven-en-el-17e7f185": {
+      "idioma": "es",
+      "texto": "¿Qué animales viven en el agua de pequeños y en la tierra de mayores?"
+    },
+    "es-que-animales-viven-en-el-d0114111": {
+      "idioma": "es",
+      "texto": "¿Qué animales viven en el agua?"
+    },
+    "es-que-animales-vuelan-61babdcc": {
+      "idioma": "es",
+      "texto": "¿Qué animales vuelan?"
+    },
+    "es-que-astro-parece-cambiar-524d9d85": {
+      "idioma": "es",
+      "texto": "¿Qué astro parece cambiar de forma cada noche?"
+    },
+    "es-que-cambia-con-las-estac-280e35a2": {
+      "idioma": "es",
+      "texto": "¿Qué cambia con las estaciones?"
+    },
+    "es-que-cambia-cuando-calien-c2c3feb6": {
+      "idioma": "es",
+      "texto": "¿Qué cambia cuando calientas el hielo?"
+    },
+    "es-que-cosas-dan-su-propia-6128e279": {
+      "idioma": "es",
+      "texto": "¿Qué cosas dan su propia luz?"
+    },
+    "es-que-cosas-duran-un-ano-23961dfb": {
+      "idioma": "es",
+      "texto": "¿Qué cosas duran un año?"
+    },
+    "es-que-cosas-duran-un-dia-ddd96a2a": {
+      "idioma": "es",
+      "texto": "¿Qué cosas duran un día?"
+    },
+    "es-que-cosas-estan-en-el-si-2752d2eb": {
+      "idioma": "es",
+      "texto": "¿Qué cosas están en el Sistema Solar?"
+    },
+    "es-que-cosas-hay-en-el-espa-8051b6ee": {
+      "idioma": "es",
+      "texto": "¿Qué cosas hay en el espacio?"
+    },
+    "es-que-cosas-pasan-de-dia-48e65117": {
+      "idioma": "es",
+      "texto": "¿Qué cosas pasan de día?"
+    },
+    "es-que-cosas-pasan-por-la-n-2dfe2088": {
+      "idioma": "es",
+      "texto": "¿Qué cosas pasan por la noche?"
+    },
+    "es-que-cosas-son-redondas-c-e138bfe8": {
+      "idioma": "es",
+      "texto": "¿Qué cosas son redondas como una bola?"
+    },
+    "es-que-da-luz-y-calor-a-la-59e9c9d6": {
+      "idioma": "es",
+      "texto": "¿Qué da luz y calor a la Tierra?"
+    },
+    "es-que-es-el-sol-6536f45c": {
+      "idioma": "es",
+      "texto": "¿Qué es el Sol?"
+    },
+    "es-que-es-el-vapor-5feff52c": {
+      "idioma": "es",
+      "texto": "¿Qué es el vapor?"
+    },
+    "es-que-es-jupiter-d4f9bdd8": {
+      "idioma": "es",
+      "texto": "¿Qué es Júpiter?"
+    },
+    "es-que-es-la-estrella-polar-5480d706": {
+      "idioma": "es",
+      "texto": "¿Qué es la Estrella Polar?"
+    },
+    "es-que-es-la-lluvia-6f233325": {
+      "idioma": "es",
+      "texto": "¿Qué es la lluvia?"
+    },
+    "es-que-es-la-luna-30ca4210": {
+      "idioma": "es",
+      "texto": "¿Qué es la Luna?"
+    },
+    "es-que-es-la-nieve-82c9edff": {
+      "idioma": "es",
+      "texto": "¿Qué es la nieve?"
+    },
+    "es-que-es-la-via-lactea-abef8a1a": {
+      "idioma": "es",
+      "texto": "¿Qué es la Vía Láctea?"
+    },
+    "es-que-es-una-galaxia-c6a46d06": {
+      "idioma": "es",
+      "texto": "¿Qué es una galaxia?"
+    },
+    "es-que-es-verdad-sobre-el-i-d2ca4ae7": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el invierno?"
+    },
+    "es-que-es-verdad-sobre-el-o-57fc462e": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el otoño?"
+    },
+    "es-que-es-verdad-sobre-el-s-30515077": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el solsticio de invierno?"
+    },
+    "es-que-es-verdad-sobre-el-s-a0d6fcf6": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el Sistema Solar?"
+    },
+    "es-que-es-verdad-sobre-el-s-c8ac0bdb": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el Sol?"
+    },
+    "es-que-es-verdad-sobre-el-v-1421d000": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre el verano?"
+    },
+    "es-que-es-verdad-sobre-hibe-af6d08a1": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre hibernar?"
+    },
+    "es-que-es-verdad-sobre-jupi-f08f1f4b": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre Júpiter?"
+    },
+    "es-que-es-verdad-sobre-la-l-2077da25": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la Luna?"
+    },
+    "es-que-es-verdad-sobre-la-p-989d1c72": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la primavera?"
+    },
+    "es-que-es-verdad-sobre-la-r-6353ba57": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la rotación?"
+    },
+    "es-que-es-verdad-sobre-la-t-51204032": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la traslación?"
+    },
+    "es-que-es-verdad-sobre-la-t-7dd3cd44": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la Tierra y el Sol?"
+    },
+    "es-que-es-verdad-sobre-la-t-da4e692c": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre la Tierra?"
+    },
+    "es-que-es-verdad-sobre-las-4fb9e677": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre las estrellas?"
+    },
+    "es-que-es-verdad-sobre-las-8f7b9d8a": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre las galaxias?"
+    },
+    "es-que-es-verdad-sobre-las-fe80cb0f": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre las noches de invierno?"
+    },
+    "es-que-es-verdad-sobre-los-fb8325ba": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre los insectos?"
+    },
+    "es-que-es-verdad-sobre-mart-3feea81d": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre Marte?"
+    },
+    "es-que-es-verdad-sobre-nues-62eaa3d3": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre nuestro planeta?"
+    },
+    "es-que-es-verdad-sobre-satu-b886a454": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre Saturno?"
+    },
+    "es-que-es-verdad-sobre-un-a-fb6922e7": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre un año?"
+    },
+    "es-que-es-verdad-sobre-un-d-42c7b35f": {
+      "idioma": "es",
+      "texto": "¿Qué es verdad sobre un día completo?"
+    },
+    "es-que-esta-dentro-de-la-vi-ad54717d": {
+      "idioma": "es",
+      "texto": "¿Qué está dentro de la Vía Láctea?"
+    },
+    "es-que-estacion-llega-despu-83a97d84": {
+      "idioma": "es",
+      "texto": "¿Qué estación llega después del invierno?"
+    },
+    "es-que-estacion-llega-despu-c4e43f7d": {
+      "idioma": "es",
+      "texto": "¿Qué estación llega después del otoño?"
+    },
+    "es-que-estrella-esta-mas-ce-6633d352": {
+      "idioma": "es",
+      "texto": "¿Qué estrella está más cerca de la Tierra?"
+    },
+    "es-que-fiesta-llega-muy-cer-a586c7e2": {
+      "idioma": "es",
+      "texto": "¿Qué fiesta llega muy cerca del solsticio de invierno?"
+    },
+    "es-que-forma-tiene-la-tierr-0cfc7283": {
+      "idioma": "es",
+      "texto": "¿Qué forma tiene la Tierra?"
+    },
+    "es-que-forma-toma-el-agua-d-cfb74d3e": {
+      "idioma": "es",
+      "texto": "¿Qué forma toma el agua dentro de una botella?"
+    },
+    "es-que-frase-es-verdad-d39e0112": {
+      "idioma": "es",
+      "texto": "¿Qué frase es verdad?"
+    },
+    "es-que-gira-alrededor-de-la-980256a9": {
+      "idioma": "es",
+      "texto": "¿Qué gira alrededor de la Tierra?"
+    },
+    "es-que-hacen-algunos-animal-fb9ff0a5": {
+      "idioma": "es",
+      "texto": "¿Qué hacen algunos animales para pasar el invierno?"
+    },
+    "es-que-haces-en-verano-6e4e55a7": {
+      "idioma": "es",
+      "texto": "¿Qué haces en verano?"
+    },
+    "es-que-hay-en-el-centro-del-810860a4": {
+      "idioma": "es",
+      "texto": "¿Qué hay en el centro del Sistema Solar?"
+    },
+    "es-que-hay-en-el-sistema-so-14379704": {
+      "idioma": "es",
+      "texto": "¿Qué hay en el Sistema Solar?"
+    },
+    "es-que-juguete-gira-sobre-s-dd3779e8": {
+      "idioma": "es",
+      "texto": "¿Qué juguete gira sobre sí mismo como la Tierra?"
+    },
+    "es-que-le-pasa-a-la-mantequ-138e3545": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa a la mantequilla en la sartén caliente?"
+    },
+    "es-que-le-pasa-a-la-nieve-c-b50e67cc": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa a la nieve cuando sale el sol?"
+    },
+    "es-que-le-pasa-al-agua-en-e-f6e1e9e6": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa al agua en el congelador?"
+    },
+    "es-que-le-pasa-al-chocolate-438cf0cf": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa al chocolate líquido en la nevera?"
+    },
+    "es-que-le-pasa-al-chocolate-eff48e19": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa al chocolate en la mano un día de calor?"
+    },
+    "es-que-le-pasa-al-hielo-si-39187e97": {
+      "idioma": "es",
+      "texto": "¿Qué le pasa al hielo si hace calor?"
+    },
+    "es-que-lleva-un-astronauta-51c210f2": {
+      "idioma": "es",
+      "texto": "¿Qué lleva un astronauta en el espacio?"
+    },
+    "es-que-mamiferos-viven-en-e-3bed07ef": {
+      "idioma": "es",
+      "texto": "¿Qué mamíferos viven en el mar?"
+    },
+    "es-que-meses-son-de-inviern-60111695": {
+      "idioma": "es",
+      "texto": "¿Qué meses son de invierno?"
+    },
+    "es-que-meses-son-de-verano-e6cdc732": {
+      "idioma": "es",
+      "texto": "¿Qué meses son de verano?"
+    },
+    "es-que-movimientos-hace-la-6185715e": {
+      "idioma": "es",
+      "texto": "¿Qué movimientos hace la Tierra?"
+    },
+    "es-que-necesitas-para-conve-afb16b63": {
+      "idioma": "es",
+      "texto": "¿Qué necesitas para convertir el agua en hielo?"
+    },
+    "es-que-necesitas-para-conve-f2e2a020": {
+      "idioma": "es",
+      "texto": "¿Qué necesitas para convertir el agua en vapor?"
+    },
+    "es-que-necesitas-para-derre-aa220d72": {
+      "idioma": "es",
+      "texto": "¿Qué necesitas para derretir la cera de una vela?"
+    },
+    "es-que-nos-da-el-sol-edf4fc53": {
+      "idioma": "es",
+      "texto": "¿Qué nos da el Sol?"
+    },
+    "es-que-parte-de-la-tierra-t-76866a38": {
+      "idioma": "es",
+      "texto": "¿Qué parte de la Tierra tiene noche?"
+    },
+    "es-que-pasa-con-la-ropa-moj-82322188": {
+      "idioma": "es",
+      "texto": "¿Qué pasa con la ropa mojada al sol?"
+    },
+    "es-que-pasa-cuando-tu-casa-99256dd4": {
+      "idioma": "es",
+      "texto": "¿Qué pasa cuando tu casa no mira al Sol?"
+    },
+    "es-que-pasa-en-el-solsticio-80d9ba0a": {
+      "idioma": "es",
+      "texto": "¿Qué pasa en el solsticio de invierno?"
+    },
+    "es-que-pasa-en-un-ano-aec1c39c": {
+      "idioma": "es",
+      "texto": "¿Qué pasa en un año?"
+    },
+    "es-que-pasa-por-la-rotacion-be8fc3f1": {
+      "idioma": "es",
+      "texto": "¿Qué pasa por la rotación de la Tierra?"
+    },
+    "es-que-pasa-por-la-traslaci-8e70e54e": {
+      "idioma": "es",
+      "texto": "¿Qué pasa por la traslación de la Tierra?"
+    },
+    "es-que-pasa-si-dejas-un-hel-f6d7f73e": {
+      "idioma": "es",
+      "texto": "¿Qué pasa si dejas un helado al sol?"
+    },
+    "es-que-planeta-es-el-tercer-696fb663": {
+      "idioma": "es",
+      "texto": "¿Qué planeta es el tercero desde el Sol?"
+    },
+    "es-que-planeta-esta-entre-v-a3df50d9": {
+      "idioma": "es",
+      "texto": "¿Qué planeta está entre Venus y Marte?"
+    },
+    "es-que-planeta-esta-mas-cer-c5254047": {
+      "idioma": "es",
+      "texto": "¿Qué planeta está más cerca del Sol?"
+    },
+    "es-que-planeta-esta-mas-lej-a2dfd926": {
+      "idioma": "es",
+      "texto": "¿Qué planeta está más lejos del Sol?"
+    },
+    "es-que-planeta-llaman-el-pl-6ef71b4f": {
+      "idioma": "es",
+      "texto": "¿Qué planeta llaman el planeta rojo?"
+    },
+    "es-que-planeta-tiene-anillo-e5d26a2e": {
+      "idioma": "es",
+      "texto": "¿Qué planeta tiene anillos grandes y brillantes?"
+    },
+    "es-que-planetas-empiezan-po-8a5497cb": {
+      "idioma": "es",
+      "texto": "¿Qué planetas empiezan por la letra M?"
+    },
+    "es-que-planetas-estan-mas-c-d2216dfd": {
+      "idioma": "es",
+      "texto": "¿Qué planetas están más cerca del Sol que la Tierra?"
+    },
+    "es-que-planetas-estan-mas-l-3909febc": {
+      "idioma": "es",
+      "texto": "¿Qué planetas están más lejos del Sol que la Tierra?"
+    },
+    "es-que-planetas-giran-alred-76e29069": {
+      "idioma": "es",
+      "texto": "¿Qué planetas giran alrededor del Sol?"
+    },
+    "es-que-planetas-son-mas-peq-31f78612": {
+      "idioma": "es",
+      "texto": "¿Qué planetas son más pequeños que la Tierra?"
+    },
+    "es-que-planetas-son-vecinos-7074e0e9": {
+      "idioma": "es",
+      "texto": "¿Qué planetas son vecinos de la Tierra?"
+    },
+    "es-que-puede-viajar-al-espa-519f489c": {
+      "idioma": "es",
+      "texto": "¿Qué puede viajar al espacio?"
+    },
+    "es-que-puedes-ver-con-un-te-5299e2d0": {
+      "idioma": "es",
+      "texto": "¿Qué puedes ver con un telescopio?"
+    },
+    "es-que-puedes-ver-en-el-cie-7f8d58a8": {
+      "idioma": "es",
+      "texto": "¿Qué puedes ver en el cielo de noche?"
+    },
+    "es-que-ropa-usas-en-inviern-441401ec": {
+      "idioma": "es",
+      "texto": "¿Qué ropa usas en invierno?"
+    },
+    "es-que-sale-de-la-olla-cuan-8bf13a14": {
+      "idioma": "es",
+      "texto": "¿Qué sale de la olla cuando el agua hierve?"
+    },
+    "es-que-son-las-estrellas-qu-50461d77": {
+      "idioma": "es",
+      "texto": "¿Qué son las estrellas que vemos de noche?"
+    },
+    "es-que-tarda-24-horas-93c78a34": {
+      "idioma": "es",
+      "texto": "¿Qué tarda 24 horas?"
+    },
+    "es-que-tarda-365-dias-9b7029a1": {
+      "idioma": "es",
+      "texto": "¿Qué tarda 365 días?"
+    },
+    "es-que-tiene-un-globo-de-fi-324c10d1": {
+      "idioma": "es",
+      "texto": "¿Qué tiene un globo de fiesta dentro?"
+    },
+    "es-que-tiene-una-forma-fija-f60d1833": {
+      "idioma": "es",
+      "texto": "¿Qué tiene una forma fija que no cambia sola?"
+    },
+    "es-que-usamos-para-ver-las-81dc13e8": {
+      "idioma": "es",
+      "texto": "¿Qué usamos para ver las estrellas de cerca?"
+    },
+    "es-que-ves-en-invierno-9f49c7fa": {
+      "idioma": "es",
+      "texto": "¿Qué ves en invierno?"
+    },
+    "es-que-vuelve-una-vez-cada-85baa31c": {
+      "idioma": "es",
+      "texto": "¿Qué vuelve una vez cada año?"
     },
     "es-queso-c168aec0": {
       "idioma": "es",
@@ -1113,6 +3381,10 @@
       "idioma": "es",
       "texto": "red"
     },
+    "es-redonda-como-una-bola-9993891e": {
+      "idioma": "es",
+      "texto": "Redonda, como una bola"
+    },
     "es-reina-57b96926": {
       "idioma": "es",
       "texto": "reina"
@@ -1128,6 +3400,14 @@
     "es-rio-6417051a": {
       "idioma": "es",
       "texto": "río"
+    },
+    "es-rojo-ece96e1d": {
+      "idioma": "es",
+      "texto": "Rojo"
+    },
+    "es-rotacion-4014aa5f": {
+      "idioma": "es",
+      "texto": "Rotación"
     },
     "es-rueda-87fa8404": {
       "idioma": "es",
@@ -1153,6 +3433,14 @@
       "idioma": "es",
       "texto": "Sale una pequeña dinosauria de cristal que se llama Chispita."
     },
+    "es-salen-muchas-flores-fd68b4ec": {
+      "idioma": "es",
+      "texto": "Salen muchas flores"
+    },
+    "es-sales-al-recreo-del-cole-faa13056": {
+      "idioma": "es",
+      "texto": "Sales al recreo del cole"
+    },
     "es-sandia-aea8a446": {
       "idioma": "es",
       "texto": "sandía"
@@ -1161,9 +3449,81 @@
       "idioma": "es",
       "texto": "sapo"
     },
+    "es-saturno-98d4df17": {
+      "idioma": "es",
+      "texto": "Saturno"
+    },
+    "es-se-caen-las-hojas-de-muc-1888a776": {
+      "idioma": "es",
+      "texto": "Se caen las hojas de muchos árboles"
+    },
+    "es-se-congela-e4545e26": {
+      "idioma": "es",
+      "texto": "Se congela"
+    },
+    "es-se-congela-mas-585827e6": {
+      "idioma": "es",
+      "texto": "Se congela más"
+    },
+    "es-se-convierte-en-gas-979c287e": {
+      "idioma": "es",
+      "texto": "Se convierte en gas"
+    },
+    "es-se-convierte-en-hielo-ea3dfc10": {
+      "idioma": "es",
+      "texto": "Se convierte en hielo"
+    },
+    "es-se-convierte-en-piedra-613ca012": {
+      "idioma": "es",
+      "texto": "Se convierte en piedra"
+    },
+    "es-se-convierte-en-vapor-7ff00069": {
+      "idioma": "es",
+      "texto": "Se convierte en vapor"
+    },
+    "es-se-derrite-f99b565c": {
+      "idioma": "es",
+      "texto": "Se derrite"
+    },
+    "es-se-derrite-y-se-hace-agu-c2565336": {
+      "idioma": "es",
+      "texto": "Se derrite y se hace agua"
+    },
+    "es-se-hace-de-piedra-a52a90e6": {
+      "idioma": "es",
+      "texto": "Se hace de piedra"
+    },
+    "es-se-hace-mas-duro-57fb1e9c": {
+      "idioma": "es",
+      "texto": "Se hace más duro"
+    },
+    "es-se-hace-mas-grande-e1b80ff9": {
+      "idioma": "es",
+      "texto": "Se hace más grande"
+    },
     "es-se-me-rompio-el-zapato-3fe42fec": {
       "idioma": "es",
       "texto": "Se me rompió el Zapato."
+    },
+    "es-se-pone-de-color-rojo-c1fca72b": {
+      "idioma": "es",
+      "texto": "Se pone de color rojo"
+    },
+    "es-se-pone-solido-7b830da6": {
+      "idioma": "es",
+      "texto": "Se pone sólido"
+    },
+    "es-se-queda-igual-d50db58d": {
+      "idioma": "es",
+      "texto": "Se queda igual"
+    },
+    "es-se-ve-de-color-rojo-9316c76e": {
+      "idioma": "es",
+      "texto": "Se ve de color rojo"
+    },
+    "es-se-vuelve-de-colores-eac46eca": {
+      "idioma": "es",
+      "texto": "Se vuelve de colores"
     },
     "es-senor-679bfd24": {
       "idioma": "es",
@@ -1173,9 +3533,21 @@
       "idioma": "es",
       "texto": "seta"
     },
+    "es-si-en-tu-casa-es-de-dia-f36d5aaa": {
+      "idioma": "es",
+      "texto": "Si en tu casa es de día, ¿qué parte de la Tierra mira al Sol?"
+    },
+    "es-siete-a145013b": {
+      "idioma": "es",
+      "texto": "Siete"
+    },
     "es-sillon-7b12bda7": {
       "idioma": "es",
       "texto": "sillón"
+    },
+    "es-sirio-634124a1": {
+      "idioma": "es",
+      "texto": "Sirio"
     },
     "es-sofa-799967ff": {
       "idioma": "es",
@@ -1185,9 +3557,29 @@
       "idioma": "es",
       "texto": "sol"
     },
+    "es-soles-muy-lejanos-ca5cb4d6": {
+      "idioma": "es",
+      "texto": "Soles muy lejanos"
+    },
+    "es-solido-2e431d36": {
+      "idioma": "es",
+      "texto": "Sólido"
+    },
     "es-sombrero-97a02a42": {
       "idioma": "es",
       "texto": "sombrero"
+    },
+    "es-son-de-papel-8d240b12": {
+      "idioma": "es",
+      "texto": "Son de papel"
+    },
+    "es-son-largas-acb00581": {
+      "idioma": "es",
+      "texto": "Son largas"
+    },
+    "es-su-noche-es-la-mas-larga-427b438b": {
+      "idioma": "es",
+      "texto": "Su noche es la más larga del año"
     },
     "es-sur-8d846f49": {
       "idioma": "es",
@@ -1196,6 +3588,10 @@
     "es-tambor-6d6b442c": {
       "idioma": "es",
       "texto": "tambor"
+    },
+    "es-te-vas-a-dormir-porque-e-5151cedc": {
+      "idioma": "es",
+      "texto": "Te vas a dormir porque es de noche"
     },
     "es-teatro-6e59d684": {
       "idioma": "es",
@@ -1229,13 +3625,77 @@
       "idioma": "es",
       "texto": "tienda"
     },
+    "es-tiene-12-meses-8c77e190": {
+      "idioma": "es",
+      "texto": "Tiene 12 meses"
+    },
+    "es-tiene-2-dias-d6e9f1fa": {
+      "idioma": "es",
+      "texto": "Tiene 2 días"
+    },
+    "es-tiene-24-horas-1f339dab": {
+      "idioma": "es",
+      "texto": "Tiene 24 horas"
+    },
+    "es-tiene-365-dias-91dfe3ac": {
+      "idioma": "es",
+      "texto": "Tiene 365 días"
+    },
+    "es-tiene-anillos-brillantes-af41b7c4": {
+      "idioma": "es",
+      "texto": "Tiene anillos brillantes"
+    },
+    "es-tiene-bombillas-ff2d271b": {
+      "idioma": "es",
+      "texto": "Tiene bombillas"
+    },
+    "es-tiene-dia-y-noche-d62c2277": {
+      "idioma": "es",
+      "texto": "Tiene día y noche"
+    },
+    "es-tiene-millones-y-millone-be2601df": {
+      "idioma": "es",
+      "texto": "tiene millones y millones de estrellas"
+    },
+    "es-tiene-ocho-planetas-0ef780ff": {
+      "idioma": "es",
+      "texto": "Tiene ocho planetas"
+    },
+    "es-tiene-un-satelite-la-lun-aa970244": {
+      "idioma": "es",
+      "texto": "Tiene un satélite: la Luna"
+    },
+    "es-tienen-muchisimas-estrel-c43a38af": {
+      "idioma": "es",
+      "texto": "Tienen muchísimas estrellas"
+    },
+    "es-tienen-ocho-patas-ae76fee4": {
+      "idioma": "es",
+      "texto": "Tienen ocho patas"
+    },
+    "es-tienen-seis-patas-503e4ee7": {
+      "idioma": "es",
+      "texto": "Tienen seis patas"
+    },
     "es-tigre-ad4f146e": {
       "idioma": "es",
       "texto": "tigre"
     },
+    "es-titan-la-luna-de-saturno-2c4a49f6": {
+      "idioma": "es",
+      "texto": "Titán, la luna de Saturno"
+    },
     "es-tobogan-73d7b0fe": {
       "idioma": "es",
       "texto": "tobogán"
+    },
+    "es-toda-la-tierra-4f2d349b": {
+      "idioma": "es",
+      "texto": "Toda la Tierra"
+    },
+    "es-tomas-el-sol-en-la-playa-5fbc3cf9": {
+      "idioma": "es",
+      "texto": "Tomas el sol en la playa"
     },
     "es-tomate-c80a42ed": {
       "idioma": "es",
@@ -1245,25 +3705,197 @@
       "idioma": "es",
       "texto": "tortuga"
     },
+    "es-traslacion-f966f22c": {
+      "idioma": "es",
+      "texto": "Traslación"
+    },
     "es-tres-3290e2d7": {
       "idioma": "es",
       "texto": "tres"
+    },
+    "es-tres-afea2db7": {
+      "idioma": "es",
+      "texto": "Tres"
+    },
+    "es-trocitos-de-algodon-f80865c4": {
+      "idioma": "es",
+      "texto": "Trocitos de algodón"
+    },
+    "es-tu-cumpleanos-89295891": {
+      "idioma": "es",
+      "texto": "Tu cumpleaños"
+    },
+    "es-tu-cumpleanos-vuelve-cad-ffaf92ff": {
+      "idioma": "es",
+      "texto": "tu cumpleaños vuelve cada año"
+    },
+    "es-tu-lado-de-la-tierra-no-056fdc40": {
+      "idioma": "es",
+      "texto": "Tu lado de la Tierra no mira al Sol. ¿Qué haces?"
     },
     "es-tu-lees-un-hechizo-de-pa-ac569a87": {
       "idioma": "es",
       "texto": "Tú lees un hechizo de palabras con tu varita."
     },
+    "es-tu-sombra-cambia-durante-ca619a5c": {
+      "idioma": "es",
+      "texto": "tu sombra cambia durante el día"
+    },
     "es-tunel-6600ee2d": {
       "idioma": "es",
       "texto": "túnel"
+    },
+    "es-un-abrigo-184add46": {
+      "idioma": "es",
+      "texto": "Un abrigo"
+    },
+    "es-un-ano-c814a65e": {
+      "idioma": "es",
+      "texto": "Un año"
+    },
+    "es-un-ano-dura-365-dias-601dd05c": {
+      "idioma": "es",
+      "texto": "Un año dura 365 días"
+    },
+    "es-un-ano-tiene-365-dias-62d93d99": {
+      "idioma": "es",
+      "texto": "un año tiene 365 días"
+    },
+    "es-un-astronauta-76807884": {
+      "idioma": "es",
+      "texto": "Un astronauta"
+    },
+    "es-un-banador-79dfa4a3": {
+      "idioma": "es",
+      "texto": "Un bañador"
+    },
+    "es-un-casco-c1628109": {
+      "idioma": "es",
+      "texto": "Un casco"
+    },
+    "es-un-cohete-fdaeb9d8": {
+      "idioma": "es",
+      "texto": "Un cohete"
+    },
+    "es-un-dia-a4629589": {
+      "idioma": "es",
+      "texto": "Un día"
+    },
+    "es-un-dia-y-una-noche-junto-d1bfac40": {
+      "idioma": "es",
+      "texto": "Un día y una noche juntos"
+    },
+    "es-un-gas-0810d723": {
+      "idioma": "es",
+      "texto": "Un gas"
+    },
+    "es-un-grupo-enorme-de-estre-47236369": {
+      "idioma": "es",
+      "texto": "un grupo enorme de estrellas"
+    },
+    "es-un-grupo-enorme-de-estre-c6593b49": {
+      "idioma": "es",
+      "texto": "Un grupo enorme de estrellas"
+    },
+    "es-un-invierno-1b9ed80c": {
+      "idioma": "es",
+      "texto": "Un invierno"
+    },
+    "es-un-lapiz-fec9c391": {
+      "idioma": "es",
+      "texto": "Un lápiz"
+    },
+    "es-un-liquido-1a35935a": {
+      "idioma": "es",
+      "texto": "Un líquido"
+    },
+    "es-un-liquido-toma-la-forma-136c9e97": {
+      "idioma": "es",
+      "texto": "Un líquido toma la forma…"
+    },
+    "es-un-planeta-24601c5b": {
+      "idioma": "es",
+      "texto": "Un planeta"
+    },
+    "es-un-planeta-pequeno-f3651e94": {
+      "idioma": "es",
+      "texto": "Un planeta pequeño"
+    },
+    "es-un-puzle-7f03bfb6": {
+      "idioma": "es",
+      "texto": "Un puzle"
+    },
+    "es-un-rio-de-leche-83bc8f87": {
+      "idioma": "es",
+      "texto": "Un río de leche"
     },
     "es-un-rio-de-luz-sube-hasta-d8b5fdd3": {
       "idioma": "es",
       "texto": "Un río de luz sube hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!"
     },
+    "es-un-satelite-5740064e": {
+      "idioma": "es",
+      "texto": "Un satélite"
+    },
+    "es-un-solido-a3da7aaf": {
+      "idioma": "es",
+      "texto": "Un sólido"
+    },
+    "es-un-telescopio-43c1c68f": {
+      "idioma": "es",
+      "texto": "Un telescopio"
+    },
+    "es-un-tractor-6aa71e69": {
+      "idioma": "es",
+      "texto": "Un tractor"
+    },
+    "es-un-traje-espacial-c7641508": {
+      "idioma": "es",
+      "texto": "Un traje espacial"
+    },
+    "es-un-unicornio-d651e4a2": {
+      "idioma": "es",
+      "texto": "Un unicornio"
+    },
+    "es-una-0d17305d": {
+      "idioma": "es",
+      "texto": "Una"
+    },
+    "es-una-bola-gigante-de-gas-5030afd9": {
+      "idioma": "es",
+      "texto": "una bola gigante de gas que brilla"
+    },
+    "es-una-bufanda-bed583a0": {
+      "idioma": "es",
+      "texto": "Una bufanda"
+    },
+    "es-una-caja-de-zapatos-c1e8c601": {
+      "idioma": "es",
+      "texto": "Una caja de zapatos"
+    },
+    "es-una-estrella-16e2e227": {
+      "idioma": "es",
+      "texto": "Una estrella"
+    },
     "es-una-estrella-cae-del-cie-5ecfc4eb": {
       "idioma": "es",
       "texto": "Una Estrella cae del cielo."
+    },
+    "es-una-galaxia-a9606852": {
+      "idioma": "es",
+      "texto": "Una galaxia"
+    },
+    "es-una-galleta-5e725059": {
+      "idioma": "es",
+      "texto": "Una galleta"
+    },
+    "es-una-hora-1c990bb7": {
+      "idioma": "es",
+      "texto": "Una hora"
+    },
+    "es-una-llave-00ac028b": {
+      "idioma": "es",
+      "texto": "Una llave"
     },
     "es-una-luciernaga-brilla-lu-37207b77": {
       "idioma": "es",
@@ -1273,6 +3905,74 @@
       "idioma": "es",
       "texto": "Una Luciérnaga vuela de Noche."
     },
+    "es-una-lupa-de-cocina-a98aa0a9": {
+      "idioma": "es",
+      "texto": "Una lupa de cocina"
+    },
+    "es-una-moneda-03eeb475": {
+      "idioma": "es",
+      "texto": "Una moneda"
+    },
+    "es-una-muneca-b3d2e8c8": {
+      "idioma": "es",
+      "texto": "Una muñeca"
+    },
+    "es-una-noche-2aaa64fe": {
+      "idioma": "es",
+      "texto": "Una noche"
+    },
+    "es-una-nube-2bc6b937": {
+      "idioma": "es",
+      "texto": "Una nube"
+    },
+    "es-una-nube-de-lluvia-97dc7037": {
+      "idioma": "es",
+      "texto": "Una nube de lluvia"
+    },
+    "es-una-peonza-af807608": {
+      "idioma": "es",
+      "texto": "Una peonza"
+    },
+    "es-una-piedra-0335547c": {
+      "idioma": "es",
+      "texto": "Una piedra"
+    },
+    "es-una-semana-75c21cfc": {
+      "idioma": "es",
+      "texto": "Una semana"
+    },
+    "es-una-vuelta-alrededor-del-f642971f": {
+      "idioma": "es",
+      "texto": "Una vuelta alrededor del Sol"
+    },
+    "es-una-vuelta-de-la-tierra-47ae8136": {
+      "idioma": "es",
+      "texto": "Una vuelta de la Tierra sobre sí misma"
+    },
+    "es-una-vuelta-de-la-tierra-5c3a7d4c": {
+      "idioma": "es",
+      "texto": "Una vuelta de la Tierra alrededor del Sol"
+    },
+    "es-una-vuelta-dura-un-ano-934f207b": {
+      "idioma": "es",
+      "texto": "una vuelta dura un año"
+    },
+    "es-una-vuelta-dura-un-dia-d015e928": {
+      "idioma": "es",
+      "texto": "una vuelta dura un día"
+    },
+    "es-unas-gafas-de-sol-912f586d": {
+      "idioma": "es",
+      "texto": "Unas gafas de sol"
+    },
+    "es-uno-la-luna-ebd422d4": {
+      "idioma": "es",
+      "texto": "Uno: la Luna"
+    },
+    "es-urano-b01e689e": {
+      "idioma": "es",
+      "texto": "Urano"
+    },
     "es-vamos-a-buscar-luciernag-19d4a6b9": {
       "idioma": "es",
       "texto": "Vamos a buscar luciérnagas."
@@ -1281,21 +3981,57 @@
       "idioma": "es",
       "texto": "Vamos al Bosque con Marta."
     },
+    "es-vapor-7e0fe981": {
+      "idioma": "es",
+      "texto": "Vapor"
+    },
     "es-varita-3a2413da": {
       "idioma": "es",
       "texto": "varita"
+    },
+    "es-vas-al-cole-6cb74d33": {
+      "idioma": "es",
+      "texto": "Vas al cole"
     },
     "es-ventana-503fc83c": {
       "idioma": "es",
       "texto": "ventana"
     },
+    "es-venus-9216b712": {
+      "idioma": "es",
+      "texto": "Venus"
+    },
     "es-veo-una-seta-roja-da38803a": {
       "idioma": "es",
       "texto": "Veo una Seta roja."
     },
+    "es-verano-3a1668a2": {
+      "idioma": "es",
+      "texto": "Verano"
+    },
+    "es-verde-7507a4b1": {
+      "idioma": "es",
+      "texto": "Verde"
+    },
+    "es-ves-las-estrellas-b9e527c4": {
+      "idioma": "es",
+      "texto": "Ves las estrellas"
+    },
+    "es-ves-muchas-estrellas-4ad0c97f": {
+      "idioma": "es",
+      "texto": "Ves muchas estrellas"
+    },
+    "es-viento-08f5b69a": {
+      "idioma": "es",
+      "texto": "Viento"
+    },
     "es-viento-f8cb5cba": {
       "idioma": "es",
       "texto": "viento"
+    },
+    "es-voltereta-630c47e3": {
+      "idioma": "es",
+      "texto": "Voltereta"
     },
     "es-voy-a-encender-el-farol-7781a51b": {
       "idioma": "es",

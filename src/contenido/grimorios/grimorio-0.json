@@ -2474,6 +2474,4640 @@
           }
         }
       ]
+    },
+    {
+      "id": "ciencias.estados-materia",
+      "nombre": "Toque de Hielo y Calor",
+      "materia": "ciencias",
+      "efecto": "Cambia el estado de la materia con frío o con calor.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Es sólido, líquido o gas?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Sólido",
+              "Líquido",
+              "Gas"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "la piedra",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "el hielo",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la madera",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "el lápiz",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la cuchara",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la moneda",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "el libro",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la manzana",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la mesa",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "la llave",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "el zapato",
+                "columna": "Sólido"
+              },
+              {
+                "texto": "el agua",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "la leche",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "el zumo",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "el aceite",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "la sopa",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "la lluvia",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "el vinagre",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "el agua del mar",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "la tinta",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "la colonia",
+                "columna": "Líquido"
+              },
+              {
+                "texto": "el aire",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el vapor de agua",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el gas del globo",
+                "columna": "Gas"
+              },
+              {
+                "texto": "las burbujas del refresco",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el aire de la rueda",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el aire que respiras",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el vapor de la ducha",
+                "columna": "Gas"
+              },
+              {
+                "texto": "el aire del balón",
+                "columna": "Gas"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Usa el frío ❄️ o el calor 🔥 para cambiar el estado.",
+          "mecanica": "frio-calor",
+          "parametros": {
+            "modo": "convertir",
+            "casos": [
+              {
+                "desde": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "hacia": {
+                  "nombre": "hielo",
+                  "articulo": "el",
+                  "emoji": "🧊"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "hielo",
+                  "articulo": "el",
+                  "emoji": "🧊"
+                },
+                "hacia": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "nieve",
+                  "articulo": "la",
+                  "emoji": "❄️"
+                },
+                "hacia": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "hacia": {
+                  "nombre": "vapor",
+                  "articulo": "el",
+                  "emoji": "☁️"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "vapor",
+                  "articulo": "el",
+                  "emoji": "☁️"
+                },
+                "hacia": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "chocolate sólido",
+                  "articulo": "el",
+                  "emoji": "🍫"
+                },
+                "hacia": {
+                  "nombre": "chocolate líquido",
+                  "articulo": "el",
+                  "emoji": "🥣"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "chocolate líquido",
+                  "articulo": "el",
+                  "emoji": "🥣"
+                },
+                "hacia": {
+                  "nombre": "chocolate sólido",
+                  "articulo": "el",
+                  "emoji": "🍫"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "mantequilla sólida",
+                  "articulo": "la",
+                  "emoji": "🧈"
+                },
+                "hacia": {
+                  "nombre": "mantequilla líquida",
+                  "articulo": "la",
+                  "emoji": "🫕"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "cera sólida",
+                  "articulo": "la",
+                  "emoji": "🕯️"
+                },
+                "hacia": {
+                  "nombre": "cera líquida",
+                  "articulo": "la",
+                  "emoji": "🫗"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "cera líquida",
+                  "articulo": "la",
+                  "emoji": "🫗"
+                },
+                "hacia": {
+                  "nombre": "cera sólida",
+                  "articulo": "la",
+                  "emoji": "🕯️"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "helado",
+                  "articulo": "el",
+                  "emoji": "🍦"
+                },
+                "hacia": {
+                  "nombre": "helado derretido",
+                  "articulo": "el",
+                  "emoji": "🥛"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "lava",
+                  "articulo": "la",
+                  "emoji": "🌋"
+                },
+                "hacia": {
+                  "nombre": "roca",
+                  "articulo": "la",
+                  "emoji": "🪨"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "roca",
+                  "articulo": "la",
+                  "emoji": "🪨"
+                },
+                "hacia": {
+                  "nombre": "lava",
+                  "articulo": "la",
+                  "emoji": "🌋"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "mantequilla líquida",
+                  "articulo": "la",
+                  "emoji": "🫕"
+                },
+                "hacia": {
+                  "nombre": "mantequilla sólida",
+                  "articulo": "la",
+                  "emoji": "🧈"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "cubito de hielo",
+                  "articulo": "el",
+                  "emoji": "🧊"
+                },
+                "hacia": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "muñeco de nieve",
+                  "articulo": "el",
+                  "emoji": "⛄"
+                },
+                "hacia": {
+                  "nombre": "agua",
+                  "articulo": "el",
+                  "emoji": "💧"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "charco",
+                  "articulo": "el",
+                  "emoji": "💦"
+                },
+                "hacia": {
+                  "nombre": "hielo",
+                  "articulo": "el",
+                  "emoji": "🧊"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "charco",
+                  "articulo": "el",
+                  "emoji": "💦"
+                },
+                "hacia": {
+                  "nombre": "vapor",
+                  "articulo": "el",
+                  "emoji": "☁️"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "queso",
+                  "articulo": "el",
+                  "emoji": "🧀"
+                },
+                "hacia": {
+                  "nombre": "queso fundido",
+                  "articulo": "el",
+                  "emoji": "🫕"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "queso fundido",
+                  "articulo": "el",
+                  "emoji": "🫕"
+                },
+                "hacia": {
+                  "nombre": "queso",
+                  "articulo": "el",
+                  "emoji": "🧀"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "hierro sólido",
+                  "articulo": "el",
+                  "emoji": "🔩"
+                },
+                "hacia": {
+                  "nombre": "hierro fundido",
+                  "articulo": "el",
+                  "emoji": "🔥"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "hierro fundido",
+                  "articulo": "el",
+                  "emoji": "🔥"
+                },
+                "hacia": {
+                  "nombre": "hierro sólido",
+                  "articulo": "el",
+                  "emoji": "🔩"
+                },
+                "accion": "frio"
+              },
+              {
+                "desde": {
+                  "nombre": "polo de hielo",
+                  "articulo": "el",
+                  "emoji": "🍧"
+                },
+                "hacia": {
+                  "nombre": "polo derretido",
+                  "articulo": "el",
+                  "emoji": "🥤"
+                },
+                "accion": "calor"
+              },
+              {
+                "desde": {
+                  "nombre": "zumo",
+                  "articulo": "el",
+                  "emoji": "🧃"
+                },
+                "hacia": {
+                  "nombre": "polo de hielo",
+                  "articulo": "el",
+                  "emoji": "🍧"
+                },
+                "accion": "frio"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige la respuesta correcta.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": "¿Qué le pasa al hielo si hace calor?",
+                "opciones": [
+                  {
+                    "texto": "Se derrite",
+                    "emoji": "💧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se hace más duro",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Se convierte en piedra",
+                    "emoji": "🪨"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué le pasa al agua en el congelador?",
+                "opciones": [
+                  {
+                    "texto": "Se convierte en hielo",
+                    "emoji": "🧊",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se convierte en vapor",
+                    "emoji": "☁️"
+                  },
+                  {
+                    "texto": "Se queda igual",
+                    "emoji": "💧"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué sale de la olla cuando el agua hierve?",
+                "opciones": [
+                  {
+                    "texto": "Vapor",
+                    "emoji": "☁️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hielo",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Arena",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál de estos es un sólido?",
+                "opciones": [
+                  {
+                    "texto": "Una piedra",
+                    "emoji": "🪨",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El zumo",
+                    "emoji": "🧃"
+                  },
+                  {
+                    "texto": "El aire",
+                    "emoji": "🌬️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál de estos es un líquido?",
+                "opciones": [
+                  {
+                    "texto": "La leche",
+                    "emoji": "🥛",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una llave",
+                    "emoji": "🔑"
+                  },
+                  {
+                    "texto": "El vapor",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál de estos es un gas?",
+                "opciones": [
+                  {
+                    "texto": "El aire",
+                    "emoji": "🌬️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una galleta",
+                    "emoji": "🍪"
+                  },
+                  {
+                    "texto": "El agua",
+                    "emoji": "💧"
+                  }
+                ]
+              },
+              {
+                "enunciado": "Un líquido toma la forma…",
+                "opciones": [
+                  {
+                    "texto": "del vaso que lo contiene",
+                    "emoji": "🥛",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "de una estrella",
+                    "emoji": "⭐"
+                  },
+                  {
+                    "texto": "de un cubo siempre",
+                    "emoji": "🧊"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué tiene una forma fija que no cambia sola?",
+                "opciones": [
+                  {
+                    "texto": "Un sólido",
+                    "emoji": "🧱",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un líquido",
+                    "emoji": "💧"
+                  },
+                  {
+                    "texto": "Un gas",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué le pasa a la nieve cuando sale el sol?",
+                "opciones": [
+                  {
+                    "texto": "Se derrite y se hace agua",
+                    "emoji": "💧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se hace más grande",
+                    "emoji": "⛄"
+                  },
+                  {
+                    "texto": "Se vuelve de colores",
+                    "emoji": "🌈"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué necesitas para convertir el agua en vapor?",
+                "opciones": [
+                  {
+                    "texto": "Calor",
+                    "emoji": "🔥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Frío",
+                    "emoji": "❄️"
+                  },
+                  {
+                    "texto": "Viento",
+                    "emoji": "🌬️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué necesitas para convertir el agua en hielo?",
+                "opciones": [
+                  {
+                    "texto": "Frío",
+                    "emoji": "❄️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Calor",
+                    "emoji": "🔥"
+                  },
+                  {
+                    "texto": "Luz",
+                    "emoji": "💡"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué le pasa al chocolate en la mano un día de calor?",
+                "opciones": [
+                  {
+                    "texto": "Se derrite",
+                    "emoji": "🫠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se congela",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Se convierte en gas",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "El vapor toca un cristal frío. ¿Qué aparece?",
+                "opciones": [
+                  {
+                    "texto": "Gotitas de agua",
+                    "emoji": "💧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Piedras",
+                    "emoji": "🪨"
+                  },
+                  {
+                    "texto": "Fuego",
+                    "emoji": "🔥"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estado está el agua de un charco?",
+                "opciones": [
+                  {
+                    "texto": "Líquido",
+                    "emoji": "💧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Sólido",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Gas",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué le pasa a la mantequilla en la sartén caliente?",
+                "opciones": [
+                  {
+                    "texto": "Se derrite",
+                    "emoji": "🧈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se congela",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Se convierte en piedra",
+                    "emoji": "🪨"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Dónde se convierte el agua en hielo?",
+                "opciones": [
+                  {
+                    "texto": "En el congelador",
+                    "emoji": "🧊",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En el horno",
+                    "emoji": "🔥"
+                  },
+                  {
+                    "texto": "En la tostadora",
+                    "emoji": "🍞"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa con la ropa mojada al sol?",
+                "opciones": [
+                  {
+                    "texto": "El agua se evapora y la ropa se seca",
+                    "emoji": "👕",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La ropa se congela",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "La ropa se moja más",
+                    "emoji": "💦"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué tiene un globo de fiesta dentro?",
+                "opciones": [
+                  {
+                    "texto": "Un gas",
+                    "emoji": "🎈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un líquido",
+                    "emoji": "💧"
+                  },
+                  {
+                    "texto": "Arena",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa si dejas un helado al sol?",
+                "opciones": [
+                  {
+                    "texto": "Se derrite",
+                    "emoji": "🍦",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se congela más",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Se hace de piedra",
+                    "emoji": "🪨"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué forma toma el agua dentro de una botella?",
+                "opciones": [
+                  {
+                    "texto": "La forma de la botella",
+                    "emoji": "🍾",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Forma de estrella",
+                    "emoji": "⭐"
+                  },
+                  {
+                    "texto": "Forma de cubo",
+                    "emoji": "🧊"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál de estos moja si se derrama?",
+                "opciones": [
+                  {
+                    "texto": "El zumo",
+                    "emoji": "🧃",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un lápiz",
+                    "emoji": "✏️"
+                  },
+                  {
+                    "texto": "Una moneda",
+                    "emoji": "🪙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es la lluvia?",
+                "opciones": [
+                  {
+                    "texto": "Agua líquida que cae de las nubes",
+                    "emoji": "🌧️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Trocitos de algodón",
+                    "emoji": "☁️"
+                  },
+                  {
+                    "texto": "Arena que cae del cielo",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es la nieve?",
+                "opciones": [
+                  {
+                    "texto": "Agua helada",
+                    "emoji": "❄️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Azúcar",
+                    "emoji": "🍬"
+                  },
+                  {
+                    "texto": "Algodón",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es el vapor?",
+                "opciones": [
+                  {
+                    "texto": "Agua en forma de gas",
+                    "emoji": "☁️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Agua en forma de hielo",
+                    "emoji": "🧊"
+                  },
+                  {
+                    "texto": "Arena muy fina",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cambia cuando calientas el hielo?",
+                "opciones": [
+                  {
+                    "texto": "Pasa de sólido a líquido",
+                    "emoji": "💧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se pone de color rojo",
+                    "emoji": "🔴"
+                  },
+                  {
+                    "texto": "No cambia nada",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "El sol seca un charco. ¿Dónde va el agua?",
+                "opciones": [
+                  {
+                    "texto": "Al aire, como vapor",
+                    "emoji": "☁️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "A la Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Dentro de una piedra",
+                    "emoji": "🪨"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estado está el aire?",
+                "opciones": [
+                  {
+                    "texto": "Gas",
+                    "emoji": "🌬️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Sólido",
+                    "emoji": "🧱"
+                  },
+                  {
+                    "texto": "Líquido",
+                    "emoji": "💧"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estado está una piedra?",
+                "opciones": [
+                  {
+                    "texto": "Sólido",
+                    "emoji": "🪨",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Líquido",
+                    "emoji": "💧"
+                  },
+                  {
+                    "texto": "Gas",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué necesitas para derretir la cera de una vela?",
+                "opciones": [
+                  {
+                    "texto": "Calor",
+                    "emoji": "🔥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Frío",
+                    "emoji": "❄️"
+                  },
+                  {
+                    "texto": "Agua",
+                    "emoji": "💧"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué le pasa al chocolate líquido en la nevera?",
+                "opciones": [
+                  {
+                    "texto": "Se pone sólido",
+                    "emoji": "🍫",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hierve",
+                    "emoji": "♨️"
+                  },
+                  {
+                    "texto": "Se convierte en gas",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál de estos llena todo el globo, sin forma propia?",
+                "opciones": [
+                  {
+                    "texto": "El aire",
+                    "emoji": "🎈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una piedra",
+                    "emoji": "🪨"
+                  },
+                  {
+                    "texto": "Un lápiz",
+                    "emoji": "✏️"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciencias.universo",
+      "nombre": "Telescopio Mágico",
+      "materia": "ciencias",
+      "efecto": "Descubre galaxias, estrellas y los planetas del Sistema Solar.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "Elige la respuesta correcta.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": "¿Qué es el Sol?",
+                "opciones": [
+                  {
+                    "texto": "Una estrella",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un planeta",
+                    "emoji": "🪐"
+                  },
+                  {
+                    "texto": "Una nube",
+                    "emoji": "☁️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué planeta vivimos?",
+                "opciones": [
+                  {
+                    "texto": "En la Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En Marte",
+                    "emoji": "🔴"
+                  },
+                  {
+                    "texto": "En la Luna",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué gira alrededor de la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se llama nuestra galaxia?",
+                "opciones": [
+                  {
+                    "texto": "La Vía Láctea",
+                    "emoji": "🌌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sistema Solar",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "La Osa Mayor",
+                    "emoji": "🐻"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué hay en el centro del Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántos planetas tiene el Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "Ocho",
+                    "emoji": "8️⃣",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tres",
+                    "emoji": "3️⃣"
+                  },
+                  {
+                    "texto": "Cien",
+                    "emoji": "💯"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuál es el planeta más grande?",
+                "opciones": [
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  },
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta tiene anillos grandes y brillantes?",
+                "opciones": [
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  },
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta llaman el planeta rojo?",
+                "opciones": [
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵"
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta está más cerca del Sol?",
+                "opciones": [
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵"
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es una galaxia?",
+                "opciones": [
+                  {
+                    "texto": "Un grupo enorme de estrellas",
+                    "emoji": "🌌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un planeta pequeño",
+                    "emoji": "🪐"
+                  },
+                  {
+                    "texto": "Una nube de lluvia",
+                    "emoji": "🌧️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué usamos para ver las estrellas de cerca?",
+                "opciones": [
+                  {
+                    "texto": "Un telescopio",
+                    "emoji": "🔭",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Unas gafas de sol",
+                    "emoji": "🕶️"
+                  },
+                  {
+                    "texto": "Una lupa de cocina",
+                    "emoji": "🍳"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Por qué la Luna brilla de noche?",
+                "opciones": [
+                  {
+                    "texto": "Le llega la luz del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene bombillas",
+                    "emoji": "💡"
+                  },
+                  {
+                    "texto": "Está en llamas",
+                    "emoji": "🔥"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué son las estrellas que vemos de noche?",
+                "opciones": [
+                  {
+                    "texto": "Soles muy lejanos",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Lucecitas pegadas al cielo",
+                    "emoji": "💡"
+                  },
+                  {
+                    "texto": "Luciérnagas",
+                    "emoji": "🐛"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué da luz y calor a la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué forma tiene la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Redonda, como una bola",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Plana, como un plato",
+                    "emoji": "🍽️"
+                  },
+                  {
+                    "texto": "Cuadrada, como una caja",
+                    "emoji": "📦"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿De qué color se ve Marte?",
+                "opciones": [
+                  {
+                    "texto": "Rojo",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Verde",
+                    "emoji": "🟢"
+                  },
+                  {
+                    "texto": "Morado",
+                    "emoji": "🟣"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta está entre Venus y Marte?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠"
+                  },
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta está más lejos del Sol?",
+                "opciones": [
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪"
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es la Luna?",
+                "opciones": [
+                  {
+                    "texto": "Un satélite",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una estrella",
+                    "emoji": "⭐"
+                  },
+                  {
+                    "texto": "Un planeta",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Alrededor de qué giran los planetas del Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "Alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Alrededor de la Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Alrededor de un cohete",
+                    "emoji": "🚀"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es la Vía Láctea?",
+                "opciones": [
+                  {
+                    "texto": "Nuestra galaxia",
+                    "emoji": "🌌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un planeta",
+                    "emoji": "🪐"
+                  },
+                  {
+                    "texto": "Un río de leche",
+                    "emoji": "🥛"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se llama quien viaja al espacio?",
+                "opciones": [
+                  {
+                    "texto": "Astronauta",
+                    "emoji": "👩‍🚀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Bombero",
+                    "emoji": "🚒"
+                  },
+                  {
+                    "texto": "Panadero",
+                    "emoji": "🥖"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué viajan los astronautas al espacio?",
+                "opciones": [
+                  {
+                    "texto": "En un cohete",
+                    "emoji": "🚀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En bicicleta",
+                    "emoji": "🚲"
+                  },
+                  {
+                    "texto": "En barco",
+                    "emoji": "⛵"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué estrella está más cerca de la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Estrella Polar",
+                    "emoji": "⭐"
+                  },
+                  {
+                    "texto": "Sirio",
+                    "emoji": "✨"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué astro parece cambiar de forma cada noche?",
+                "opciones": [
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántos satélites naturales tiene la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Uno: la Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tres",
+                    "emoji": "3️⃣"
+                  },
+                  {
+                    "texto": "Ninguno",
+                    "emoji": "0️⃣"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es Júpiter?",
+                "opciones": [
+                  {
+                    "texto": "Un planeta",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una estrella",
+                    "emoji": "⭐"
+                  },
+                  {
+                    "texto": "Un satélite",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es la Estrella Polar?",
+                "opciones": [
+                  {
+                    "texto": "Una estrella",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un planeta",
+                    "emoji": "🪐"
+                  },
+                  {
+                    "texto": "Una galaxia",
+                    "emoji": "🌌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planeta es el tercero desde el Sol?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿De qué está hecho el Sol?",
+                "opciones": [
+                  {
+                    "texto": "De gas muy caliente",
+                    "emoji": "🔥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "De queso",
+                    "emoji": "🧀"
+                  },
+                  {
+                    "texto": "De hielo",
+                    "emoji": "🧊"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Es una estrella, un planeta, un satélite o una galaxia?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Estrella",
+              "Planeta",
+              "Satélite",
+              "Galaxia"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "el Sol",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "la Estrella Polar",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "Sirio",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "una bola gigante de gas que brilla",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "da su propia luz y calor",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "el centro del Sistema Solar",
+                "columna": "Estrella"
+              },
+              {
+                "texto": "la Tierra",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Marte",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Júpiter",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Saturno",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Venus",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Mercurio",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Urano",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "Neptuno",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "el planeta rojo",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "el planeta de los anillos brillantes",
+                "columna": "Planeta"
+              },
+              {
+                "texto": "la Luna",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "Titán, la luna de Saturno",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "Fobos, la luna de Marte",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "Ganimedes, la luna de Júpiter",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "gira alrededor de un planeta",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "el satélite de la Tierra",
+                "columna": "Satélite"
+              },
+              {
+                "texto": "la Vía Láctea",
+                "columna": "Galaxia"
+              },
+              {
+                "texto": "Andrómeda",
+                "columna": "Galaxia"
+              },
+              {
+                "texto": "un grupo enorme de estrellas",
+                "columna": "Galaxia"
+              },
+              {
+                "texto": "nuestra galaxia",
+                "columna": "Galaxia"
+              },
+              {
+                "texto": "tiene millones y millones de estrellas",
+                "columna": "Galaxia"
+              },
+              {
+                "texto": "la casa del Sistema Solar",
+                "columna": "Galaxia"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige todas las correctas.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "multiple",
+            "preguntas": [
+              {
+                "enunciado": "¿Cuáles son planetas?",
+                "opciones": [
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son estrellas?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  },
+                  {
+                    "texto": "La Estrella Polar",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué hay en el Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un unicornio",
+                    "emoji": "🦄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas son más pequeños que la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠"
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué está dentro de la Vía Láctea?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Andrómeda",
+                    "emoji": "🌌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas dan su propia luz?",
+                "opciones": [
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas están más lejos del Sol que la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Venus",
+                    "emoji": "🟡"
+                  },
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas están más cerca del Sol que la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Venus",
+                    "emoji": "🟡",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠"
+                  },
+                  {
+                    "texto": "Urano",
+                    "emoji": "🔵"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué puedes ver en el cielo de noche?",
+                "opciones": [
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El arcoíris",
+                    "emoji": "🌈"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la Luna?",
+                "opciones": [
+                  {
+                    "texto": "Gira alrededor de la Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es un satélite",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es una estrella",
+                    "emoji": "⭐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el Sol?",
+                "opciones": [
+                  {
+                    "texto": "Es una estrella",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Nos da luz y calor",
+                    "emoji": "🔥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es un planeta",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre las galaxias?",
+                "opciones": [
+                  {
+                    "texto": "Tienen muchísimas estrellas",
+                    "emoji": "✨",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Nosotros vivimos en una",
+                    "emoji": "🌌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Caben en una mochila",
+                    "emoji": "🎒"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son planetas gigantes?",
+                "opciones": [
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪"
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son satélites?",
+                "opciones": [
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Titán, la luna de Saturno",
+                    "emoji": "🌕",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son galaxias?",
+                "opciones": [
+                  {
+                    "texto": "La Vía Láctea",
+                    "emoji": "🌌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Andrómeda",
+                    "emoji": "🌀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Venus",
+                    "emoji": "🟡"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas empiezan por la letra M?",
+                "opciones": [
+                  {
+                    "texto": "Mercurio",
+                    "emoji": "⚪",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Venus",
+                    "emoji": "🟡"
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas hay en el espacio?",
+                "opciones": [
+                  {
+                    "texto": "Estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Planetas",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Árboles",
+                    "emoji": "🌳"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre nuestro planeta?",
+                "opciones": [
+                  {
+                    "texto": "Es un planeta",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene un satélite: la Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es una estrella",
+                    "emoji": "⭐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre Marte?",
+                "opciones": [
+                  {
+                    "texto": "Es un planeta",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Se ve de color rojo",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es una galaxia",
+                    "emoji": "🌌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre Saturno?",
+                "opciones": [
+                  {
+                    "texto": "Es un planeta",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene anillos brillantes",
+                    "emoji": "💍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es el más cercano al Sol",
+                    "emoji": "☀️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre Júpiter?",
+                "opciones": [
+                  {
+                    "texto": "Es el planeta más grande",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es un planeta gigante",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es un satélite",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué lleva un astronauta en el espacio?",
+                "opciones": [
+                  {
+                    "texto": "Un traje espacial",
+                    "emoji": "👩‍🚀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un casco",
+                    "emoji": "⛑️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un bañador",
+                    "emoji": "🩱"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas giran alrededor del Sol?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Vía Láctea",
+                    "emoji": "🌌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué planetas son vecinos de la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Venus",
+                    "emoji": "🟡",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Marte",
+                    "emoji": "🔴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Neptuno",
+                    "emoji": "🔵"
+                  },
+                  {
+                    "texto": "Saturno",
+                    "emoji": "🪐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas están en el Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "Júpiter",
+                    "emoji": "🟠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Andrómeda",
+                    "emoji": "🌀"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre las estrellas?",
+                "opciones": [
+                  {
+                    "texto": "Dan su propia luz",
+                    "emoji": "✨",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol es una de ellas",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Son de papel",
+                    "emoji": "📄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué puede viajar al espacio?",
+                "opciones": [
+                  {
+                    "texto": "Un cohete",
+                    "emoji": "🚀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un astronauta",
+                    "emoji": "👩‍🚀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un tractor",
+                    "emoji": "🚜"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué puedes ver con un telescopio?",
+                "opciones": [
+                  {
+                    "texto": "Planetas",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Lo que hay dentro de tu mochila",
+                    "emoji": "🎒"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas son redondas como una bola?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una caja de zapatos",
+                    "emoji": "📦"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el Sistema Solar?",
+                "opciones": [
+                  {
+                    "texto": "Tiene ocho planetas",
+                    "emoji": "🪐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol está en el centro",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La Luna está en el centro",
+                    "emoji": "🌙"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciencias.tierra-sol",
+      "nombre": "Brújula Estelar",
+      "materia": "ciencias",
+      "efecto": "Sigue los giros de la Tierra: el día, la noche, el año y las estaciones.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "Elige la respuesta correcta.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": "¿Cómo se llama el giro de la Tierra sobre sí misma?",
+                "opciones": [
+                  {
+                    "texto": "Rotación",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Traslación",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "Voltereta",
+                    "emoji": "🤸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se llama el viaje de la Tierra alrededor del Sol?",
+                "opciones": [
+                  {
+                    "texto": "Traslación",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Rotación",
+                    "emoji": "🔄"
+                  },
+                  {
+                    "texto": "Excursión",
+                    "emoji": "🎒"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuánto tarda la Tierra en dar una vuelta sobre sí misma?",
+                "opciones": [
+                  {
+                    "texto": "Un día",
+                    "emoji": "🌞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un año",
+                    "emoji": "📅"
+                  },
+                  {
+                    "texto": "Una hora",
+                    "emoji": "⏰"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuánto tarda la Tierra en dar una vuelta alrededor del Sol?",
+                "opciones": [
+                  {
+                    "texto": "Un año",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un día",
+                    "emoji": "🌞"
+                  },
+                  {
+                    "texto": "Una semana",
+                    "emoji": "7️⃣"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántos días tiene un año?",
+                "opciones": [
+                  {
+                    "texto": "365",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "30",
+                    "emoji": "🗓️"
+                  },
+                  {
+                    "texto": "7",
+                    "emoji": "7️⃣"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Por qué hay día y noche?",
+                "opciones": [
+                  {
+                    "texto": "Porque la Tierra gira sobre sí misma",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Porque el Sol se apaga",
+                    "emoji": "💡"
+                  },
+                  {
+                    "texto": "Porque la Luna tapa el Sol",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "Si en tu casa es de día, ¿qué parte de la Tierra mira al Sol?",
+                "opciones": [
+                  {
+                    "texto": "La tuya",
+                    "emoji": "🏠",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Ninguna",
+                    "emoji": "❌"
+                  },
+                  {
+                    "texto": "Toda la Tierra",
+                    "emoji": "🌍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Por qué hay estaciones?",
+                "opciones": [
+                  {
+                    "texto": "Por el viaje de la Tierra alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Porque la Luna cambia",
+                    "emoji": "🌙"
+                  },
+                  {
+                    "texto": "Porque llueve",
+                    "emoji": "🌧️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántas estaciones tiene un año?",
+                "opciones": [
+                  {
+                    "texto": "Cuatro",
+                    "emoji": "4️⃣",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dos",
+                    "emoji": "2️⃣"
+                  },
+                  {
+                    "texto": "Doce",
+                    "emoji": "🔢"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estación hace más frío?",
+                "opciones": [
+                  {
+                    "texto": "En invierno",
+                    "emoji": "⛄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En verano",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "En primavera",
+                    "emoji": "🌸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "En invierno, ¿cómo son las noches?",
+                "opciones": [
+                  {
+                    "texto": "Largas",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Cortas",
+                    "emoji": "⏱️"
+                  },
+                  {
+                    "texto": "No hay noches",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "En invierno, ¿cómo son los días?",
+                "opciones": [
+                  {
+                    "texto": "Cortos",
+                    "emoji": "⏱️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Largos",
+                    "emoji": "🌞"
+                  },
+                  {
+                    "texto": "No hay días",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa en el solsticio de invierno?",
+                "opciones": [
+                  {
+                    "texto": "Es la noche más larga del año",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es el día más largo del año",
+                    "emoji": "🌞"
+                  },
+                  {
+                    "texto": "No sale el Sol",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué mes llega el solsticio de invierno?",
+                "opciones": [
+                  {
+                    "texto": "En diciembre",
+                    "emoji": "🎄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En agosto",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "En abril",
+                    "emoji": "🌸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué parte de la Tierra tiene noche?",
+                "opciones": [
+                  {
+                    "texto": "La que no mira al Sol",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La que mira al Sol",
+                    "emoji": "🌞"
+                  },
+                  {
+                    "texto": "Ninguna parte",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántas horas dura un día completo?",
+                "opciones": [
+                  {
+                    "texto": "24",
+                    "emoji": "🕛",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "7",
+                    "emoji": "7️⃣"
+                  },
+                  {
+                    "texto": "100",
+                    "emoji": "💯"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántos meses tiene un año?",
+                "opciones": [
+                  {
+                    "texto": "12",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "4",
+                    "emoji": "4️⃣"
+                  },
+                  {
+                    "texto": "30",
+                    "emoji": "🗓️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estación se caen las hojas de muchos árboles?",
+                "opciones": [
+                  {
+                    "texto": "En otoño",
+                    "emoji": "🍂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En verano",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "En primavera",
+                    "emoji": "🌸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estación salen muchas flores?",
+                "opciones": [
+                  {
+                    "texto": "En primavera",
+                    "emoji": "🌸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En invierno",
+                    "emoji": "⛄"
+                  },
+                  {
+                    "texto": "En otoño",
+                    "emoji": "🍂"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿En qué estación hace más calor?",
+                "opciones": [
+                  {
+                    "texto": "En verano",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "En invierno",
+                    "emoji": "⛄"
+                  },
+                  {
+                    "texto": "En otoño",
+                    "emoji": "🍂"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué estación llega después del otoño?",
+                "opciones": [
+                  {
+                    "texto": "El invierno",
+                    "emoji": "⛄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El verano",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "La primavera",
+                    "emoji": "🌸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué estación llega después del invierno?",
+                "opciones": [
+                  {
+                    "texto": "La primavera",
+                    "emoji": "🌸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El otoño",
+                    "emoji": "🍂"
+                  },
+                  {
+                    "texto": "El verano",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué frase es verdad?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra gira alrededor del Sol",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol gira alrededor de la Tierra",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "La Tierra está siempre quieta",
+                    "emoji": "🛑"
+                  }
+                ]
+              },
+              {
+                "enunciado": "En verano, ¿cómo son los días?",
+                "opciones": [
+                  {
+                    "texto": "Largos",
+                    "emoji": "🌞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Cortos",
+                    "emoji": "⏱️"
+                  },
+                  {
+                    "texto": "No hay días",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuándo puedes ver las estrellas?",
+                "opciones": [
+                  {
+                    "texto": "De noche",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Al mediodía",
+                    "emoji": "🌞"
+                  },
+                  {
+                    "texto": "Nunca",
+                    "emoji": "❌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "Tu lado de la Tierra no mira al Sol. ¿Qué haces?",
+                "opciones": [
+                  {
+                    "texto": "Te vas a dormir porque es de noche",
+                    "emoji": "😴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Sales al recreo del cole",
+                    "emoji": "🏫"
+                  },
+                  {
+                    "texto": "Tomas el sol en la playa",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué tarda 365 días?",
+                "opciones": [
+                  {
+                    "texto": "Una vuelta de la Tierra alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una vuelta de la Tierra sobre sí misma",
+                    "emoji": "🔄"
+                  },
+                  {
+                    "texto": "Una noche",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué tarda 24 horas?",
+                "opciones": [
+                  {
+                    "texto": "Una vuelta de la Tierra sobre sí misma",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una vuelta de la Tierra alrededor del Sol",
+                    "emoji": "☀️"
+                  },
+                  {
+                    "texto": "Un invierno",
+                    "emoji": "⛄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué fiesta llega muy cerca del solsticio de invierno?",
+                "opciones": [
+                  {
+                    "texto": "La Navidad",
+                    "emoji": "🎄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las vacaciones de verano",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "El Carnaval",
+                    "emoji": "🎭"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué juguete gira sobre sí mismo como la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Una peonza",
+                    "emoji": "🪀",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una muñeca",
+                    "emoji": "🪆"
+                  },
+                  {
+                    "texto": "Un puzle",
+                    "emoji": "🧩"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuántas vueltas al Sol da la Tierra en un año?",
+                "opciones": [
+                  {
+                    "texto": "Una",
+                    "emoji": "1️⃣",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Siete",
+                    "emoji": "7️⃣"
+                  },
+                  {
+                    "texto": "Cien",
+                    "emoji": "💯"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Pasa por la rotación o por la traslación?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Rotación",
+              "Traslación"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "el día y la noche",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "el Sol sale por la mañana",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "el Sol se esconde por la tarde",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "una vuelta dura un día",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "la Tierra gira como una peonza",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "dura 24 horas",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "amanece",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "anochece",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "la Tierra gira sobre sí misma",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "de noche ves las estrellas",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "tu sombra cambia durante el día",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "en España es de día y en otro país es de noche",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "el Sol parece moverse por el cielo",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "llega el mediodía",
+                "columna": "Rotación"
+              },
+              {
+                "texto": "las estaciones del año",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "un año tiene 365 días",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "llega el invierno",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "llega el verano",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "la Tierra viaja alrededor del Sol",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "el solsticio de invierno",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "tu cumpleaños vuelve cada año",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "llega la primavera",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "llega el otoño",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "una vuelta dura un año",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "en invierno las noches son largas",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "en verano los días son largos",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "dura 365 días",
+                "columna": "Traslación"
+              },
+              {
+                "texto": "en otoño se caen las hojas",
+                "columna": "Traslación"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige todas las correctas.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "multiple",
+            "preguntas": [
+              {
+                "enunciado": "¿Qué pasa por la rotación de la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "El día y la noche",
+                    "emoji": "🌗",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol sale cada mañana",
+                    "emoji": "🌅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las estaciones",
+                    "emoji": "🍂"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa por la traslación de la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Las estaciones",
+                    "emoji": "🍂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un año dura 365 días",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El día y la noche",
+                    "emoji": "🌗"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el invierno?",
+                "opciones": [
+                  {
+                    "texto": "Hace frío",
+                    "emoji": "❄️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las noches son largas",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Los días son muy largos",
+                    "emoji": "🌞"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son estaciones del año?",
+                "opciones": [
+                  {
+                    "texto": "Primavera",
+                    "emoji": "🌸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Verano",
+                    "emoji": "🏖️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Otoño",
+                    "emoji": "🍂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Lunes",
+                    "emoji": "📆"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Gira sobre sí misma",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Gira alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Está quieta",
+                    "emoji": "🛑"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el solsticio de invierno?",
+                "opciones": [
+                  {
+                    "texto": "Llega en diciembre",
+                    "emoji": "🎄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Su noche es la más larga del año",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es en verano",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa en un año?",
+                "opciones": [
+                  {
+                    "texto": "Pasan las cuatro estaciones",
+                    "emoji": "🌦️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Pasan 365 días",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Pasa solo una noche",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué pasa cuando tu casa no mira al Sol?",
+                "opciones": [
+                  {
+                    "texto": "Es de noche",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Puedes ver las estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es mediodía",
+                    "emoji": "🌞"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el verano?",
+                "opciones": [
+                  {
+                    "texto": "Hace calor",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Los días son largos",
+                    "emoji": "🌞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las noches son muy largas",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas duran un día?",
+                "opciones": [
+                  {
+                    "texto": "Una vuelta de la Tierra sobre sí misma",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un día y una noche juntos",
+                    "emoji": "🌗",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una vuelta alrededor del Sol",
+                    "emoji": "☀️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas duran un año?",
+                "opciones": [
+                  {
+                    "texto": "Una vuelta de la Tierra alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "365 días",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una noche",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué ves en invierno?",
+                "opciones": [
+                  {
+                    "texto": "Días cortos",
+                    "emoji": "⏱️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Noches largas",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Playas llenas de gente",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas pasan por la noche?",
+                "opciones": [
+                  {
+                    "texto": "Ves las estrellas",
+                    "emoji": "⭐",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Está oscuro",
+                    "emoji": "🌑",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol brilla en tu ventana",
+                    "emoji": "🌞"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cosas pasan de día?",
+                "opciones": [
+                  {
+                    "texto": "Hay luz del Sol",
+                    "emoji": "🌞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Vas al cole",
+                    "emoji": "🏫",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Ves muchas estrellas",
+                    "emoji": "⭐"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la rotación?",
+                "opciones": [
+                  {
+                    "texto": "Es el giro de la Tierra sobre sí misma",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dura un día",
+                    "emoji": "🌗",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dura un año",
+                    "emoji": "📅"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la traslación?",
+                "opciones": [
+                  {
+                    "texto": "Es el viaje de la Tierra alrededor del Sol",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dura un año",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dura un día",
+                    "emoji": "🌗"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la primavera?",
+                "opciones": [
+                  {
+                    "texto": "Salen muchas flores",
+                    "emoji": "🌸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Llega después del invierno",
+                    "emoji": "⛄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Es la estación más fría",
+                    "emoji": "🥶"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre el otoño?",
+                "opciones": [
+                  {
+                    "texto": "Se caen las hojas de muchos árboles",
+                    "emoji": "🍂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Llega después del verano",
+                    "emoji": "🏖️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Llega después del invierno",
+                    "emoji": "⛄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué meses son de invierno?",
+                "opciones": [
+                  {
+                    "texto": "Enero",
+                    "emoji": "❄️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Febrero",
+                    "emoji": "⛄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Julio",
+                    "emoji": "🏖️"
+                  },
+                  {
+                    "texto": "Agosto",
+                    "emoji": "☀️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué meses son de verano?",
+                "opciones": [
+                  {
+                    "texto": "Julio",
+                    "emoji": "🏖️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Agosto",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Enero",
+                    "emoji": "❄️"
+                  },
+                  {
+                    "texto": "Febrero",
+                    "emoji": "⛄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué ropa usas en invierno?",
+                "opciones": [
+                  {
+                    "texto": "Un abrigo",
+                    "emoji": "🧥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Una bufanda",
+                    "emoji": "🧣",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Un bañador",
+                    "emoji": "🩱"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué haces en verano?",
+                "opciones": [
+                  {
+                    "texto": "Ir a la playa o a la piscina",
+                    "emoji": "🏖️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Llevar ropa fresca",
+                    "emoji": "👕",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hacer muñecos de nieve",
+                    "emoji": "⛄"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre un año?",
+                "opciones": [
+                  {
+                    "texto": "Tiene 365 días",
+                    "emoji": "📅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene 12 meses",
+                    "emoji": "🗓️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene 2 días",
+                    "emoji": "2️⃣"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre un día completo?",
+                "opciones": [
+                  {
+                    "texto": "Tiene 24 horas",
+                    "emoji": "🕛",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tiene día y noche",
+                    "emoji": "🌗",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dura 365 días",
+                    "emoji": "📅"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué movimientos hace la Tierra?",
+                "opciones": [
+                  {
+                    "texto": "Rotación",
+                    "emoji": "🔄",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Traslación",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Voltereta",
+                    "emoji": "🤸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué nos da el Sol?",
+                "opciones": [
+                  {
+                    "texto": "Luz",
+                    "emoji": "💡",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Calor",
+                    "emoji": "🔥",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Lluvia",
+                    "emoji": "🌧️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre las noches de invierno?",
+                "opciones": [
+                  {
+                    "texto": "Son largas",
+                    "emoji": "🌙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hace frío",
+                    "emoji": "🥶",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Duran un minuto",
+                    "emoji": "⏱️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué cambia con las estaciones?",
+                "opciones": [
+                  {
+                    "texto": "El tiempo que hace",
+                    "emoji": "🌦️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Las hojas de los árboles",
+                    "emoji": "🍂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Los días de la semana",
+                    "emoji": "📆"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué vuelve una vez cada año?",
+                "opciones": [
+                  {
+                    "texto": "Tu cumpleaños",
+                    "emoji": "🎂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El verano",
+                    "emoji": "🏖️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La noche",
+                    "emoji": "🌙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre la Tierra y el Sol?",
+                "opciones": [
+                  {
+                    "texto": "La Tierra viaja alrededor del Sol",
+                    "emoji": "🌍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol ilumina la Tierra",
+                    "emoji": "☀️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El Sol gira alrededor de la Tierra",
+                    "emoji": "🔄"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciencias.animales",
+      "nombre": "Lupa de los Animales",
+      "materia": "ciencias",
+      "efecto": "Reconoce a los animales y los ordena en sus grupos.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Tiene esqueleto con columna o no?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Vertebrado",
+              "Invertebrado"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "el perro",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el gato",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el águila",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "la gallina",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el pez",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "la rana",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "la serpiente",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "la tortuga",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el oso",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el delfín",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el caballo",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el lagarto",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el búho",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "el tiburón",
+                "columna": "Vertebrado"
+              },
+              {
+                "texto": "la mariposa",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la hormiga",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la araña",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "el caracol",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la lombriz",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "el pulpo",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la abeja",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la mariquita",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la medusa",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la luciérnaga",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la mosca",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "el saltamontes",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la estrella de mar",
+                "columna": "Invertebrado"
+              },
+              {
+                "texto": "la almeja",
+                "columna": "Invertebrado"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿A qué grupo pertenece?",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Mamíferos",
+              "Aves",
+              "Peces",
+              "Reptiles"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "el perro",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "la vaca",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "el oso",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "el delfín",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "el murciélago",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "la ballena",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "el caballo",
+                "columna": "Mamíferos"
+              },
+              {
+                "texto": "el águila",
+                "columna": "Aves"
+              },
+              {
+                "texto": "la gallina",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el pingüino",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el búho",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el loro",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el avestruz",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el pato",
+                "columna": "Aves"
+              },
+              {
+                "texto": "el tiburón",
+                "columna": "Peces"
+              },
+              {
+                "texto": "la sardina",
+                "columna": "Peces"
+              },
+              {
+                "texto": "el salmón",
+                "columna": "Peces"
+              },
+              {
+                "texto": "el pez payaso",
+                "columna": "Peces"
+              },
+              {
+                "texto": "la trucha",
+                "columna": "Peces"
+              },
+              {
+                "texto": "el atún",
+                "columna": "Peces"
+              },
+              {
+                "texto": "la merluza",
+                "columna": "Peces"
+              },
+              {
+                "texto": "la serpiente",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "la tortuga",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "el lagarto",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "el cocodrilo",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "el camaleón",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "la iguana",
+                "columna": "Reptiles"
+              },
+              {
+                "texto": "la lagartija",
+                "columna": "Reptiles"
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige todas las correctas.",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "multiple",
+            "preguntas": [
+              {
+                "enunciado": "¿Cuáles son mamíferos?",
+                "opciones": [
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La ballena",
+                    "emoji": "🐋",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El águila",
+                    "emoji": "🦅"
+                  },
+                  {
+                    "texto": "La rana",
+                    "emoji": "🐸"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son aves?",
+                "opciones": [
+                  {
+                    "texto": "El pingüino",
+                    "emoji": "🐧",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El búho",
+                    "emoji": "🦉",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El murciélago",
+                    "emoji": "🦇"
+                  },
+                  {
+                    "texto": "La mariposa",
+                    "emoji": "🦋"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son peces?",
+                "opciones": [
+                  {
+                    "texto": "El tiburón",
+                    "emoji": "🦈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La sardina",
+                    "emoji": "🐟",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El delfín",
+                    "emoji": "🐬"
+                  },
+                  {
+                    "texto": "El pulpo",
+                    "emoji": "🐙"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son reptiles?",
+                "opciones": [
+                  {
+                    "texto": "La serpiente",
+                    "emoji": "🐍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El cocodrilo",
+                    "emoji": "🐊",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La rana",
+                    "emoji": "🐸"
+                  },
+                  {
+                    "texto": "El gato",
+                    "emoji": "🐈"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son anfibios?",
+                "opciones": [
+                  {
+                    "texto": "La rana",
+                    "emoji": "🐸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El sapo",
+                    "emoji": "🐸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La tortuga",
+                    "emoji": "🐢"
+                  },
+                  {
+                    "texto": "El pez",
+                    "emoji": "🐟"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son insectos?",
+                "opciones": [
+                  {
+                    "texto": "La hormiga",
+                    "emoji": "🐜",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La abeja",
+                    "emoji": "🐝",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La araña",
+                    "emoji": "🕷️"
+                  },
+                  {
+                    "texto": "El caracol",
+                    "emoji": "🐌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son arácnidos?",
+                "opciones": [
+                  {
+                    "texto": "La araña",
+                    "emoji": "🕷️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El escorpión",
+                    "emoji": "🦂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La mosca",
+                    "emoji": "🪰"
+                  },
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son moluscos?",
+                "opciones": [
+                  {
+                    "texto": "El caracol",
+                    "emoji": "🐌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El pulpo",
+                    "emoji": "🐙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La hormiga",
+                    "emoji": "🐜"
+                  },
+                  {
+                    "texto": "El pez",
+                    "emoji": "🐟"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son gusanos?",
+                "opciones": [
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La sanguijuela",
+                    "emoji": "🪱",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La serpiente",
+                    "emoji": "🐍"
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son invertebrados?",
+                "opciones": [
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La mariquita",
+                    "emoji": "🐞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El conejo",
+                    "emoji": "🐇"
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son vertebrados?",
+                "opciones": [
+                  {
+                    "texto": "La tortuga",
+                    "emoji": "🐢",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El loro",
+                    "emoji": "🦜",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La medusa",
+                    "emoji": "🪼"
+                  },
+                  {
+                    "texto": "La abeja",
+                    "emoji": "🐝"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales hibernan en invierno?",
+                "opciones": [
+                  {
+                    "texto": "El oso",
+                    "emoji": "🐻",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El erizo",
+                    "emoji": "🦔",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  },
+                  {
+                    "texto": "El delfín",
+                    "emoji": "🐬"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre hibernar?",
+                "opciones": [
+                  {
+                    "texto": "El animal duerme durante el invierno",
+                    "emoji": "😴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Así ahorra energía cuando hay poca comida",
+                    "emoji": "🌰",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El animal se va a la playa",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué es verdad sobre los insectos?",
+                "opciones": [
+                  {
+                    "texto": "Tienen seis patas",
+                    "emoji": "🐜",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Muchos tienen alas",
+                    "emoji": "🦋",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Tienen ocho patas",
+                    "emoji": "🕷️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen plumas?",
+                "opciones": [
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El búho",
+                    "emoji": "🦉",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El oso",
+                    "emoji": "🐻"
+                  },
+                  {
+                    "texto": "La serpiente",
+                    "emoji": "🐍"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen pelo?",
+                "opciones": [
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El oso",
+                    "emoji": "🐻",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El pez",
+                    "emoji": "🐟"
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen escamas?",
+                "opciones": [
+                  {
+                    "texto": "La serpiente",
+                    "emoji": "🐍",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El pez",
+                    "emoji": "🐟",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕"
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales ponen huevos?",
+                "opciones": [
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La tortuga",
+                    "emoji": "🐢",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La vaca",
+                    "emoji": "🐄"
+                  },
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales toman leche de su madre de pequeños?",
+                "opciones": [
+                  {
+                    "texto": "El gato",
+                    "emoji": "🐈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El delfín",
+                    "emoji": "🐬",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El águila",
+                    "emoji": "🦅"
+                  },
+                  {
+                    "texto": "El tiburón",
+                    "emoji": "🦈"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales viven en el agua?",
+                "opciones": [
+                  {
+                    "texto": "La sardina",
+                    "emoji": "🐟",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El pulpo",
+                    "emoji": "🐙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El león",
+                    "emoji": "🦁"
+                  },
+                  {
+                    "texto": "El águila",
+                    "emoji": "🦅"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales vuelan?",
+                "opciones": [
+                  {
+                    "texto": "El águila",
+                    "emoji": "🦅",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La mariposa",
+                    "emoji": "🦋",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El caracol",
+                    "emoji": "🐌"
+                  },
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen ocho patas?",
+                "opciones": [
+                  {
+                    "texto": "La araña",
+                    "emoji": "🕷️",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El escorpión",
+                    "emoji": "🦂",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La hormiga",
+                    "emoji": "🐜"
+                  },
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen seis patas?",
+                "opciones": [
+                  {
+                    "texto": "La hormiga",
+                    "emoji": "🐜",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La mariquita",
+                    "emoji": "🐞",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La araña",
+                    "emoji": "🕷️"
+                  },
+                  {
+                    "texto": "El caracol",
+                    "emoji": "🐌"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen concha?",
+                "opciones": [
+                  {
+                    "texto": "El caracol",
+                    "emoji": "🐌",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La almeja",
+                    "emoji": "🦪",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El gato",
+                    "emoji": "🐈"
+                  },
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales respiran con branquias?",
+                "opciones": [
+                  {
+                    "texto": "El tiburón",
+                    "emoji": "🦈",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La sardina",
+                    "emoji": "🐟",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El delfín",
+                    "emoji": "🐬"
+                  },
+                  {
+                    "texto": "La ballena",
+                    "emoji": "🐋"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen plumas y pico?",
+                "opciones": [
+                  {
+                    "texto": "El pato",
+                    "emoji": "🦆",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El loro",
+                    "emoji": "🦜",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El murciélago",
+                    "emoji": "🦇"
+                  },
+                  {
+                    "texto": "El gato",
+                    "emoji": "🐈"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen huesos por dentro?",
+                "opciones": [
+                  {
+                    "texto": "El caballo",
+                    "emoji": "🐎",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La rana",
+                    "emoji": "🐸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La medusa",
+                    "emoji": "🪼"
+                  },
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales tienen el cuerpo blando y sin huesos?",
+                "opciones": [
+                  {
+                    "texto": "El pulpo",
+                    "emoji": "🐙",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La lombriz",
+                    "emoji": "🪱",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El perro",
+                    "emoji": "🐕"
+                  },
+                  {
+                    "texto": "El águila",
+                    "emoji": "🦅"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué hacen algunos animales para pasar el invierno?",
+                "opciones": [
+                  {
+                    "texto": "Hibernar",
+                    "emoji": "😴",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Guardar comida",
+                    "emoji": "🌰",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Ir a la playa",
+                    "emoji": "🏖️"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué animales viven en el agua de pequeños y en la tierra de mayores?",
+                "opciones": [
+                  {
+                    "texto": "La rana",
+                    "emoji": "🐸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El sapo",
+                    "emoji": "🐸",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El gato",
+                    "emoji": "🐈"
+                  },
+                  {
+                    "texto": "La gallina",
+                    "emoji": "🐔"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué mamíferos viven en el mar?",
+                "opciones": [
+                  {
+                    "texto": "El delfín",
+                    "emoji": "🐬",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "La ballena",
+                    "emoji": "🐋",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "El tiburón",
+                    "emoji": "🦈"
+                  },
+                  {
+                    "texto": "La sardina",
+                    "emoji": "🐟"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "islas": [

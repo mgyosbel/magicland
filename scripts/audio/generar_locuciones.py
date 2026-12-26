@@ -64,11 +64,37 @@ def _textos(lista, campo: str) -> list[str]:
     return [x[campo] for x in lista if isinstance(x, dict) and isinstance(x.get(campo), str) and x[campo].strip()]
 
 
+def _textos_elegir(preguntas) -> list[str]:
+    if not isinstance(preguntas, list):
+        return []
+    return [t for q in preguntas if isinstance(q, dict) for t in _textos([q], "enunciado") + _textos(q.get("opciones"), "texto")]
+
+
+def _consigna_frio_calor(modo: str, c: dict) -> str:
+    """Igual que `consigna` en src/mecanicas/frio-calor/generador.ts."""
+    desde = f"{c['desde']['articulo']} {c['desde']['nombre']}"
+    if modo == "convertir":
+        return f"Convierte {desde} en {c['hacia']['nombre']}."
+    return f"¿Qué pasa si {'enfrías' if c['accion'] == 'frio' else 'calientas'} {desde}?"
+
+
+def _textos_frio_calor(modo, casos) -> list[str]:
+    if modo not in ("convertir", "predecir") or not isinstance(casos, list):
+        return []
+    return [_consigna_frio_calor(modo, c) for c in casos]
+
+
 def locuciones_de_grado(grado: dict) -> list[dict]:
-    """Igual que `locucionesDeGrado` en src/contenido/locuciones.ts: lo que lee el botón 🔊 en Lengua."""
+    """Igual que `locucionesDeGrado` en src/contenido/locuciones.ts: lo que lee el botón 🔊."""
     p = grado.get("parametros") or {}
     mecanica = grado.get("mecanica")
-    lista = _textos(p.get("retos"), "texto") if mecanica == "clasificar" else _textos(p.get("carteles"), "oracion") if mecanica == "corregir" else []
+    lista = (
+        _textos(p.get("retos"), "texto") if mecanica == "clasificar"
+        else _textos(p.get("carteles"), "oracion") if mecanica == "corregir"
+        else _textos_elegir(p.get("preguntas")) if mecanica == "elegir"
+        else _textos_frio_calor(p.get("modo"), p.get("casos")) if mecanica == "frio-calor"
+        else []
+    )
     return [{"texto": t, "idioma": "es"} for t in lista]
 
 

@@ -1,3 +1,4 @@
+import { consigna, type CasoFrioCalor, type ModoFrioCalor } from '../mecanicas/frio-calor/generador';
 import type { Grado, Grimorio, Habilidad, Isla, Locucion } from './tipos';
 
 /**
@@ -50,9 +51,15 @@ const textosElegir = (preguntas: unknown): string[] =>
     ? preguntas.flatMap((q) => [...textos([q], 'enunciado'), ...textos((q as Record<string, unknown> | null)?.opciones, 'texto')])
     : [];
 
+/** La consigna de cada caso de `frio-calor`. */
+const textosFrioCalor = (modo: unknown, casos: unknown): string[] =>
+  (modo === 'convertir' || modo === 'predecir') && Array.isArray(casos)
+    ? casos.map((c) => consigna(modo as ModoFrioCalor, c as CasoFrioCalor))
+    : [];
+
 /**
  * Lo que el Eco del Mago lee con el botón 🔊 en un Grado: cada palabra u oración de `clasificar`,
- * cada cartel de `corregir` y cada enunciado y opción de `elegir`, tal como se muestran. Nunca su clasificación ni su corrección.
+ * cada cartel de `corregir` y cada enunciado y opción de `elegir` y cada consigna de `frio-calor`, tal como se muestran. Nunca su clasificación ni su corrección.
  */
 export function locucionesDeGrado(grado: Grado): Locucion[] {
   const p = grado.parametros;
@@ -60,6 +67,7 @@ export function locucionesDeGrado(grado: Grado): Locucion[] {
     grado.mecanica === 'clasificar' ? textos(p.retos, 'texto')
     : grado.mecanica === 'corregir' ? textos(p.carteles, 'oracion')
     : grado.mecanica === 'elegir' ? textosElegir(p.preguntas)
+    : grado.mecanica === 'frio-calor' ? textosFrioCalor(p.modo, p.casos)
     : [];
   return lista.map((texto) => ({ texto: normalizarTexto(texto), idioma: 'es' }));
 }

@@ -20,6 +20,7 @@ describe('validarGrimorio', () => {
     expect(g.habilidades.map((h) => h.nombre)).toEqual([
       'Escudo de Suma', 'Rayo de Resta', 'Oído de Mago', 'Tablas Mágicas', 'Multiplicación Mágica',
       'Pluma Minúscula', 'Palmada Silábica', 'Eco Fuerte', 'Pócima de Vocales', 'Hechizo del Reloj',
+      'Toque de Hielo y Calor', 'Telescopio Mágico', 'Brújula Estelar', 'Lupa de los Animales',
     ]);
     expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
