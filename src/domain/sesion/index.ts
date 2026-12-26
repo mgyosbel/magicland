@@ -178,8 +178,10 @@ export function registrarReto(
     { habilidad: habilidad.id, grado: reto.grado, correcta: aLaPrimera, misionId: sesion.partida },
     umbralesDe(catalogo.grimorioDe(habilidad.id)),
   );
+  const dominadaAqui = evento.tipo === 'dominada' && sesion.tipo === 'mision' && habilidad.id === sesion.mision.habilidad;
+  const habilidades = dominadaAqui ? { ...progreso, [habilidad.id]: { ...progreso[habilidad.id]!, dominadaEn: [sesion.mision.id] } } : progreso;
   return {
-    perfil: { ...perfil, habilidades: progreso },
+    perfil: { ...perfil, habilidades },
     sesion: {
       ...sesion,
       ...avance,
@@ -187,6 +189,22 @@ export function registrarReto(
     },
     evento,
   };
+}
+
+/**
+ * ¿Aparece Dominada esta Misión en el mapa? La Misión donde se Dominó su Habilidad y las que la comparten
+ * en cuanto se completan después. Sin registro (Perfiles antiguos, Modo Familia) cuentan todas.
+ */
+export function misionDominada(perfil: Perfil, mision: Mision): boolean {
+  const p = perfil.habilidades[mision.habilidad];
+  return !!p?.dominada && (p.dominadaEn === undefined || p.dominadaEn.includes(mision.id));
+}
+
+/** Completar una Misión de una Habilidad ya Dominada la marca también como Dominada. */
+function anotarMisionDominada(perfil: Perfil, sesion: SesionMision): Perfil {
+  const p = perfil.habilidades[sesion.mision.habilidad];
+  if (sesion.tipo !== 'mision' || !p?.dominada || !p.dominadaEn || p.dominadaEn.includes(sesion.mision.id)) return perfil;
+  return { ...perfil, habilidades: { ...perfil.habilidades, [sesion.mision.habilidad]: { ...p, dominadaEn: [...p.dominadaEn, sesion.mision.id] } } };
 }
 
 export function misionTerminada(sesion: SesionMision): boolean {
@@ -223,7 +241,7 @@ export function terminarMision(perfil: Perfil, sesion: SesionMision, incubacion?
     completa = !estampa && coleccionCompleta(tesoro, sesion.isla);
   }
   let fin: FinMision = {
-    perfil: { ...perfil, tesoro },
+    perfil: { ...anotarMisionDominada(perfil, sesion), tesoro },
     recompensa,
     ...(estampa ? { estampa } : {}),
     ...(completa ? { coleccionCompleta: true } : {}),
