@@ -61,8 +61,27 @@ def _dilatar(m, n):
     return out
 
 
+def _ajustar(im, destino, caja, exacto):
+    im = im.crop(im.getbbox())
+    im.thumbnail(caja, Image.LANCZOS)
+    if exacto:
+        lienzo = Image.new("RGBA", caja, (0, 0, 0, 0))
+        lienzo.paste(im, ((caja[0] - im.width) // 2, caja[1] - im.height))
+        im = lienzo
+    im.save(destino, "WEBP", lossless=True)
+    return im.size
+
+
 def recortar(fuente, destino, caja, exacto=False, bolsas=False):
-    rgb = np.asarray(Image.open(fuente).convert("RGB")).astype(np.float32)
+    original = Image.open(fuente)
+    if original.mode in ("RGBA", "LA") or "transparency" in original.info:
+        rgba = original.convert("RGBA")
+        if rgba.getextrema()[3][0] < 255:
+            # La fuente ya trae transparencia: se respeta, descartando el halo casi invisible.
+            datos = np.asarray(rgba).copy()
+            datos[datos[..., 3] < 32] = 0
+            return _ajustar(Image.fromarray(datos, "RGBA"), destino, caja, exacto)
+    rgb = np.asarray(original.convert("RGB")).astype(np.float32)
     h, w, _ = rgb.shape
     blanco = _casi_blanco(rgb)
     bordes = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
@@ -78,15 +97,7 @@ def recortar(fuente, destino, caja, exacto=False, bolsas=False):
     color = np.where(anillo[..., None], 255 - (255 - rgb) / seguro, rgb).clip(0, 255)
 
     rgba = np.dstack([color, alfa * 255]).astype(np.uint8)
-    im = Image.fromarray(rgba, "RGBA")
-    im = im.crop(im.getbbox())
-    im.thumbnail(caja, Image.LANCZOS)
-    if exacto:
-        lienzo = Image.new("RGBA", caja, (0, 0, 0, 0))
-        lienzo.paste(im, ((caja[0] - im.width) // 2, caja[1] - im.height))
-        im = lienzo
-    im.save(destino, "WEBP", lossless=True)
-    return im.size
+    return _ajustar(Image.fromarray(rgba, "RGBA"), destino, caja, exacto)
 
 
 if __name__ == "__main__":

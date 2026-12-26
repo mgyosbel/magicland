@@ -7715,37 +7715,37 @@
       "paradas": [
         {
           "id": "caldero-helado",
-          "arte": "provisional/observatorio/caldero-helado.webp",
+          "arte": "observatorio/caldero-helado.webp",
           "altura": 130
         },
         {
           "id": "telescopio",
-          "arte": "provisional/observatorio/telescopio.webp",
+          "arte": "observatorio/telescopio.webp",
           "altura": 170
         },
         {
           "id": "planetario",
-          "arte": "provisional/observatorio/planetario.webp",
+          "arte": "observatorio/planetario.webp",
           "altura": 150
         },
         {
           "id": "reloj-de-sol",
-          "arte": "provisional/observatorio/reloj-de-sol.webp",
+          "arte": "observatorio/reloj-de-sol.webp",
           "altura": 130
         },
         {
           "id": "esfera-armilar",
-          "arte": "provisional/observatorio/esfera-armilar.webp",
+          "arte": "observatorio/esfera-armilar.webp",
           "altura": 160
         },
         {
           "id": "madriguera",
-          "arte": "provisional/observatorio/madriguera.webp",
+          "arte": "observatorio/madriguera.webp",
           "altura": 140
         },
         {
           "id": "charca",
-          "arte": "provisional/observatorio/charca.webp",
+          "arte": "observatorio/charca.webp",
           "altura": 120
         }
       ],
@@ -7843,7 +7843,7 @@
         ],
         "aciertos": 6,
         "accesorio": "capa-reloj-helado",
-        "arte": "provisional/observatorio/gran-reloj-helado.webp",
+        "arte": "observatorio/gran-reloj-helado.webp",
         "altura": 200,
         "posicion": {
           "x": 0.5,
