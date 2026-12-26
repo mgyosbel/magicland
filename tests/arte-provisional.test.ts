@@ -7,7 +7,6 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
-  '#175': [4, 5, 6, 7].map((n) => `capitulos/bosque/pagina-${n}.webp`),
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
@@ -33,6 +32,7 @@ function arteDelJuegoBase(): string[] {
 }
 
 function archivosEn(dir: string): string[] {
+  if (!existsSync(dir)) return [];
   return readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((d) => d.isFile())
     .map((d) => `${d.parentPath}/${d.name}`.slice('public/'.length));
