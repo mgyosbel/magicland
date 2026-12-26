@@ -39,7 +39,7 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
 
     this.xSustancia = reto.modo === 'convertir' ? -220 : -320;
     this.ySustancia = reto.modo === 'convertir' ? Y_SUSTANCIA : Y_SUSTANCIA_PREDECIR;
-    this.sustancia = escena.add.text(this.xSustancia, this.ySustancia, reto.desde.emoji, estiloTexto(190, '#ffffff', 0)).setOrigin(0.5);
+    this.sustancia = escena.add.text(this.xSustancia, this.ySustancia, reto.desde.emoji ?? '', estiloTexto(190, '#ffffff', 0)).setOrigin(0.5);
     this.nombre = escena.add.text(this.xSustancia, this.ySustancia + (reto.modo === 'convertir' ? 150 : 130), reto.desde.nombre, estiloTexto(reto.modo === 'convertir' ? 56 : 44)).setOrigin(0.5);
     this.add([this.sustancia, this.nombre]);
     escena.tweens.add({ targets: this.sustancia, y: this.ySustancia - 12, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -69,7 +69,7 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
     const ancho = Math.min(340, (ANCHO_PANEL - 80 - hueco * (n - 1)) / n);
     this.reto.opciones.forEach((s, i) => {
       const b = new Boton(this.scene, (i - (n - 1) / 2) * (ancho + hueco), 170, {
-        ancho, alto: 130, texto: `${s.emoji} ${s.nombre}`, tamano: 52, color: COLOR_OPCION, alPulsar: () => this.elegir(i),
+        ancho, alto: 130, texto: s.emoji === undefined ? s.nombre : `${s.emoji} ${s.nombre}`, tamano: 52, color: COLOR_OPCION, alPulsar: () => this.elegir(i),
       });
       this.botones.push(b);
       this.add(b);
@@ -110,10 +110,10 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
       this.scene.tweens.add({
         targets: [this.sustancia, this.nombre], scale: 0, angle: 180, duration: 200, ease: 'Cubic.in',
         onComplete: () => {
-          this.sustancia.setText(hacia.emoji);
+          this.sustancia.setText(hacia.emoji ?? '');
           this.nombre.setText(hacia.nombre).setColor('#ffd45e');
           this.scene.tweens.add({ targets: [this.sustancia, this.nombre], scale: 1, angle: 360, duration: 320, ease: 'Back.out' });
-          this.incognita?.setText(hacia.emoji).setStroke('#000000', 0);
+          this.incognita?.setText(hacia.emoji ?? hacia.nombre).setStroke('#000000', 0);
         },
       });
     });

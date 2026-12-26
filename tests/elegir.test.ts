@@ -45,7 +45,7 @@ describe('elegir', () => {
     ['una sola opción', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: 'A', emoji: '🅰️', correcta: true }] }] }, /opciones/],
     ['más de 6 opciones', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: Array.from({ length: 7 }, (_, i) => ({ texto: `O${i}`, emoji: '⭐', correcta: i === 0 })) }] }, /opciones/],
     ['opción sin texto', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: '', emoji: '🅰️', correcta: true }, { texto: 'B', emoji: '🅱️' }] }] }, /texto/],
-    ['opción sin emoji', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: 'A', correcta: true }, { texto: 'B', emoji: '🅱️' }] }] }, /emoji/],
+    ['emoji vacío', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: 'A', emoji: '', correcta: true }, { texto: 'B', emoji: '🅱️' }] }] }, /emoji/],
     ['opciones repetidas', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: 'A', emoji: '🅰️', correcta: true }, { texto: 'A', emoji: '🅱️' }] }] }, /repetir/],
     ['única sin correcta', { modo: 'unica', preguntas: [{ enunciado: '¿?', opciones: [{ texto: 'A', emoji: '🅰️' }, { texto: 'B', emoji: '🅱️' }] }] }, /correcta/],
     ['única con dos correctas', { modo: 'unica', preguntas: multiple.preguntas }, /correcta/],

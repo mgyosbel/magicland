@@ -2615,7 +2615,7 @@
         },
         {
           "numero": 2,
-          "descripcion": "Usa el frío ❄️ o el calor 🔥 para cambiar el estado.",
+          "descripcion": "Usa el frío o el calor para cambiar el estado.",
           "mecanica": "frio-calor",
           "parametros": {
             "modo": "convertir",
@@ -2623,312 +2623,264 @@
               {
                 "desde": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "hielo",
-                  "articulo": "el",
-                  "emoji": "🧊"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "hielo",
-                  "articulo": "el",
-                  "emoji": "🧊"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "nieve",
-                  "articulo": "la",
-                  "emoji": "❄️"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "vapor",
-                  "articulo": "el",
-                  "emoji": "☁️"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "vapor",
-                  "articulo": "el",
-                  "emoji": "☁️"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "chocolate sólido",
-                  "articulo": "el",
-                  "emoji": "🍫"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "chocolate líquido",
-                  "articulo": "el",
-                  "emoji": "🥣"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "chocolate líquido",
-                  "articulo": "el",
-                  "emoji": "🥣"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "chocolate sólido",
-                  "articulo": "el",
-                  "emoji": "🍫"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "mantequilla sólida",
-                  "articulo": "la",
-                  "emoji": "🧈"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "mantequilla líquida",
-                  "articulo": "la",
-                  "emoji": "🫕"
+                  "articulo": "la"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "cera sólida",
-                  "articulo": "la",
-                  "emoji": "🕯️"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "cera líquida",
-                  "articulo": "la",
-                  "emoji": "🫗"
+                  "articulo": "la"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "cera líquida",
-                  "articulo": "la",
-                  "emoji": "🫗"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "cera sólida",
-                  "articulo": "la",
-                  "emoji": "🕯️"
+                  "articulo": "la"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "helado",
-                  "articulo": "el",
-                  "emoji": "🍦"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "helado derretido",
-                  "articulo": "el",
-                  "emoji": "🥛"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "lava",
-                  "articulo": "la",
-                  "emoji": "🌋"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "roca",
-                  "articulo": "la",
-                  "emoji": "🪨"
+                  "articulo": "la"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "roca",
-                  "articulo": "la",
-                  "emoji": "🪨"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "lava",
-                  "articulo": "la",
-                  "emoji": "🌋"
+                  "articulo": "la"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "mantequilla líquida",
-                  "articulo": "la",
-                  "emoji": "🫕"
+                  "articulo": "la"
                 },
                 "hacia": {
                   "nombre": "mantequilla sólida",
-                  "articulo": "la",
-                  "emoji": "🧈"
+                  "articulo": "la"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "cubito de hielo",
-                  "articulo": "el",
-                  "emoji": "🧊"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "muñeco de nieve",
-                  "articulo": "el",
-                  "emoji": "⛄"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "agua",
-                  "articulo": "el",
-                  "emoji": "💧"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "charco",
-                  "articulo": "el",
-                  "emoji": "💦"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "hielo",
-                  "articulo": "el",
-                  "emoji": "🧊"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "charco",
-                  "articulo": "el",
-                  "emoji": "💦"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "vapor",
-                  "articulo": "el",
-                  "emoji": "☁️"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "queso",
-                  "articulo": "el",
-                  "emoji": "🧀"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "queso fundido",
-                  "articulo": "el",
-                  "emoji": "🫕"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "queso fundido",
-                  "articulo": "el",
-                  "emoji": "🫕"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "queso",
-                  "articulo": "el",
-                  "emoji": "🧀"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "hierro sólido",
-                  "articulo": "el",
-                  "emoji": "🔩"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "hierro fundido",
-                  "articulo": "el",
-                  "emoji": "🔥"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "hierro fundido",
-                  "articulo": "el",
-                  "emoji": "🔥"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "hierro sólido",
-                  "articulo": "el",
-                  "emoji": "🔩"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               },
               {
                 "desde": {
                   "nombre": "polo de hielo",
-                  "articulo": "el",
-                  "emoji": "🍧"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "polo derretido",
-                  "articulo": "el",
-                  "emoji": "🥤"
+                  "articulo": "el"
                 },
                 "accion": "calor"
               },
               {
                 "desde": {
                   "nombre": "zumo",
-                  "articulo": "el",
-                  "emoji": "🧃"
+                  "articulo": "el"
                 },
                 "hacia": {
                   "nombre": "polo de hielo",
-                  "articulo": "el",
-                  "emoji": "🍧"
+                  "articulo": "el"
                 },
                 "accion": "frio"
               }
@@ -2947,16 +2899,13 @@
                 "opciones": [
                   {
                     "texto": "Se derrite",
-                    "emoji": "💧",
                     "correcta": true
                   },
                   {
-                    "texto": "Se hace más duro",
-                    "emoji": "🧊"
+                    "texto": "Se hace más duro"
                   },
                   {
-                    "texto": "Se convierte en piedra",
-                    "emoji": "🪨"
+                    "texto": "Se convierte en piedra"
                   }
                 ]
               },
@@ -2965,16 +2914,13 @@
                 "opciones": [
                   {
                     "texto": "Se convierte en hielo",
-                    "emoji": "🧊",
                     "correcta": true
                   },
                   {
-                    "texto": "Se convierte en vapor",
-                    "emoji": "☁️"
+                    "texto": "Se convierte en vapor"
                   },
                   {
-                    "texto": "Se queda igual",
-                    "emoji": "💧"
+                    "texto": "Se queda igual"
                   }
                 ]
               },
@@ -2983,16 +2929,13 @@
                 "opciones": [
                   {
                     "texto": "Vapor",
-                    "emoji": "☁️",
                     "correcta": true
                   },
                   {
-                    "texto": "Hielo",
-                    "emoji": "🧊"
+                    "texto": "Hielo"
                   },
                   {
-                    "texto": "Arena",
-                    "emoji": "🏖️"
+                    "texto": "Arena"
                   }
                 ]
               },
@@ -3001,16 +2944,13 @@
                 "opciones": [
                   {
                     "texto": "Una piedra",
-                    "emoji": "🪨",
                     "correcta": true
                   },
                   {
-                    "texto": "El zumo",
-                    "emoji": "🧃"
+                    "texto": "El zumo"
                   },
                   {
-                    "texto": "El aire",
-                    "emoji": "🌬️"
+                    "texto": "El aire"
                   }
                 ]
               },
@@ -3019,16 +2959,13 @@
                 "opciones": [
                   {
                     "texto": "La leche",
-                    "emoji": "🥛",
                     "correcta": true
                   },
                   {
-                    "texto": "Una llave",
-                    "emoji": "🔑"
+                    "texto": "Una llave"
                   },
                   {
-                    "texto": "El vapor",
-                    "emoji": "☁️"
+                    "texto": "El vapor"
                   }
                 ]
               },
@@ -3037,16 +2974,13 @@
                 "opciones": [
                   {
                     "texto": "El aire",
-                    "emoji": "🌬️",
                     "correcta": true
                   },
                   {
-                    "texto": "Una galleta",
-                    "emoji": "🍪"
+                    "texto": "Una galleta"
                   },
                   {
-                    "texto": "El agua",
-                    "emoji": "💧"
+                    "texto": "El agua"
                   }
                 ]
               },
@@ -3055,16 +2989,13 @@
                 "opciones": [
                   {
                     "texto": "del vaso que lo contiene",
-                    "emoji": "🥛",
                     "correcta": true
                   },
                   {
-                    "texto": "de una estrella",
-                    "emoji": "⭐"
+                    "texto": "de una estrella"
                   },
                   {
-                    "texto": "de un cubo siempre",
-                    "emoji": "🧊"
+                    "texto": "de un cubo siempre"
                   }
                 ]
               },
@@ -3073,16 +3004,13 @@
                 "opciones": [
                   {
                     "texto": "Un sólido",
-                    "emoji": "🧱",
                     "correcta": true
                   },
                   {
-                    "texto": "Un líquido",
-                    "emoji": "💧"
+                    "texto": "Un líquido"
                   },
                   {
-                    "texto": "Un gas",
-                    "emoji": "☁️"
+                    "texto": "Un gas"
                   }
                 ]
               },
@@ -3091,16 +3019,13 @@
                 "opciones": [
                   {
                     "texto": "Se derrite y se hace agua",
-                    "emoji": "💧",
                     "correcta": true
                   },
                   {
-                    "texto": "Se hace más grande",
-                    "emoji": "⛄"
+                    "texto": "Se hace más grande"
                   },
                   {
-                    "texto": "Se vuelve de colores",
-                    "emoji": "🌈"
+                    "texto": "Se vuelve de colores"
                   }
                 ]
               },
@@ -3109,16 +3034,13 @@
                 "opciones": [
                   {
                     "texto": "Calor",
-                    "emoji": "🔥",
                     "correcta": true
                   },
                   {
-                    "texto": "Frío",
-                    "emoji": "❄️"
+                    "texto": "Frío"
                   },
                   {
-                    "texto": "Viento",
-                    "emoji": "🌬️"
+                    "texto": "Viento"
                   }
                 ]
               },
@@ -3127,16 +3049,13 @@
                 "opciones": [
                   {
                     "texto": "Frío",
-                    "emoji": "❄️",
                     "correcta": true
                   },
                   {
-                    "texto": "Calor",
-                    "emoji": "🔥"
+                    "texto": "Calor"
                   },
                   {
-                    "texto": "Luz",
-                    "emoji": "💡"
+                    "texto": "Luz"
                   }
                 ]
               },
@@ -3145,16 +3064,13 @@
                 "opciones": [
                   {
                     "texto": "Se derrite",
-                    "emoji": "🫠",
                     "correcta": true
                   },
                   {
-                    "texto": "Se congela",
-                    "emoji": "🧊"
+                    "texto": "Se congela"
                   },
                   {
-                    "texto": "Se convierte en gas",
-                    "emoji": "☁️"
+                    "texto": "Se convierte en gas"
                   }
                 ]
               },
@@ -3163,16 +3079,13 @@
                 "opciones": [
                   {
                     "texto": "Gotitas de agua",
-                    "emoji": "💧",
                     "correcta": true
                   },
                   {
-                    "texto": "Piedras",
-                    "emoji": "🪨"
+                    "texto": "Piedras"
                   },
                   {
-                    "texto": "Fuego",
-                    "emoji": "🔥"
+                    "texto": "Fuego"
                   }
                 ]
               },
@@ -3181,16 +3094,13 @@
                 "opciones": [
                   {
                     "texto": "Líquido",
-                    "emoji": "💧",
                     "correcta": true
                   },
                   {
-                    "texto": "Sólido",
-                    "emoji": "🧊"
+                    "texto": "Sólido"
                   },
                   {
-                    "texto": "Gas",
-                    "emoji": "☁️"
+                    "texto": "Gas"
                   }
                 ]
               },
@@ -3199,16 +3109,13 @@
                 "opciones": [
                   {
                     "texto": "Se derrite",
-                    "emoji": "🧈",
                     "correcta": true
                   },
                   {
-                    "texto": "Se congela",
-                    "emoji": "🧊"
+                    "texto": "Se congela"
                   },
                   {
-                    "texto": "Se convierte en piedra",
-                    "emoji": "🪨"
+                    "texto": "Se convierte en piedra"
                   }
                 ]
               },
@@ -3217,16 +3124,13 @@
                 "opciones": [
                   {
                     "texto": "En el congelador",
-                    "emoji": "🧊",
                     "correcta": true
                   },
                   {
-                    "texto": "En el horno",
-                    "emoji": "🔥"
+                    "texto": "En el horno"
                   },
                   {
-                    "texto": "En la tostadora",
-                    "emoji": "🍞"
+                    "texto": "En la tostadora"
                   }
                 ]
               },
@@ -3235,16 +3139,13 @@
                 "opciones": [
                   {
                     "texto": "El agua se evapora y la ropa se seca",
-                    "emoji": "👕",
                     "correcta": true
                   },
                   {
-                    "texto": "La ropa se congela",
-                    "emoji": "🧊"
+                    "texto": "La ropa se congela"
                   },
                   {
-                    "texto": "La ropa se moja más",
-                    "emoji": "💦"
+                    "texto": "La ropa se moja más"
                   }
                 ]
               },
@@ -3253,16 +3154,13 @@
                 "opciones": [
                   {
                     "texto": "Un gas",
-                    "emoji": "🎈",
                     "correcta": true
                   },
                   {
-                    "texto": "Un líquido",
-                    "emoji": "💧"
+                    "texto": "Un líquido"
                   },
                   {
-                    "texto": "Arena",
-                    "emoji": "🏖️"
+                    "texto": "Arena"
                   }
                 ]
               },
@@ -3271,16 +3169,13 @@
                 "opciones": [
                   {
                     "texto": "Se derrite",
-                    "emoji": "🍦",
                     "correcta": true
                   },
                   {
-                    "texto": "Se congela más",
-                    "emoji": "🧊"
+                    "texto": "Se congela más"
                   },
                   {
-                    "texto": "Se hace de piedra",
-                    "emoji": "🪨"
+                    "texto": "Se hace de piedra"
                   }
                 ]
               },
@@ -3289,16 +3184,13 @@
                 "opciones": [
                   {
                     "texto": "La forma de la botella",
-                    "emoji": "🍾",
                     "correcta": true
                   },
                   {
-                    "texto": "Forma de estrella",
-                    "emoji": "⭐"
+                    "texto": "Forma de estrella"
                   },
                   {
-                    "texto": "Forma de cubo",
-                    "emoji": "🧊"
+                    "texto": "Forma de cubo"
                   }
                 ]
               },
@@ -3307,16 +3199,13 @@
                 "opciones": [
                   {
                     "texto": "El zumo",
-                    "emoji": "🧃",
                     "correcta": true
                   },
                   {
-                    "texto": "Un lápiz",
-                    "emoji": "✏️"
+                    "texto": "Un lápiz"
                   },
                   {
-                    "texto": "Una moneda",
-                    "emoji": "🪙"
+                    "texto": "Una moneda"
                   }
                 ]
               },
@@ -3325,16 +3214,13 @@
                 "opciones": [
                   {
                     "texto": "Agua líquida que cae de las nubes",
-                    "emoji": "🌧️",
                     "correcta": true
                   },
                   {
-                    "texto": "Trocitos de algodón",
-                    "emoji": "☁️"
+                    "texto": "Trocitos de algodón"
                   },
                   {
-                    "texto": "Arena que cae del cielo",
-                    "emoji": "🏖️"
+                    "texto": "Arena que cae del cielo"
                   }
                 ]
               },
@@ -3343,16 +3229,13 @@
                 "opciones": [
                   {
                     "texto": "Agua helada",
-                    "emoji": "❄️",
                     "correcta": true
                   },
                   {
-                    "texto": "Azúcar",
-                    "emoji": "🍬"
+                    "texto": "Azúcar"
                   },
                   {
-                    "texto": "Algodón",
-                    "emoji": "☁️"
+                    "texto": "Algodón"
                   }
                 ]
               },
@@ -3361,16 +3244,13 @@
                 "opciones": [
                   {
                     "texto": "Agua en forma de gas",
-                    "emoji": "☁️",
                     "correcta": true
                   },
                   {
-                    "texto": "Agua en forma de hielo",
-                    "emoji": "🧊"
+                    "texto": "Agua en forma de hielo"
                   },
                   {
-                    "texto": "Arena muy fina",
-                    "emoji": "🏖️"
+                    "texto": "Arena muy fina"
                   }
                 ]
               },
@@ -3379,16 +3259,13 @@
                 "opciones": [
                   {
                     "texto": "Pasa de sólido a líquido",
-                    "emoji": "💧",
                     "correcta": true
                   },
                   {
-                    "texto": "Se pone de color rojo",
-                    "emoji": "🔴"
+                    "texto": "Se pone de color rojo"
                   },
                   {
-                    "texto": "No cambia nada",
-                    "emoji": "❌"
+                    "texto": "No cambia nada"
                   }
                 ]
               },
@@ -3397,16 +3274,13 @@
                 "opciones": [
                   {
                     "texto": "Al aire, como vapor",
-                    "emoji": "☁️",
                     "correcta": true
                   },
                   {
-                    "texto": "A la Luna",
-                    "emoji": "🌙"
+                    "texto": "A la Luna"
                   },
                   {
-                    "texto": "Dentro de una piedra",
-                    "emoji": "🪨"
+                    "texto": "Dentro de una piedra"
                   }
                 ]
               },
@@ -3415,16 +3289,13 @@
                 "opciones": [
                   {
                     "texto": "Gas",
-                    "emoji": "🌬️",
                     "correcta": true
                   },
                   {
-                    "texto": "Sólido",
-                    "emoji": "🧱"
+                    "texto": "Sólido"
                   },
                   {
-                    "texto": "Líquido",
-                    "emoji": "💧"
+                    "texto": "Líquido"
                   }
                 ]
               },
@@ -3433,16 +3304,13 @@
                 "opciones": [
                   {
                     "texto": "Sólido",
-                    "emoji": "🪨",
                     "correcta": true
                   },
                   {
-                    "texto": "Líquido",
-                    "emoji": "💧"
+                    "texto": "Líquido"
                   },
                   {
-                    "texto": "Gas",
-                    "emoji": "☁️"
+                    "texto": "Gas"
                   }
                 ]
               },
@@ -3451,16 +3319,13 @@
                 "opciones": [
                   {
                     "texto": "Calor",
-                    "emoji": "🔥",
                     "correcta": true
                   },
                   {
-                    "texto": "Frío",
-                    "emoji": "❄️"
+                    "texto": "Frío"
                   },
                   {
-                    "texto": "Agua",
-                    "emoji": "💧"
+                    "texto": "Agua"
                   }
                 ]
               },
@@ -3469,16 +3334,13 @@
                 "opciones": [
                   {
                     "texto": "Se pone sólido",
-                    "emoji": "🍫",
                     "correcta": true
                   },
                   {
-                    "texto": "Hierve",
-                    "emoji": "♨️"
+                    "texto": "Hierve"
                   },
                   {
-                    "texto": "Se convierte en gas",
-                    "emoji": "☁️"
+                    "texto": "Se convierte en gas"
                   }
                 ]
               },
@@ -3487,16 +3349,13 @@
                 "opciones": [
                   {
                     "texto": "El aire",
-                    "emoji": "🎈",
                     "correcta": true
                   },
                   {
-                    "texto": "Una piedra",
-                    "emoji": "🪨"
+                    "texto": "Una piedra"
                   },
                   {
-                    "texto": "Un lápiz",
-                    "emoji": "✏️"
+                    "texto": "Un lápiz"
                   }
                 ]
               }
@@ -3524,16 +3383,13 @@
                 "opciones": [
                   {
                     "texto": "Una estrella",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Un planeta",
-                    "emoji": "🪐"
+                    "texto": "Un planeta"
                   },
                   {
-                    "texto": "Una nube",
-                    "emoji": "☁️"
+                    "texto": "Una nube"
                   }
                 ]
               },
@@ -3542,16 +3398,13 @@
                 "opciones": [
                   {
                     "texto": "En la Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "En Marte",
-                    "emoji": "🔴"
+                    "texto": "En Marte"
                   },
                   {
-                    "texto": "En la Luna",
-                    "emoji": "🌙"
+                    "texto": "En la Luna"
                   }
                 ]
               },
@@ -3560,16 +3413,13 @@
                 "opciones": [
                   {
                     "texto": "La Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol",
-                    "emoji": "☀️"
+                    "texto": "El Sol"
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   }
                 ]
               },
@@ -3578,16 +3428,13 @@
                 "opciones": [
                   {
                     "texto": "La Vía Láctea",
-                    "emoji": "🌌",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sistema Solar",
-                    "emoji": "☀️"
+                    "texto": "El Sistema Solar"
                   },
                   {
-                    "texto": "La Osa Mayor",
-                    "emoji": "🐻"
+                    "texto": "La Osa Mayor"
                   }
                 ]
               },
@@ -3596,16 +3443,13 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   },
                   {
-                    "texto": "La Luna",
-                    "emoji": "🌙"
+                    "texto": "La Luna"
                   }
                 ]
               },
@@ -3614,16 +3458,13 @@
                 "opciones": [
                   {
                     "texto": "Ocho",
-                    "emoji": "8️⃣",
                     "correcta": true
                   },
                   {
-                    "texto": "Tres",
-                    "emoji": "3️⃣"
+                    "texto": "Tres"
                   },
                   {
-                    "texto": "Cien",
-                    "emoji": "💯"
+                    "texto": "Cien"
                   }
                 ]
               },
@@ -3632,16 +3473,13 @@
                 "opciones": [
                   {
                     "texto": "Júpiter",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   },
                   {
-                    "texto": "Mercurio",
-                    "emoji": "⚪"
+                    "texto": "Mercurio"
                   }
                 ]
               },
@@ -3650,16 +3488,13 @@
                 "opciones": [
                   {
                     "texto": "Saturno",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   },
                   {
-                    "texto": "Mercurio",
-                    "emoji": "⚪"
+                    "texto": "Mercurio"
                   }
                 ]
               },
@@ -3668,16 +3503,13 @@
                 "opciones": [
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Neptuno",
-                    "emoji": "🔵"
+                    "texto": "Neptuno"
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   }
                 ]
               },
@@ -3686,16 +3518,13 @@
                 "opciones": [
                   {
                     "texto": "Mercurio",
-                    "emoji": "⚪",
                     "correcta": true
                   },
                   {
-                    "texto": "Neptuno",
-                    "emoji": "🔵"
+                    "texto": "Neptuno"
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -3704,16 +3533,13 @@
                 "opciones": [
                   {
                     "texto": "Un grupo enorme de estrellas",
-                    "emoji": "🌌",
                     "correcta": true
                   },
                   {
-                    "texto": "Un planeta pequeño",
-                    "emoji": "🪐"
+                    "texto": "Un planeta pequeño"
                   },
                   {
-                    "texto": "Una nube de lluvia",
-                    "emoji": "🌧️"
+                    "texto": "Una nube de lluvia"
                   }
                 ]
               },
@@ -3722,16 +3548,13 @@
                 "opciones": [
                   {
                     "texto": "Un telescopio",
-                    "emoji": "🔭",
                     "correcta": true
                   },
                   {
-                    "texto": "Unas gafas de sol",
-                    "emoji": "🕶️"
+                    "texto": "Unas gafas de sol"
                   },
                   {
-                    "texto": "Una lupa de cocina",
-                    "emoji": "🍳"
+                    "texto": "Una lupa de cocina"
                   }
                 ]
               },
@@ -3740,16 +3563,13 @@
                 "opciones": [
                   {
                     "texto": "Le llega la luz del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Tiene bombillas",
-                    "emoji": "💡"
+                    "texto": "Tiene bombillas"
                   },
                   {
-                    "texto": "Está en llamas",
-                    "emoji": "🔥"
+                    "texto": "Está en llamas"
                   }
                 ]
               },
@@ -3758,16 +3578,13 @@
                 "opciones": [
                   {
                     "texto": "Soles muy lejanos",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Lucecitas pegadas al cielo",
-                    "emoji": "💡"
+                    "texto": "Lucecitas pegadas al cielo"
                   },
                   {
-                    "texto": "Luciérnagas",
-                    "emoji": "🐛"
+                    "texto": "Luciérnagas"
                   }
                 ]
               },
@@ -3776,16 +3593,13 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "La Luna",
-                    "emoji": "🌙"
+                    "texto": "La Luna"
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   }
                 ]
               },
@@ -3794,16 +3608,13 @@
                 "opciones": [
                   {
                     "texto": "Redonda, como una bola",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "Plana, como un plato",
-                    "emoji": "🍽️"
+                    "texto": "Plana, como un plato"
                   },
                   {
-                    "texto": "Cuadrada, como una caja",
-                    "emoji": "📦"
+                    "texto": "Cuadrada, como una caja"
                   }
                 ]
               },
@@ -3812,16 +3623,13 @@
                 "opciones": [
                   {
                     "texto": "Rojo",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Verde",
-                    "emoji": "🟢"
+                    "texto": "Verde"
                   },
                   {
-                    "texto": "Morado",
-                    "emoji": "🟣"
+                    "texto": "Morado"
                   }
                 ]
               },
@@ -3830,16 +3638,13 @@
                 "opciones": [
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "Júpiter",
-                    "emoji": "🟠"
+                    "texto": "Júpiter"
                   },
                   {
-                    "texto": "Neptuno",
-                    "emoji": "🔵"
+                    "texto": "Neptuno"
                   }
                 ]
               },
@@ -3848,16 +3653,13 @@
                 "opciones": [
                   {
                     "texto": "Neptuno",
-                    "emoji": "🔵",
                     "correcta": true
                   },
                   {
-                    "texto": "Mercurio",
-                    "emoji": "⚪"
+                    "texto": "Mercurio"
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   }
                 ]
               },
@@ -3866,16 +3668,13 @@
                 "opciones": [
                   {
                     "texto": "Un satélite",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Una estrella",
-                    "emoji": "⭐"
+                    "texto": "Una estrella"
                   },
                   {
-                    "texto": "Un planeta",
-                    "emoji": "🪐"
+                    "texto": "Un planeta"
                   }
                 ]
               },
@@ -3884,16 +3683,13 @@
                 "opciones": [
                   {
                     "texto": "Alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Alrededor de la Luna",
-                    "emoji": "🌙"
+                    "texto": "Alrededor de la Luna"
                   },
                   {
-                    "texto": "Alrededor de un cohete",
-                    "emoji": "🚀"
+                    "texto": "Alrededor de un cohete"
                   }
                 ]
               },
@@ -3902,16 +3698,13 @@
                 "opciones": [
                   {
                     "texto": "Nuestra galaxia",
-                    "emoji": "🌌",
                     "correcta": true
                   },
                   {
-                    "texto": "Un planeta",
-                    "emoji": "🪐"
+                    "texto": "Un planeta"
                   },
                   {
-                    "texto": "Un río de leche",
-                    "emoji": "🥛"
+                    "texto": "Un río de leche"
                   }
                 ]
               },
@@ -3920,16 +3713,13 @@
                 "opciones": [
                   {
                     "texto": "Astronauta",
-                    "emoji": "👩‍🚀",
                     "correcta": true
                   },
                   {
-                    "texto": "Bombero",
-                    "emoji": "🚒"
+                    "texto": "Bombero"
                   },
                   {
-                    "texto": "Panadero",
-                    "emoji": "🥖"
+                    "texto": "Panadero"
                   }
                 ]
               },
@@ -3938,16 +3728,13 @@
                 "opciones": [
                   {
                     "texto": "En un cohete",
-                    "emoji": "🚀",
                     "correcta": true
                   },
                   {
-                    "texto": "En bicicleta",
-                    "emoji": "🚲"
+                    "texto": "En bicicleta"
                   },
                   {
-                    "texto": "En barco",
-                    "emoji": "⛵"
+                    "texto": "En barco"
                   }
                 ]
               },
@@ -3956,16 +3743,13 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "La Estrella Polar",
-                    "emoji": "⭐"
+                    "texto": "La Estrella Polar"
                   },
                   {
-                    "texto": "Sirio",
-                    "emoji": "✨"
+                    "texto": "Sirio"
                   }
                 ]
               },
@@ -3974,16 +3758,13 @@
                 "opciones": [
                   {
                     "texto": "La Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol",
-                    "emoji": "☀️"
+                    "texto": "El Sol"
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   }
                 ]
               },
@@ -3992,16 +3773,13 @@
                 "opciones": [
                   {
                     "texto": "Uno: la Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Tres",
-                    "emoji": "3️⃣"
+                    "texto": "Tres"
                   },
                   {
-                    "texto": "Ninguno",
-                    "emoji": "0️⃣"
+                    "texto": "Ninguno"
                   }
                 ]
               },
@@ -4010,16 +3788,13 @@
                 "opciones": [
                   {
                     "texto": "Un planeta",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
-                    "texto": "Una estrella",
-                    "emoji": "⭐"
+                    "texto": "Una estrella"
                   },
                   {
-                    "texto": "Un satélite",
-                    "emoji": "🌙"
+                    "texto": "Un satélite"
                   }
                 ]
               },
@@ -4028,16 +3803,13 @@
                 "opciones": [
                   {
                     "texto": "Una estrella",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Un planeta",
-                    "emoji": "🪐"
+                    "texto": "Un planeta"
                   },
                   {
-                    "texto": "Una galaxia",
-                    "emoji": "🌌"
+                    "texto": "Una galaxia"
                   }
                 ]
               },
@@ -4046,16 +3818,13 @@
                 "opciones": [
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -4064,16 +3833,13 @@
                 "opciones": [
                   {
                     "texto": "De gas muy caliente",
-                    "emoji": "🔥",
                     "correcta": true
                   },
                   {
-                    "texto": "De queso",
-                    "emoji": "🧀"
+                    "texto": "De queso"
                   },
                   {
-                    "texto": "De hielo",
-                    "emoji": "🧊"
+                    "texto": "De hielo"
                   }
                 ]
               }
@@ -4220,21 +3986,17 @@
                 "opciones": [
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "La Luna",
-                    "emoji": "🌙"
+                    "texto": "La Luna"
                   },
                   {
                     "texto": "Júpiter",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol",
-                    "emoji": "☀️"
+                    "texto": "El Sol"
                   }
                 ]
               },
@@ -4243,21 +4005,17 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   },
                   {
                     "texto": "La Estrella Polar",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -4266,22 +4024,18 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Un unicornio",
-                    "emoji": "🦄"
+                    "texto": "Un unicornio"
                   }
                 ]
               },
@@ -4290,21 +4044,17 @@
                 "opciones": [
                   {
                     "texto": "Mercurio",
-                    "emoji": "⚪",
                     "correcta": true
                   },
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Júpiter",
-                    "emoji": "🟠"
+                    "texto": "Júpiter"
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -4313,17 +4063,14 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "Andrómeda",
-                    "emoji": "🌌"
+                    "texto": "Andrómeda"
                   }
                 ]
               },
@@ -4332,21 +4079,17 @@
                 "opciones": [
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "Las estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "La Luna",
-                    "emoji": "🌙"
+                    "texto": "La Luna"
                   },
                   {
-                    "texto": "La Tierra",
-                    "emoji": "🌍"
+                    "texto": "La Tierra"
                   }
                 ]
               },
@@ -4355,21 +4098,17 @@
                 "opciones": [
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
                     "texto": "Neptuno",
-                    "emoji": "🔵",
                     "correcta": true
                   },
                   {
-                    "texto": "Venus",
-                    "emoji": "🟡"
+                    "texto": "Venus"
                   },
                   {
-                    "texto": "Mercurio",
-                    "emoji": "⚪"
+                    "texto": "Mercurio"
                   }
                 ]
               },
@@ -4378,21 +4117,17 @@
                 "opciones": [
                   {
                     "texto": "Mercurio",
-                    "emoji": "⚪",
                     "correcta": true
                   },
                   {
                     "texto": "Venus",
-                    "emoji": "🟡",
                     "correcta": true
                   },
                   {
-                    "texto": "Júpiter",
-                    "emoji": "🟠"
+                    "texto": "Júpiter"
                   },
                   {
-                    "texto": "Urano",
-                    "emoji": "🔵"
+                    "texto": "Urano"
                   }
                 ]
               },
@@ -4401,17 +4136,14 @@
                 "opciones": [
                   {
                     "texto": "La Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
                     "texto": "Estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "El arcoíris",
-                    "emoji": "🌈"
+                    "texto": "El arcoíris"
                   }
                 ]
               },
@@ -4420,17 +4152,14 @@
                 "opciones": [
                   {
                     "texto": "Gira alrededor de la Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "Es un satélite",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Es una estrella",
-                    "emoji": "⭐"
+                    "texto": "Es una estrella"
                   }
                 ]
               },
@@ -4439,17 +4168,14 @@
                 "opciones": [
                   {
                     "texto": "Es una estrella",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
                     "texto": "Nos da luz y calor",
-                    "emoji": "🔥",
                     "correcta": true
                   },
                   {
-                    "texto": "Es un planeta",
-                    "emoji": "🪐"
+                    "texto": "Es un planeta"
                   }
                 ]
               },
@@ -4458,17 +4184,14 @@
                 "opciones": [
                   {
                     "texto": "Tienen muchísimas estrellas",
-                    "emoji": "✨",
                     "correcta": true
                   },
                   {
                     "texto": "Nosotros vivimos en una",
-                    "emoji": "🌌",
                     "correcta": true
                   },
                   {
-                    "texto": "Caben en una mochila",
-                    "emoji": "🎒"
+                    "texto": "Caben en una mochila"
                   }
                 ]
               },
@@ -4477,21 +4200,17 @@
                 "opciones": [
                   {
                     "texto": "Júpiter",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
                     "texto": "Saturno",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
-                    "texto": "Mercurio",
-                    "emoji": "⚪"
+                    "texto": "Mercurio"
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   }
                 ]
               },
@@ -4500,21 +4219,17 @@
                 "opciones": [
                   {
                     "texto": "La Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
                     "texto": "Titán, la luna de Saturno",
-                    "emoji": "🌕",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol",
-                    "emoji": "☀️"
+                    "texto": "El Sol"
                   },
                   {
-                    "texto": "Marte",
-                    "emoji": "🔴"
+                    "texto": "Marte"
                   }
                 ]
               },
@@ -4523,21 +4238,17 @@
                 "opciones": [
                   {
                     "texto": "La Vía Láctea",
-                    "emoji": "🌌",
                     "correcta": true
                   },
                   {
                     "texto": "Andrómeda",
-                    "emoji": "🌀",
                     "correcta": true
                   },
                   {
-                    "texto": "La Luna",
-                    "emoji": "🌙"
+                    "texto": "La Luna"
                   },
                   {
-                    "texto": "Venus",
-                    "emoji": "🟡"
+                    "texto": "Venus"
                   }
                 ]
               },
@@ -4546,21 +4257,17 @@
                 "opciones": [
                   {
                     "texto": "Mercurio",
-                    "emoji": "⚪",
                     "correcta": true
                   },
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Venus",
-                    "emoji": "🟡"
+                    "texto": "Venus"
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -4569,17 +4276,14 @@
                 "opciones": [
                   {
                     "texto": "Estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
                     "texto": "Planetas",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
-                    "texto": "Árboles",
-                    "emoji": "🌳"
+                    "texto": "Árboles"
                   }
                 ]
               },
@@ -4588,17 +4292,14 @@
                 "opciones": [
                   {
                     "texto": "Es un planeta",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "Tiene un satélite: la Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Es una estrella",
-                    "emoji": "⭐"
+                    "texto": "Es una estrella"
                   }
                 ]
               },
@@ -4607,17 +4308,14 @@
                 "opciones": [
                   {
                     "texto": "Es un planeta",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
                     "texto": "Se ve de color rojo",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Es una galaxia",
-                    "emoji": "🌌"
+                    "texto": "Es una galaxia"
                   }
                 ]
               },
@@ -4626,17 +4324,14 @@
                 "opciones": [
                   {
                     "texto": "Es un planeta",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
                     "texto": "Tiene anillos brillantes",
-                    "emoji": "💍",
                     "correcta": true
                   },
                   {
-                    "texto": "Es el más cercano al Sol",
-                    "emoji": "☀️"
+                    "texto": "Es el más cercano al Sol"
                   }
                 ]
               },
@@ -4645,17 +4340,14 @@
                 "opciones": [
                   {
                     "texto": "Es el planeta más grande",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
                     "texto": "Es un planeta gigante",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
-                    "texto": "Es un satélite",
-                    "emoji": "🌙"
+                    "texto": "Es un satélite"
                   }
                 ]
               },
@@ -4664,17 +4356,14 @@
                 "opciones": [
                   {
                     "texto": "Un traje espacial",
-                    "emoji": "👩‍🚀",
                     "correcta": true
                   },
                   {
                     "texto": "Un casco",
-                    "emoji": "⛑️",
                     "correcta": true
                   },
                   {
-                    "texto": "Un bañador",
-                    "emoji": "🩱"
+                    "texto": "Un bañador"
                   }
                 ]
               },
@@ -4683,17 +4372,14 @@
                 "opciones": [
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "La Vía Láctea",
-                    "emoji": "🌌"
+                    "texto": "La Vía Láctea"
                   }
                 ]
               },
@@ -4702,21 +4388,17 @@
                 "opciones": [
                   {
                     "texto": "Venus",
-                    "emoji": "🟡",
                     "correcta": true
                   },
                   {
                     "texto": "Marte",
-                    "emoji": "🔴",
                     "correcta": true
                   },
                   {
-                    "texto": "Neptuno",
-                    "emoji": "🔵"
+                    "texto": "Neptuno"
                   },
                   {
-                    "texto": "Saturno",
-                    "emoji": "🪐"
+                    "texto": "Saturno"
                   }
                 ]
               },
@@ -4725,17 +4407,14 @@
                 "opciones": [
                   {
                     "texto": "Júpiter",
-                    "emoji": "🟠",
                     "correcta": true
                   },
                   {
                     "texto": "La Luna",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Andrómeda",
-                    "emoji": "🌀"
+                    "texto": "Andrómeda"
                   }
                 ]
               },
@@ -4744,17 +4423,14 @@
                 "opciones": [
                   {
                     "texto": "Dan su propia luz",
-                    "emoji": "✨",
                     "correcta": true
                   },
                   {
                     "texto": "El Sol es una de ellas",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Son de papel",
-                    "emoji": "📄"
+                    "texto": "Son de papel"
                   }
                 ]
               },
@@ -4763,17 +4439,14 @@
                 "opciones": [
                   {
                     "texto": "Un cohete",
-                    "emoji": "🚀",
                     "correcta": true
                   },
                   {
                     "texto": "Un astronauta",
-                    "emoji": "👩‍🚀",
                     "correcta": true
                   },
                   {
-                    "texto": "Un tractor",
-                    "emoji": "🚜"
+                    "texto": "Un tractor"
                   }
                 ]
               },
@@ -4782,17 +4455,14 @@
                 "opciones": [
                   {
                     "texto": "Planetas",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
                     "texto": "Estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Lo que hay dentro de tu mochila",
-                    "emoji": "🎒"
+                    "texto": "Lo que hay dentro de tu mochila"
                   }
                 ]
               },
@@ -4801,17 +4471,14 @@
                 "opciones": [
                   {
                     "texto": "La Tierra",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "El Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Una caja de zapatos",
-                    "emoji": "📦"
+                    "texto": "Una caja de zapatos"
                   }
                 ]
               },
@@ -4820,17 +4487,14 @@
                 "opciones": [
                   {
                     "texto": "Tiene ocho planetas",
-                    "emoji": "🪐",
                     "correcta": true
                   },
                   {
                     "texto": "El Sol está en el centro",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "La Luna está en el centro",
-                    "emoji": "🌙"
+                    "texto": "La Luna está en el centro"
                   }
                 ]
               }
@@ -4858,16 +4522,13 @@
                 "opciones": [
                   {
                     "texto": "Rotación",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
-                    "texto": "Traslación",
-                    "emoji": "☀️"
+                    "texto": "Traslación"
                   },
                   {
-                    "texto": "Voltereta",
-                    "emoji": "🤸"
+                    "texto": "Voltereta"
                   }
                 ]
               },
@@ -4876,16 +4537,13 @@
                 "opciones": [
                   {
                     "texto": "Traslación",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Rotación",
-                    "emoji": "🔄"
+                    "texto": "Rotación"
                   },
                   {
-                    "texto": "Excursión",
-                    "emoji": "🎒"
+                    "texto": "Excursión"
                   }
                 ]
               },
@@ -4894,16 +4552,13 @@
                 "opciones": [
                   {
                     "texto": "Un día",
-                    "emoji": "🌞",
                     "correcta": true
                   },
                   {
-                    "texto": "Un año",
-                    "emoji": "📅"
+                    "texto": "Un año"
                   },
                   {
-                    "texto": "Una hora",
-                    "emoji": "⏰"
+                    "texto": "Una hora"
                   }
                 ]
               },
@@ -4912,16 +4567,13 @@
                 "opciones": [
                   {
                     "texto": "Un año",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "Un día",
-                    "emoji": "🌞"
+                    "texto": "Un día"
                   },
                   {
-                    "texto": "Una semana",
-                    "emoji": "7️⃣"
+                    "texto": "Una semana"
                   }
                 ]
               },
@@ -4930,16 +4582,13 @@
                 "opciones": [
                   {
                     "texto": "365",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "30",
-                    "emoji": "🗓️"
+                    "texto": "30"
                   },
                   {
-                    "texto": "7",
-                    "emoji": "7️⃣"
+                    "texto": "7"
                   }
                 ]
               },
@@ -4948,16 +4597,13 @@
                 "opciones": [
                   {
                     "texto": "Porque la Tierra gira sobre sí misma",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
-                    "texto": "Porque el Sol se apaga",
-                    "emoji": "💡"
+                    "texto": "Porque el Sol se apaga"
                   },
                   {
-                    "texto": "Porque la Luna tapa el Sol",
-                    "emoji": "🌙"
+                    "texto": "Porque la Luna tapa el Sol"
                   }
                 ]
               },
@@ -4966,16 +4612,13 @@
                 "opciones": [
                   {
                     "texto": "La tuya",
-                    "emoji": "🏠",
                     "correcta": true
                   },
                   {
-                    "texto": "Ninguna",
-                    "emoji": "❌"
+                    "texto": "Ninguna"
                   },
                   {
-                    "texto": "Toda la Tierra",
-                    "emoji": "🌍"
+                    "texto": "Toda la Tierra"
                   }
                 ]
               },
@@ -4984,16 +4627,13 @@
                 "opciones": [
                   {
                     "texto": "Por el viaje de la Tierra alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Porque la Luna cambia",
-                    "emoji": "🌙"
+                    "texto": "Porque la Luna cambia"
                   },
                   {
-                    "texto": "Porque llueve",
-                    "emoji": "🌧️"
+                    "texto": "Porque llueve"
                   }
                 ]
               },
@@ -5002,16 +4642,13 @@
                 "opciones": [
                   {
                     "texto": "Cuatro",
-                    "emoji": "4️⃣",
                     "correcta": true
                   },
                   {
-                    "texto": "Dos",
-                    "emoji": "2️⃣"
+                    "texto": "Dos"
                   },
                   {
-                    "texto": "Doce",
-                    "emoji": "🔢"
+                    "texto": "Doce"
                   }
                 ]
               },
@@ -5020,16 +4657,13 @@
                 "opciones": [
                   {
                     "texto": "En invierno",
-                    "emoji": "⛄",
                     "correcta": true
                   },
                   {
-                    "texto": "En verano",
-                    "emoji": "🏖️"
+                    "texto": "En verano"
                   },
                   {
-                    "texto": "En primavera",
-                    "emoji": "🌸"
+                    "texto": "En primavera"
                   }
                 ]
               },
@@ -5038,16 +4672,13 @@
                 "opciones": [
                   {
                     "texto": "Largas",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Cortas",
-                    "emoji": "⏱️"
+                    "texto": "Cortas"
                   },
                   {
-                    "texto": "No hay noches",
-                    "emoji": "❌"
+                    "texto": "No hay noches"
                   }
                 ]
               },
@@ -5056,16 +4687,13 @@
                 "opciones": [
                   {
                     "texto": "Cortos",
-                    "emoji": "⏱️",
                     "correcta": true
                   },
                   {
-                    "texto": "Largos",
-                    "emoji": "🌞"
+                    "texto": "Largos"
                   },
                   {
-                    "texto": "No hay días",
-                    "emoji": "❌"
+                    "texto": "No hay días"
                   }
                 ]
               },
@@ -5074,16 +4702,13 @@
                 "opciones": [
                   {
                     "texto": "Es la noche más larga del año",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Es el día más largo del año",
-                    "emoji": "🌞"
+                    "texto": "Es el día más largo del año"
                   },
                   {
-                    "texto": "No sale el Sol",
-                    "emoji": "❌"
+                    "texto": "No sale el Sol"
                   }
                 ]
               },
@@ -5092,16 +4717,13 @@
                 "opciones": [
                   {
                     "texto": "En diciembre",
-                    "emoji": "🎄",
                     "correcta": true
                   },
                   {
-                    "texto": "En agosto",
-                    "emoji": "🏖️"
+                    "texto": "En agosto"
                   },
                   {
-                    "texto": "En abril",
-                    "emoji": "🌸"
+                    "texto": "En abril"
                   }
                 ]
               },
@@ -5110,16 +4732,13 @@
                 "opciones": [
                   {
                     "texto": "La que no mira al Sol",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "La que mira al Sol",
-                    "emoji": "🌞"
+                    "texto": "La que mira al Sol"
                   },
                   {
-                    "texto": "Ninguna parte",
-                    "emoji": "❌"
+                    "texto": "Ninguna parte"
                   }
                 ]
               },
@@ -5128,16 +4747,13 @@
                 "opciones": [
                   {
                     "texto": "24",
-                    "emoji": "🕛",
                     "correcta": true
                   },
                   {
-                    "texto": "7",
-                    "emoji": "7️⃣"
+                    "texto": "7"
                   },
                   {
-                    "texto": "100",
-                    "emoji": "💯"
+                    "texto": "100"
                   }
                 ]
               },
@@ -5146,16 +4762,13 @@
                 "opciones": [
                   {
                     "texto": "12",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "4",
-                    "emoji": "4️⃣"
+                    "texto": "4"
                   },
                   {
-                    "texto": "30",
-                    "emoji": "🗓️"
+                    "texto": "30"
                   }
                 ]
               },
@@ -5164,16 +4777,13 @@
                 "opciones": [
                   {
                     "texto": "En otoño",
-                    "emoji": "🍂",
                     "correcta": true
                   },
                   {
-                    "texto": "En verano",
-                    "emoji": "🏖️"
+                    "texto": "En verano"
                   },
                   {
-                    "texto": "En primavera",
-                    "emoji": "🌸"
+                    "texto": "En primavera"
                   }
                 ]
               },
@@ -5182,16 +4792,13 @@
                 "opciones": [
                   {
                     "texto": "En primavera",
-                    "emoji": "🌸",
                     "correcta": true
                   },
                   {
-                    "texto": "En invierno",
-                    "emoji": "⛄"
+                    "texto": "En invierno"
                   },
                   {
-                    "texto": "En otoño",
-                    "emoji": "🍂"
+                    "texto": "En otoño"
                   }
                 ]
               },
@@ -5200,16 +4807,13 @@
                 "opciones": [
                   {
                     "texto": "En verano",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "En invierno",
-                    "emoji": "⛄"
+                    "texto": "En invierno"
                   },
                   {
-                    "texto": "En otoño",
-                    "emoji": "🍂"
+                    "texto": "En otoño"
                   }
                 ]
               },
@@ -5218,16 +4822,13 @@
                 "opciones": [
                   {
                     "texto": "El invierno",
-                    "emoji": "⛄",
                     "correcta": true
                   },
                   {
-                    "texto": "El verano",
-                    "emoji": "🏖️"
+                    "texto": "El verano"
                   },
                   {
-                    "texto": "La primavera",
-                    "emoji": "🌸"
+                    "texto": "La primavera"
                   }
                 ]
               },
@@ -5236,16 +4837,13 @@
                 "opciones": [
                   {
                     "texto": "La primavera",
-                    "emoji": "🌸",
                     "correcta": true
                   },
                   {
-                    "texto": "El otoño",
-                    "emoji": "🍂"
+                    "texto": "El otoño"
                   },
                   {
-                    "texto": "El verano",
-                    "emoji": "🏖️"
+                    "texto": "El verano"
                   }
                 ]
               },
@@ -5254,16 +4852,13 @@
                 "opciones": [
                   {
                     "texto": "La Tierra gira alrededor del Sol",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol gira alrededor de la Tierra",
-                    "emoji": "☀️"
+                    "texto": "El Sol gira alrededor de la Tierra"
                   },
                   {
-                    "texto": "La Tierra está siempre quieta",
-                    "emoji": "🛑"
+                    "texto": "La Tierra está siempre quieta"
                   }
                 ]
               },
@@ -5272,16 +4867,13 @@
                 "opciones": [
                   {
                     "texto": "Largos",
-                    "emoji": "🌞",
                     "correcta": true
                   },
                   {
-                    "texto": "Cortos",
-                    "emoji": "⏱️"
+                    "texto": "Cortos"
                   },
                   {
-                    "texto": "No hay días",
-                    "emoji": "❌"
+                    "texto": "No hay días"
                   }
                 ]
               },
@@ -5290,16 +4882,13 @@
                 "opciones": [
                   {
                     "texto": "De noche",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Al mediodía",
-                    "emoji": "🌞"
+                    "texto": "Al mediodía"
                   },
                   {
-                    "texto": "Nunca",
-                    "emoji": "❌"
+                    "texto": "Nunca"
                   }
                 ]
               },
@@ -5308,16 +4897,13 @@
                 "opciones": [
                   {
                     "texto": "Te vas a dormir porque es de noche",
-                    "emoji": "😴",
                     "correcta": true
                   },
                   {
-                    "texto": "Sales al recreo del cole",
-                    "emoji": "🏫"
+                    "texto": "Sales al recreo del cole"
                   },
                   {
-                    "texto": "Tomas el sol en la playa",
-                    "emoji": "🏖️"
+                    "texto": "Tomas el sol en la playa"
                   }
                 ]
               },
@@ -5326,16 +4912,13 @@
                 "opciones": [
                   {
                     "texto": "Una vuelta de la Tierra alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Una vuelta de la Tierra sobre sí misma",
-                    "emoji": "🔄"
+                    "texto": "Una vuelta de la Tierra sobre sí misma"
                   },
                   {
-                    "texto": "Una noche",
-                    "emoji": "🌙"
+                    "texto": "Una noche"
                   }
                 ]
               },
@@ -5344,16 +4927,13 @@
                 "opciones": [
                   {
                     "texto": "Una vuelta de la Tierra sobre sí misma",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
-                    "texto": "Una vuelta de la Tierra alrededor del Sol",
-                    "emoji": "☀️"
+                    "texto": "Una vuelta de la Tierra alrededor del Sol"
                   },
                   {
-                    "texto": "Un invierno",
-                    "emoji": "⛄"
+                    "texto": "Un invierno"
                   }
                 ]
               },
@@ -5362,16 +4942,13 @@
                 "opciones": [
                   {
                     "texto": "La Navidad",
-                    "emoji": "🎄",
                     "correcta": true
                   },
                   {
-                    "texto": "Las vacaciones de verano",
-                    "emoji": "🏖️"
+                    "texto": "Las vacaciones de verano"
                   },
                   {
-                    "texto": "El Carnaval",
-                    "emoji": "🎭"
+                    "texto": "El Carnaval"
                   }
                 ]
               },
@@ -5380,16 +4957,13 @@
                 "opciones": [
                   {
                     "texto": "Una peonza",
-                    "emoji": "🪀",
                     "correcta": true
                   },
                   {
-                    "texto": "Una muñeca",
-                    "emoji": "🪆"
+                    "texto": "Una muñeca"
                   },
                   {
-                    "texto": "Un puzle",
-                    "emoji": "🧩"
+                    "texto": "Un puzle"
                   }
                 ]
               },
@@ -5398,16 +4972,13 @@
                 "opciones": [
                   {
                     "texto": "Una",
-                    "emoji": "1️⃣",
                     "correcta": true
                   },
                   {
-                    "texto": "Siete",
-                    "emoji": "7️⃣"
+                    "texto": "Siete"
                   },
                   {
-                    "texto": "Cien",
-                    "emoji": "💯"
+                    "texto": "Cien"
                   }
                 ]
               }
@@ -5552,17 +5123,14 @@
                 "opciones": [
                   {
                     "texto": "El día y la noche",
-                    "emoji": "🌗",
                     "correcta": true
                   },
                   {
                     "texto": "El Sol sale cada mañana",
-                    "emoji": "🌅",
                     "correcta": true
                   },
                   {
-                    "texto": "Las estaciones",
-                    "emoji": "🍂"
+                    "texto": "Las estaciones"
                   }
                 ]
               },
@@ -5571,17 +5139,14 @@
                 "opciones": [
                   {
                     "texto": "Las estaciones",
-                    "emoji": "🍂",
                     "correcta": true
                   },
                   {
                     "texto": "Un año dura 365 días",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "El día y la noche",
-                    "emoji": "🌗"
+                    "texto": "El día y la noche"
                   }
                 ]
               },
@@ -5590,17 +5155,14 @@
                 "opciones": [
                   {
                     "texto": "Hace frío",
-                    "emoji": "❄️",
                     "correcta": true
                   },
                   {
                     "texto": "Las noches son largas",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Los días son muy largos",
-                    "emoji": "🌞"
+                    "texto": "Los días son muy largos"
                   }
                 ]
               },
@@ -5609,22 +5171,18 @@
                 "opciones": [
                   {
                     "texto": "Primavera",
-                    "emoji": "🌸",
                     "correcta": true
                   },
                   {
                     "texto": "Verano",
-                    "emoji": "🏖️",
                     "correcta": true
                   },
                   {
                     "texto": "Otoño",
-                    "emoji": "🍂",
                     "correcta": true
                   },
                   {
-                    "texto": "Lunes",
-                    "emoji": "📆"
+                    "texto": "Lunes"
                   }
                 ]
               },
@@ -5633,17 +5191,14 @@
                 "opciones": [
                   {
                     "texto": "Gira sobre sí misma",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
                     "texto": "Gira alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Está quieta",
-                    "emoji": "🛑"
+                    "texto": "Está quieta"
                   }
                 ]
               },
@@ -5652,17 +5207,14 @@
                 "opciones": [
                   {
                     "texto": "Llega en diciembre",
-                    "emoji": "🎄",
                     "correcta": true
                   },
                   {
                     "texto": "Su noche es la más larga del año",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Es en verano",
-                    "emoji": "🏖️"
+                    "texto": "Es en verano"
                   }
                 ]
               },
@@ -5671,17 +5223,14 @@
                 "opciones": [
                   {
                     "texto": "Pasan las cuatro estaciones",
-                    "emoji": "🌦️",
                     "correcta": true
                   },
                   {
                     "texto": "Pasan 365 días",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "Pasa solo una noche",
-                    "emoji": "🌙"
+                    "texto": "Pasa solo una noche"
                   }
                 ]
               },
@@ -5690,17 +5239,14 @@
                 "opciones": [
                   {
                     "texto": "Es de noche",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
                     "texto": "Puedes ver las estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
-                    "texto": "Es mediodía",
-                    "emoji": "🌞"
+                    "texto": "Es mediodía"
                   }
                 ]
               },
@@ -5709,17 +5255,14 @@
                 "opciones": [
                   {
                     "texto": "Hace calor",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "Los días son largos",
-                    "emoji": "🌞",
                     "correcta": true
                   },
                   {
-                    "texto": "Las noches son muy largas",
-                    "emoji": "🌙"
+                    "texto": "Las noches son muy largas"
                   }
                 ]
               },
@@ -5728,17 +5271,14 @@
                 "opciones": [
                   {
                     "texto": "Una vuelta de la Tierra sobre sí misma",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
                     "texto": "Un día y una noche juntos",
-                    "emoji": "🌗",
                     "correcta": true
                   },
                   {
-                    "texto": "Una vuelta alrededor del Sol",
-                    "emoji": "☀️"
+                    "texto": "Una vuelta alrededor del Sol"
                   }
                 ]
               },
@@ -5747,17 +5287,14 @@
                 "opciones": [
                   {
                     "texto": "Una vuelta de la Tierra alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "365 días",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "Una noche",
-                    "emoji": "🌙"
+                    "texto": "Una noche"
                   }
                 ]
               },
@@ -5766,17 +5303,14 @@
                 "opciones": [
                   {
                     "texto": "Días cortos",
-                    "emoji": "⏱️",
                     "correcta": true
                   },
                   {
                     "texto": "Noches largas",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
-                    "texto": "Playas llenas de gente",
-                    "emoji": "🏖️"
+                    "texto": "Playas llenas de gente"
                   }
                 ]
               },
@@ -5785,17 +5319,14 @@
                 "opciones": [
                   {
                     "texto": "Ves las estrellas",
-                    "emoji": "⭐",
                     "correcta": true
                   },
                   {
                     "texto": "Está oscuro",
-                    "emoji": "🌑",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol brilla en tu ventana",
-                    "emoji": "🌞"
+                    "texto": "El Sol brilla en tu ventana"
                   }
                 ]
               },
@@ -5804,17 +5335,14 @@
                 "opciones": [
                   {
                     "texto": "Hay luz del Sol",
-                    "emoji": "🌞",
                     "correcta": true
                   },
                   {
                     "texto": "Vas al cole",
-                    "emoji": "🏫",
                     "correcta": true
                   },
                   {
-                    "texto": "Ves muchas estrellas",
-                    "emoji": "⭐"
+                    "texto": "Ves muchas estrellas"
                   }
                 ]
               },
@@ -5823,17 +5351,14 @@
                 "opciones": [
                   {
                     "texto": "Es el giro de la Tierra sobre sí misma",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
                     "texto": "Dura un día",
-                    "emoji": "🌗",
                     "correcta": true
                   },
                   {
-                    "texto": "Dura un año",
-                    "emoji": "📅"
+                    "texto": "Dura un año"
                   }
                 ]
               },
@@ -5842,17 +5367,14 @@
                 "opciones": [
                   {
                     "texto": "Es el viaje de la Tierra alrededor del Sol",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
                     "texto": "Dura un año",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
-                    "texto": "Dura un día",
-                    "emoji": "🌗"
+                    "texto": "Dura un día"
                   }
                 ]
               },
@@ -5861,17 +5383,14 @@
                 "opciones": [
                   {
                     "texto": "Salen muchas flores",
-                    "emoji": "🌸",
                     "correcta": true
                   },
                   {
                     "texto": "Llega después del invierno",
-                    "emoji": "⛄",
                     "correcta": true
                   },
                   {
-                    "texto": "Es la estación más fría",
-                    "emoji": "🥶"
+                    "texto": "Es la estación más fría"
                   }
                 ]
               },
@@ -5880,17 +5399,14 @@
                 "opciones": [
                   {
                     "texto": "Se caen las hojas de muchos árboles",
-                    "emoji": "🍂",
                     "correcta": true
                   },
                   {
                     "texto": "Llega después del verano",
-                    "emoji": "🏖️",
                     "correcta": true
                   },
                   {
-                    "texto": "Llega después del invierno",
-                    "emoji": "⛄"
+                    "texto": "Llega después del invierno"
                   }
                 ]
               },
@@ -5899,21 +5415,17 @@
                 "opciones": [
                   {
                     "texto": "Enero",
-                    "emoji": "❄️",
                     "correcta": true
                   },
                   {
                     "texto": "Febrero",
-                    "emoji": "⛄",
                     "correcta": true
                   },
                   {
-                    "texto": "Julio",
-                    "emoji": "🏖️"
+                    "texto": "Julio"
                   },
                   {
-                    "texto": "Agosto",
-                    "emoji": "☀️"
+                    "texto": "Agosto"
                   }
                 ]
               },
@@ -5922,21 +5434,17 @@
                 "opciones": [
                   {
                     "texto": "Julio",
-                    "emoji": "🏖️",
                     "correcta": true
                   },
                   {
                     "texto": "Agosto",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Enero",
-                    "emoji": "❄️"
+                    "texto": "Enero"
                   },
                   {
-                    "texto": "Febrero",
-                    "emoji": "⛄"
+                    "texto": "Febrero"
                   }
                 ]
               },
@@ -5945,17 +5453,14 @@
                 "opciones": [
                   {
                     "texto": "Un abrigo",
-                    "emoji": "🧥",
                     "correcta": true
                   },
                   {
                     "texto": "Una bufanda",
-                    "emoji": "🧣",
                     "correcta": true
                   },
                   {
-                    "texto": "Un bañador",
-                    "emoji": "🩱"
+                    "texto": "Un bañador"
                   }
                 ]
               },
@@ -5964,17 +5469,14 @@
                 "opciones": [
                   {
                     "texto": "Ir a la playa o a la piscina",
-                    "emoji": "🏖️",
                     "correcta": true
                   },
                   {
                     "texto": "Llevar ropa fresca",
-                    "emoji": "👕",
                     "correcta": true
                   },
                   {
-                    "texto": "Hacer muñecos de nieve",
-                    "emoji": "⛄"
+                    "texto": "Hacer muñecos de nieve"
                   }
                 ]
               },
@@ -5983,17 +5485,14 @@
                 "opciones": [
                   {
                     "texto": "Tiene 365 días",
-                    "emoji": "📅",
                     "correcta": true
                   },
                   {
                     "texto": "Tiene 12 meses",
-                    "emoji": "🗓️",
                     "correcta": true
                   },
                   {
-                    "texto": "Tiene 2 días",
-                    "emoji": "2️⃣"
+                    "texto": "Tiene 2 días"
                   }
                 ]
               },
@@ -6002,17 +5501,14 @@
                 "opciones": [
                   {
                     "texto": "Tiene 24 horas",
-                    "emoji": "🕛",
                     "correcta": true
                   },
                   {
                     "texto": "Tiene día y noche",
-                    "emoji": "🌗",
                     "correcta": true
                   },
                   {
-                    "texto": "Dura 365 días",
-                    "emoji": "📅"
+                    "texto": "Dura 365 días"
                   }
                 ]
               },
@@ -6021,17 +5517,14 @@
                 "opciones": [
                   {
                     "texto": "Rotación",
-                    "emoji": "🔄",
                     "correcta": true
                   },
                   {
                     "texto": "Traslación",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "Voltereta",
-                    "emoji": "🤸"
+                    "texto": "Voltereta"
                   }
                 ]
               },
@@ -6040,17 +5533,14 @@
                 "opciones": [
                   {
                     "texto": "Luz",
-                    "emoji": "💡",
                     "correcta": true
                   },
                   {
                     "texto": "Calor",
-                    "emoji": "🔥",
                     "correcta": true
                   },
                   {
-                    "texto": "Lluvia",
-                    "emoji": "🌧️"
+                    "texto": "Lluvia"
                   }
                 ]
               },
@@ -6059,17 +5549,14 @@
                 "opciones": [
                   {
                     "texto": "Son largas",
-                    "emoji": "🌙",
                     "correcta": true
                   },
                   {
                     "texto": "Hace frío",
-                    "emoji": "🥶",
                     "correcta": true
                   },
                   {
-                    "texto": "Duran un minuto",
-                    "emoji": "⏱️"
+                    "texto": "Duran un minuto"
                   }
                 ]
               },
@@ -6078,17 +5565,14 @@
                 "opciones": [
                   {
                     "texto": "El tiempo que hace",
-                    "emoji": "🌦️",
                     "correcta": true
                   },
                   {
                     "texto": "Las hojas de los árboles",
-                    "emoji": "🍂",
                     "correcta": true
                   },
                   {
-                    "texto": "Los días de la semana",
-                    "emoji": "📆"
+                    "texto": "Los días de la semana"
                   }
                 ]
               },
@@ -6097,17 +5581,14 @@
                 "opciones": [
                   {
                     "texto": "Tu cumpleaños",
-                    "emoji": "🎂",
                     "correcta": true
                   },
                   {
                     "texto": "El verano",
-                    "emoji": "🏖️",
                     "correcta": true
                   },
                   {
-                    "texto": "La noche",
-                    "emoji": "🌙"
+                    "texto": "La noche"
                   }
                 ]
               },
@@ -6116,17 +5597,14 @@
                 "opciones": [
                   {
                     "texto": "La Tierra viaja alrededor del Sol",
-                    "emoji": "🌍",
                     "correcta": true
                   },
                   {
                     "texto": "El Sol ilumina la Tierra",
-                    "emoji": "☀️",
                     "correcta": true
                   },
                   {
-                    "texto": "El Sol gira alrededor de la Tierra",
-                    "emoji": "🔄"
+                    "texto": "El Sol gira alrededor de la Tierra"
                   }
                 ]
               }
@@ -6408,21 +5886,17 @@
                 "opciones": [
                   {
                     "texto": "El perro",
-                    "emoji": "🐕",
                     "correcta": true
                   },
                   {
                     "texto": "La ballena",
-                    "emoji": "🐋",
                     "correcta": true
                   },
                   {
-                    "texto": "El águila",
-                    "emoji": "🦅"
+                    "texto": "El águila"
                   },
                   {
-                    "texto": "La rana",
-                    "emoji": "🐸"
+                    "texto": "La rana"
                   }
                 ]
               },
@@ -6431,21 +5905,17 @@
                 "opciones": [
                   {
                     "texto": "El pingüino",
-                    "emoji": "🐧",
                     "correcta": true
                   },
                   {
                     "texto": "El búho",
-                    "emoji": "🦉",
                     "correcta": true
                   },
                   {
-                    "texto": "El murciélago",
-                    "emoji": "🦇"
+                    "texto": "El murciélago"
                   },
                   {
-                    "texto": "La mariposa",
-                    "emoji": "🦋"
+                    "texto": "La mariposa"
                   }
                 ]
               },
@@ -6454,21 +5924,17 @@
                 "opciones": [
                   {
                     "texto": "El tiburón",
-                    "emoji": "🦈",
                     "correcta": true
                   },
                   {
                     "texto": "La sardina",
-                    "emoji": "🐟",
                     "correcta": true
                   },
                   {
-                    "texto": "El delfín",
-                    "emoji": "🐬"
+                    "texto": "El delfín"
                   },
                   {
-                    "texto": "El pulpo",
-                    "emoji": "🐙"
+                    "texto": "El pulpo"
                   }
                 ]
               },
@@ -6477,21 +5943,17 @@
                 "opciones": [
                   {
                     "texto": "La serpiente",
-                    "emoji": "🐍",
                     "correcta": true
                   },
                   {
                     "texto": "El cocodrilo",
-                    "emoji": "🐊",
                     "correcta": true
                   },
                   {
-                    "texto": "La rana",
-                    "emoji": "🐸"
+                    "texto": "La rana"
                   },
                   {
-                    "texto": "El gato",
-                    "emoji": "🐈"
+                    "texto": "El gato"
                   }
                 ]
               },
@@ -6500,21 +5962,17 @@
                 "opciones": [
                   {
                     "texto": "La rana",
-                    "emoji": "🐸",
                     "correcta": true
                   },
                   {
                     "texto": "El sapo",
-                    "emoji": "🐸",
                     "correcta": true
                   },
                   {
-                    "texto": "La tortuga",
-                    "emoji": "🐢"
+                    "texto": "La tortuga"
                   },
                   {
-                    "texto": "El pez",
-                    "emoji": "🐟"
+                    "texto": "El pez"
                   }
                 ]
               },
@@ -6523,21 +5981,17 @@
                 "opciones": [
                   {
                     "texto": "La hormiga",
-                    "emoji": "🐜",
                     "correcta": true
                   },
                   {
                     "texto": "La abeja",
-                    "emoji": "🐝",
                     "correcta": true
                   },
                   {
-                    "texto": "La araña",
-                    "emoji": "🕷️"
+                    "texto": "La araña"
                   },
                   {
-                    "texto": "El caracol",
-                    "emoji": "🐌"
+                    "texto": "El caracol"
                   }
                 ]
               },
@@ -6546,21 +6000,17 @@
                 "opciones": [
                   {
                     "texto": "La araña",
-                    "emoji": "🕷️",
                     "correcta": true
                   },
                   {
                     "texto": "El escorpión",
-                    "emoji": "🦂",
                     "correcta": true
                   },
                   {
-                    "texto": "La mosca",
-                    "emoji": "🪰"
+                    "texto": "La mosca"
                   },
                   {
-                    "texto": "La lombriz",
-                    "emoji": "🪱"
+                    "texto": "La lombriz"
                   }
                 ]
               },
@@ -6569,21 +6019,17 @@
                 "opciones": [
                   {
                     "texto": "El caracol",
-                    "emoji": "🐌",
                     "correcta": true
                   },
                   {
                     "texto": "El pulpo",
-                    "emoji": "🐙",
                     "correcta": true
                   },
                   {
-                    "texto": "La hormiga",
-                    "emoji": "🐜"
+                    "texto": "La hormiga"
                   },
                   {
-                    "texto": "El pez",
-                    "emoji": "🐟"
+                    "texto": "El pez"
                   }
                 ]
               },
@@ -6592,21 +6038,17 @@
                 "opciones": [
                   {
                     "texto": "La lombriz",
-                    "emoji": "🪱",
                     "correcta": true
                   },
                   {
                     "texto": "La sanguijuela",
-                    "emoji": "🪱",
                     "correcta": true
                   },
                   {
-                    "texto": "La serpiente",
-                    "emoji": "🐍"
+                    "texto": "La serpiente"
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   }
                 ]
               },
@@ -6615,21 +6057,17 @@
                 "opciones": [
                   {
                     "texto": "La lombriz",
-                    "emoji": "🪱",
                     "correcta": true
                   },
                   {
                     "texto": "La mariquita",
-                    "emoji": "🐞",
                     "correcta": true
                   },
                   {
-                    "texto": "El conejo",
-                    "emoji": "🐇"
+                    "texto": "El conejo"
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   }
                 ]
               },
@@ -6638,21 +6076,17 @@
                 "opciones": [
                   {
                     "texto": "La tortuga",
-                    "emoji": "🐢",
                     "correcta": true
                   },
                   {
                     "texto": "El loro",
-                    "emoji": "🦜",
                     "correcta": true
                   },
                   {
-                    "texto": "La medusa",
-                    "emoji": "🪼"
+                    "texto": "La medusa"
                   },
                   {
-                    "texto": "La abeja",
-                    "emoji": "🐝"
+                    "texto": "La abeja"
                   }
                 ]
               },
@@ -6661,21 +6095,17 @@
                 "opciones": [
                   {
                     "texto": "El oso",
-                    "emoji": "🐻",
                     "correcta": true
                   },
                   {
                     "texto": "El erizo",
-                    "emoji": "🦔",
                     "correcta": true
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   },
                   {
-                    "texto": "El delfín",
-                    "emoji": "🐬"
+                    "texto": "El delfín"
                   }
                 ]
               },
@@ -6684,17 +6114,14 @@
                 "opciones": [
                   {
                     "texto": "El animal duerme durante el invierno",
-                    "emoji": "😴",
                     "correcta": true
                   },
                   {
                     "texto": "Así ahorra energía cuando hay poca comida",
-                    "emoji": "🌰",
                     "correcta": true
                   },
                   {
-                    "texto": "El animal se va a la playa",
-                    "emoji": "🏖️"
+                    "texto": "El animal se va a la playa"
                   }
                 ]
               },
@@ -6703,17 +6130,14 @@
                 "opciones": [
                   {
                     "texto": "Tienen seis patas",
-                    "emoji": "🐜",
                     "correcta": true
                   },
                   {
                     "texto": "Muchos tienen alas",
-                    "emoji": "🦋",
                     "correcta": true
                   },
                   {
-                    "texto": "Tienen ocho patas",
-                    "emoji": "🕷️"
+                    "texto": "Tienen ocho patas"
                   }
                 ]
               },
@@ -6722,21 +6146,17 @@
                 "opciones": [
                   {
                     "texto": "La gallina",
-                    "emoji": "🐔",
                     "correcta": true
                   },
                   {
                     "texto": "El búho",
-                    "emoji": "🦉",
                     "correcta": true
                   },
                   {
-                    "texto": "El oso",
-                    "emoji": "🐻"
+                    "texto": "El oso"
                   },
                   {
-                    "texto": "La serpiente",
-                    "emoji": "🐍"
+                    "texto": "La serpiente"
                   }
                 ]
               },
@@ -6745,21 +6165,17 @@
                 "opciones": [
                   {
                     "texto": "El perro",
-                    "emoji": "🐕",
                     "correcta": true
                   },
                   {
                     "texto": "El oso",
-                    "emoji": "🐻",
                     "correcta": true
                   },
                   {
-                    "texto": "El pez",
-                    "emoji": "🐟"
+                    "texto": "El pez"
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   }
                 ]
               },
@@ -6768,21 +6184,17 @@
                 "opciones": [
                   {
                     "texto": "La serpiente",
-                    "emoji": "🐍",
                     "correcta": true
                   },
                   {
                     "texto": "El pez",
-                    "emoji": "🐟",
                     "correcta": true
                   },
                   {
-                    "texto": "El perro",
-                    "emoji": "🐕"
+                    "texto": "El perro"
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   }
                 ]
               },
@@ -6791,21 +6203,17 @@
                 "opciones": [
                   {
                     "texto": "La gallina",
-                    "emoji": "🐔",
                     "correcta": true
                   },
                   {
                     "texto": "La tortuga",
-                    "emoji": "🐢",
                     "correcta": true
                   },
                   {
-                    "texto": "La vaca",
-                    "emoji": "🐄"
+                    "texto": "La vaca"
                   },
                   {
-                    "texto": "El perro",
-                    "emoji": "🐕"
+                    "texto": "El perro"
                   }
                 ]
               },
@@ -6814,21 +6222,17 @@
                 "opciones": [
                   {
                     "texto": "El gato",
-                    "emoji": "🐈",
                     "correcta": true
                   },
                   {
                     "texto": "El delfín",
-                    "emoji": "🐬",
                     "correcta": true
                   },
                   {
-                    "texto": "El águila",
-                    "emoji": "🦅"
+                    "texto": "El águila"
                   },
                   {
-                    "texto": "El tiburón",
-                    "emoji": "🦈"
+                    "texto": "El tiburón"
                   }
                 ]
               },
@@ -6837,21 +6241,17 @@
                 "opciones": [
                   {
                     "texto": "La sardina",
-                    "emoji": "🐟",
                     "correcta": true
                   },
                   {
                     "texto": "El pulpo",
-                    "emoji": "🐙",
                     "correcta": true
                   },
                   {
-                    "texto": "El león",
-                    "emoji": "🦁"
+                    "texto": "El león"
                   },
                   {
-                    "texto": "El águila",
-                    "emoji": "🦅"
+                    "texto": "El águila"
                   }
                 ]
               },
@@ -6860,21 +6260,17 @@
                 "opciones": [
                   {
                     "texto": "El águila",
-                    "emoji": "🦅",
                     "correcta": true
                   },
                   {
                     "texto": "La mariposa",
-                    "emoji": "🦋",
                     "correcta": true
                   },
                   {
-                    "texto": "El caracol",
-                    "emoji": "🐌"
+                    "texto": "El caracol"
                   },
                   {
-                    "texto": "El perro",
-                    "emoji": "🐕"
+                    "texto": "El perro"
                   }
                 ]
               },
@@ -6883,21 +6279,17 @@
                 "opciones": [
                   {
                     "texto": "La araña",
-                    "emoji": "🕷️",
                     "correcta": true
                   },
                   {
                     "texto": "El escorpión",
-                    "emoji": "🦂",
                     "correcta": true
                   },
                   {
-                    "texto": "La hormiga",
-                    "emoji": "🐜"
+                    "texto": "La hormiga"
                   },
                   {
-                    "texto": "El perro",
-                    "emoji": "🐕"
+                    "texto": "El perro"
                   }
                 ]
               },
@@ -6906,21 +6298,17 @@
                 "opciones": [
                   {
                     "texto": "La hormiga",
-                    "emoji": "🐜",
                     "correcta": true
                   },
                   {
                     "texto": "La mariquita",
-                    "emoji": "🐞",
                     "correcta": true
                   },
                   {
-                    "texto": "La araña",
-                    "emoji": "🕷️"
+                    "texto": "La araña"
                   },
                   {
-                    "texto": "El caracol",
-                    "emoji": "🐌"
+                    "texto": "El caracol"
                   }
                 ]
               },
@@ -6929,21 +6317,17 @@
                 "opciones": [
                   {
                     "texto": "El caracol",
-                    "emoji": "🐌",
                     "correcta": true
                   },
                   {
                     "texto": "La almeja",
-                    "emoji": "🦪",
                     "correcta": true
                   },
                   {
-                    "texto": "El gato",
-                    "emoji": "🐈"
+                    "texto": "El gato"
                   },
                   {
-                    "texto": "La lombriz",
-                    "emoji": "🪱"
+                    "texto": "La lombriz"
                   }
                 ]
               },
@@ -6952,21 +6336,17 @@
                 "opciones": [
                   {
                     "texto": "El tiburón",
-                    "emoji": "🦈",
                     "correcta": true
                   },
                   {
                     "texto": "La sardina",
-                    "emoji": "🐟",
                     "correcta": true
                   },
                   {
-                    "texto": "El delfín",
-                    "emoji": "🐬"
+                    "texto": "El delfín"
                   },
                   {
-                    "texto": "La ballena",
-                    "emoji": "🐋"
+                    "texto": "La ballena"
                   }
                 ]
               },
@@ -6975,21 +6355,17 @@
                 "opciones": [
                   {
                     "texto": "El pato",
-                    "emoji": "🦆",
                     "correcta": true
                   },
                   {
                     "texto": "El loro",
-                    "emoji": "🦜",
                     "correcta": true
                   },
                   {
-                    "texto": "El murciélago",
-                    "emoji": "🦇"
+                    "texto": "El murciélago"
                   },
                   {
-                    "texto": "El gato",
-                    "emoji": "🐈"
+                    "texto": "El gato"
                   }
                 ]
               },
@@ -6998,21 +6374,17 @@
                 "opciones": [
                   {
                     "texto": "El caballo",
-                    "emoji": "🐎",
                     "correcta": true
                   },
                   {
                     "texto": "La rana",
-                    "emoji": "🐸",
                     "correcta": true
                   },
                   {
-                    "texto": "La medusa",
-                    "emoji": "🪼"
+                    "texto": "La medusa"
                   },
                   {
-                    "texto": "La lombriz",
-                    "emoji": "🪱"
+                    "texto": "La lombriz"
                   }
                 ]
               },
@@ -7021,21 +6393,17 @@
                 "opciones": [
                   {
                     "texto": "El pulpo",
-                    "emoji": "🐙",
                     "correcta": true
                   },
                   {
                     "texto": "La lombriz",
-                    "emoji": "🪱",
                     "correcta": true
                   },
                   {
-                    "texto": "El perro",
-                    "emoji": "🐕"
+                    "texto": "El perro"
                   },
                   {
-                    "texto": "El águila",
-                    "emoji": "🦅"
+                    "texto": "El águila"
                   }
                 ]
               },
@@ -7044,17 +6412,14 @@
                 "opciones": [
                   {
                     "texto": "Hibernar",
-                    "emoji": "😴",
                     "correcta": true
                   },
                   {
                     "texto": "Guardar comida",
-                    "emoji": "🌰",
                     "correcta": true
                   },
                   {
-                    "texto": "Ir a la playa",
-                    "emoji": "🏖️"
+                    "texto": "Ir a la playa"
                   }
                 ]
               },
@@ -7063,21 +6428,17 @@
                 "opciones": [
                   {
                     "texto": "La rana",
-                    "emoji": "🐸",
                     "correcta": true
                   },
                   {
                     "texto": "El sapo",
-                    "emoji": "🐸",
                     "correcta": true
                   },
                   {
-                    "texto": "El gato",
-                    "emoji": "🐈"
+                    "texto": "El gato"
                   },
                   {
-                    "texto": "La gallina",
-                    "emoji": "🐔"
+                    "texto": "La gallina"
                   }
                 ]
               },
@@ -7086,21 +6447,17 @@
                 "opciones": [
                   {
                     "texto": "El delfín",
-                    "emoji": "🐬",
                     "correcta": true
                   },
                   {
                     "texto": "La ballena",
-                    "emoji": "🐋",
                     "correcta": true
                   },
                   {
-                    "texto": "El tiburón",
-                    "emoji": "🦈"
+                    "texto": "El tiburón"
                   },
                   {
-                    "texto": "La sardina",
-                    "emoji": "🐟"
+                    "texto": "La sardina"
                   }
                 ]
               }
