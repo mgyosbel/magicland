@@ -2720,28 +2720,28 @@
         "titulo": "Los Dinosaurios Despiertan",
         "paginas": [
           {
-            "arte": "provisional/capitulos/dinosaurios/pagina-1.webp",
+            "arte": "capitulos/dinosaurios/pagina-1.webp",
             "frase": {
               "texto": "La Puerta del Templo Rúnico se abre y una luz dorada llena toda la Isla de los Dinosaurios.",
               "idioma": "es"
             }
           },
           {
-            "arte": "provisional/capitulos/dinosaurios/pagina-2.webp",
+            "arte": "capitulos/dinosaurios/pagina-2.webp",
             "frase": {
               "texto": "Los números vuelven a su sitio: cada piedra del puente muestra otra vez su número.",
               "idioma": "es"
             }
           },
           {
-            "arte": "provisional/capitulos/dinosaurios/pagina-3.webp",
+            "arte": "capitulos/dinosaurios/pagina-3.webp",
             "frase": {
               "texto": "Las cerraduras rúnicas brillan y hacen ¡clic! Las cuentas ya están bien.",
               "idioma": "es"
             }
           },
           {
-            "arte": "provisional/capitulos/dinosaurios/pagina-4.webp",
+            "arte": "capitulos/dinosaurios/pagina-4.webp",
             "frase": {
               "texto": "Los dinosaurios guardianes cruzan los valles con pasos enormes: ¡pum, pum, pum!",
               "idioma": "es"
