@@ -3,17 +3,7 @@
  * Cada entrada (ruta relativa a public/arte/) se carga desde public/arte/provisional/.
  * Al integrar el arte definitivo, se borra la entrada y el archivo provisional.
  */
-export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
-  'accesorios/capa-reloj-helado-chica.webp',
-  'accesorios/capa-reloj-helado-chico.webp',
-  'accesorios/sombrero-astronomo-chica.webp',
-  'accesorios/sombrero-astronomo-chico.webp',
-  'accesorios/sombrero-astronomo-ala-chica.webp',
-  'accesorios/sombrero-astronomo-ala-chico.webp',
-  'accesorios/capa-planetas-chica.webp',
-  'accesorios/capa-planetas-chico.webp',
-  'accesorios/cometa-bicicleta.webp',
-]);
+export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([]);
 
 /** Ruta en public/ de un archivo de arte, en provisional/ si aún no hay arte definitivo. */
 export const rutaArte = (relativa: string): string =>
