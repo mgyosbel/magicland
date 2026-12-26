@@ -7849,6 +7849,30 @@
           "x": 0.5,
           "y": 0.2
         }
+      },
+      "criaturas": [
+        {
+          "id": "cria-pinguino",
+          "nombre": "Pingüinito"
+        },
+        {
+          "id": "cria-oso-polar",
+          "nombre": "Osito Polar"
+        },
+        {
+          "id": "cria-escorpion",
+          "nombre": "Escorpito"
+        },
+        {
+          "id": "cria-marciano",
+          "nombre": "Marcianito"
+        }
+      ],
+      "huevo": {
+        "nombre": "Huevo del Observatorio",
+        "precio": {
+          "verdes": 30
+        }
       }
     }
   ],
