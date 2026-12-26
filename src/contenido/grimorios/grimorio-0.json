@@ -7709,7 +7709,7 @@
       "tema": {
         "colorPrincipal": "#3a6fa8",
         "colorAcento": "#bfe9ff",
-        "fondo": "provisional/observatorio/fondo-isla-observatorio.webp"
+        "fondo": "observatorio/fondo-isla-observatorio.webp"
       },
       "bienvenida": "¡Te damos la bienvenida al Observatorio del Sol y el Hielo! Toca una parada que brille.",
       "paradas": [

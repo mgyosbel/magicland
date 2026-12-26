@@ -8,7 +8,6 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
   '#217': [
-    'observatorio/fondo-isla-observatorio.webp',
     'observatorio/caldero-helado.webp',
     'observatorio/telescopio.webp',
     'observatorio/planetario.webp',
