@@ -40,9 +40,14 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
     this.xSustancia = reto.modo === 'convertir' ? -220 : -320;
     this.ySustancia = reto.modo === 'convertir' ? Y_SUSTANCIA : Y_SUSTANCIA_PREDECIR;
     this.sustancia = escena.add.text(this.xSustancia, this.ySustancia, reto.desde.emoji ?? '', estiloTexto(190, '#ffffff', 0)).setOrigin(0.5);
-    this.nombre = escena.add.text(this.xSustancia, this.ySustancia + (reto.modo === 'convertir' ? 150 : 130), reto.desde.nombre, estiloTexto(reto.modo === 'convertir' ? 56 : 44)).setOrigin(0.5);
+    // Sin emoji, el nombre ocupa su sitio: centrado y grande, sin hueco encima.
+    const conEmoji = reto.desde.emoji !== undefined;
+    const yNombre = conEmoji ? this.ySustancia + (reto.modo === 'convertir' ? 150 : 130) : this.ySustancia;
+    const tamanoNombre = conEmoji ? (reto.modo === 'convertir' ? 56 : 44) : 80;
+    this.nombre = escena.add.text(this.xSustancia, yNombre, reto.desde.nombre, estiloTexto(tamanoNombre)).setOrigin(0.5);
+    if (!conEmoji) this.nombre.setAlign('center').setWordWrapWidth(reto.modo === 'convertir' ? 600 : 380);
     this.add([this.sustancia, this.nombre]);
-    escena.tweens.add({ targets: this.sustancia, y: this.ySustancia - 12, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    escena.tweens.add({ targets: conEmoji ? this.sustancia : this.nombre, y: (conEmoji ? this.ySustancia : yNombre) - 12, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     if (reto.modo === 'convertir') this.pintarAcciones();
     else this.pintarOpciones();
@@ -114,6 +119,7 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
           this.nombre.setText(hacia.nombre).setColor('#ffd45e');
           this.scene.tweens.add({ targets: [this.sustancia, this.nombre], scale: 1, angle: 360, duration: 320, ease: 'Back.out' });
           this.incognita?.setText(hacia.emoji ?? hacia.nombre).setStroke('#000000', 0);
+          if (hacia.emoji === undefined) this.incognita?.setFontSize(80).setAlign('center').setWordWrapWidth(420);
         },
       });
     });
