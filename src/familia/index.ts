@@ -178,7 +178,9 @@ export function abrirModoFamilia(partida: Partida, alCerrar: (cambioPerfil: bool
   const vistaProgreso = (redibujar: () => void): Node[] => {
     const resumen = resumirProgreso(partida.catalogo.grimorios, partida.perfil.habilidades);
     const reforzar = resumen.filter((h) => h.reforzar);
+    const t = partida.perfil.tesoro;
     return [
+      el('div', { clase: 'tarjeta saldo' }, `${t.xp} XP · ★ ${t.azules} Azules · ★ ${t.rojas} Rojas · ★ ${t.verdes} Verdes`),
       reforzar.length
         ? el(
             'div',

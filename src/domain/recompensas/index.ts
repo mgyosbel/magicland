@@ -4,6 +4,8 @@ export interface Tesoro {
   xp: number;
   azules: number;
   rojas: number;
+  /** Estrellas Verdes: solo las dan las Misiones de Ciencias. */
+  verdes: number;
   accesorios: string[];
   /** Criaturas que ya han nacido (ids). */
   criaturas?: string[];
@@ -23,7 +25,7 @@ export interface HuevoIncubando {
   misiones: number;
 }
 
-export const TESORO_INICIAL: Tesoro = { xp: 0, azules: 0, rojas: 0, accesorios: [] };
+export const TESORO_INICIAL: Tesoro = { xp: 0, azules: 0, rojas: 0, verdes: 0, accesorios: [] };
 
 export const RECOMPENSA = {
   xpBase: 10,
@@ -38,6 +40,7 @@ export interface Recompensa {
   xp: number;
   azules: number;
   rojas: number;
+  verdes: number;
 }
 
 function noNegativo(n: number): number {
@@ -52,7 +55,8 @@ export function recompensaMision(materia: Materia, aciertos: number): Recompensa
   return {
     xp,
     azules: materia === 'mates' ? estrellas : 0,
-    rojas: materia === 'lengua' || materia === 'ciencias' ? estrellas : 0,
+    rojas: materia === 'lengua' ? estrellas : 0,
+    verdes: materia === 'ciencias' ? estrellas : 0,
   };
 }
 
@@ -62,6 +66,7 @@ export function otorgar(tesoro: Tesoro, r: Recompensa): Tesoro {
     xp: tesoro.xp + noNegativo(r.xp),
     azules: tesoro.azules + noNegativo(r.azules),
     rojas: tesoro.rojas + noNegativo(r.rojas),
+    verdes: tesoro.verdes + noNegativo(r.verdes),
   };
 }
 
@@ -112,8 +117,8 @@ export function comprarAccesorio(tesoro: Tesoro, accesorio: Accesorio): Resultad
   return { ok: true, tesoro: { ...pagar(tesoro, coste), accesorios: [...tesoro.accesorios, accesorio.id] } };
 }
 
-/** Moneda de la Tienda: cada precio se paga solo en Estrellas Azules o solo en Rojas. */
-export type Moneda = 'azules' | 'rojas';
+/** Moneda de la Tienda: cada precio se paga en una sola moneda: Estrellas Azules, Rojas o Verdes. */
+export type Moneda = 'azules' | 'rojas' | 'verdes';
 
 export type CosteEnTienda =
   | { tipo: 'comprable'; precio: number; moneda: Moneda }
@@ -121,13 +126,13 @@ export type CosteEnTienda =
 
 /** Cuánto cuesta un precio, en qué moneda, y cuántas Estrellas de esa moneda faltan. */
 export function costeEnTienda(tesoro: Tesoro, p: Precio): CosteEnTienda {
-  const moneda: Moneda = p.rojas !== undefined ? 'rojas' : 'azules';
+  const moneda: Moneda = p.rojas !== undefined ? 'rojas' : p.verdes !== undefined ? 'verdes' : 'azules';
   const precio = noNegativo(p[moneda] ?? 0);
   const faltan = precio - tesoro[moneda];
   return faltan > 0 ? { tipo: 'faltan', precio, moneda, faltan } : { tipo: 'comprable', precio, moneda };
 }
 
-/** Resta un coste comprable de su moneda; la otra no cambia. */
+/** Resta un coste comprable de su moneda; las demás no cambian. */
 export function pagar(tesoro: Tesoro, coste: Extract<CosteEnTienda, { tipo: 'comprable' }>): Tesoro {
   return { ...tesoro, [coste.moneda]: tesoro[coste.moneda] - coste.precio };
 }
