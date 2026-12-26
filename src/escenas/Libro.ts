@@ -5,7 +5,6 @@ import { capitulosDelLibro, type EntradaCapitulos } from '../domain/capitulos';
 import { de } from '../domain/gramatica';
 import { gradoActual } from '../domain/grados';
 import { calcularEstados, crearArbol, type EstadoHabilidad } from '../domain/habilidades';
-import { nombreAprendiz } from '../domain/perfil';
 import { nivelAprendiz } from '../domain/recompensas';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
@@ -72,9 +71,8 @@ export class EscenaLibro extends Phaser.Scene {
 
     this.add.text(ANCHO / 2, 66, '📖  Libro de Hechizos', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
     const { aprendiz, tesoro } = partida.perfil;
-    const titulo = nombreAprendiz(partida.genero);
-    const quien = aprendiz.porPersonalizar ? titulo : `${titulo} ${aprendiz.nombre}`;
-    this.add.text(ANCHO / 2, 112, `${quien} · Nivel ${nivelAprendiz(tesoro.xp).nivel}`, estiloTexto(30, PALETA.texto)).setOrigin(0.5);
+    const nivel = `Nivel ${nivelAprendiz(tesoro.xp).nivel}`;
+    this.add.text(ANCHO / 2, 112, aprendiz.porPersonalizar ? nivel : `${aprendiz.nombre} · ${nivel}`, estiloTexto(30, PALETA.texto)).setOrigin(0.5);
 
     if (this.datos.seccion === 'capitulos') this.capitulos();
     else this.hechizos();

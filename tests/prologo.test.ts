@@ -12,10 +12,11 @@ describe('Prólogo', () => {
     for (const p of PAGINAS_PROLOGO) expect(existsSync(join(RAIZ, `public/arte/${p.arte}.webp`))).toBe(true);
   });
 
-  it('resuelve el marcador de Género y no dice el nombre', () => {
+  it('habla de «tú» sin marcas de Género ni el nombre', () => {
     const pagina = PAGINAS_PROLOGO.find((p) => p.nombre)!;
-    expect(locucionDePagina(pagina, 'chica').texto).toContain('nuestra nueva aprendiza. No irás sola');
-    expect(locucionDePagina(pagina, 'chico').texto).toContain('nuestro nuevo aprendiz. No irás solo');
+    expect(locucionDePagina(pagina, 'chica').texto).toBe(locucionDePagina(pagina, 'chico').texto);
+    expect(locucionDePagina(pagina, 'chica').texto).toContain('te ha elegido a ti. No irás sin compañía');
+    for (const p of PAGINAS_PROLOGO) expect(p.texto).not.toMatch(/aprendiz/i);
     for (const p of PAGINAS_PROLOGO) expect(p.texto).not.toMatch(/nombre/i);
   });
 
