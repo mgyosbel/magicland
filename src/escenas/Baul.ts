@@ -55,6 +55,8 @@ export class EscenaBaul extends Phaser.Scene {
   private seccion: SeccionBaul = SECCIONES[0]!;
   /** Página visible de cada fila de Accesorios; sobrevive a equipar y quitar. */
   private paginasFila = new Map<Ranura, number>();
+  /** Isla visible en Criaturas (una por página); sobrevive a elegir acompañante. */
+  private paginaCriaturas?: number;
 
   constructor() {
     super('Baul');
@@ -191,13 +193,21 @@ export class EscenaBaul extends Phaser.Scene {
     this.compa = clave ? imagenCriatura(this, clave, 150, 940, 150) : undefined;
   }
 
-  /** La colección de cada Isla con siluetas de las que faltan; tocar una la elige como acompañante. */
+  /** La colección de una Isla por página, con siluetas de las que faltan; tocar una la elige como acompañante. */
   pintarCriaturas(zona: Phaser.GameObjects.Container): void {
     const islas = this.partida.islas.filter((i) => i.criaturas?.length);
     const tiene = new Set(this.partida.perfil.tesoro.criaturas ?? []);
     const acompanante = this.partida.acompanante?.id;
+    const huevo = this.partida.perfil.tesoro.huevo;
+    const n = acotarPagina(
+      this.paginaCriaturas ??
+        paginaDe(islas, 1, (i) => i.id === huevo?.isla || (i.criaturas ?? []).some((c) => c.id === acompanante)),
+      islas.length,
+    );
+    this.paginaCriaturas = n;
+    const isla = islas[n];
     let y = ZONA.y;
-    for (const isla of islas) {
+    if (isla) {
       zona.add(this.add.text(ZONA.x, y + 20, isla.nombre, estiloTexto(36, '#ffd45e')).setOrigin(0, 0.5));
       y += 60;
       isla.criaturas!.forEach((c, i) => {
@@ -211,7 +221,7 @@ export class EscenaBaul extends Phaser.Scene {
         y += 110;
       }
     }
-    if (tiene.size === 0 && !this.partida.perfil.tesoro.huevo) {
+    if (tiene.size === 0 && !huevo) {
       zona.add(
         this.add
           .text(ZONA.x, y + 30, 'Compra un Huevo en la Tienda del Club: tras 3 Misiones, ¡nacerá una Criatura!', {
@@ -221,10 +231,20 @@ export class EscenaBaul extends Phaser.Scene {
           .setOrigin(0, 0.5),
       );
     }
+    if (islas.length > 1) {
+      const yb = ALTO - 100;
+      const cambiar = (d: number) => () => {
+        this.paginaCriaturas = acotarPagina(n + d, islas.length);
+        this.pintarSeccion();
+      };
+      if (n > 0) zona.add(new Boton(this, ZONA.x + 70, yb, { ancho: 120, alto: 110, texto: '◀', tamano: 50, color: 0x3f6fa0, alPulsar: cambiar(-1) }));
+      if (n < islas.length - 1) zona.add(new Boton(this, ZONA.x + ZONA.ancho - 70, yb, { ancho: 120, alto: 110, texto: '▶', tamano: 50, color: 0x3f6fa0, alPulsar: cambiar(1) }));
+      zona.add(this.add.text(ZONA.x + 220, yb, `${n + 1} / ${islas.length}`, estiloTexto(36, '#c8bff0')).setOrigin(0.5));
+    }
     if (acompanante) {
       zona.add(
-        new Boton(this, ZONA.x + ZONA.ancho - 170, ALTO - 110, {
-          ancho: 320, alto: 120, texto: 'Ninguna', tamano: 40, color: 0x2a1a5e,
+        new Boton(this, ZONA.x + ZONA.ancho / 2 + 60, ALTO - 100, {
+          ancho: 320, alto: 110, texto: 'Ninguna', tamano: 40, color: 0x2a1a5e,
           alPulsar: () => this.acompanar(null),
         }),
       );

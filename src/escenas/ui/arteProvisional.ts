@@ -15,6 +15,12 @@ export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
   'accesorios/capa-planetas-chica.webp',
   'accesorios/capa-planetas-chico.webp',
   'accesorios/cometa-bicicleta.webp',
+  'criaturas/cria-pinguino.webp',
+  'criaturas/cria-oso-polar.webp',
+  'criaturas/cria-escorpion.webp',
+  'criaturas/cria-marciano.webp',
+  'criaturas/huevo-observatorio.webp',
+  'criaturas/huevo-observatorio-agrietado.webp',
 ]);
 
 /** Ruta en public/ de un archivo de arte, en provisional/ si aún no hay arte definitivo. */

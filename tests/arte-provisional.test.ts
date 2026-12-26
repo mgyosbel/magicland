@@ -28,6 +28,14 @@ const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
     'accesorios/capa-planetas-chico.webp',
     'accesorios/cometa-bicicleta.webp',
   ],
+  '#226': [
+    'criaturas/cria-pinguino.webp',
+    'criaturas/cria-oso-polar.webp',
+    'criaturas/cria-escorpion.webp',
+    'criaturas/cria-marciano.webp',
+    'criaturas/huevo-observatorio.webp',
+    'criaturas/huevo-observatorio-agrietado.webp',
+  ],
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
