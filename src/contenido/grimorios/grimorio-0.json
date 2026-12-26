@@ -2950,8 +2950,8 @@
         "id": "rincon-bosque",
         "nombre": "El Árbol Hueco de las Luciérnagas",
         "arte": {
-          "sellado": "provisional/rincones/bosque/rincon-sellado.webp",
-          "abierto": "provisional/rincones/bosque/rincon-abierto.webp"
+          "sellado": "rincones/bosque/rincon-sellado.webp",
+          "abierto": "rincones/bosque/rincon-abierto.webp"
         },
         "posicion": {
           "x": 0.25,
@@ -2961,12 +2961,12 @@
           "precio": {
             "rojas": 40
           },
-          "arte": "provisional/rincones/bosque/llave.webp"
+          "arte": "rincones/bosque/llave.webp"
         },
         "estampas": [
           {
             "id": "rincon-bosque-estampa-1",
-            "arte": "provisional/rincones/bosque/estampa-1.webp",
+            "arte": "rincones/bosque/estampa-1.webp",
             "frase": {
               "texto": "En el corazón del bosque, un árbol hueco tiene una puertecita redonda.",
               "idioma": "es"
@@ -2974,7 +2974,7 @@
           },
           {
             "id": "rincon-bosque-estampa-2",
-            "arte": "provisional/rincones/bosque/estampa-2.webp",
+            "arte": "rincones/bosque/estampa-2.webp",
             "frase": {
               "texto": "Dentro vive Lumi, una luciérnaga que perdió su luz.",
               "idioma": "es"
@@ -2982,7 +2982,7 @@
           },
           {
             "id": "rincon-bosque-estampa-3",
-            "arte": "provisional/rincones/bosque/estampa-3.webp",
+            "arte": "rincones/bosque/estampa-3.webp",
             "frase": {
               "texto": "Lumi está triste porque esta noche es la fiesta de los faroles.",
               "idioma": "es"
@@ -2990,7 +2990,7 @@
           },
           {
             "id": "rincon-bosque-estampa-4",
-            "arte": "provisional/rincones/bosque/estampa-4.webp",
+            "arte": "rincones/bosque/estampa-4.webp",
             "frase": {
               "texto": "Tú lees un hechizo de palabras con tu varita.",
               "idioma": "es"
@@ -2998,7 +2998,7 @@
           },
           {
             "id": "rincon-bosque-estampa-5",
-            "arte": "provisional/rincones/bosque/estampa-5.webp",
+            "arte": "rincones/bosque/estampa-5.webp",
             "frase": {
               "texto": "Las letras brillan como estrellas y la luz de Lumi vuelve a encenderse.",
               "idioma": "es"
@@ -3006,7 +3006,7 @@
           },
           {
             "id": "rincon-bosque-estampa-6",
-            "arte": "provisional/rincones/bosque/estampa-6.webp",
+            "arte": "rincones/bosque/estampa-6.webp",
             "frase": {
               "texto": "Esa noche, Lumi guía a todas las luciérnagas y el bosque entero se ilumina.",
               "idioma": "es"
