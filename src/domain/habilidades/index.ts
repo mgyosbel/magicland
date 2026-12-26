@@ -14,6 +14,8 @@ export interface ProgresoHabilidad {
   readonly grado?: number;
   /** Últimos resultados de Retos, del más antiguo al más reciente (acotado). */
   readonly historial?: readonly ResultadoReto[];
+  /** id de la Misión en la que se Dominó; sin él (Perfiles antiguos, Modo Familia) cuentan todas sus Misiones. */
+  readonly dominadaEn?: string;
 }
 
 /** Progreso por id de Habilidad. Una Habilidad sin entrada no está Dominada. */

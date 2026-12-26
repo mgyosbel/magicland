@@ -178,8 +178,10 @@ export function registrarReto(
     { habilidad: habilidad.id, grado: reto.grado, correcta: aLaPrimera, misionId: sesion.partida },
     umbralesDe(catalogo.grimorioDe(habilidad.id)),
   );
+  const dominadaAqui = evento.tipo === 'dominada' && sesion.tipo === 'mision' && habilidad.id === sesion.mision.habilidad;
+  const habilidades = dominadaAqui ? { ...progreso, [habilidad.id]: { ...progreso[habilidad.id]!, dominadaEn: sesion.mision.id } } : progreso;
   return {
-    perfil: { ...perfil, habilidades: progreso },
+    perfil: { ...perfil, habilidades },
     sesion: {
       ...sesion,
       ...avance,
@@ -187,6 +189,15 @@ export function registrarReto(
     },
     evento,
   };
+}
+
+/**
+ * ¿Aparece Dominada esta Misión en el mapa? Solo la Misión donde se Dominó su Habilidad, no las otras
+ * Misiones que la comparten. Sin registro de dónde (Perfiles antiguos, Modo Familia) cuentan todas.
+ */
+export function misionDominada(perfil: Perfil, mision: Mision): boolean {
+  const p = perfil.habilidades[mision.habilidad];
+  return !!p?.dominada && (p.dominadaEn === undefined || p.dominadaEn === mision.id);
 }
 
 export function misionTerminada(sesion: SesionMision): boolean {

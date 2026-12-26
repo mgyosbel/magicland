@@ -8,6 +8,7 @@ import {
   iniciarRepaso,
   crearCatalogo,
   iniciarMision,
+  misionDominada,
   misionTerminada,
   registrarReto,
   retoActual,
@@ -170,5 +171,30 @@ describe('Jefe y Desafío de Repaso', () => {
     if (!inicio.ok) throw new Error(inicio.motivo);
     expect(inicio.sesion.plan.retos).toHaveLength(5);
     expect(inicio.sesion.plan.retos.every((r) => r.habilidad === 'mates.suma-3-cifras' && r.grado === 4 && r.tipo === 'repaso')).toBe(true);
+  });
+});
+
+describe('Misiones que comparten Habilidad (#236)', () => {
+  const telescopio = catalogo.mision('observatorio-telescopio-universo')!;
+  const planetario = catalogo.mision('observatorio-planetario-universo')!;
+
+  it('solo aparece Dominada la Misión en la que se dominó la Habilidad', () => {
+    let perfil = crearPerfil('Ainoa', 'p1');
+    for (let i = 0; i < 30 && !perfil.habilidades['ciencias.universo']?.dominada; i++) {
+      const inicio = iniciarMision(catalogo, perfil, telescopio.id, crearRng(i + 1));
+      if (!inicio.ok) throw new Error(inicio.motivo);
+      let sesion = inicio.sesion;
+      while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, true));
+      perfil = terminarMision(perfil, sesion).perfil;
+    }
+    expect(perfil.habilidades['ciencias.universo']?.dominada).toBe(true);
+    expect(misionDominada(perfil, telescopio)).toBe(true);
+    expect(misionDominada(perfil, planetario)).toBe(false);
+  });
+
+  it('un Perfil guardado antes del arreglo (o marcado en Modo Familia) conserva todas sus Misiones Dominadas', () => {
+    const perfil: Perfil = { ...crearPerfil('Ainoa', 'p1'), habilidades: { 'ciencias.universo': { dominada: true, grado: 3 } } };
+    expect(misionDominada(perfil, telescopio)).toBe(true);
+    expect(misionDominada(perfil, planetario)).toBe(true);
   });
 });

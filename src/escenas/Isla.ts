@@ -4,7 +4,7 @@ import { destinos, irA, type DatosIsla } from './navegacion';
 import type { Isla, Mision, Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
-import { disponibilidadJefe, dominadasDeIsla, enumerar } from '../domain/sesion';
+import { disponibilidadJefe, dominadasDeIsla, enumerar, misionDominada } from '../domain/sesion';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, cargarArteIsla, claveArteGrimorio } from './recursos';
@@ -110,7 +110,7 @@ export class EscenaIsla extends Phaser.Scene {
       const faltan = [...e.motivo.pendientes, ...e.motivo.ausentes].map((id) => this.partida.catalogo.habilidad(id)?.nombre ?? id);
       return { tipo: 'sellada', faltan };
     }
-    if (e.estado === 'dominada') return { tipo: 'dominada' };
+    if (e.estado === 'dominada' && misionDominada(this.partida.perfil, m)) return { tipo: 'dominada' };
     if (!habilidad.grados.every((g) => tieneVista(g.mecanica))) return { tipo: 'proximamente' };
     return { tipo: 'jugable', grado };
   }
