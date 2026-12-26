@@ -7,15 +7,6 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
-  '#241': [
-    'capitulos/observatorio/pagina-1.webp',
-    'capitulos/observatorio/pagina-2.webp',
-    'capitulos/observatorio/pagina-3.webp',
-    'capitulos/observatorio/pagina-4.webp',
-    'capitulos/observatorio/pagina-5.webp',
-    'capitulos/observatorio/pagina-6.webp',
-    'capitulos/observatorio/pagina-7.webp',
-  ],
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
