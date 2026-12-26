@@ -7941,6 +7941,60 @@
             }
           }
         ]
+      },
+      "capitulo": {
+        "titulo": "El Observatorio Despierta",
+        "paginas": [
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-1.webp",
+            "frase": {
+              "texto": "El Gran Reloj Helado se descongela y sus agujas vuelven a moverse: ¡tic, tac!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-2.webp",
+            "frase": {
+              "texto": "El sol calienta la nieve y el agua corre feliz; la noche llega y el agua se vuelve hielo brillante.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-3.webp",
+            "frase": {
+              "texto": "Los planetas del planetario vuelven a girar, cada uno en su camino alrededor del Sol.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-4.webp",
+            "frase": {
+              "texto": "La Tierra da su gran viaje de 365 días, y las estaciones pasan: primavera, verano, otoño e invierno.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-5.webp",
+            "frase": {
+              "texto": "El oso dormilón bosteza en su madriguera, y las luciérnagas iluminan la noche sobre la charca.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-6.webp",
+            "frase": {
+              "texto": "Un rayo de luz azul sube hasta el Gran Reloj del Sol, y un engranaje vuelve a girar: ¡tic, tac!",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/observatorio/pagina-7.webp",
+            "frase": {
+              "texto": "¡Lo lograste! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio.",
+              "idioma": "es"
+            }
+          }
+        ]
       }
     }
   ],
