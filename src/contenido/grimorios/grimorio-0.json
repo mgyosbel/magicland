@@ -7702,6 +7702,154 @@
           }
         ]
       }
+    },
+    {
+      "id": "isla-observatorio",
+      "nombre": "El Observatorio del Sol y el Hielo",
+      "tema": {
+        "colorPrincipal": "#3a6fa8",
+        "colorAcento": "#bfe9ff",
+        "fondo": "provisional/observatorio/fondo-isla-observatorio.webp"
+      },
+      "bienvenida": "¡Te damos la bienvenida al Observatorio del Sol y el Hielo! Toca una parada que brille.",
+      "paradas": [
+        {
+          "id": "caldero-helado",
+          "arte": "provisional/observatorio/caldero-helado.webp",
+          "altura": 130
+        },
+        {
+          "id": "telescopio",
+          "arte": "provisional/observatorio/telescopio.webp",
+          "altura": 170
+        },
+        {
+          "id": "planetario",
+          "arte": "provisional/observatorio/planetario.webp",
+          "altura": 150
+        },
+        {
+          "id": "reloj-de-sol",
+          "arte": "provisional/observatorio/reloj-de-sol.webp",
+          "altura": 130
+        },
+        {
+          "id": "esfera-armilar",
+          "arte": "provisional/observatorio/esfera-armilar.webp",
+          "altura": 160
+        },
+        {
+          "id": "madriguera",
+          "arte": "provisional/observatorio/madriguera.webp",
+          "altura": 140
+        },
+        {
+          "id": "charca",
+          "arte": "provisional/observatorio/charca.webp",
+          "altura": 120
+        }
+      ],
+      "misiones": [
+        {
+          "id": "observatorio-caldero-estados",
+          "nombre": "El caldero de hielo y fuego",
+          "habilidad": "ciencias.estados-materia",
+          "parada": "caldero-helado",
+          "posicion": {
+            "x": 0.095,
+            "y": 0.756
+          }
+        },
+        {
+          "id": "observatorio-telescopio-universo",
+          "nombre": "El telescopio dormido",
+          "habilidad": "ciencias.universo",
+          "parada": "telescopio",
+          "posicion": {
+            "x": 0.3,
+            "y": 0.66
+          }
+        },
+        {
+          "id": "observatorio-planetario-universo",
+          "nombre": "Los planetas perdidos",
+          "habilidad": "ciencias.universo",
+          "parada": "planetario",
+          "posicion": {
+            "x": 0.5,
+            "y": 0.6
+          }
+        },
+        {
+          "id": "observatorio-reloj-tierra-sol",
+          "nombre": "El reloj de sol",
+          "habilidad": "ciencias.tierra-sol",
+          "parada": "reloj-de-sol",
+          "posicion": {
+            "x": 0.7,
+            "y": 0.66
+          }
+        },
+        {
+          "id": "observatorio-esfera-tierra-sol",
+          "nombre": "La esfera de las estaciones",
+          "habilidad": "ciencias.tierra-sol",
+          "parada": "esfera-armilar",
+          "posicion": {
+            "x": 0.7,
+            "y": 0.44
+          }
+        },
+        {
+          "id": "observatorio-madriguera-animales",
+          "nombre": "La madriguera del oso dormilón",
+          "habilidad": "ciencias.animales",
+          "parada": "madriguera",
+          "posicion": {
+            "x": 0.3,
+            "y": 0.44
+          }
+        },
+        {
+          "id": "observatorio-charca-animales",
+          "nombre": "La charca de los grupos",
+          "habilidad": "ciencias.animales",
+          "parada": "charca",
+          "posicion": {
+            "x": 0.86,
+            "y": 0.55
+          }
+        }
+      ],
+      "jefe": {
+        "nombre": "El Gran Reloj Helado",
+        "retos": [
+          {
+            "habilidad": "ciencias.tierra-sol",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ciencias.estados-materia",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ciencias.animales",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ciencias.universo",
+            "cantidad": 2
+          }
+        ],
+        "aciertos": 6,
+        "accesorio": "capa-reloj-helado",
+        "arte": "provisional/observatorio/gran-reloj-helado.webp",
+        "altura": 200,
+        "posicion": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      }
     }
   ],
   "accesorios": [
@@ -7818,6 +7966,43 @@
       "id": "varita-luciernaga",
       "nombre": "Varita de Luciérnaga",
       "ranura": "varita"
+    },
+    {
+      "id": "capa-reloj-helado",
+      "nombre": "Capa del Reloj Helado",
+      "ranura": "capa"
+    },
+    {
+      "id": "varita-telescopio",
+      "nombre": "Varita Telescopio",
+      "ranura": "varita",
+      "precio": {
+        "verdes": 15
+      }
+    },
+    {
+      "id": "sombrero-astronomo",
+      "nombre": "Sombrero de Astrónomo",
+      "ranura": "sombrero",
+      "precio": {
+        "verdes": 20
+      }
+    },
+    {
+      "id": "capa-planetas",
+      "nombre": "Capa de los Planetas",
+      "ranura": "capa",
+      "precio": {
+        "verdes": 30
+      }
+    },
+    {
+      "id": "cometa-bicicleta",
+      "nombre": "Estela de Cometa",
+      "ranura": "bicicleta",
+      "precio": {
+        "verdes": 40
+      }
     }
   ]
 }

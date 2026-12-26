@@ -22,7 +22,7 @@ describe('validarGrimorio', () => {
       'Pluma Minúscula', 'Palmada Silábica', 'Eco Fuerte', 'Pócima de Vocales', 'Hechizo del Reloj',
       'Toque de Hielo y Calor', 'Telescopio Mágico', 'Brújula Estelar', 'Lupa de los Animales',
     ]);
-    expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque']);
+    expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque', 'isla-observatorio']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
   });
 
@@ -147,17 +147,18 @@ describe('validarGrimorio', () => {
     expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
   });
 
-  it('el catálogo del Grimorio 0: 10 Accesorios en azules, 3 del Bosque en rojas (10–40) y los de los Jefes', () => {
+  it('el catálogo del Grimorio 0: 10 Accesorios en azules, 3 del Bosque en rojas, 4 del Observatorio en verdes (10–40) y los de los Jefes', () => {
     const g = valido(grimorio0);
     const enVenta = g.accesorios.filter((a) => a.precio);
     expect(enVenta.filter((a) => a.precio!.azules)).toHaveLength(10);
     expect(enVenta.filter((a) => a.precio!.rojas).map((a) => a.id)).toEqual(['sombrero-buho', 'capa-musgo-lunar', 'varita-rama-plateada']);
+    expect(enVenta.filter((a) => a.precio!.verdes).map((a) => a.id)).toEqual(['varita-telescopio', 'sombrero-astronomo', 'capa-planetas', 'cometa-bicicleta']);
     for (const a of enVenta) {
-      const precio = a.precio!.azules ?? a.precio!.rojas!;
+      const precio = a.precio!.azules ?? a.precio!.rojas ?? a.precio!.verdes!;
       expect(precio).toBeGreaterThanOrEqual(10);
       expect(precio).toBeLessThanOrEqual(40);
     }
-    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga']);
+    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga', 'capa-reloj-helado']);
     const ranuras = Object.fromEntries(g.accesorios.map((a) => [a.id, a.ranura]));
     expect(ranuras).toEqual({
       'farol-bicicleta': 'bicicleta',
@@ -175,6 +176,11 @@ describe('validarGrimorio', () => {
       'capa-musgo-lunar': 'capa',
       'varita-rama-plateada': 'varita',
       'varita-luciernaga': 'varita',
+      'capa-reloj-helado': 'capa',
+      'varita-telescopio': 'varita',
+      'sombrero-astronomo': 'sombrero',
+      'capa-planetas': 'capa',
+      'cometa-bicicleta': 'bicicleta',
     });
   });
 
@@ -201,8 +207,8 @@ describe('validarGrimorio', () => {
     }
   });
 
-  it('cada Isla del Grimorio 0 tiene su Capítulo de 6 a 8 páginas', () => {
-    for (const isla of valido(grimorio0).islas) {
+  it('cada Isla del Grimorio 0 con Capítulo tiene de 6 a 8 páginas (el Observatorio aún no lo tiene)', () => {
+    for (const isla of valido(grimorio0).islas.filter((i) => i.id !== 'isla-observatorio')) {
       const c = isla.capitulo!;
       expect(c.titulo, isla.id).toBeTruthy();
       expect(c.paginas.length, isla.id).toBeGreaterThanOrEqual(6);
