@@ -7282,6 +7282,12 @@
           "azules": 30
         }
       },
+      "repaso": {
+        "posicion": {
+          "x": 0.12,
+          "y": 0.55
+        }
+      },
       "rincon": {
         "id": "rincon-dinosaurios",
         "nombre": "La Cueva de la Cascada",
@@ -7508,7 +7514,7 @@
           "habilidad": "lengua.mayusculas",
           "parada": "tejado",
           "posicion": {
-            "x": 0.62,
+            "x": 0.645,
             "y": 0.42
           }
         },
@@ -7518,8 +7524,8 @@
           "habilidad": "lengua.silabas",
           "parada": "arbol-hueco",
           "posicion": {
-            "x": 0.38,
-            "y": 0.4
+            "x": 0.34,
+            "y": 0.42
           }
         }
       ],
@@ -7588,7 +7594,7 @@
           "abierto": "rincones/bosque/rincon-abierto.webp"
         },
         "posicion": {
-          "x": 0.25,
+          "x": 0.215,
           "y": 0.22
         },
         "llave": {
@@ -7806,7 +7812,7 @@
           "habilidad": "ciencias.animales",
           "parada": "madriguera",
           "posicion": {
-            "x": 0.3,
+            "x": 0.33,
             "y": 0.44
           }
         },

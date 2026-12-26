@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
-import { revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
+import { posicionRepaso, revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
 import { MECANICAS_DISPONIBLES as MECANICAS } from '../src/mecanicas/registro';
 
 function copia(): Record<string, any> {
@@ -139,6 +139,17 @@ describe('validarGrimorio', () => {
     d.islas[0].misiones[0].posicion = { x: 1.5, y: 0.2 };
     const r = validarGrimorio(d);
     expect(!r.ok && r.errores).toEqual(['islas[0].misiones[0].posicion.x: debe ser un número entre 0 y 1 (proporción del fondo)']);
+  });
+
+  it('el Desafío de Repaso toma su posición del Grimorio o (0.82, 0.30) por defecto', () => {
+    const d = copia();
+    delete d.islas[0].repaso;
+    expect(posicionRepaso(valido(d).islas[0]!)).toEqual({ x: 0.82, y: 0.3 });
+    d.islas[0].repaso = { posicion: { x: 0.4, y: 0.25 } };
+    expect(posicionRepaso(valido(d).islas[0]!)).toEqual({ x: 0.4, y: 0.25 });
+    d.islas[0].repaso = { posicion: { x: 0.4, y: 2 } };
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual(['islas[0].repaso.posicion.y: debe ser un número entre 0 y 1 (proporción del fondo)']);
   });
 
   it('distingue Accesorios con y sin precio', () => {

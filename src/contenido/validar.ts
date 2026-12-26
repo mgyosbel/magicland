@@ -213,6 +213,7 @@ class Validador {
       misiones,
       jefe: this.jefe(o.jefe, `${ruta}.jefe`),
       ...this.criaturas(o, ruta),
+      ...(o.repaso !== undefined ? { repaso: this.repaso(o.repaso, `${ruta}.repaso`) } : {}),
       ...(o.rincon !== undefined ? { rincon: this.rincon(o.rincon, `${ruta}.rincon`) } : {}),
       ...(o.capitulo !== undefined ? { capitulo: this.capitulo(o.capitulo, `${ruta}.capitulo`) } : {}),
     };
@@ -228,6 +229,11 @@ class Validador {
     });
     if (Array.isArray(o.paginas) && o.paginas.length === 0) this.error(`${ruta}.paginas`, 'un Capítulo necesita al menos una página');
     return { titulo: this.texto(o, 'titulo', ruta), paginas };
+  }
+
+  private repaso(valor: unknown, ruta: string): { posicion: Posicion } {
+    const o = this.objeto(valor, ruta) ?? {};
+    return { posicion: this.posicion(o.posicion, `${ruta}.posicion`) };
   }
 
   private rincon(valor: unknown, ruta: string): Rincon {
