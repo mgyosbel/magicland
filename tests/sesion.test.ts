@@ -178,18 +178,30 @@ describe('Misiones que comparten Habilidad (#236)', () => {
   const telescopio = catalogo.mision('observatorio-telescopio-universo')!;
   const planetario = catalogo.mision('observatorio-planetario-universo')!;
 
-  it('solo aparece Dominada la Misión en la que se dominó la Habilidad', () => {
+  const jugar = (perfil: Perfil, misionId: string, semilla: number): Perfil => {
+    const inicio = iniciarMision(catalogo, perfil, misionId, crearRng(semilla));
+    if (!inicio.ok) throw new Error(inicio.motivo);
+    let sesion = inicio.sesion;
+    while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, true));
+    return terminarMision(perfil, sesion).perfil;
+  };
+  const dominarEnTelescopio = (): Perfil => {
     let perfil = crearPerfil('Ainoa', 'p1');
-    for (let i = 0; i < 30 && !perfil.habilidades['ciencias.universo']?.dominada; i++) {
-      const inicio = iniciarMision(catalogo, perfil, telescopio.id, crearRng(i + 1));
-      if (!inicio.ok) throw new Error(inicio.motivo);
-      let sesion = inicio.sesion;
-      while (!misionTerminada(sesion)) ({ perfil, sesion } = registrarReto(catalogo, perfil, sesion, true));
-      perfil = terminarMision(perfil, sesion).perfil;
-    }
+    for (let i = 0; i < 30 && !perfil.habilidades['ciencias.universo']?.dominada; i++) perfil = jugar(perfil, telescopio.id, i + 1);
     expect(perfil.habilidades['ciencias.universo']?.dominada).toBe(true);
+    return perfil;
+  };
+
+  it('solo aparece Dominada la Misión en la que se dominó la Habilidad', () => {
+    const perfil = dominarEnTelescopio();
     expect(misionDominada(perfil, telescopio)).toBe(true);
     expect(misionDominada(perfil, planetario)).toBe(false);
+  });
+
+  it('la otra Misión de la Habilidad Dominada aparece Dominada en cuanto se completa', () => {
+    const perfil = jugar(dominarEnTelescopio(), planetario.id, 99);
+    expect(misionDominada(perfil, planetario)).toBe(true);
+    expect(misionDominada(perfil, telescopio)).toBe(true);
   });
 
   it('un Perfil guardado antes del arreglo (o marcado en Modo Familia) conserva todas sus Misiones Dominadas', () => {
