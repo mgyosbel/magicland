@@ -6,8 +6,6 @@
 export const ARTE_PROVISIONAL: ReadonlySet<string> = new Set<string>([
   'accesorios/capa-reloj-helado-chica.webp',
   'accesorios/capa-reloj-helado-chico.webp',
-  'accesorios/varita-telescopio-chica.webp',
-  'accesorios/varita-telescopio-chico.webp',
   'accesorios/sombrero-astronomo-chica.webp',
   'accesorios/sombrero-astronomo-chico.webp',
   'accesorios/sombrero-astronomo-ala-chica.webp',
