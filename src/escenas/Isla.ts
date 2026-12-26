@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { a } from '../domain/gramatica';
 import { destinos, irA, type DatosIsla } from './navegacion';
-import type { Isla, Mision, Parada } from '../contenido';
+import { posicionRepaso, type Isla, type Mision, type Parada } from '../contenido';
 import { gradoActual } from '../domain/grados';
 import { crearArbol, estadoDe, type EstadoHabilidad } from '../domain/habilidades';
 import { disponibilidadJefe, dominadasDeIsla, enumerar, misionDominada } from '../domain/sesion';
@@ -226,8 +226,7 @@ export class EscenaIsla extends Phaser.Scene {
   /** Desafío de Repaso: aparece cuando ya hay algún hechizo Dominado en la Isla. */
   private crearRepaso(): void {
     if (dominadasDeIsla(this.partida.catalogo, this.partida.perfil, this.isla).length === 0) return;
-    const x = 0.82 * ANCHO;
-    const y = 0.3 * ALTO;
+    const { x, y } = this.pos({ posicion: posicionRepaso(this.isla) });
     const medallon = this.add.image(x, y, 'medallon').setDisplaySize(110, 110).setDepth(3);
     this.tweens.add({ targets: medallon, angle: 360, duration: 8000, repeat: -1 });
     const etiqueta = this.add.text(x, y + 82, 'Desafío de Repaso', estiloTexto(28)).setOrigin(0.5).setDepth(15);

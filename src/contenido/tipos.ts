@@ -48,6 +48,13 @@ export interface Posicion {
   y: number;
 }
 
+export const POSICION_REPASO: Posicion = { x: 0.82, y: 0.3 };
+
+/** Dónde se dibuja el Desafío de Repaso de la Isla. */
+export function posicionRepaso(isla: Pick<Isla, 'repaso'>): Posicion {
+  return isla.repaso?.posicion ?? POSICION_REPASO;
+}
+
 export interface Mision {
   id: string;
   nombre: string;
@@ -90,6 +97,8 @@ export interface Isla {
   /** Compañeros coleccionables de la Isla; salen de su Huevo. */
   criaturas?: Criatura[];
   huevo?: Huevo;
+  /** Desafío de Repaso sobre el mapa (por defecto, POSICION_REPASO). */
+  repaso?: { posicion: Posicion };
   /** Rincón Secreto de la Isla: aparece sellado tras vencer al Jefe. */
   rincon?: Rincon;
   /** Historia narrada de la Isla: se escucha al vencer a su Jefe por primera vez. */
