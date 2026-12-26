@@ -10,7 +10,7 @@ Cada isla del archipiélago protege una forma distinta de energía mágica que a
 
 > "Las reglas del club son irrompibles: la magia funciona cuando la mente observa, pregunta y descubre con calma."
 
-Para mantener ese equilibrio, existe desde hace siglos **El Club de la Varita**, una sociedad de jóvenes aprendices que recorren las islas aprendiendo hechizos de cálculo, escritura, naturaleza e idiomas. Cada logro que alcanzan se transforma en una estrella de luz: **Estrellas Azules** cuando dominan la magia numérica y **Estrellas Rojas** cuando descifran los secretos de las palabras y la naturaleza.
+Para mantener ese equilibrio, existe desde hace siglos **El Club de la Varita**, una sociedad de jóvenes aprendices que recorren las islas aprendiendo hechizos de cálculo, escritura, naturaleza e idiomas. Cada logro que alcanzan se transforma en una estrella de luz: **Estrellas Azules** cuando dominan la magia numérica, **Estrellas Rojas** cuando descifran los secretos de las palabras y **Estrellas Verdes** cuando comprenden la naturaleza y el universo.
 
 ## 2. El Hechizo Travieso y la Amenaza del Solsticio
 
@@ -32,7 +32,7 @@ Si el caos continúa cuando llegue la noche más larga del año, el Gran Reloj d
 La protagonista de la historia es una joven **aprendiza del Club de la Varita** (cuyo aspecto puede personalizarse), elegida para viajar de isla en isla y restaurar la energía perdida. A diferencia de los magos solitarios de las leyendas antiguas, nunca viaja sola ni bajo presión: cuenta con dos compañeros inseparables que reflejan su forma de aprender.
 
 * **El Cuervo Guía:** Un pájaro astuto de plumas brillantes que posa sobre los **tejados** del club y acompaña a la aprendiza en cada misión. Nunca la regaña si un hechizo falla; al contrario, le ofrece una pista amable cuando una palabra o una cuenta se resiste, protegiendo siempre su confianza.
-* **La Bicicleta Voladora:** Su medio de transporte entre las islas flotantes, capaz de surcar la noche dejando una estela de luz de luciérnaga. A medida que la aprendiza reúne Estrellas Rojas y Azules, puede mejorar su bicicleta, su **varita**, su **sombrero** y su capa en la tienda del club.
+* **La Bicicleta Voladora:** Su medio de transporte entre las islas flotantes, capaz de surcar la noche dejando una estela de luz de luciérnaga. A medida que la aprendiza reúne Estrellas Azules, Rojas y Verdes, puede mejorar su bicicleta, su **varita**, su **sombrero** y su capa en la tienda del club.
 
 En este mundo, la progresión como heroína de rol nace directamente de su curiosidad. Cada vez que supera un reto breve, gana experiencia y sube su **Nivel de Aprendiza**. Cada hechizo se aprende practicándolo: primero está sellado, hasta que la aprendiza domina los hechizos en los que se apoya; después lo va perfeccionando grado a grado, y cuando lo domina queda escrito para siempre en su **Libro de Hechizos**, desde un *Escudo de Suma* para frenar hechizos traviesos hasta un *Hechizo del Reloj* capaz de ordenar el tiempo.
 
@@ -52,7 +52,7 @@ Un bosque nocturno de **tejados** puntiagudos, faroles apagados y senderos que s
 
 ### El Observatorio del Sol y el Hielo
 
-En la cima nevada del archipiélago se alza un observatorio de cristal rodeado de maquetas de planetas, estrellas y **relojes** astronómicos. En esta isla, la magia consiste en comprender cómo funciona la naturaleza: aplicar calor o frío para provocar **cambios de estado de la materia** (convertir el agua en hielo o derretir la nieve), responder acertijos sobre el **universo** y el viaje de **365 días** de la Tierra alrededor del Sol, ayudar a las criaturas del bosque a prepararse para **hibernar** y observar de cerca a los **insectos** que iluminan la noche.
+En la cima nevada del archipiélago se alza un observatorio de cristal rodeado de maquetas de planetas, estrellas y **relojes** astronómicos. En esta isla, la magia consiste en comprender cómo funciona la naturaleza: aplicar calor o frío para provocar **cambios de estado de la materia** (convertir el agua en hielo o derretir la nieve), responder acertijos sobre el **universo** y el viaje de **365 días** de la Tierra alrededor del Sol, ayudar a las criaturas del bosque a prepararse para **hibernar** y observar de cerca a los **insectos** que iluminan la noche. Cada secreto de la naturaleza y del universo que descubre se convierte en una **Estrella Verde**.
 
 ### La Torre del Portal Inglés
 
@@ -62,7 +62,7 @@ Ubicada en el borde oriental del mapa, esta torre luminosa conecta el archipiél
 
 El Reino de los Saberes Mágicos no termina cuando se enciende la Fiesta del Solsticio. Cada vez que la aprendiza domina un ciclo de conocimientos y sube de nivel, el correo mágico del club entrega un **Nuevo Grimorio** que revela una isla flotante hasta entonces oculta entre las nubes.
 
-De este modo, la historia del juego puede crecer durante todo el curso sin reiniciar jamás la aventura ni perder las **Estrellas Rojas y Azules**, los accesorios desbloqueados ni las habilidades de su varita.
+De este modo, la historia del juego puede crecer durante todo el curso sin reiniciar jamás la aventura ni perder las **Estrellas Azules, Rojas y Verdes**, los accesorios desbloqueados ni las habilidades de su varita.
 
 * **Expansión de ejemplo — *El Archipiélago de las Tablas*:** Una isla de torres cristalinas donde los guardianes proponen multiplicaciones con multiplicadores de dos cifras y números de cuatro cifras para reforzar la agilidad mental.
 * **Expansión de ejemplo — *La Isla de la Primavera*:** Un territorio que emerge cuando los días vuelven a alargarse, trayendo nuevos retos de redacción creativa, ortografía avanzada, ciclos de las plantas y conversaciones más amplias en el Portal Inglés.
