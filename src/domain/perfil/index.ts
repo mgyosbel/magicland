@@ -8,7 +8,7 @@ export * from './personalizacion';
 export * from './perfiles';
 
 /** Versión actual del formato serializado del Perfil. */
-export const VERSION_PERFIL = 3;
+export const VERSION_PERFIL = 4;
 
 export interface Aprendiz {
   nombre: string;
@@ -45,7 +45,7 @@ export function crearPerfil(
     creado,
     aprendiz: { nombre, apariencia: { ...(apariencia ?? APARIENCIA_INICIAL) }, porPersonalizar: !apariencia, accesoriosEquipados: {} },
     habilidades: {},
-    tesoro: { xp: 0, azules: 0, rojas: 0, accesorios: [] },
+    tesoro: { xp: 0, azules: 0, rojas: 0, verdes: 0, accesorios: [] },
     grimoriosActivos: [],
   };
 }
@@ -73,6 +73,8 @@ const MIGRACIONES: Record<number, Migracion> = {
     const { colorSombrero: _s, colorCapa: _c, ...apariencia } = a.apariencia;
     return { ...datos, aprendiz: { ...a, apariencia } };
   },
+  /** v3 → v4: nueva moneda Estrella Verde; los Perfiles existentes empiezan con 0. */
+  3: (datos) => (esObjeto(datos.tesoro) ? { ...datos, tesoro: { verdes: 0, ...datos.tesoro } } : datos),
 };
 
 export function migrar(datos: Record<string, unknown>): Record<string, unknown> | string {
@@ -115,7 +117,7 @@ export function validar(d: Record<string, unknown>): string[] {
   const t = d.tesoro;
   if (!esObjeto(t)) e.push('tesoro: debe ser un objeto');
   else {
-    for (const k of ['xp', 'azules', 'rojas'] as const) if (!esNoNeg(t[k])) e.push(`tesoro.${k}: debe ser un número ≥ 0`);
+    for (const k of ['xp', 'azules', 'rojas', 'verdes'] as const) if (!esNoNeg(t[k])) e.push(`tesoro.${k}: debe ser un número ≥ 0`);
     if (!esListaTextos(t.accesorios)) e.push('tesoro.accesorios: debe ser una lista de textos');
     if (t.criaturas !== undefined && !esListaTextos(t.criaturas)) e.push('tesoro.criaturas: debe ser una lista de textos');
     const h = t.huevo;

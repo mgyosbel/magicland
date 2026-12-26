@@ -13,15 +13,20 @@ import {
 import type { Accesorio } from '../src/contenido';
 
 const capa: Accesorio = { id: 'capa', nombre: 'Capa', ranura: 'capa', precio: { azules: 3 } };
+const capaVerde: Accesorio = { id: 'capa-verde', nombre: 'Capa Verde', ranura: 'capa', precio: { verdes: 6 } };
 const capaRoja: Accesorio = { id: 'capa-roja', nombre: 'Capa Roja', ranura: 'capa', precio: { rojas: 4 } };
 const deJefe: Accesorio = { id: 'corona', nombre: 'Corona', ranura: 'sombrero' };
 
 describe('recompensaMision', () => {
-  it('da Azules en mates, Rojas en lengua y ciencias, ninguna en inglés', () => {
-    expect(recompensaMision('mates', 2)).toMatchObject({ azules: 3, rojas: 0 });
-    expect(recompensaMision('lengua', 2)).toMatchObject({ azules: 0, rojas: 3 });
-    expect(recompensaMision('ciencias', 2)).toMatchObject({ azules: 0, rojas: 3 });
-    expect(recompensaMision('ingles', 2)).toMatchObject({ azules: 0, rojas: 0 });
+  it('da Azules en mates, Rojas en lengua, Verdes en ciencias, ninguna en inglés', () => {
+    expect(recompensaMision('mates', 2)).toMatchObject({ azules: 3, rojas: 0, verdes: 0 });
+    expect(recompensaMision('lengua', 2)).toMatchObject({ azules: 0, rojas: 3, verdes: 0 });
+    expect(recompensaMision('ciencias', 2)).toMatchObject({ azules: 0, rojas: 0, verdes: 3 });
+    expect(recompensaMision('ingles', 2)).toMatchObject({ azules: 0, rojas: 0, verdes: 0 });
+  });
+  it('otorga Verdes sin tocar las demás monedas', () => {
+    const t = completarMision({ ...TESORO_INICIAL, azules: 2, rojas: 1, verdes: 4 }, 'ciencias', 1);
+    expect(t).toMatchObject({ azules: 2, rojas: 1, verdes: 6 });
   });
   it('siempre da algo de XP, incluso con 0 aciertos o valores inválidos', () => {
     expect(recompensaMision('ingles', 0).xp).toBeGreaterThan(0);
@@ -36,7 +41,7 @@ describe('recompensaMision', () => {
 
 describe('otorgar', () => {
   it('nunca resta', () => {
-    const t = otorgar({ ...TESORO_INICIAL, xp: 10, azules: 2, rojas: 2 }, { xp: -100, azules: -1, rojas: -1 });
+    const t = otorgar({ ...TESORO_INICIAL, xp: 10, azules: 2, rojas: 2 }, { xp: -100, azules: -1, rojas: -1, verdes: -1 });
     expect(t).toMatchObject({ xp: 10, azules: 2, rojas: 2 });
   });
   it('completarMision acumula', () => {
@@ -73,16 +78,22 @@ describe('Tienda del Club', () => {
   it('compra con saldo suficiente sin tocar la XP', () => {
     const r = comprarAccesorio(rico, capa);
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 2, rojas: 5, accesorios: ['capa'] });
+    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 2, rojas: 5, verdes: 0, accesorios: ['capa'] });
   });
   it('compra en Estrellas Rojas sin tocar las Azules', () => {
     const r = comprarAccesorio(rico, capaRoja);
     expect(r.ok).toBe(true);
-    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 5, rojas: 1, accesorios: ['capa-roja'] });
+    if (r.ok) expect(r.tesoro).toEqual({ xp: 40, azules: 5, rojas: 1, verdes: 0, accesorios: ['capa-roja'] });
   });
   it('rechaza saldo insuficiente', () => {
     const r = comprarAccesorio({ ...rico, azules: 1 }, capa);
     expect(r.ok === false && r.motivo).toBe('saldo-insuficiente');
+  });
+  it('compra en Estrellas Verdes sin tocar las otras', () => {
+    const r = comprarAccesorio({ ...TESORO_INICIAL, azules: 9, rojas: 9, verdes: 7 }, capaVerde);
+    expect(r).toMatchObject({ ok: true, tesoro: { azules: 9, rojas: 9, verdes: 1, accesorios: ['capa-verde'] } });
+    expect(comprarAccesorio({ ...TESORO_INICIAL, azules: 99, rojas: 99, verdes: 5 }, capaVerde).ok).toBe(false);
+    expect(estadoEnTienda({ ...TESORO_INICIAL, verdes: 2 }, capaVerde)).toMatchObject({ moneda: 'verdes', faltan: 4 });
   });
   it('rechaza Rojas insuficientes aunque sobren Azules', () => {
     const r = comprarAccesorio({ ...rico, azules: 99, rojas: 3 }, capaRoja);

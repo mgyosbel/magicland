@@ -325,7 +325,13 @@ export class EscenaMision extends Phaser.Scene {
     const filas = [
       `★ ${this.sesion.aciertos} de ${total} a la primera`,
       `+${recompensa.xp} XP`,
-      recompensa.azules ? `+${recompensa.azules} Estrellas Azules` : recompensa.rojas ? `+${recompensa.rojas} Estrellas Rojas` : '',
+      recompensa.azules
+        ? `+${recompensa.azules} Estrellas Azules`
+        : recompensa.rojas
+          ? `+${recompensa.rojas} Estrellas Rojas`
+          : recompensa.verdes
+            ? `+${recompensa.verdes} Estrellas Verdes`
+            : '',
       nombreAccesorio ? `🎁 ${nombreAccesorio}` : '',
       coleccionCompleta ? '¡Colección completa!' : '',
     ].filter(Boolean);

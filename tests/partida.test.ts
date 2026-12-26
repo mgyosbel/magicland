@@ -42,7 +42,7 @@ describe('Partida.abrir', () => {
   it('abre el último Perfil usado con todo su progreso', async () => {
     const d = deps();
     const otro = { ...crearPerfil('Leo', 'leo'), grimoriosActivos: [base.id] };
-    const ainoa = { ...crearPerfil('Ainoa', 'ainoa'), grimoriosActivos: [base.id], tesoro: { xp: 300, azules: 7, rojas: 2, accesorios: [] } };
+    const ainoa = { ...crearPerfil('Ainoa', 'ainoa'), grimoriosActivos: [base.id], tesoro: { xp: 300, azules: 7, rojas: 2, verdes: 0, accesorios: [] } };
     await d.almacen.guardar(otro);
     await d.almacen.guardar(ainoa);
     await d.almacen.marcarUltimoUsado('ainoa');
@@ -263,7 +263,7 @@ describe('Partida: varios Perfiles', () => {
 
   it('importar una copia de un Perfil que ya existe avisa y solo lo reemplaza si se pide', async () => {
     const { d, partida } = await conPerfiles('ainoa', 'leo');
-    const copia = { ...crearPerfil('Ainoa', 'ainoa'), grimoriosActivos: [base.id], tesoro: { xp: 999, azules: 0, rojas: 0, accesorios: [] } };
+    const copia = { ...crearPerfil('Ainoa', 'ainoa'), grimoriosActivos: [base.id], tesoro: { xp: 999, azules: 0, rojas: 0, verdes: 0, accesorios: [] } };
     const r = await partida.importarPerfil(copia);
     expect(r).toMatchObject({ ok: false, motivo: 'existe', existente: { id: 'ainoa' } });
     expect(partida.perfil.tesoro.xp).toBe(0);

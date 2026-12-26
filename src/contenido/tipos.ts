@@ -147,6 +147,7 @@ export interface Huevo {
 export interface Precio {
   azules?: number;
   rojas?: number;
+  verdes?: number;
 }
 
 /** Sin precio: solo se obtiene venciendo a un Jefe. */

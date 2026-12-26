@@ -14,7 +14,7 @@ function perfil(accesorios: string[] = [], azules = 0, equipados: Record<string,
   return {
     ...p,
     aprendiz: { ...p.aprendiz, accesoriosEquipados: equipados },
-    tesoro: { xp: 120, azules, rojas: 3, accesorios },
+    tesoro: { xp: 120, azules, rojas: 3, verdes: 0, accesorios },
   };
 }
 
@@ -60,7 +60,7 @@ describe('comprarYEquipar', () => {
     const r = comprarYEquipar(perfil(['capa-a'], 25, { capa: 'capa-a' }), capaB);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.perfil.tesoro).toEqual({ xp: 120, azules: 5, rojas: 3, accesorios: ['capa-a', 'capa-b'] });
+    expect(r.perfil.tesoro).toEqual({ xp: 120, azules: 5, rojas: 3, verdes: 0, accesorios: ['capa-a', 'capa-b'] });
     expect(r.perfil.aprendiz.accesoriosEquipados).toEqual({ capa: 'capa-b' });
   });
 
