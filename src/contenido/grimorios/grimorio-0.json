@@ -7873,6 +7873,74 @@
         "precio": {
           "verdes": 30
         }
+      },
+      "rincon": {
+        "id": "rincon-observatorio",
+        "nombre": "La Cueva de Hielo Azul",
+        "arte": {
+          "sellado": "provisional/rincones/observatorio/rincon-sellado.webp",
+          "abierto": "provisional/rincones/observatorio/rincon-abierto.webp"
+        },
+        "posicion": {
+          "x": 0.8,
+          "y": 0.24
+        },
+        "llave": {
+          "precio": {
+            "verdes": 40
+          },
+          "arte": "provisional/rincones/observatorio/llave.webp"
+        },
+        "estampas": [
+          {
+            "id": "rincon-observatorio-estampa-1",
+            "arte": "provisional/rincones/observatorio/estampa-1.webp",
+            "frase": {
+              "texto": "Bajo la nieve del Observatorio, una puerta de hielo azul brilla.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-observatorio-estampa-2",
+            "arte": "provisional/rincones/observatorio/estampa-2.webp",
+            "frase": {
+              "texto": "Dentro, una estrellita llamada Nevi cayó del cielo y está atrapada en el hielo.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-observatorio-estampa-3",
+            "arte": "provisional/rincones/observatorio/estampa-3.webp",
+            "frase": {
+              "texto": "Nevi quiere volver al cielo, pero tiene mucho frío.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-observatorio-estampa-4",
+            "arte": "provisional/rincones/observatorio/estampa-4.webp",
+            "frase": {
+              "texto": "Tú mueves tu varita y un rayo de sol calienta el hielo.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-observatorio-estampa-5",
+            "arte": "provisional/rincones/observatorio/estampa-5.webp",
+            "frase": {
+              "texto": "El hielo se derrite, gota a gota, y Nevi queda libre.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-observatorio-estampa-6",
+            "arte": "provisional/rincones/observatorio/estampa-6.webp",
+            "frase": {
+              "texto": "Nevi sube por el telescopio y vuelve a brillar entre las estrellas.",
+              "idioma": "es"
+            }
+          }
+        ]
       }
     }
   ],
