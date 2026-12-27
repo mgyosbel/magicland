@@ -6,7 +6,7 @@ import { AlmacenEnMemoria, AlmacenIndexedDB, exportar, importar, type AlmacenPer
 const conProgreso = (): Perfil => ({
   ...crearPerfil('Luna', 'p1'),
   habilidades: { 'mates.suma': { dominada: true }, 'desconocida.x': { dominada: false, grado: 3, extra: [1] } as never },
-  tesoro: { xp: 40, azules: 3, rojas: 1, verdes: 0, accesorios: ['capa'] },
+  tesoro: { xp: 40, azules: 3, rojas: 1, verdes: 0, doradas: 2, accesorios: ['capa'] },
   grimoriosActivos: ['mates-2'],
 });
 
@@ -59,15 +59,32 @@ describe('Estrellas Verdes', () => {
   it('un Perfil antiguo (v3, sin Verdes) se carga con 0 Verdes sin perder nada', () => {
     const viejo = { ...crearPerfil('Ana', 'p1'), version: 3, tesoro: { xp: 70, azules: 5, rojas: 2, accesorios: ['x'] } };
     const r = deserializar(JSON.stringify(viejo));
-    expect(r.ok && r.perfil.tesoro).toEqual({ xp: 70, azules: 5, rojas: 2, verdes: 0, accesorios: ['x'] });
+    expect(r.ok && r.perfil.tesoro).toEqual({ xp: 70, azules: 5, rojas: 2, verdes: 0, doradas: 0, accesorios: ['x'] });
   });
   it('conserva las Verdes al guardar y cargar, y rechaza Verdes negativas', () => {
-    const p = { ...crearPerfil('Ana', 'p1'), tesoro: { xp: 1, azules: 0, rojas: 0, verdes: 8, accesorios: [] } };
+    const p = { ...crearPerfil('Ana', 'p1'), tesoro: { xp: 1, azules: 0, rojas: 0, verdes: 8, doradas: 0, accesorios: [] } };
     const r = deserializar(serializar(p));
     expect(r.ok && r.perfil.tesoro.verdes).toBe(8);
     expect(deserializar(JSON.stringify({ ...p, tesoro: { ...p.tesoro, verdes: -1 } })).ok).toBe(false);
   });
   it('un Perfil nuevo empieza con 0 Verdes', () => {
     expect(crearPerfil('Ana', 'p1').tesoro.verdes).toBe(0);
+  });
+});
+
+describe('Estrellas Doradas', () => {
+  it('un Perfil guardado sin Doradas (v4) se carga con 0 Doradas sin perder nada', () => {
+    const viejo = { ...crearPerfil('Ana', 'p1'), version: 4, tesoro: { xp: 70, azules: 5, rojas: 2, verdes: 3, accesorios: ['x'] } };
+    const r = deserializar(JSON.stringify(viejo));
+    expect(r.ok && r.perfil.tesoro).toEqual({ xp: 70, azules: 5, rojas: 2, verdes: 3, doradas: 0, accesorios: ['x'] });
+  });
+  it('conserva las Doradas al exportar e importar, y rechaza Doradas negativas', () => {
+    const p = { ...crearPerfil('Ana', 'p1'), tesoro: { xp: 1, azules: 0, rojas: 0, verdes: 0, doradas: 9, accesorios: [] } };
+    const r = importar(exportar(p));
+    expect(r.ok && r.perfil.tesoro.doradas).toBe(9);
+    expect(deserializar(JSON.stringify({ ...p, tesoro: { ...p.tesoro, doradas: -1 } })).ok).toBe(false);
+  });
+  it('un Perfil nuevo empieza con 0 Doradas', () => {
+    expect(crearPerfil('Ana', 'p1').tesoro.doradas).toBe(0);
   });
 });

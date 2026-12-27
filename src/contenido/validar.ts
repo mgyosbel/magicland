@@ -347,15 +347,16 @@ class Validador {
     return accesorio;
   }
 
-  /** Un precio se paga en una sola moneda: Estrellas Azules, Rojas o Verdes. */
+  /** Un precio se paga en una sola moneda: Estrellas Azules, Rojas, Verdes o Doradas. */
   private precio(valor: unknown, ruta: string): Precio {
     const p = this.objeto(valor, ruta) ?? {};
     const precio: Precio = {};
     if (p.azules !== undefined) precio.azules = this.entero(p, 'azules', ruta);
     if (p.rojas !== undefined) precio.rojas = this.entero(p, 'rojas', ruta);
     if (p.verdes !== undefined) precio.verdes = this.entero(p, 'verdes', ruta);
-    if ([p.azules, p.rojas, p.verdes].filter((x) => x !== undefined).length !== 1)
-      this.error(ruta, 'debe tener exactamente una moneda: azules, rojas o verdes');
+    if (p.doradas !== undefined) precio.doradas = this.entero(p, 'doradas', ruta);
+    if ([p.azules, p.rojas, p.verdes, p.doradas].filter((x) => x !== undefined).length !== 1)
+      this.error(ruta, 'debe tener exactamente una moneda: azules, rojas, verdes o doradas');
     return precio;
   }
 

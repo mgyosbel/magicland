@@ -23,7 +23,7 @@ El progreso académico se representa directamente como evolución de personaje. 
 El sistema RPG se articula en cuatro componentes interconectados (los términos siguen `GLOSSARY.md`):
 
 1. **Experiencia (XP) y Nivel de Aprendiz:** Toda Misión completada otorga XP general que sube el Nivel de Aprendiz, independientemente de la materia. El Nivel es solo motivacional y **nunca bloquea contenido**.
-2. **Triple moneda de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, las de Lengua **Estrellas Rojas** y las de Ciencias **Estrellas Verdes**, replicando el sistema de recompensas de sus cuadernos. Inglés otorga solo XP y Accesorios. Las Estrellas solo se gastan en la Tienda del Club.
+2. **Cuatro monedas de estrellas:** Las Misiones de Matemáticas otorgan **Estrellas Azules**, las de Lengua **Estrellas Rojas**, las de Ciencias **Estrellas Verdes** y las de Inglés **Estrellas Doradas**, replicando el sistema de recompensas de sus cuadernos. Las Estrellas solo se gastan en la Tienda del Club.
 3. **Árbol de Habilidades:** Cada Habilidad es una competencia académica real. Forman un grafo global de **Prerrequisitos** que puede cruzar materias y Grimorios (ver ADR 0001).
 4. **Tienda del Club y Baúl del Aprendiz:** La Tienda del Club es una parada del Archipiélago (no es una Isla) donde las Estrellas se canjean por Accesorios cosméticos (varita, sombrero, capa y Bicicleta Voladora). Cada Grimorio puede añadir Accesorios; los del Juego Base cuestan entre 10 y 40 Estrellas Azules (una Misión da de 1 a 5). El **Jefe** de cada Isla otorga uno único no comprable.
    * La Tienda **solo vende**: lo comprado queda en el **Baúl del Aprendiz** y se Equipa al comprarlo. Ganar el Accesorio de un Jefe no lo Equipa: se Equipa desde el Baúl.
@@ -110,6 +110,8 @@ La Isla tiene **7 Paradas** (1 de Estados de la materia y 2 de cada una de las o
 ### Inglés (La Torre del Portal Inglés)
 
 * **Minijuego exploratorio opcional:** Diálogos cortos con audio y apoyo visual sobre saludos, objetos cotidianos y vocabulario de invierno, diseñados para despertar curiosidad e interés por el idioma sin penalizaciones.
+* **Retos:** las opciones son solo texto, sin emojis, y todo lo que está en inglés lleva su Locución.
+* Las Misiones de Inglés otorgan Estrellas Doradas.
 
 ## 4. Arquitectura Modular y Sistema de Grimorios
 

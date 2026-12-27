@@ -16,6 +16,7 @@ export const PALETA = {
   estrellaAzul: '#7ab8ff',
   estrellaRoja: '#ff7a8a',
   estrellaVerde: '#7ee08a',
+  estrellaDorada: '#f6b73c',
 } as const;
 
 export const FUENTE = '"Baloo 2", "Comic Sans MS", "Trebuchet MS", sans-serif';
