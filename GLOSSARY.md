@@ -152,12 +152,15 @@ Moneda obtenida en Misiones de Lengua.
 **Estrella Verde**:
 Moneda obtenida en Misiones de Ciencias.
 
+**Estrella Dorada**:
+Moneda obtenida en Misiones de Inglés; se muestra en color oro.
+
 **Accesorio**:
 Mejora cosmética para la varita, el sombrero, la capa o la Bicicleta Voladora.
 _Avoid_: Ítem, objeto, equipo
 
 **Tienda del Club**:
-Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Cada precio va en una sola moneda (Estrellas Azules, Rojas o Verdes). Solo vende: lo comprado se lleva al Baúl del Aprendiz.
+Parada del Archipiélago (no es una Isla) donde se canjean Estrellas; es la única forma de gastar Estrellas. Cada precio va en una sola moneda (Estrellas Azules, Rojas, Verdes o Doradas). Solo vende: lo comprado se lleva al Baúl del Aprendiz.
 _Avoid_: Tienda, mercado
 
 **Baúl del Aprendiz**:

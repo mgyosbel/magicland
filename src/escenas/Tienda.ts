@@ -18,9 +18,10 @@ const ANCHO_TARJETA = 430;
 const ALTO_TARJETA = 280;
 const SEPARACION = 24;
 
-/** Primero lo que se paga en Azules, luego en Rojas y luego en Verdes; dentro de cada moneda, de más barato a más caro. Los del Jefe, al final. */
+/** Primero lo que se paga en Azules, luego en Rojas y luego en Verdes y luego en Doradas; dentro de cada moneda, de más barato a más caro. Los del Jefe, al final. */
 function ordenPrecio(a: Accesorio): number {
   if (!a.precio) return Infinity;
+  if (a.precio.doradas !== undefined) return 3e6 + a.precio.doradas;
   if (a.precio.verdes !== undefined) return 2e6 + a.precio.verdes;
   return a.precio.rojas !== undefined ? 1e6 + a.precio.rojas : (a.precio.azules ?? 0);
 }
@@ -32,9 +33,10 @@ const COLOR_MONEDA: Record<Moneda, string> = {
   azules: PALETA.estrellaAzul,
   rojas: PALETA.estrellaRoja,
   verdes: PALETA.estrellaVerde,
+  doradas: PALETA.estrellaDorada,
 };
 
-/** La Tienda del Club: se compran Accesorios, Huevos de Criatura y Llaves Mágicas con Estrellas Azules, Rojas o Verdes. */
+/** La Tienda del Club: se compran Accesorios, Huevos de Criatura y Llaves Mágicas con Estrellas Azules, Rojas, Verdes o Doradas. */
 export class EscenaTienda extends Phaser.Scene {
   private datos: DatosTienda = {};
   private partida!: Partida;
@@ -73,11 +75,12 @@ export class EscenaTienda extends Phaser.Scene {
 
     new Boton(this, 170, 76, { ancho: 260, alto: 120, texto: '← Volver', tamano: 44, color: 0xe08a1e, alPulsar: () => this.volver() });
     this.add.text(ANCHO / 2, 76, '🛍️  Tienda del Club', estiloTexto(72, '#ffd45e')).setOrigin(0.5);
-    this.add.existing(panel(this, ANCHO - 300, 76, 540, 110));
+    this.add.existing(panel(this, ANCHO - 310, 76, 580, 110));
     this.estrellas = {
-      azules: this.add.text(ANCHO - 470, 76, '', estiloTexto(48, COLOR_MONEDA.azules)).setOrigin(0.5),
-      rojas: this.add.text(ANCHO - 300, 76, '', estiloTexto(48, COLOR_MONEDA.rojas)).setOrigin(0.5),
-      verdes: this.add.text(ANCHO - 130, 76, '', estiloTexto(48, COLOR_MONEDA.verdes)).setOrigin(0.5),
+      azules: this.add.text(ANCHO - 525, 76, '', estiloTexto(44, COLOR_MONEDA.azules)).setOrigin(0.5),
+      rojas: this.add.text(ANCHO - 382, 76, '', estiloTexto(44, COLOR_MONEDA.rojas)).setOrigin(0.5),
+      verdes: this.add.text(ANCHO - 239, 76, '', estiloTexto(44, COLOR_MONEDA.verdes)).setOrigin(0.5),
+      doradas: this.add.text(ANCHO - 96, 76, '', estiloTexto(44, COLOR_MONEDA.doradas)).setOrigin(0.5),
     };
 
     this.pintarTarjetas();
@@ -90,6 +93,7 @@ export class EscenaTienda extends Phaser.Scene {
     this.estrellas.azules.setText(`★ ${tesoro.azules}`);
     this.estrellas.rojas.setText(`★ ${tesoro.rojas}`);
     this.estrellas.verdes.setText(`★ ${tesoro.verdes}`);
+    this.estrellas.doradas.setText(`★ ${tesoro.doradas}`);
     const llaves: Articulo[] = this.partida.llavesEnTienda.map((isla) => ({ tipo: 'llave', isla }));
     const huevos: Articulo[] = this.partida.islas.filter((i) => i.huevo).map((isla) => ({ tipo: 'huevo', isla }));
     const accesorios: Articulo[] = [...this.partida.accesorios]

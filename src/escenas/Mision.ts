@@ -331,7 +331,9 @@ export class EscenaMision extends Phaser.Scene {
           ? `+${recompensa.rojas} Estrellas Rojas`
           : recompensa.verdes
             ? `+${recompensa.verdes} Estrellas Verdes`
-            : '',
+            : recompensa.doradas
+              ? `+${recompensa.doradas} Estrellas Doradas`
+              : '',
       nombreAccesorio ? `🎁 ${nombreAccesorio}` : '',
       coleccionCompleta ? '¡Colección completa!' : '',
     ].filter(Boolean);

@@ -180,7 +180,7 @@ export function abrirModoFamilia(partida: Partida, alCerrar: (cambioPerfil: bool
     const reforzar = resumen.filter((h) => h.reforzar);
     const t = partida.perfil.tesoro;
     return [
-      el('div', { clase: 'tarjeta saldo' }, `${t.xp} XP · ★ ${t.azules} Azules · ★ ${t.rojas} Rojas · ★ ${t.verdes} Verdes`),
+      el('div', { clase: 'tarjeta saldo' }, `${t.xp} XP · ★ ${t.azules} Azules · ★ ${t.rojas} Rojas · ★ ${t.verdes} Verdes · ★ ${t.doradas} Doradas`),
       reforzar.length
         ? el(
             'div',

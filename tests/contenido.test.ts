@@ -74,14 +74,18 @@ describe('validarGrimorio', () => {
     const r = validarGrimorio(d);
     expect(r.ok).toBe(false);
     if (!r.ok) {
-      expect(r.errores).toContain(`accesorios[${i}].precio: debe tener exactamente una moneda: azules, rojas o verdes`);
-      expect(r.errores).toContain('islas[0].huevo.precio: debe tener exactamente una moneda: azules, rojas o verdes');
+      expect(r.errores).toContain(`accesorios[${i}].precio: debe tener exactamente una moneda: azules, rojas, verdes o doradas`);
+      expect(r.errores).toContain('islas[0].huevo.precio: debe tener exactamente una moneda: azules, rojas, verdes o doradas');
     }
     const ok = copia();
     ok.accesorios[i].precio = { rojas: 5 };
     expect(valido(ok).accesorios[i]?.precio).toEqual({ rojas: 5 });
     ok.accesorios[i].precio = { verdes: 5 };
     expect(valido(ok).accesorios[i]?.precio).toEqual({ verdes: 5 });
+    ok.accesorios[i].precio = { doradas: 5 };
+    expect(valido(ok).accesorios[i]?.precio).toEqual({ doradas: 5 });
+    ok.islas[0].huevo.precio = { doradas: 4 };
+    expect(valido(ok).islas[0]?.huevo?.precio).toEqual({ doradas: 4 });
   });
 
   it('comprueba el Accesorio y los Retos del Jefe', () => {

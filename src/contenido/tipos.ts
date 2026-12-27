@@ -157,6 +157,7 @@ export interface Precio {
   azules?: number;
   rojas?: number;
   verdes?: number;
+  doradas?: number;
 }
 
 /** Sin precio: solo se obtiene venciendo a un Jefe. */
