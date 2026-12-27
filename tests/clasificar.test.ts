@@ -3,6 +3,7 @@ import { crearRng } from '../src/mecanicas/azar';
 import { clasificar, construir, segmentosIniciales, segmentosPista, type ParametrosClasificar } from '../src/mecanicas/clasificar/generador';
 import { GRADOS_MUESTRA } from '../src/mecanicas/clasificar/muestra';
 import { MECANICAS_DISPONIBLES } from '../src/mecanicas/registro';
+import { locucionesDeGrado } from '../src/contenido/locuciones';
 
 function leer(p: Record<string, unknown>): ParametrosClasificar {
   const r = clasificar.leerParametros(p);
@@ -119,5 +120,28 @@ describe('Grimorio: Eco Fuerte', () => {
     const g = (await import('../src/contenido/grimorios/grimorio-0.json')).default as { habilidades: { id: string; grados: { parametros: Record<string, unknown> }[] }[] };
     const h = g.habilidades.find((x) => x.id === 'lengua.acentuacion')!;
     expect(h.grados[0]!.parametros.resaltarTonica).toBe(true);
+  });
+
+  describe('en inglés', () => {
+    const p = { columnas: ['Casa', 'Cole'], pista: 'ninguna', retos: [{ texto: 'bed', idioma: 'en', columna: 'Casa' }, { texto: 'pizarra', columna: 'Cole' }] };
+
+    it('cada elemento acepta idioma (por defecto es) y el Reto lo conserva', () => {
+      const leidos = leer(p);
+      expect(construir(leidos, leidos.retos[0]!).idioma).toBe('en');
+      expect(construir(leidos, leidos.retos[1]!).idioma).toBe('es');
+    });
+
+    it('rechaza un idioma desconocido', () => {
+      const r = clasificar.leerParametros({ ...p, retos: [{ texto: 'lit', idioma: 'fr', columna: 'Casa' }] });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errores.join(' ')).toMatch(/retos\[0\]\.idioma/);
+    });
+
+    it('recoge cada elemento con su idioma', () => {
+      expect(locucionesDeGrado({ numero: 1, descripcion: '', mecanica: 'clasificar', parametros: p })).toEqual([
+        { texto: 'bed', idioma: 'en' },
+        { texto: 'pizarra', idioma: 'es' },
+      ]);
+    });
   });
 });

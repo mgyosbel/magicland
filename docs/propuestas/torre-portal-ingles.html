@@ -1,0 +1,289 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Propuesta: La Torre del Portal Inglés</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:980px;margin:auto;padding:24px;background:#f4f1fb;color:#2a2440;line-height:1.5}
+h1{color:#5b3fa8}h2{color:#3a6fa8;border-bottom:3px solid #c9b8f0;padding-bottom:4px;margin-top:40px}h3{color:#7a4fb0}
+.card{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 4px #0001}
+.id{display:inline-block;background:#5b3fa8;color:#fff;border-radius:6px;padding:0 8px;font-weight:bold;font-size:.85em;margin-right:6px}
+.frag{border-radius:6px;padding:1px 5px}.frag.en{background:#dcecff;color:#1d5f9a;font-style:italic}.frag.es{background:#fdeede}
+sup{font-size:.65em;color:#888;margin-left:2px}
+.ok{background:#d8f5d8;border:2px solid #3a9a3a;font-weight:bold}.op{display:inline-block;border:1px solid #ccc;border-radius:8px;padding:2px 10px;margin:3px}
+.pista{color:#6a5a30;font-size:.92em}.pista::before{content:"Cuervo (si el motor lo permite): "; font-weight:bold}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}th{background:#ece6fa}
+.nota{background:#fff7d6;border-left:4px solid #e0b000;padding:8px 12px}.res{color:#2b7a2b;font-weight:bold}
+.tec{background:#eef6ff;border-left:4px solid #3a6fa8}
+</style></head><body>
+<h1>Propuesta: La Torre del Portal Inglés</h1>
+<p class="nota"><b>Versión 2 — aprobada por la familia con cambios aplicados.</b> Cada elemento tiene un código (por ejemplo <b>R-H2-G1-3</b>, <b>P-4</b>, <b>A-2</b>) para comentar. Cada trozo de texto hablado lleva su idioma: <span class='frag es'>español<sup>es</sup></span> o <span class='frag en'>inglés<sup>en</sup></span>, y cada trozo tiene su propia Locución en ese idioma. La respuesta correcta va en verde. Los Retos no llevan emojis.</p>
+
+<h2>1. Resumen narrativo</h2>
+<div class="card"><span class="id">N-1</span><b>La Isla.</b> En el borde oriental del Archipiélago se alza una torre luminosa de piedra lila con un gran arco en lo alto: el Portal Inglés, que une las Islas con tierras lejanas.</div>
+<div class="card"><span class="id">N-2</span><b>La guardiana: Miss Bell.</b> Una campana mágica de bronce con gafitas redondas y un lazo azul, que tintinea al hablar. Habla despacio, mezcla español e inglés y siempre dice «Well done!» cuando aciertas.</div>
+<div class="card"><span class="id">N-3</span><b>El conflicto.</b> El Invierno Infinito revuelve los carteles de la torre: cambian de idioma solos y sus ecos suenan confusos. Por eso los visitantes de otros reinos, que traen farolillos para la Fiesta del Solsticio, no entienden los carteles y no pueden cruzar el Portal.</div>
+<div class="card"><span class="id">N-4</span><b>El Amuleto Traductor.</b> En la primera Parada, Miss Bell te da el Amuleto Traductor (objeto de la historia, no es un Accesorio): una pequeña concha con forma de oreja que te ayuda a escuchar las palabras en inglés. Con él ordenas los carteles, uno a uno, y abres paso a los visitantes.</div>
+<div class="card"><span class="id">N-5</span><b>Bienvenida (texto en la Isla):</b> «¡Te damos la bienvenida a la Torre del Portal Inglés! Toca una parada que brille.»</div>
+
+<h2>2. Paradas y Misiones</h2><table><tr><th>#</th><th>Parada (id)</th><th>Misión</th><th>Habilidad</th><th>Arte de la Parada</th><th>Texto de la Misión</th></tr>
+<tr><td><span class='id'>P-1</span></td><td><code>puerta-campana</code></td><td>La campana de bienvenida</td><td><code>ingles.greetings</code></td><td>Puerta de la torre con Miss Bell colgada de un arco de piedra lila; aquí recibes el Amuleto Traductor.</td><td>Miss Bell te saluda y te da el Amuleto Traductor. ¡Aprende a saludar!</td></tr>
+<tr><td><span class='id'>P-2</span></td><td><code>mercadillo</code></td><td>El mercadillo de los visitantes</td><td><code>ingles.everyday-things</code></td><td>Puestecitos con toldos de rayas, cestas con libros, tazas y pelotas.</td><td>Los visitantes no saben cómo se llaman sus cosas. Ayúdales.</td></tr>
+<tr><td><span class='id'>P-3</span></td><td><code>casita-viajera</code></td><td>La casita de los viajeros</td><td><code>ingles.everyday-things</code></td><td>Una casita de madera con camas, mesa y una ventana redonda, junto a una pequeña escuela.</td><td>Ordena qué cosas son de casa y cuáles del cole.</td></tr>
+<tr><td><span class='id'>P-4</span></td><td><code>perchero-nevado</code></td><td>El perchero nevado</td><td><code>ingles.winter-words</code></td><td>Un perchero alto lleno de gorros, bufandas y guantes cubiertos de nieve.</td><td>Los viajeros tienen frío. Encuentra su ropa de invierno.</td></tr>
+<tr><td><span class='id'>P-5</span></td><td><code>muneco-de-nieve</code></td><td>El muñeco de nieve parlante</td><td><code>ingles.winter-words</code></td><td>Un muñeco de nieve con bufanda roja y sombrero junto a un estanque helado.</td><td>El muñeco de nieve mezcla el invierno y el verano. Pon cada cosa en su estación.</td></tr>
+<tr><td><span class='id'>P-6</span></td><td><code>banco-amigos</code></td><td>El banco de los amigos</td><td><code>ingles.friends-feelings</code></td><td>Un banco de piedra bajo un farol, con niños de otros reinos sentados.</td><td>Pregunta a los visitantes cómo se sienten.</td></tr>
+<tr><td><span class='id'>P-7</span></td><td><code>balcon-farolillos</code></td><td>El balcón de los farolillos</td><td><code>ingles.friends-feelings</code></td><td>Un balcón alto con farolillos de colores apagados que se encienden con palabras amables.</td><td>Enciende los farolillos con palabras de amistad.</td></tr>
+</table><p>Orden sugerido en el mapa: de la puerta (abajo) subiendo en espiral hasta el balcón, con el Jefe en lo alto del Portal.</p>
+<h2>3. Habilidades y Retos</h2>
+<p>Total: Greetings 17, Everyday things 11 + 12 palabras para clasificar, Winter words 11 + 12 palabras para clasificar, Friends &amp; feelings 15.
+Todas las opciones de <code>elegir</code> están entre 2 y 6 (máximo del motor). En <code>clasificar</code> cada Reto es <b>una sola palabra</b> que se lleva a una de 2 columnas (el motor admite 2–4); la palabra tiene su propio botón de leer, así que no hay frase larga.</p>
+<p class="nota">El Cuervo Guía hoy solo da un ánimo genérico al fallar en <code>elegir</code> («¡Casi! Prueba otra vez.») y en <code>clasificar</code> con pista <code>ninguna</code>. Las pistas propias de cada Reto quedan escritas para cuando el motor las admita (ver Notas técnicas, NT-3).</p>
+<h3><span class='id'>H1</span>Greetings (Saludos) — <code>ingles.greetings</code></h3><p>Saludar, despedirse y las palabras amables.</p>
+<h4><span class='id'>H1-G1</span>G1: elegir · modo unica — Inglés → español. Opciones en español.</h4>
+<div class='card'><span class='id'>R-H1-G1-1</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Hello?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Hola</span><span class='op'>Adiós</span><span class='op'>Gracias</span>
+<div class='pista'>Es lo primero que dices al encontrarte con alguien.</div></div>
+<div class='card'><span class='id'>R-H1-G1-2</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Goodbye?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Adiós</span><span class='op'>Hola</span><span class='op'>Por favor</span>
+<div class='pista'>Lo dices cuando te vas a casa.</div></div>
+<div class='card'><span class='id'>R-H1-G1-3</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Good morning?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Buenos días</span><span class='op'>Buenas noches</span><span class='op'>Buenas tardes</span>
+<div class='pista'>Morning es la mañana, cuando sale el sol.</div></div>
+<div class='card'><span class='id'>R-H1-G1-4</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Good night?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Buenas noches</span><span class='op'>Buenos días</span><span class='op'>Hola</span>
+<div class='pista'>Night es la noche, la hora de dormir.</div></div>
+<div class='card'><span class='id'>R-H1-G1-5</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Thank you?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Gracias</span><span class='op'>Perdón</span><span class='op'>Hola</span>
+<div class='pista'>Lo dices cuando alguien te da un regalo.</div></div>
+<div class='card'><span class='id'>R-H1-G1-6</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Please?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Por favor</span><span class='op'>Gracias</span><span class='op'>Adiós</span>
+<div class='pista'>Es la palabra mágica para pedir algo.</div></div>
+<div class='card'><span class='id'>R-H1-G1-7</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Sorry?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>Perdón</span><span class='op'>Gracias</span><span class='op'>Hola</span>
+<div class='pista'>Lo dices si pisas a alguien sin querer.</div></div>
+<h4><span class='id'>H1-G2</span>G2: elegir · modo unica (diálogo) — Pregunta o frase → respuesta. Opciones en inglés.</h4>
+<div class='card'><span class='id'>R-H1-G2-1</span><b>Enunciado:</b> <span class='frag es'>Te dicen:<sup>es</sup></span> <span class='frag en'>Hello!<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Hello!</span><span class='op'>Goodbye!</span><span class='op'>Good night!</span>
+<div class='pista'>Si te saludan, saludas tú también.</div></div>
+<div class='card'><span class='id'>R-H1-G2-2</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>What is your name?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>My name is Luna.</span><span class='op'>I am fine.</span><span class='op'>Thank you.</span>
+<div class='pista'>Name es nombre. Te preguntan cómo te llamas.</div></div>
+<div class='card'><span class='id'>R-H1-G2-3</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>How are you?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>I am fine, thank you.</span><span class='op'>My name is Luna.</span><span class='op'>Goodbye.</span>
+<div class='pista'>Te preguntan cómo estás.</div></div>
+<div class='card'><span class='id'>R-H1-G2-4</span><b>Enunciado:</b> <span class='frag es'>Te dicen:<sup>es</sup></span> <span class='frag en'>Thank you!<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>You are welcome.</span><span class='op'>Good morning.</span><span class='op'>Sorry.</span>
+<div class='pista'>Te dan las gracias: responde «de nada».</div></div>
+<div class='card'><span class='id'>R-H1-G2-5</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>How old are you?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>I am seven.</span><span class='op'>I am fine.</span><span class='op'>My name is Luna.</span>
+<div class='pista'>Old habla de la edad: ¿cuántos años tienes?</div></div>
+<div class='card'><span class='id'>R-H1-G2-6</span><b>Enunciado:</b> <span class='frag es'>Te dicen:<sup>es</sup></span> <span class='frag en'>Goodbye!<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Bye bye!</span><span class='op'>Hello!</span><span class='op'>Good morning!</span>
+<div class='pista'>Alguien se va: despídete tú también.</div></div>
+<h4><span class='id'>H1-G3</span>G3: elegir · modo multiple — Elige todas las de un grupo. Opciones en inglés.</h4>
+<div class='card'><span class='id'>R-H1-G3-1</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles son saludos?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Hello</span><span class='op ok'>Good morning</span><span class='op'>Cat</span><span class='op ok'>Hi</span><span class='op'>Blue</span>
+<div class='pista'>Cat es un animal y blue es un color.</div></div>
+<div class='card'><span class='id'>R-H1-G3-2</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles son despedidas?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Goodbye</span><span class='op ok'>Bye bye</span><span class='op'>Hello</span><span class='op ok'>See you</span><span class='op'>Hi</span>
+<div class='pista'>Las despedidas se dicen al irte.</div></div>
+<div class='card'><span class='id'>R-H1-G3-3</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles son palabras amables?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Please</span><span class='op ok'>Thank you</span><span class='op'>Dog</span><span class='op ok'>Sorry</span><span class='op'>Red</span>
+<div class='pista'>Dog es un animal y red es un color.</div></div>
+<div class='card'><span class='id'>R-H1-G3-4</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles dices al saludar por la mañana, la tarde o la noche?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Good morning</span><span class='op ok'>Good night</span><span class='op'>Apple</span><span class='op ok'>Good afternoon</span>
+<div class='pista'>Apple es una fruta.</div></div>
+<h3><span class='id'>H2</span>Everyday things (Cosas de cada día) — <code>ingles.everyday-things</code></h3><p>Objetos de casa y del cole.</p>
+<h4><span class='id'>H2-G1</span>G1: elegir · modo unica — Inglés → español.</h4>
+<div class='card'><span class='id'>R-H2-G1-1</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Book?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>libro</span><span class='op'>mesa</span><span class='op'>pelota</span>
+<div class='pista'>Tiene páginas y cuentos.</div></div>
+<div class='card'><span class='id'>R-H2-G1-2</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Pencil?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>lápiz</span><span class='op'>silla</span><span class='op'>taza</span>
+<div class='pista'>Sirve para escribir y dibujar.</div></div>
+<div class='card'><span class='id'>R-H2-G1-3</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Bed?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>cama</span><span class='op'>puerta</span><span class='op'>libro</span>
+<div class='pista'>Ahí duermes cada noche.</div></div>
+<div class='card'><span class='id'>R-H2-G1-4</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Chair?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>silla</span><span class='op'>ventana</span><span class='op'>lápiz</span>
+<div class='pista'>Te sientas en ella.</div></div>
+<div class='card'><span class='id'>R-H2-G1-5</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Cup?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>taza</span><span class='op'>cama</span><span class='op'>mochila</span>
+<div class='pista'>Bebes leche en ella.</div></div>
+<div class='card'><span class='id'>R-H2-G1-6</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Ball?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>pelota</span><span class='op'>mesa</span><span class='op'>puerta</span>
+<div class='pista'>Es redonda y rebota.</div></div>
+<h4><span class='id'>H2-G2</span>G2: elegir · modo unica — Español → inglés (cada opción suena en inglés).</h4>
+<div class='card'><span class='id'>R-H2-G2-1</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>mesa<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>table</span><span class='op'>door</span><span class='op'>bag</span>
+<div class='pista'>Comes sobre ella. Empieza por t.</div></div>
+<div class='card'><span class='id'>R-H2-G2-2</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>puerta<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>door</span><span class='op'>window</span><span class='op'>cup</span>
+<div class='pista'>Se abre para entrar. Empieza por d.</div></div>
+<div class='card'><span class='id'>R-H2-G2-3</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>ventana<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>window</span><span class='op'>chair</span><span class='op'>ball</span>
+<div class='pista'>Por ella entra la luz. Empieza por w.</div></div>
+<div class='card'><span class='id'>R-H2-G2-4</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>mochila<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>bag</span><span class='op'>bed</span><span class='op'>book</span>
+<div class='pista'>Llevas tus cosas al cole. Empieza por b y es corta.</div></div>
+<div class='card'><span class='id'>R-H2-G2-5</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>manzana<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>apple</span><span class='op'>pencil</span><span class='op'>table</span>
+<div class='pista'>Es una fruta roja. Empieza por a.</div></div>
+<h4><span class='id'>H2-G3</span>G3: clasificar · 2 columnas · pista ninguna — Una palabra por Reto; tocas la columna.</h4>
+<div class='card'>Columnas: <b>Casa</b> | <b>Cole</b> (rótulos en español, sin Locución). Cada palabra es un Reto, con Locución en inglés.<table><tr><th>#</th><th>Palabra</th><th>Columna correcta</th></tr>
+<tr><td><span class='id'>R-H2-G3-1</span></td><td><span class='frag en'>bed<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-2</span></td><td><span class='frag en'>sofa<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-3</span></td><td><span class='frag en'>bath<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-4</span></td><td><span class='frag en'>kitchen<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-5</span></td><td><span class='frag en'>cup<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-6</span></td><td><span class='frag en'>pillow<sup>en</sup></span> </td><td class='ok'>Casa</td></tr>
+<tr><td><span class='id'>R-H2-G3-7</span></td><td><span class='frag en'>pencil<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+<tr><td><span class='id'>R-H2-G3-8</span></td><td><span class='frag en'>teacher<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+<tr><td><span class='id'>R-H2-G3-9</span></td><td><span class='frag en'>classroom<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+<tr><td><span class='id'>R-H2-G3-10</span></td><td><span class='frag en'>crayon<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+<tr><td><span class='id'>R-H2-G3-11</span></td><td><span class='frag en'>desk<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+<tr><td><span class='id'>R-H2-G3-12</span></td><td><span class='frag en'>ruler<sup>en</sup></span> </td><td class='ok'>Cole</td></tr>
+</table></div>
+<h3><span class='id'>H3</span>Winter words (Palabras de invierno) — <code>ingles.winter-words</code></h3><p>Ropa y cosas del invierno.</p>
+<h4><span class='id'>H3-G1</span>G1: elegir · modo unica — Inglés → español.</h4>
+<div class='card'><span class='id'>R-H3-G1-1</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Snow?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>nieve</span><span class='op'>sol</span><span class='op'>lluvia</span>
+<div class='pista'>Es blanca, fría y cae del cielo en invierno.</div></div>
+<div class='card'><span class='id'>R-H3-G1-2</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Cold?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>frío</span><span class='op'>calor</span><span class='op'>viento</span>
+<div class='pista'>Lo sientes cuando necesitas abrigo.</div></div>
+<div class='card'><span class='id'>R-H3-G1-3</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Hat?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>gorro</span><span class='op'>bufanda</span><span class='op'>guantes</span>
+<div class='pista'>Se pone en la cabeza.</div></div>
+<div class='card'><span class='id'>R-H3-G1-4</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Snowman?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>muñeco de nieve</span><span class='op'>copo de nieve</span><span class='op'>trineo</span>
+<div class='pista'>Snow + man: un señor hecho de nieve.</div></div>
+<div class='card'><span class='id'>R-H3-G1-5</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Scarf?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>bufanda</span><span class='op'>abrigo</span><span class='op'>bota</span>
+<div class='pista'>Se enrolla en el cuello.</div></div>
+<div class='card'><span class='id'>R-H3-G1-6</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Ice?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>hielo</span><span class='op'>agua</span><span class='op'>nube</span>
+<div class='pista'>Agua tan fría que se pone dura.</div></div>
+<h4><span class='id'>H3-G2</span>G2: elegir · modo unica — Español → inglés.</h4>
+<div class='card'><span class='id'>R-H3-G2-1</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>abrigo<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>coat</span><span class='op'>hat</span><span class='op'>boots</span>
+<div class='pista'>Te lo pones encima de la ropa.</div></div>
+<div class='card'><span class='id'>R-H3-G2-2</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>guantes<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>gloves</span><span class='op'>scarf</span><span class='op'>snow</span>
+<div class='pista'>Van en las manos.</div></div>
+<div class='card'><span class='id'>R-H3-G2-3</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>copo de nieve<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>snowflake</span><span class='op'>snowman</span><span class='op'>ice</span>
+<div class='pista'>Snow + flake, pequeñito.</div></div>
+<div class='card'><span class='id'>R-H3-G2-4</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>botas<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>boots</span><span class='op'>coat</span><span class='op'>cold</span>
+<div class='pista'>Van en los pies.</div></div>
+<div class='card'><span class='id'>R-H3-G2-5</span><b>Enunciado:</b> <span class='frag es'>¿Cómo se dice<sup>es</sup></span> <span class='frag es'>invierno<sup>es</sup></span> <span class='frag es'>en inglés?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>winter</span><span class='op'>summer</span><span class='op'>snow</span>
+<div class='pista'>La estación del frío.</div></div>
+<h4><span class='id'>H3-G3</span>G3: clasificar · 2 columnas · pista ninguna — Una palabra por Reto; tocas la columna.</h4>
+<div class='card'>Columnas: <b>Invierno</b> | <b>Verano</b> (rótulos en español, sin Locución). Cada palabra es un Reto, con Locución en inglés.<table><tr><th>#</th><th>Palabra</th><th>Columna correcta</th></tr>
+<tr><td><span class='id'>R-H3-G3-1</span></td><td><span class='frag en'>snow<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-2</span></td><td><span class='frag en'>scarf<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-3</span></td><td><span class='frag en'>ice<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-4</span></td><td><span class='frag en'>snowman<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-5</span></td><td><span class='frag en'>gloves<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-6</span></td><td><span class='frag en'>coat<sup>en</sup></span> </td><td class='ok'>Invierno</td></tr>
+<tr><td><span class='id'>R-H3-G3-7</span></td><td><span class='frag en'>sun<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+<tr><td><span class='id'>R-H3-G3-8</span></td><td><span class='frag en'>beach<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+<tr><td><span class='id'>R-H3-G3-9</span></td><td><span class='frag en'>sun hat<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+<tr><td><span class='id'>R-H3-G3-10</span></td><td><span class='frag en'>ice cream<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+<tr><td><span class='id'>R-H3-G3-11</span></td><td><span class='frag en'>sandals<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+<tr><td><span class='id'>R-H3-G3-12</span></td><td><span class='frag en'>hot<sup>en</sup></span> </td><td class='ok'>Verano</td></tr>
+</table></div>
+<h3><span class='id'>H4</span>Friends &amp; feelings (Amigos y sentimientos) — <code>ingles.friends-feelings</code></h3><p>Emociones, amigos y conversar.</p>
+<h4><span class='id'>H4-G1</span>G1: elegir · modo unica — Inglés → español.</h4>
+<div class='card'><span class='id'>R-H4-G1-1</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Happy?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>feliz</span><span class='op'>triste</span><span class='op'>cansado/a</span>
+<div class='pista'>Así te sientes en tu cumpleaños.</div></div>
+<div class='card'><span class='id'>R-H4-G1-2</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Sad?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>triste</span><span class='op'>feliz</span><span class='op'>enfadado/a</span>
+<div class='pista'>Así te sientes si se rompe tu juguete.</div></div>
+<div class='card'><span class='id'>R-H4-G1-3</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Friend?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>amigo/a</span><span class='op'>hermano/a</span><span class='op'>maestro/a</span>
+<div class='pista'>Juega contigo en el recreo.</div></div>
+<div class='card'><span class='id'>R-H4-G1-4</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Tired?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>cansado/a</span><span class='op'>feliz</span><span class='op'>con miedo</span>
+<div class='pista'>Así te sientes al final del día, cuando quieres dormir.</div></div>
+<div class='card'><span class='id'>R-H4-G1-5</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Angry?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>enfadado/a</span><span class='op'>feliz</span><span class='op'>cansado/a</span>
+<div class='pista'>Así te sientes si alguien rompe tu dibujo.</div></div>
+<div class='card'><span class='id'>R-H4-G1-6</span><b>Enunciado:</b> <span class='frag es'>¿Qué significa<sup>es</sup></span> <span class='frag en'>Scared?<sup>en</sup></span> <br>Opciones (Locución <b>es</b>): 
+<span class='op ok'>con miedo</span><span class='op'>feliz</span><span class='op'>triste</span>
+<div class='pista'>Así te sientes si hay una tormenta muy fuerte.</div></div>
+<h4><span class='id'>H4-G2</span>G2: elegir · modo unica (diálogo) — Pregunta → respuesta.</h4>
+<div class='card'><span class='id'>R-H4-G2-1</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>Are you happy?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Yes, I am happy!</span><span class='op'>My name is Luna.</span><span class='op'>Goodbye!</span>
+<div class='pista'>Te preguntan si estás feliz: empieza con yes o no.</div></div>
+<div class='card'><span class='id'>R-H4-G2-2</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>Are you tired?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Yes, I am tired.</span><span class='op'>I am seven.</span><span class='op'>Thank you.</span>
+<div class='pista'>Tired significa cansado/a.</div></div>
+<div class='card'><span class='id'>R-H4-G2-3</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>Do you want to play?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Yes, let&#x27;s play!</span><span class='op'>Good night.</span><span class='op'>I am sad.</span>
+<div class='pista'>Play es jugar.</div></div>
+<div class='card'><span class='id'>R-H4-G2-4</span><b>Enunciado:</b> <span class='frag es'>Luna dice:<sup>es</sup></span> <span class='frag en'>I am sad.<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Oh no! Can I help you?</span><span class='op'>Hooray!</span><span class='op'>Good morning.</span>
+<div class='pista'>Luna está triste: ofrécele ayuda.</div></div>
+<div class='card'><span class='id'>R-H4-G2-5</span><b>Enunciado:</b> <span class='frag es'>Te preguntan:<sup>es</sup></span> <span class='frag en'>Who is your friend?<sup>en</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>My friend is Leo.</span><span class='op'>I am happy.</span><span class='op'>Please.</span>
+<div class='pista'>Who pregunta por una persona.</div></div>
+<h4><span class='id'>H4-G3</span>G3: elegir · modo multiple — Elige todas las de un grupo.</h4>
+<div class='card'><span class='id'>R-H4-G3-1</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles son sentimientos?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Happy</span><span class='op ok'>Sad</span><span class='op'>Table</span><span class='op ok'>Angry</span><span class='op'>Snow</span>
+<div class='pista'>Table es un mueble y snow es nieve.</div></div>
+<div class='card'><span class='id'>R-H4-G3-2</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles son personas?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Friend</span><span class='op ok'>Mom</span><span class='op'>Ball</span><span class='op ok'>Teacher</span><span class='op'>Cup</span>
+<div class='pista'>Ball y cup son cosas, no personas.</div></div>
+<div class='card'><span class='id'>R-H4-G3-3</span><b>Enunciado:</b> <span class='frag es'>¿Qué hacen los buenos amigos?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>Share</span><span class='op ok'>Help</span><span class='op'>Push</span><span class='op ok'>Play together</span>
+<div class='pista'>Push es empujar: eso no lo hace un buen amigo.</div></div>
+<div class='card'><span class='id'>R-H4-G3-4</span><b>Enunciado:</b> <span class='frag es'>¿Cuáles dices cuando estás bien?<sup>es</sup></span> <br>Opciones (Locución <b>en</b>): 
+<span class='op ok'>I am happy</span><span class='op ok'>I am fine</span><span class='op'>I am sad</span><span class='op ok'>I am great</span>
+<div class='pista'>Sad es triste.</div></div>
+<h2>4. Jefe</h2>
+<div class="card"><span class="id">J-1</span><b>El Eco Enredado.</b> Un remolino de letras de hielo que sale del Portal y repite las palabras al revés. Al vencerlo, las letras caen como nieve dorada y los carteles quedan en su sitio.<br>
+Retos: 2 de cada Habilidad al Grado máximo (G3), 8 en total; hacen falta <b>6 aciertos de 8</b>. Si no llegas, no pierdes nada: el Cuervo Guía te anima y puedes volver.<br>
+Texto de entrada: «El Eco Enredado revuelve los carteles. Ordénalos con tu Amuleto Traductor.»<br>
+Arte: remolino lila y azul de letras sueltas, con dos ojos traviesos y una bufanda de niebla. Altura aprox. 200 px.<br>
+Premio: Accesorio único <b>A-1</b>.</div>
+<h2>5. Criaturas y Huevo</h2>
+<div class="card"><span class="id">C-1</span><b>Erizito</b> (<code>cria-erizito</code>): un erizo pequeñito con una bufanda.</div>
+<div class="card"><span class="id">C-2</span><b>Ardillita Roja</b> (<code>cria-ardillita-roja</code>): una ardilla roja con gorrito de lana y una bellota entre las patas.</div>
+<div class="card"><span class="id">C-3</span><b>Foquita</b> (<code>cria-foquita</code>): una cría de foca que llega nadando del mar helado.</div>
+<div class="card"><span class="id">C-4</span><b>Renito</b> (<code>cria-renito</code>): una cría de reno con un cascabel, de las tierras del norte.</div>
+<div class="card"><span class="id">C-5</span><b>Huevo del Portal</b>: 30 Estrellas Doradas. Cascarón lila con letras doradas pintadas.</div>
+<h2>6. Accesorios</h2>
+<div class="card"><span class="id">A-1</span><b>Bufanda del Eco</b> (<code>bufanda-eco</code>), premio único del Jefe: bufanda lila con letras doradas bordadas que brillan.</div>
+<div class="card"><span class="id">A-2</span><b>Gorro de Pompón Viajero</b> (<code>gorro-pompon-viajero</code>), en la Tienda del Club por <b>25 Estrellas Doradas</b>: gorro de lana azul con pompón blanco.</div>
+
+<h2>7. Rincón Secreto: «La Biblioteca de los Ecos»</h2><p>Llave Mágica: 40 Estrellas Doradas (a la venta tras vencer al Jefe). Tras una puerta en la base de la torre hay una biblioteca redonda. Cada Estampa tiene una frase partida en trozos; cada trozo es una Locución en su idioma y se dicen seguidos.</p>
+<div class='card'><span class='id'>RC-1</span><span class='frag es'>Detrás de una puertecita de la torre hay una biblioteca redonda llena de libros.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: rincones/torre/estampa-1.webp</small></div>
+<div class='card'><span class='id'>RC-2</span><span class='frag es'>En un estante, un librito llamado Pip no puede hablar: sus letras se escapan.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: rincones/torre/estampa-2.webp</small></div>
+<div class='card'><span class='id'>RC-3</span><span class='frag es'>Las letras vuelan por la sala como mariposas de papel.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: rincones/torre/estampa-3.webp</small></div>
+<div class='card'><span class='id'>RC-4</span><span class='frag es'>Tú dices<sup>es</sup></span> <span class='frag en'>Hello, letters!<sup>en</sup></span> <span class='frag es'>con tu Amuleto Traductor, y las letras te escuchan.<sup>es</sup></span> <br><small>Trozos: 3 · Arte: rincones/torre/estampa-4.webp</small></div>
+<div class='card'><span class='id'>RC-5</span><span class='frag es'>Una a una, las letras vuelven a las páginas de Pip.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: rincones/torre/estampa-5.webp</small></div>
+<div class='card'><span class='id'>RC-6</span><span class='frag es'>Pip abre sus tapas y dice:<sup>es</sup></span> <span class='frag en'>Thank you, friend!<sup>en</sup></span> <br><small>Trozos: 2 · Arte: rincones/torre/estampa-6.webp</small></div>
+<h2>8. Capítulo: «El Portal se Abre»</h2>
+<div class='card'><span class='id'>CP-1</span><span class='frag es'>El Eco Enredado se deshace en nieve dorada, y los carteles de la torre vuelven a su sitio.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: capitulos/torre/pagina-1.webp</small></div>
+<div class='card'><span class='id'>CP-2</span><span class='frag es'>Miss Bell tintinea feliz:<sup>es</sup></span> <span class='frag en'>Well done! Thank you!<sup>en</sup></span> <br><small>Trozos: 2 · Arte: capitulos/torre/pagina-2.webp</small></div>
+<div class='card'><span class='id'>CP-3</span><span class='frag es'>Los visitantes de otros reinos leen los carteles y sonríen:<sup>es</sup></span> <span class='frag en'>Hello, friends!<sup>en</sup></span> <br><small>Trozos: 2 · Arte: capitulos/torre/pagina-3.webp</small></div>
+<div class='card'><span class='id'>CP-4</span><span class='frag es'>Con gorros, bufandas y guantes, cruzan el Portal hacia el Archipiélago.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: capitulos/torre/pagina-4.webp</small></div>
+<div class='card'><span class='id'>CP-5</span><span class='frag es'>En el balcón, los farolillos se encienden uno a uno, de todos los colores.<sup>es</sup></span> <br><small>Trozos: 1 · Arte: capitulos/torre/pagina-5.webp</small></div>
+<div class='card'><span class='id'>CP-6</span><span class='frag es'>Ahora todos pueden ir juntos a la Fiesta del Solsticio.<sup>es</sup></span> <span class='frag en'>Goodbye, Portal Tower!<sup>en</sup></span> <br><small>Trozos: 2 · Arte: capitulos/torre/pagina-6.webp</small></div>
+<h2>9. Piezas de arte necesarias</h2><ol><li><span class='id'>ART-1</span>torre/fondo-isla-torre.webp — fondo de la Isla (torre lila, nieve, arco del Portal arriba)</li><li><span class='id'>ART-2</span>torre/puerta-campana.webp (P-1)</li><li><span class='id'>ART-3</span>torre/mercadillo.webp (P-2)</li><li><span class='id'>ART-4</span>torre/casita-viajera.webp (P-3)</li><li><span class='id'>ART-5</span>torre/perchero-nevado.webp (P-4)</li><li><span class='id'>ART-6</span>torre/muneco-de-nieve.webp (P-5)</li><li><span class='id'>ART-7</span>torre/banco-amigos.webp (P-6)</li><li><span class='id'>ART-8</span>torre/balcon-farolillos.webp (P-7)</li><li><span class='id'>ART-9</span>torre/eco-enredado.webp — Jefe (J-1)</li><li><span class='id'>ART-10</span>Criaturas C-1 a C-4: Erizito, Ardillita Roja, Foquita, Renito (rutas que construye el código; provisionales en ARTE_PROVISIONAL)</li><li><span class='id'>ART-11</span>Huevo del Portal (C-5)</li><li><span class='id'>ART-12</span>Accesorios bufanda-eco (A-1) y gorro-pompon-viajero (A-2)</li><li><span class='id'>ART-13</span>Miss Bell (guardiana) — si se muestra en diálogos</li><li><span class='id'>ART-14</span>rincones/torre/rincon-sellado.webp, rincon-abierto.webp, llave.webp</li><li><span class='id'>ART-15</span>rincones/torre/estampa-1 … 6.webp</li><li><span class='id'>ART-16</span>capitulos/torre/pagina-1 … 6.webp</li><li><span class='id'>ART-17</span>Icono de la Estrella Dorada (moneda nueva, ver NT-6)</li></ol>
+<h2>10. Dudas para la familia</h2><ol>
+<li><span class='id'>D-1</span><span class="res">Resuelta:</span> se mantienen las frases mixtas en el Rincón y el Capítulo; cada trozo con su Locución en su idioma (ver RC-4, RC-6, CP-2, CP-3, CP-6).</li>
+<li><span class='id'>D-2</span><span class="res">Resuelta:</span> palabras neutras (feliz, triste, con miedo); donde no hay, «enfadado/a», «cansado/a», «amigo/a».</li>
+<li><span class='id'>D-3</span><span class="res">Resuelta:</span> Luna y Leo se quedan.</li>
+<li><span class='id'>D-4</span><span class="res">Resuelta:</span> swimsuit → sun hat, toothbrush → cup; sofa y sandals se quedan.</li>
+</ol>
+<h2>11. Notas técnicas (lo que el motor necesita y hoy no tiene)</h2>
+<div class="card tec"><span class="id">NT-1</span><b>Idioma en BotonLeer.</b> <code>src/escenas/ui/BotonLeer.ts</code> siempre lee con <code>idioma: 'es'</code>. Hace falta pasarle el idioma (o una Locución) para leer en inglés el enunciado, cada opción de <code>elegir</code> y la palabra de <code>clasificar</code>.</div>
+<div class="card tec"><span class="id">NT-2</span><b>Idioma en los parámetros de las Mecánicas.</b> <code>PreguntaElegir</code> (enunciado, opciones) y <code>EntradaClasificar</code> (texto) no tienen idioma. Propuesta: un <code>idioma</code> por Grado para las opciones/palabras (<code>es</code> en G1 de inglés→español, <code>en</code> en el resto) y el enunciado como Locución mixta (NT-4). Las Locuciones de estos Retos deben recogerse para pregrabarse (hoy <code>locuciones.ts</code> marca las de Retos como <code>es</code>).</div>
+<div class="card tec"><span class="id">NT-3</span><b>Pista por Reto.</b> <code>elegir</code> solo da <code>PISTA_ELEGIR</code> genérica y el glosario dice que Elegir no tiene pista específica; <code>clasificar</code> solo tiene pistas de Lengua (palmadas, tónica, vocales, verbo) o <code>ninguna</code>. Las pistas del Cuervo escritas aquí requieren un campo opcional <code>pista</code> por pregunta/entrada (y actualizar el glosario o un ADR). Sin eso, se usan los genéricos y las pistas se descartan.</div>
+<div class="card tec"><span class="id">NT-4</span><b>Locuciones mixtas.</b> Una Locución tiene un único idioma, y <code>Narrada.ts</code> (Estampas, Capítulo) dice la frase siempre en <code>es</code>. Hace falta que una frase pueda ser una lista de trozos <code>{texto, idioma}</code> que el Eco del Mago dice seguidos (el Eco ya ensambla fragmentos). Lo mismo para enunciados como «¿Qué significa | Hello?».</div>
+<div class="card tec"><span class="id">NT-5</span><b>Sin consigna en clasificar.</b> La escena de <code>clasificar</code> solo pinta la palabra y las columnas; no hay texto de instrucción. Con columnas «Casa/Cole» e «Invierno/Verano» se entiende, pero la instrucción en español solo sale en el texto de la Misión.</div>
+<div class="card tec"><span class="id">NT-6</span><b>Estrella Dorada.</b> No existe en el glosario (solo Azul, Roja y Verde) y <code>magicland-requerimientos.md</code> dice que Inglés «otorga solo XP y Accesorios». Usar Estrellas Doradas (Misiones, Huevo 30, Llave Mágica 40, A-2 25) requiere un ADR, actualizar el glosario y los requerimientos, y añadir la moneda al Perfil y a la Tienda del Club.</div>
+<div class="card tec"><span class="id">NT-7</span><b>Amuleto Traductor.</b> Los requerimientos lo describen como objeto que «desbloquea diálogos bilingües». Aquí es solo narrativo (lo da Miss Bell en P-1); no requiere lógica, pero conviene confirmarlo para que no se implemente como Accesorio.</div>
+</body></html>

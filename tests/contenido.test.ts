@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
 import { posicionRepaso, revisarConjunto, validarGrimorio, type Grimorio } from '../src/contenido';
 import { MECANICAS_DISPONIBLES as MECANICAS } from '../src/mecanicas/registro';
+import { textoDeTrozos, listaDeTrozos } from '../src/contenido/locuciones';
 
 function copia(): Record<string, any> {
   return structuredClone(grimorio0) as Record<string, any>;
@@ -215,9 +216,9 @@ describe('validarGrimorio', () => {
       for (const archivo of [r.arte.sellado, r.arte.abierto, r.llave.arte, ...r.estampas.map((e) => e.arte)])
         expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
       for (const e of r.estampas) {
-        expect(e.frase.idioma).toBe('es');
-        expect(e.frase.texto, 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
-        expect(e.frase.texto, 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
+        expect(listaDeTrozos(e.frase).map((t) => t.idioma)).toEqual(['es']);
+        expect(textoDeTrozos(e.frase), 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
+        expect(textoDeTrozos(e.frase), 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
       }
     }
   });
@@ -230,9 +231,9 @@ describe('validarGrimorio', () => {
       expect(c.paginas.length, isla.id).toBeLessThanOrEqual(8);
       for (const p of c.paginas) {
         expect(existsSync(`public/arte/${p.arte}`), p.arte).toBe(true);
-        expect(p.frase.idioma).toBe('es');
-        expect(p.frase.texto, 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
-        expect(p.frase.texto, 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
+        expect(listaDeTrozos(p.frase).map((t) => t.idioma)).toEqual(['es']);
+        expect(textoDeTrozos(p.frase), 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
+        expect(textoDeTrozos(p.frase), 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
       }
     }
   });

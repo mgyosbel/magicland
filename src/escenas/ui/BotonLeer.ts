@@ -1,17 +1,18 @@
 import Phaser from 'phaser';
 import { EcoDelMago } from '../../audio/eco';
+import type { Trozos } from '../../contenido/tipos';
 import { cargadorDeAudio } from '../recursos';
 import { Boton } from './base';
 
 /**
- * Botón 🔊: el Eco del Mago lee en voz alta un texto de un Reto de Lengua, con su Locución pregrabada
+ * Botón 🔊: el Eco del Mago lee en voz alta un texto de un Reto (en su idioma, Trozo a Trozo si los tiene), con su Locución pregrabada
  * o, si falta el clip, con la voz del navegador. Sin ninguna de las dos el botón no se muestra.
  */
 export class BotonLeer extends Boton {
   private readonly eco?: EcoDelMago;
 
-  constructor(escena: Phaser.Scene, x: number, y: number, private readonly texto: string) {
-    super(escena, x, y, { ancho: 120, alto: 110, texto: '🔊', tamano: 60, color: 0x3f6bb0, alPulsar: () => this.leer(texto) });
+  constructor(escena: Phaser.Scene, x: number, y: number, private readonly frase: Trozos) {
+    super(escena, x, y, { ancho: 120, alto: 110, texto: '🔊', tamano: 60, color: 0x3f6bb0, alPulsar: () => this.leer() });
     const contexto = (escena.sound as Phaser.Sound.WebAudioSoundManager).context as AudioContext | undefined;
     const voz = globalThis.speechSynthesis as SpeechSynthesis | undefined;
     if (contexto || voz) this.eco = new EcoDelMago(contexto ?? ({} as AudioContext), cargadorDeAudio(escena), voz);
@@ -20,7 +21,7 @@ export class BotonLeer extends Boton {
   }
 
   /** Lee el texto del botón, o el dado. */
-  leer(texto: string = this.texto): void {
-    void this.eco?.decir({ texto, idioma: 'es' });
+  leer(frase: Trozos = this.frase): void {
+    void this.eco?.decir(frase);
   }
 }

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { destinos, irA, type DatosRincon } from './navegacion';
 import type { Isla } from '../contenido';
+import { textoDeTrozos } from '../contenido/locuciones';
 import { coleccionDelRincon } from '../domain/rincones';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
@@ -63,7 +64,7 @@ export class EscenaRincon extends Phaser.Scene {
       if (ganada && this.textures.exists(clave)) {
         const img = this.add.image(x, y, clave);
         img.setScale(Math.min((LADO - 20) / img.width, (LADO - 20) / img.height));
-        this.add.zone(x, y, LADO, LADO).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.cuervo.decir(estampa.frase.texto, null));
+        this.add.zone(x, y, LADO, LADO).setInteractive({ useHandCursor: true }).on('pointerdown', () => this.cuervo.decir(textoDeTrozos(estampa.frase), null));
       } else {
         this.add.text(x, y, ganada ? '🖼️' : '?', estiloTexto(140, '#8f7fc8')).setOrigin(0.5).setAlpha(ganada ? 1 : 0.6);
       }

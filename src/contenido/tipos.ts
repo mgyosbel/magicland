@@ -10,6 +10,12 @@ export interface Locucion {
   idioma: Idioma;
 }
 
+/**
+ * Texto que el Eco del Mago dice de una vez: una Locución o una secuencia de Trozos (cada uno una Locución
+ * con su idioma, p. ej. «¿Qué significa» + «Hello?») que se muestra en una sola línea y se dice seguida.
+ */
+export type Trozos = Locucion | Locucion[];
+
 export type Ranura = 'varita' | 'sombrero' | 'capa' | 'bicicleta';
 export const RANURAS: readonly Ranura[] = ['varita', 'sombrero', 'capa', 'bicicleta'];
 
@@ -113,7 +119,7 @@ export interface Capitulo {
 export interface PaginaCapitulo {
   /** Archivo en public/arte. */
   arte: string;
-  frase: Locucion;
+  frase: Trozos;
 }
 
 /** Lugar oculto en el mapa de una Isla, abierto con una Llave Mágica, donde se ganan Estampas. */
@@ -139,7 +145,7 @@ export interface Estampa {
   id: string;
   /** Archivo en public/arte. */
   arte: string;
-  frase: Locucion;
+  frase: Trozos;
 }
 
 export interface Criatura {

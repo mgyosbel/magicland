@@ -1,6 +1,7 @@
 """Pregraba las Locuciones de todos los Grimorios en public/audio/locuciones/<id>.mp3 y escribe el manifiesto.
 
-Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (la lista `audio`, los textos de los Grados de `clasificar` y `corregir` las frases de las Estampas y de los Capítulos; igual que
+Recorre src/contenido/grimorios/*.json, reúne sus Locuciones (la lista `audio`, los textos de los Grados, cada uno en su idioma, y los
+trozos de las frases de las Estampas y de los Capítulos; igual que
 `locucionesDe` en src/contenido/locuciones.ts) y genera solo los clips que faltan.
 También narra el Prólogo (src/contenido/prologo.json) con la voz del narrador en public/audio/prologo.
 
@@ -58,16 +59,37 @@ def id_locucion(texto: str, idioma: str) -> str:
     return f"{idioma}-{legible}-{h}" if legible else f"{idioma}-{h}"
 
 
-def _textos(lista, campo: str) -> list[str]:
+def lista_de_trozos(frase) -> list[dict]:
+    """Igual que `listaDeTrozos`: un texto es una Locución o una lista de Trozos."""
+    return frase if isinstance(frase, list) else [frase]
+
+
+def _idioma(x: dict) -> str:
+    return x["idioma"] if x.get("idioma") in VOCES else "es"
+
+
+def _locuciones(lista, campo: str) -> list[dict]:
+    """El `campo` de cada elemento, en el idioma del elemento (por defecto `es`)."""
     if not isinstance(lista, list):
         return []
-    return [x[campo] for x in lista if isinstance(x, dict) and isinstance(x.get(campo), str) and x[campo].strip()]
+    return [
+        {"texto": x[campo], "idioma": _idioma(x)}
+        for x in lista
+        if isinstance(x, dict) and isinstance(x.get(campo), str) and x[campo].strip()
+    ]
 
 
-def _textos_elegir(preguntas) -> list[str]:
+def _locuciones_elegir(preguntas) -> list[dict]:
     if not isinstance(preguntas, list):
         return []
-    return [t for q in preguntas if isinstance(q, dict) for t in _textos([q], "enunciado") + _textos(q.get("opciones"), "texto")]
+    resultado = []
+    for q in preguntas:
+        if not isinstance(q, dict):
+            continue
+        enunciado = q.get("enunciado")
+        resultado += _locuciones(enunciado, "texto") if isinstance(enunciado, list) else _locuciones([q], "enunciado")
+        resultado += _locuciones(q.get("opciones"), "texto")
+    return resultado
 
 
 def _consigna_frio_calor(modo: str, c: dict) -> str:
@@ -78,10 +100,10 @@ def _consigna_frio_calor(modo: str, c: dict) -> str:
     return f"¿Qué pasa si {'enfrías' if c['accion'] == 'frio' else 'calientas'} {desde}?"
 
 
-def _textos_frio_calor(modo, casos) -> list[str]:
+def _locuciones_frio_calor(modo, casos) -> list[dict]:
     if modo not in ("convertir", "predecir") or not isinstance(casos, list):
         return []
-    return [_consigna_frio_calor(modo, c) for c in casos]
+    return [{"texto": _consigna_frio_calor(modo, c), "idioma": "es"} for c in casos]
 
 
 def locuciones_de_grado(grado: dict) -> list[dict]:
@@ -89,20 +111,20 @@ def locuciones_de_grado(grado: dict) -> list[dict]:
     p = grado.get("parametros") or {}
     mecanica = grado.get("mecanica")
     lista = (
-        _textos(p.get("retos"), "texto") if mecanica == "clasificar"
-        else _textos(p.get("carteles"), "oracion") if mecanica == "corregir"
-        else _textos_elegir(p.get("preguntas")) if mecanica == "elegir"
-        else _textos_frio_calor(p.get("modo"), p.get("casos")) if mecanica == "frio-calor"
+        _locuciones(p.get("retos"), "texto") if mecanica == "clasificar"
+        else [{**l, "idioma": "es"} for l in _locuciones(p.get("carteles"), "oracion")] if mecanica == "corregir"
+        else _locuciones_elegir(p.get("preguntas")) if mecanica == "elegir"
+        else _locuciones_frio_calor(p.get("modo"), p.get("casos")) if mecanica == "frio-calor"
         else []
     )
-    return [{"texto": t, "idioma": "es"} for t in lista]
+    return [{"texto": normalizar_texto(l["texto"]), "idioma": l["idioma"]} for l in lista]
 
 
 def locuciones_de(grimorio: dict) -> dict[str, dict]:
     resultado: dict[str, dict] = {}
     de_grados = [l for h in grimorio.get("habilidades") or [] for g in h.get("grados") or [] for l in locuciones_de_grado(g)]
-    de_estampas = [e["frase"] for i in grimorio.get("islas") or [] for e in ((i.get("rincon") or {}).get("estampas") or [])]
-    de_capitulos = [p["frase"] for i in grimorio.get("islas") or [] for p in ((i.get("capitulo") or {}).get("paginas") or [])]
+    de_estampas = [t for i in grimorio.get("islas") or [] for e in ((i.get("rincon") or {}).get("estampas") or []) for t in lista_de_trozos(e["frase"])]
+    de_capitulos = [t for i in grimorio.get("islas") or [] for p in ((i.get("capitulo") or {}).get("paginas") or []) for t in lista_de_trozos(p["frase"])]
     for l in (grimorio.get("audio") or []) + de_grados + de_estampas + de_capitulos:
         texto, idioma = normalizar_texto(l["texto"]), l["idioma"]
         if idioma not in VOCES:

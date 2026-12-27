@@ -73,7 +73,12 @@ La siguiente tabla detalla las Habilidades iniciales del Juego Base y su corresp
 | **Ciencias** | *Toque de Hielo y Calor* | Transforma elementos del entorno. | Cambios de estado de la materia. |
 | **Ciencias** | *Brújula Estelar* | Orienta rutas nocturnas. | Tierra y Sol (365 días), solsticio, hibernación. |
 | **Ciencias** | *Farol de Luciérnaga* | Ilumina cuevas oscuras. | Reconocimiento de insectos y su entorno. |
-| **Inglés** | *Amuleto Traductor* | Desbloquea diálogos bilingües. | Interacciones breves en inglés sin presión. |
+| **Inglés** | *Greetings* (Saludos) | Abre la campana de bienvenida del Portal. | Saludar, despedirse y las palabras amables. |
+| **Inglés** | *Everyday things* (Cosas de cada día) | Ayuda a los visitantes a nombrar sus cosas. | Objetos de casa y del cole. |
+| **Inglés** | *Winter words* (Palabras de invierno) | Abriga a los viajeros. | Ropa y cosas del invierno. |
+| **Inglés** | *Friends & feelings* (Amigos y sentimientos) | Enciende los farolillos con palabras amables. | Emociones, amigos y conversar. |
+
+El *Amuleto Traductor* no es una Habilidad ni un Accesorio: es un objeto de la historia que Miss Bell entrega en la primera Parada de la Torre del Portal Inglés para escuchar las palabras en inglés. No tiene lógica de juego. Propuesta completa en `docs/propuestas/torre-portal-ingles.html`.
 
 ## 3. Requerimientos Curriculares por Materia (Juego Base)
 
@@ -110,7 +115,7 @@ La Isla tiene **7 Paradas** (1 de Estados de la materia y 2 de cada una de las o
 ### Inglés (La Torre del Portal Inglés)
 
 * **Minijuego exploratorio opcional:** Diálogos cortos con audio y apoyo visual sobre saludos, objetos cotidianos y vocabulario de invierno, diseñados para despertar curiosidad e interés por el idioma sin penalizaciones.
-* **Retos:** las opciones son solo texto, sin emojis, y todo lo que está en inglés lleva su Locución.
+* **Retos:** las opciones son solo texto, sin emojis, y todo lo que está en inglés lleva su Locución. Cada texto de `elegir` (enunciado y opciones) y de `clasificar` declara su `idioma` (`es` por defecto); un enunciado puede ser una secuencia de Trozos, cada uno con su idioma («¿Qué significa» `es` + «Hello?» `en`), que se muestra en una sola línea y se lee trozo a trozo, cada uno con su voz. Las frases de Estampas y Capítulos también pueden ir por Trozos.
 * Las Misiones de Inglés otorgan Estrellas Doradas.
 
 ## 4. Arquitectura Modular y Sistema de Grimorios

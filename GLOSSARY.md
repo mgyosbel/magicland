@@ -138,8 +138,13 @@ Habilidad pasiva de comprender números dictados sin lápiz.
 La voz del mundo que dicta números y dice Locuciones al Aprendiz.
 
 **Locución**:
-Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego. Cada palabra u oración de un Reto de Lengua (`clasificar`, `corregir`) es también una Locución, que el Eco del Mago lee con el botón 🔊.
+Texto que el juego dice en voz alta en un idioma (español o inglés); un Grimorio las declara para que se pregraben al construir el juego. Cada texto que se lee de un Reto (`clasificar`, `corregir`, `elegir`, `frio-calor`) es también una Locución, en el idioma que declara (`es` por defecto), que el Eco del Mago lee con el botón 🔊.
+
 _Avoid_: Audio, clip, frase, diálogo (como término técnico)
+
+**Trozo**:
+Cada Locución, con su propio idioma, de un texto que mezcla idiomas: el enunciado de `elegir` «¿Qué significa» (es) + «Hello?» (en), o la frase de una Estampa o página de Capítulo. Se muestran juntos en una sola línea y el Eco del Mago los dice seguidos, cada uno con su voz.
+_Avoid_: Fragmento (los fragmentos son los clips de un número), Locución mixta
 
 ## Recompensas
 
