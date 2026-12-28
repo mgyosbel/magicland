@@ -8932,6 +8932,178 @@
           }
         ]
       }
+    },
+    {
+      "id": "isla-torre",
+      "nombre": "La Torre del Portal Inglés",
+      "tema": {
+        "colorPrincipal": "#2ED3B7",
+        "colorAcento": "#f2c94c",
+        "fondo": "provisional/torre/fondo-isla-torre.webp"
+      },
+      "bienvenida": "¡Te damos la bienvenida a la Torre del Portal Inglés! Toca una parada que brille.",
+      "paradas": [
+        {
+          "id": "puerta-campana",
+          "arte": "provisional/torre/puerta-campana.webp",
+          "altura": 150
+        },
+        {
+          "id": "mercadillo",
+          "arte": "provisional/torre/mercadillo.webp",
+          "altura": 130
+        },
+        {
+          "id": "casita-viajera",
+          "arte": "provisional/torre/casita-viajera.webp",
+          "altura": 150
+        },
+        {
+          "id": "perchero-nevado",
+          "arte": "provisional/torre/perchero-nevado.webp",
+          "altura": 160
+        },
+        {
+          "id": "muneco-de-nieve",
+          "arte": "provisional/torre/muneco-de-nieve.webp",
+          "altura": 140
+        },
+        {
+          "id": "banco-amigos",
+          "arte": "provisional/torre/banco-amigos.webp",
+          "altura": 120
+        },
+        {
+          "id": "balcon-farolillos",
+          "arte": "provisional/torre/balcon-farolillos.webp",
+          "altura": 150
+        }
+      ],
+      "misiones": [
+        {
+          "id": "torre-campana-greetings",
+          "nombre": "La campana de bienvenida",
+          "habilidad": "ingles.greetings",
+          "parada": "puerta-campana",
+          "posicion": {
+            "x": 0.12,
+            "y": 0.756
+          }
+        },
+        {
+          "id": "torre-mercadillo-everyday",
+          "nombre": "El mercadillo de los visitantes",
+          "habilidad": "ingles.everyday-things",
+          "parada": "mercadillo",
+          "posicion": {
+            "x": 0.3,
+            "y": 0.68
+          }
+        },
+        {
+          "id": "torre-casita-everyday",
+          "nombre": "La casita de los viajeros",
+          "habilidad": "ingles.everyday-things",
+          "parada": "casita-viajera",
+          "posicion": {
+            "x": 0.5,
+            "y": 0.6
+          }
+        },
+        {
+          "id": "torre-perchero-winter",
+          "nombre": "El perchero nevado",
+          "habilidad": "ingles.winter-words",
+          "parada": "perchero-nevado",
+          "posicion": {
+            "x": 0.7,
+            "y": 0.66
+          }
+        },
+        {
+          "id": "torre-muneco-winter",
+          "nombre": "El muñeco de nieve parlante",
+          "habilidad": "ingles.winter-words",
+          "parada": "muneco-de-nieve",
+          "posicion": {
+            "x": 0.85,
+            "y": 0.55
+          }
+        },
+        {
+          "id": "torre-banco-friends",
+          "nombre": "El banco de los amigos",
+          "habilidad": "ingles.friends-feelings",
+          "parada": "banco-amigos",
+          "posicion": {
+            "x": 0.67,
+            "y": 0.44
+          }
+        },
+        {
+          "id": "torre-balcon-friends",
+          "nombre": "El balcón de los farolillos",
+          "habilidad": "ingles.friends-feelings",
+          "parada": "balcon-farolillos",
+          "posicion": {
+            "x": 0.33,
+            "y": 0.44
+          }
+        }
+      ],
+      "jefe": {
+        "nombre": "El Eco Enredado",
+        "retos": [
+          {
+            "habilidad": "ingles.greetings",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ingles.everyday-things",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ingles.winter-words",
+            "cantidad": 2
+          },
+          {
+            "habilidad": "ingles.friends-feelings",
+            "cantidad": 2
+          }
+        ],
+        "aciertos": 6,
+        "accesorio": "bufanda-eco",
+        "arte": "provisional/torre/eco-enredado.webp",
+        "altura": 200,
+        "posicion": {
+          "x": 0.5,
+          "y": 0.2
+        }
+      },
+      "criaturas": [
+        {
+          "id": "cria-erizito",
+          "nombre": "Erizito"
+        },
+        {
+          "id": "cria-ardillita-roja",
+          "nombre": "Ardillita Roja"
+        },
+        {
+          "id": "cria-foquita",
+          "nombre": "Foquita"
+        },
+        {
+          "id": "cria-renito",
+          "nombre": "Renito"
+        }
+      ],
+      "huevo": {
+        "nombre": "Huevo del Portal",
+        "precio": {
+          "doradas": 30
+        }
+      }
     }
   ],
   "accesorios": [
@@ -9084,6 +9256,19 @@
       "ranura": "bicicleta",
       "precio": {
         "verdes": 40
+      }
+    },
+    {
+      "id": "bufanda-eco",
+      "nombre": "Bufanda del Eco",
+      "ranura": "capa"
+    },
+    {
+      "id": "gorro-pompon-viajero",
+      "nombre": "Gorro de Pompón Viajero",
+      "ranura": "sombrero",
+      "precio": {
+        "doradas": 25
       }
     }
   ]

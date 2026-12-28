@@ -28,6 +28,12 @@ describe('arte de las Criaturas', () => {
       claveCriatura('cria-marciano'),
       claveHuevo('isla-observatorio'),
       claveHuevo('isla-observatorio', true),
+      claveCriatura('cria-erizito'),
+      claveCriatura('cria-ardillita-roja'),
+      claveCriatura('cria-foquita'),
+      claveCriatura('cria-renito'),
+      claveHuevo('isla-torre'),
+      claveHuevo('isla-torre', true),
     ]);
     for (const [, ruta] of archivos) expect(existsSync(`public/${ruta}`), ruta).toBe(true);
   });

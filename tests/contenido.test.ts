@@ -25,7 +25,7 @@ describe('validarGrimorio', () => {
       'Greetings (Saludos)', 'Everyday things (Cosas de cada día)', 'Winter words (Palabras de invierno)',
       'Friends & feelings (Amigos y sentimientos)',
     ]);
-    expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque', 'isla-observatorio']);
+    expect(g.islas.map((i) => i.id)).toEqual(['isla-dinosaurios', 'isla-bosque', 'isla-observatorio', 'isla-torre']);
     expect(g.islas[0]?.misiones.length).toBeGreaterThan(0);
   });
 
@@ -165,18 +165,19 @@ describe('validarGrimorio', () => {
     expect(g.accesorios.find((a) => a.id === 'varita-ambar')?.precio).toEqual({ azules: 25 });
   });
 
-  it('el catálogo del Grimorio 0: 10 Accesorios en azules, 3 del Bosque en rojas, 4 del Observatorio en verdes (10–40) y los de los Jefes', () => {
+  it('el catálogo del Grimorio 0: 10 Accesorios en azules, 3 del Bosque en rojas, 4 del Observatorio en verdes, 1 de la Torre en doradas (10–40) y los de los Jefes', () => {
     const g = valido(grimorio0);
     const enVenta = g.accesorios.filter((a) => a.precio);
     expect(enVenta.filter((a) => a.precio!.azules)).toHaveLength(10);
     expect(enVenta.filter((a) => a.precio!.rojas).map((a) => a.id)).toEqual(['sombrero-buho', 'capa-musgo-lunar', 'varita-rama-plateada']);
     expect(enVenta.filter((a) => a.precio!.verdes).map((a) => a.id)).toEqual(['varita-telescopio', 'sombrero-astronomo', 'capa-planetas', 'cometa-bicicleta']);
+    expect(enVenta.filter((a) => a.precio!.doradas).map((a) => a.id)).toEqual(['gorro-pompon-viajero']);
     for (const a of enVenta) {
-      const precio = a.precio!.azules ?? a.precio!.rojas ?? a.precio!.verdes!;
+      const precio = a.precio!.azules ?? a.precio!.rojas ?? a.precio!.verdes ?? a.precio!.doradas!;
       expect(precio).toBeGreaterThanOrEqual(10);
       expect(precio).toBeLessThanOrEqual(40);
     }
-    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga', 'capa-reloj-helado']);
+    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga', 'capa-reloj-helado', 'bufanda-eco']);
     const ranuras = Object.fromEntries(g.accesorios.map((a) => [a.id, a.ranura]));
     expect(ranuras).toEqual({
       'farol-bicicleta': 'bicicleta',
@@ -199,7 +200,20 @@ describe('validarGrimorio', () => {
       'sombrero-astronomo': 'sombrero',
       'capa-planetas': 'capa',
       'cometa-bicicleta': 'bicicleta',
+      'bufanda-eco': 'capa',
+      'gorro-pompon-viajero': 'sombrero',
     });
+  });
+
+  it('la Torre del Portal Inglés: 7 Misiones de Inglés, Jefe con 2 Retos por Habilidad y Huevo en Doradas', () => {
+    const torre = valido(grimorio0).islas.find((i) => i.id === 'isla-torre')!;
+    expect(torre.misiones).toHaveLength(7);
+    expect(torre.misiones.every((m) => m.habilidad.startsWith('ingles.'))).toBe(true);
+    expect(torre.jefe.retos.map((r) => r.cantidad)).toEqual([2, 2, 2, 2]);
+    expect(torre.jefe.aciertos).toBe(6);
+    expect(torre.jefe.accesorio).toBe('bufanda-eco');
+    expect(torre.criaturas?.map((c) => c.nombre)).toEqual(['Erizito', 'Ardillita Roja', 'Foquita', 'Renito']);
+    expect(torre.huevo?.precio).toEqual({ doradas: 30 });
   });
 
   it('todo el arte que declaran las Islas existe en public/arte', () => {
@@ -226,7 +240,7 @@ describe('validarGrimorio', () => {
   });
 
   it('cada Isla del Grimorio 0 con Capítulo tiene de 6 a 8 páginas', () => {
-    for (const isla of valido(grimorio0).islas) {
+    for (const isla of valido(grimorio0).islas.filter((i) => i.capitulo)) {
       const c = isla.capitulo!;
       expect(c.titulo, isla.id).toBeTruthy();
       expect(c.paginas.length, isla.id).toBeGreaterThanOrEqual(6);
