@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { archivosAccesorios, capasAprendiz, SOMBREROS_CON_ALA, type CapaAprendiz } from '../src/escenas/ui/capasAprendiz';
+import { archivosAccesorios, capasAprendiz, SOMBREROS_CON_ALA, SOMBREROS_SIN_ALA, type CapaAprendiz } from '../src/escenas/ui/capasAprendiz';
 
 const todas = () => true;
 const tipos = (capas: CapaAprendiz[]) => capas.map((c) => c.tipo);
@@ -31,6 +31,17 @@ describe('capasAprendiz', () => {
       { tipo: 'varita', clave: 'accesorio-varita-ambar-chico' },
       { tipo: 'ojos' },
     ]);
+  });
+
+  it('un sombrero sin ala quita el ala del sombrero base; los demás la mantienen', () => {
+    for (const genero of ['chica', 'chico'] as const)
+      for (const peloDetras of [false, true]) {
+        expect(tipos(capasAprendiz(genero, peloDetras, { sombrero: 'gorro-pompon-viajero', capa: 'capa-eco' }, todas))).not.toContain('ala');
+        for (const id of SOMBREROS_CON_ALA) expect(tipos(capasAprendiz(genero, peloDetras, { sombrero: id }, todas))[0]).toBe('ala');
+      }
+    // Sin su textura cargada se ve el sombrero base, con su ala.
+    expect(tipos(capasAprendiz('chica', false, { sombrero: 'gorro-pompon-viajero' }, () => false))[0]).toBe('ala');
+    for (const id of SOMBREROS_SIN_ALA) expect(SOMBREROS_CON_ALA.has(id)).toBe(false);
   });
 
   it('con el pelo detrás, la capa sigue sobre el cuerpo', () => {
