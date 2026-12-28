@@ -1,7 +1,7 @@
 /** Eco del Mago: dice números y Locuciones con audio pregrabado, o con la voz del navegador si falta algún clip. */
 
-import { idLocucion } from '../contenido/locuciones';
-import type { Idioma, Locucion } from '../contenido/tipos';
+import { idLocucion, listaDeTrozos } from '../contenido/locuciones';
+import type { Trozos, Idioma, Locucion } from '../contenido/tipos';
 
 export type CargadorFragmentos = (id: string) => AudioBuffer | undefined;
 
@@ -28,7 +28,7 @@ export function dictableDeLocucion(locucion: Locucion): Dictable {
   return { texto: locucion.texto, idioma: locucion.idioma, fragmentos: [fragmentoDeLocucion(locucion)] };
 }
 
-const esLocucion = (x: Dictable | Locucion): x is Locucion => !('fragmentos' in x);
+const esDictable = (x: Dictable | Trozos): x is Dictable => !Array.isArray(x) && 'fragmentos' in x;
 
 export class EcoDelMago {
   private turno = 0;
@@ -55,9 +55,13 @@ export class EcoDelMago {
     this.voz?.cancel?.();
   }
 
-  /** Dice un número o una Locución; la promesa se resuelve al terminar o al ser interrumpida. */
-  async decir(que: Dictable | Locucion): Promise<ResultadoVoz> {
-    const { texto, fragmentos, idioma = 'es' } = esLocucion(que) ? dictableDeLocucion(que) : que;
+  /**
+   * Dice un número o un texto (una Locución o sus Trozos seguidos, cada uno en su idioma);
+   * la promesa se resuelve al terminar o al ser interrumpida.
+   */
+  async decir(que: Dictable | Trozos): Promise<ResultadoVoz> {
+    const dichos: Dictable[] = esDictable(que) ? [que] : listaDeTrozos(que).map(dictableDeLocucion);
+    const fragmentos = dichos.flatMap((d) => d.fragmentos);
     this.callar();
     const turno = this.turno;
     const buffers = fragmentos.map((id) => this.cargar(id));
@@ -72,7 +76,14 @@ export class EcoDelMago {
       if (turno === this.turno) await this.encadenar(buffers);
       return 'pregrabada';
     }
-    return this.sintetizar(texto, idioma);
+    let resultado: ResultadoVoz = 'sin-voz';
+    for (const { texto, idioma = 'es' } of dichos) {
+      if (turno !== this.turno) break;
+      const dicho = await this.sintetizar(texto, idioma);
+      if (dicho === 'sin-voz') return 'sin-voz';
+      resultado = dicho;
+    }
+    return resultado;
   }
 
   /** Programa todos los clips en el reloj de Web Audio, cada uno solapado un poco con el anterior. */

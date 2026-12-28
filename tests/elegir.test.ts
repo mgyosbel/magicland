@@ -118,4 +118,59 @@ describe('elegir', () => {
     const textos = locucionesDeGrado({ numero: 1, descripcion: '', mecanica: 'elegir', parametros: unica }).map((l) => l.texto);
     expect(textos).toEqual(['¿Qué astro da luz de día?', 'El Sol', 'La Luna', 'Marte', '¿Dónde vive el pez?', 'En el agua', 'En el árbol']);
   });
+
+  describe('en inglés', () => {
+    const hello = {
+      modo: 'unica',
+      preguntas: [
+        {
+          enunciado: [{ texto: '¿Qué significa', idioma: 'es' }, { texto: 'Hello?', idioma: 'en' }],
+          opciones: [{ texto: 'Hola', correcta: true }, { texto: 'Adiós' }],
+        },
+        { enunciado: 'Which one is red?', idioma: 'en', opciones: [{ texto: 'apple', idioma: 'en', correcta: true }, { texto: 'sky', idioma: 'en' }] },
+      ],
+    };
+
+    it('acepta idioma en el enunciado y en cada opción, y enunciados mixtos por trozos', () => {
+      const p = leer(hello);
+      expect(p.preguntas[1]!.idioma).toBe('en');
+      expect(p.preguntas[1]!.opciones[0]!.idioma).toBe('en');
+    });
+
+    it.each([
+      ['idioma desconocido en la pregunta', { enunciado: 'Hi', idioma: 'fr', opciones: [{ texto: 'A', correcta: true }, { texto: 'B' }] }, /preguntas\[0\]\.idioma/],
+      ['idioma desconocido en una opción', { enunciado: 'Hi', opciones: [{ texto: 'A', idioma: 'fr', correcta: true }, { texto: 'B' }] }, /opciones\[0\]\.idioma/],
+      ['enunciado sin trozos', { enunciado: [], opciones: [{ texto: 'A', correcta: true }, { texto: 'B' }] }, /enunciado/],
+      ['trozo sin texto', { enunciado: [{ texto: '', idioma: 'es' }], opciones: [{ texto: 'A', correcta: true }, { texto: 'B' }] }, /enunciado\[0\]\.texto/],
+      ['trozo sin idioma', { enunciado: [{ texto: 'Hi' }], opciones: [{ texto: 'A', correcta: true }, { texto: 'B' }] }, /enunciado\[0\]\.idioma/],
+      ['idioma junto a un enunciado por trozos', { enunciado: [{ texto: 'Hi', idioma: 'en' }], idioma: 'en', opciones: [{ texto: 'A', correcta: true }, { texto: 'B' }] }, /idioma/],
+    ])('rechaza %s', (_, q, error) => {
+      const r = elegir.leerParametros({ modo: 'unica', preguntas: [q] });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errores.join(' ')).toMatch(error);
+    });
+
+    it('el Reto muestra el enunciado en una línea y lo lee trozo a trozo, y cada opción en su idioma', () => {
+      const p = leer(hello);
+      const mixto = construir('unica', p.preguntas[0]!, (n) => [...Array(n).keys()]);
+      expect(mixto.enunciado).toBe('¿Qué significa Hello?');
+      expect(mixto.locucion).toEqual([{ texto: '¿Qué significa', idioma: 'es' }, { texto: 'Hello?', idioma: 'en' }]);
+      expect(mixto.opciones[0]).toEqual({ texto: 'Hola', idioma: 'es' });
+      const ingles = construir('unica', p.preguntas[1]!, (n) => [...Array(n).keys()]);
+      expect(ingles.locucion).toEqual([{ texto: 'Which one is red?', idioma: 'en' }]);
+      expect(ingles.opciones[1]).toEqual({ texto: 'sky', idioma: 'en' });
+    });
+
+    it('recoge cada trozo y cada opción con su idioma', () => {
+      expect(locucionesDeGrado({ numero: 1, descripcion: '', mecanica: 'elegir', parametros: hello })).toEqual([
+        { texto: '¿Qué significa', idioma: 'es' },
+        { texto: 'Hello?', idioma: 'en' },
+        { texto: 'Hola', idioma: 'es' },
+        { texto: 'Adiós', idioma: 'es' },
+        { texto: 'Which one is red?', idioma: 'en' },
+        { texto: 'apple', idioma: 'en' },
+        { texto: 'sky', idioma: 'en' },
+      ]);
+    });
+  });
 });

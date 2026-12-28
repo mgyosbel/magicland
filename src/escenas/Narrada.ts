@@ -1,14 +1,15 @@
 import Phaser from 'phaser';
 import { EcoDelMago } from '../audio/eco';
-import type { Locucion } from '../contenido';
+import type { Trozos } from '../contenido';
+import { textoDeTrozos, listaDeTrozos } from '../contenido/locuciones';
 import { ANCHO, ALTO, PALETA } from './estilo';
-import { cargadorDeAudio, cargarLocuciones, claveArteGrimorio, claveLocucion, texturaChispa } from './recursos';
+import { cargadorDeAudio, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
 import { Boton, estiloTexto, panel } from './ui/base';
 
 export interface PaginaNarrada {
   /** Archivo en public/arte. */
   arte: string;
-  frase: Locucion;
+  frase: Trozos;
 }
 
 /**
@@ -43,7 +44,7 @@ export abstract class EscenaNarrada extends Phaser.Scene {
       const clave = claveArteGrimorio(e.arte);
       if (!this.textures.exists(clave)) this.load.image(clave, clave);
     }
-    cargarLocuciones(this, this.paginas.map((e) => e.frase));
+    cargarLocuciones(this, this.paginas.flatMap((e) => listaDeTrozos(e.frase)));
   }
 
   create(): void {
@@ -87,7 +88,7 @@ export abstract class EscenaNarrada extends Phaser.Scene {
     const altoPanel = 230;
     const y = ALTO - altoPanel / 2 - 30;
     c.add(panel(this, ANCHO / 2, y, 1640, altoPanel));
-    c.add(this.add.text(ANCHO / 2, y, actual.frase.texto, { ...estiloTexto(44), align: 'center', wordWrap: { width: 1520 }, lineSpacing: 2 }).setOrigin(0.5));
+    c.add(this.add.text(ANCHO / 2, y, textoDeTrozos(actual.frase), { ...estiloTexto(44), align: 'center', wordWrap: { width: 1520 }, lineSpacing: 2 }).setOrigin(0.5));
     const ultima = this.indice === this.paginas.length - 1;
     const pista = this.add.text(ANCHO / 2 + 780, y + altoPanel / 2 - 34, ultima ? '✦' : '▶', estiloTexto(40, '#ffd45e')).setOrigin(0.5);
     this.tweens.add({ targets: pista, x: pista.x + 10, duration: 600, yoyo: true, repeat: -1 });
@@ -96,7 +97,7 @@ export abstract class EscenaNarrada extends Phaser.Scene {
     c.add(this.add.text(60, 40, `${this.indice + 1} / ${this.paginas.length}`, estiloTexto(36, '#ffd45e')));
     this.tweens.add({ targets: c, alpha: 1, duration: 600 });
     this.pagina = c;
-    void this.eco?.decir({ texto: actual.frase.texto, idioma: 'es', fragmentos: [claveLocucion(actual.frase)] });
+    void this.eco?.decir(actual.frase);
   }
 
   private avanzar(): void {

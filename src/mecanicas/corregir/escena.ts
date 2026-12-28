@@ -26,7 +26,7 @@ export class VistaCorregir extends Phaser.GameObjects.Container implements Vista
     super(escena, x, y);
     this.pintarCartel();
     this.pintarOracion();
-    this.add(new BotonLeer(escena, ANCHO_CARTEL / 2 - 40, -ALTO_CARTEL / 2 - 40, reto.palabras.join(' ')));
+    this.add(new BotonLeer(escena, ANCHO_CARTEL / 2 - 40, -ALTO_CARTEL / 2 - 40, { texto: reto.palabras.join(' '), idioma: 'es' }));
     escena.add.existing(this);
   }
 

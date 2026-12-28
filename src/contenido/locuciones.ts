@@ -1,5 +1,5 @@
 import { consigna, type CasoFrioCalor, type ModoFrioCalor } from '../mecanicas/frio-calor/generador';
-import type { Grado, Grimorio, Habilidad, Isla, Locucion } from './tipos';
+import { IDIOMAS, type Trozos, type Grado, type Grimorio, type Habilidad, type Idioma, type Isla, type Locucion } from './tipos';
 
 /**
  * Identificadores estables de las Locuciones. scripts/audio/generar_locuciones.py calcula
@@ -40,36 +40,59 @@ export function idLocucion({ texto, idioma }: Locucion): string {
   return legible ? `${idioma}-${legible}-${hash}` : `${idioma}-${hash}`;
 }
 
-const textos = (lista: unknown, campo: string): string[] =>
+/** Los Trozos de un texto (una Locución sola es un único Trozo), en orden. */
+export const listaDeTrozos = (frase: Trozos): Locucion[] => (Array.isArray(frase) ? frase : [frase]);
+
+/** Cómo se muestra un texto por Trozos: en una sola línea, separados por un espacio. */
+export const textoDeTrozos = (frase: Trozos): string => normalizarTexto(listaDeTrozos(frase).map((t) => t.texto).join(' '));
+
+const esTexto = (t: unknown): t is string => typeof t === 'string' && t.trim() !== '';
+const idiomaDe = (x: unknown): Idioma => {
+  const idioma = (x as Record<string, unknown> | null)?.idioma;
+  return IDIOMAS.includes(idioma as Idioma) ? (idioma as Idioma) : 'es';
+};
+
+/** El `campo` de cada elemento, en el idioma del elemento (por defecto `es`). */
+const locuciones = (lista: unknown, campo: string): Locucion[] =>
   Array.isArray(lista)
-    ? lista.map((x) => (x as Record<string, unknown> | null)?.[campo]).filter((t): t is string => typeof t === 'string' && t.trim() !== '')
+    ? lista.flatMap((x) => {
+        const texto = (x as Record<string, unknown> | null)?.[campo];
+        return esTexto(texto) ? [{ texto, idioma: idiomaDe(x) }] : [];
+      })
     : [];
 
-/** El enunciado de cada pregunta de `elegir` seguido de sus opciones. */
-const textosElegir = (preguntas: unknown): string[] =>
+/** El enunciado de cada pregunta de `elegir` (trozo a trozo si es mixto) seguido de sus opciones. */
+const locucionesElegir = (preguntas: unknown): Locucion[] =>
   Array.isArray(preguntas)
-    ? preguntas.flatMap((q) => [...textos([q], 'enunciado'), ...textos((q as Record<string, unknown> | null)?.opciones, 'texto')])
+    ? preguntas.flatMap((q) => {
+        const enunciado = (q as Record<string, unknown> | null)?.enunciado;
+        return [
+          ...(Array.isArray(enunciado) ? locuciones(enunciado, 'texto') : locuciones([q], 'enunciado')),
+          ...locuciones((q as Record<string, unknown> | null)?.opciones, 'texto'),
+        ];
+      })
     : [];
 
 /** La consigna de cada caso de `frio-calor`. */
-const textosFrioCalor = (modo: unknown, casos: unknown): string[] =>
+const locucionesFrioCalor = (modo: unknown, casos: unknown): Locucion[] =>
   (modo === 'convertir' || modo === 'predecir') && Array.isArray(casos)
-    ? casos.map((c) => consigna(modo as ModoFrioCalor, c as CasoFrioCalor))
+    ? casos.map((c) => ({ texto: consigna(modo as ModoFrioCalor, c as CasoFrioCalor), idioma: 'es' }))
     : [];
 
 /**
  * Lo que el Eco del Mago lee con el botón 🔊 en un Grado: cada palabra u oración de `clasificar`,
- * cada cartel de `corregir` y cada enunciado y opción de `elegir` y cada consigna de `frio-calor`, tal como se muestran. Nunca su clasificación ni su corrección.
+ * cada cartel de `corregir`, cada enunciado (trozo a trozo) y opción de `elegir` y cada consigna de `frio-calor`, tal como se muestran
+ * y en su idioma (`es` si no lo dice). Nunca su clasificación ni su corrección.
  */
 export function locucionesDeGrado(grado: Grado): Locucion[] {
   const p = grado.parametros;
   const lista =
-    grado.mecanica === 'clasificar' ? textos(p.retos, 'texto')
-    : grado.mecanica === 'corregir' ? textos(p.carteles, 'oracion')
-    : grado.mecanica === 'elegir' ? textosElegir(p.preguntas)
-    : grado.mecanica === 'frio-calor' ? textosFrioCalor(p.modo, p.casos)
+    grado.mecanica === 'clasificar' ? locuciones(p.retos, 'texto')
+    : grado.mecanica === 'corregir' ? locuciones(p.carteles, 'oracion').map((l) => ({ ...l, idioma: 'es' as const }))
+    : grado.mecanica === 'elegir' ? locucionesElegir(p.preguntas)
+    : grado.mecanica === 'frio-calor' ? locucionesFrioCalor(p.modo, p.casos)
     : [];
-  return lista.map((texto) => ({ texto: normalizarTexto(texto), idioma: 'es' }));
+  return lista.map(({ texto, idioma }) => ({ texto: normalizarTexto(texto), idioma }));
 }
 
 function sinRepetidas(locuciones: Iterable<Locucion>): Locucion[] {
@@ -82,13 +105,13 @@ function sinRepetidas(locuciones: Iterable<Locucion>): Locucion[] {
   return [...vistas.values()];
 }
 
-/** Todas las Locuciones de un Grimorio, sin repetidas: la lista `audio`, los textos de sus Grados de Lengua las frases de sus Estampas y de sus Capítulos. */
+/** Todas las Locuciones de un Grimorio, sin repetidas: la lista `audio`, los textos de sus Grados y los trozos de las frases de sus Estampas y de sus Capítulos. */
 export function locucionesDe(grimorio: Grimorio): Locucion[] {
   return sinRepetidas([
     ...(grimorio.audio ?? []),
     ...grimorio.habilidades.flatMap((h) => h.grados.flatMap(locucionesDeGrado)),
-    ...grimorio.islas.flatMap((i) => i.rincon?.estampas.map((e) => e.frase) ?? []),
-    ...grimorio.islas.flatMap((i) => i.capitulo?.paginas.map((p) => p.frase) ?? []),
+    ...grimorio.islas.flatMap((i) => i.rincon?.estampas.flatMap((e) => listaDeTrozos(e.frase)) ?? []),
+    ...grimorio.islas.flatMap((i) => i.capitulo?.paginas.flatMap((p) => listaDeTrozos(p.frase)) ?? []),
   ]);
 }
 

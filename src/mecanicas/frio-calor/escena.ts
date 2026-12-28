@@ -35,7 +35,7 @@ export class VistaFrioCalor extends Phaser.GameObjects.Container implements Vist
     const consigna = escena.add.text(0, Y_CONSIGNA, reto.consigna, estiloTexto(60, '#ffd45e')).setOrigin(0.5);
     consigna.setScale(Math.min(1, (ANCHO_PANEL - 300) / consigna.width));
     this.add(consigna);
-    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, Y_CONSIGNA - 10, reto.consigna));
+    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, Y_CONSIGNA - 10, { texto: reto.consigna, idioma: 'es' }));
 
     this.xSustancia = reto.modo === 'convertir' ? -220 : -320;
     this.ySustancia = reto.modo === 'convertir' ? Y_SUSTANCIA : Y_SUSTANCIA_PREDECIR;

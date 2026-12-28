@@ -14,5 +14,6 @@ Las palabras y frases (en español o inglés) son **Locuciones** que cada Grimor
 ## Consequences
 
 - Añadir una Locución a un Grimorio del juego exige volver a ejecutar `scripts/audio/generar_locuciones.py` antes de construir; los tests comprueban que el manifiesto coincide con los Grimorios.
+- Desde el ADR 0005 cada texto de un Reto declara su idioma y puede ir por Trozos.
 - Si una Mecánica futura obtiene Locuciones de otra parte del Grimorio, debe añadirse tanto en `locucionesDe` (TypeScript) como en `locuciones_de` (Python).
 - `en-US-GuyNeural` es una voz adulta, cálida y muy clara: hace de "el mismo mago hablando inglés" y modela la pronunciación mejor que una voz infantil.

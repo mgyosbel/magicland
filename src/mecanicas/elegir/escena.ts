@@ -27,7 +27,7 @@ export class VistaElegir extends Phaser.GameObjects.Container implements VistaRe
       .text(-40, -250, reto.enunciado, { ...estiloTexto(54), align: 'center', wordWrap: { width: ANCHO_PANEL - 300 } })
       .setOrigin(0.5);
     this.add(enunciado);
-    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, -250, reto.enunciado));
+    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, -250, reto.locucion));
     this.add(escena.add.text(0, -160, rotulo(reto.modo), estiloTexto(44, '#ffd45e')).setOrigin(0.5));
 
     const n = reto.opciones.length;
@@ -47,7 +47,7 @@ export class VistaElegir extends Phaser.GameObjects.Container implements VistaRe
         ancho, alto, texto, tamano: o.texto.length > 12 ? 38 : 46, color: COLOR_OPCION, alPulsar: () => this.tocar(i),
       });
       b.etiqueta.setAlign('center').setWordWrapWidth(ancho - 90);
-      const leer = new BotonLeer(escena, bx + ancho / 2 - 34, by - alto / 2 + 34, o.texto).setScale(0.5);
+      const leer = new BotonLeer(escena, bx + ancho / 2 - 34, by - alto / 2 + 34, { texto: o.texto, idioma: o.idioma ?? 'es' }).setScale(0.5);
       this.opciones.push(b);
       this.add([b, leer]);
     });

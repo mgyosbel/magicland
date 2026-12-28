@@ -1,3 +1,4 @@
+import { IDIOMAS, type Idioma } from '../../contenido/tipos';
 import type { Rng } from '../azar';
 import type { Evaluacion, Mecanica, ResultadoParametros } from '../contrato';
 
@@ -9,6 +10,8 @@ export const TIPOS_PISTA: readonly TipoPista[] = ['palmadas', 'tonica', 'vocales
 /** Una palabra u oración de la lista del Grado, con su columna y los datos de su pista. */
 export interface EntradaClasificar {
   texto: string;
+  /** Idioma en que se lee (por defecto `es`). */
+  idioma?: Idioma;
   /** Nombre de la columna correcta. */
   columna: string;
   /** Sílabas separadas por guiones ("di-no-sau-rio"); para `palmadas` y `tonica`. */
@@ -29,6 +32,7 @@ export interface ParametrosClasificar {
 
 export interface RetoClasificar {
   texto: string;
+  idioma: Idioma;
   columnas: string[];
   /** Índice de la columna correcta. */
   correcta: number;
@@ -67,8 +71,9 @@ function leerParametros(p: Record<string, unknown>): ResultadoParametros<Paramet
     retos.forEach((r: unknown, i) => {
       const ruta = `retos[${i}]`;
       if (typeof r !== 'object' || r === null) return errores.push(`${ruta}: debe ser un objeto`);
-      const { texto, columna, silabas, tonica, verbo } = r as Record<string, unknown>;
+      const { texto, idioma, columna, silabas, tonica, verbo } = r as Record<string, unknown>;
       if (!esTexto(texto)) errores.push(`${ruta}.texto: es obligatorio`);
+      if (idioma !== undefined && !IDIOMAS.includes(idioma as Idioma)) errores.push(`${ruta}.idioma: debe ser uno de: ${IDIOMAS.join(', ')}`);
       if (columnasOk && !(columnas as unknown[]).includes(columna)) errores.push(`${ruta}.columna: debe ser una de las columnas`);
       if (pista === 'palmadas' || pista === 'tonica') {
         if (!esTexto(silabas) || silabas.split('-').some((s) => s === '')) errores.push(`${ruta}.silabas: separa las sílabas con guiones`);
@@ -114,6 +119,7 @@ function generar(p: ParametrosClasificar, rng: Rng): RetoClasificar {
 export function construir(p: Pick<ParametrosClasificar, 'columnas' | 'pista' | 'resaltarTonica'>, e: EntradaClasificar): RetoClasificar {
   return {
     texto: e.texto,
+    idioma: e.idioma ?? 'es',
     columnas: [...p.columnas],
     correcta: p.columnas.indexOf(e.columna),
     pista: p.pista,

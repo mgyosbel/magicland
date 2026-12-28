@@ -8,6 +8,7 @@ import {
   type Habilidad,
   type Isla,
   type Jefe,
+  type Trozos,
   type Locucion,
   type Mision,
   type Parada,
@@ -224,7 +225,7 @@ class Validador {
     const paginas = this.lista(o, 'paginas', ruta).flatMap((v, i) => {
       const r = `${ruta}.paginas[${i}]`;
       const p = this.objeto(v, r);
-      const frase = p && this.locucion(p.frase, `${r}.frase`);
+      const frase = p && this.frase(p.frase, `${r}.frase`);
       return p && frase ? [{ arte: this.texto(p, 'arte', r), frase }] : [];
     });
     if (Array.isArray(o.paginas) && o.paginas.length === 0) this.error(`${ruta}.paginas`, 'un Capítulo necesita al menos una página');
@@ -243,7 +244,7 @@ class Validador {
     const estampas = this.lista(o, 'estampas', ruta).flatMap((v, i) => {
       const r = `${ruta}.estampas[${i}]`;
       const e = this.objeto(v, r);
-      const frase = e && this.locucion(e.frase, `${r}.frase`);
+      const frase = e && this.frase(e.frase, `${r}.frase`);
       return e && frase ? [{ id: this.texto(e, 'id', r), arte: this.texto(e, 'arte', r), frase }] : [];
     });
     if (Array.isArray(o.estampas) && o.estampas.length === 0) this.error(`${ruta}.estampas`, 'un Rincón necesita al menos una Estampa');
@@ -364,6 +365,17 @@ class Validador {
     const o = this.objeto(valor, ruta);
     if (!o) return undefined;
     return { texto: this.texto(o, 'texto', ruta), idioma: this.uno(o, 'idioma', ruta, IDIOMAS) };
+  }
+
+  /** Una Locución o una secuencia no vacía de trozos (Locuciones). */
+  private frase(valor: unknown, ruta: string): Trozos | undefined {
+    if (!Array.isArray(valor)) return this.locucion(valor, ruta);
+    if (valor.length === 0) {
+      this.error(ruta, 'debe tener al menos un trozo');
+      return undefined;
+    }
+    const trozos = valor.map((t, i) => this.locucion(t, `${ruta}[${i}]`));
+    return trozos.every((t): t is Locucion => t !== undefined) ? trozos : undefined;
   }
 
   private umbrales(valor: unknown, ruta: string): Umbrales {

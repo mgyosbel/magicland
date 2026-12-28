@@ -20,7 +20,7 @@ import { crearRng, type Rng } from '../mecanicas/azar';
 import { ANCHO, ALTO, PALETA } from './estilo';
 import type { Partida } from '../partida';
 import { cargarArte, cargarArteIsla, cargarEco, cargarLocuciones, claveArteGrimorio, texturaChispa } from './recursos';
-import { locucionesDeIsla } from '../contenido/locuciones';
+import { locucionesDeIsla, textoDeTrozos, listaDeTrozos } from '../contenido/locuciones';
 import type { Isla } from '../contenido';
 import type { Estampa } from '../contenido/tipos';
 import { siguienteEstampa } from '../domain/rincones';
@@ -90,7 +90,7 @@ export class EscenaMision extends Phaser.Scene {
       const estampa = this.datos.exploracion ? siguienteEstampa(partida.perfil.tesoro, isla) : undefined;
       cargarLocuciones(this, [
         ...locucionesDeIsla(partida.catalogo.grimorios.flatMap((g) => g.habilidades), isla),
-        ...(estampa ? [estampa.frase] : []),
+        ...(estampa ? listaDeTrozos(estampa.frase) : []),
       ]);
       if (estampa && !this.textures.exists(claveArteGrimorio(estampa.arte))) this.load.image(claveArteGrimorio(estampa.arte), claveArteGrimorio(estampa.arte));
     }
@@ -381,8 +381,8 @@ export class EscenaMision extends Phaser.Scene {
     } else {
       tarjeta.add(this.add.text(0, -40, '🖼️', { fontSize: '260px' }).setOrigin(0.5));
     }
-    tarjeta.add(this.add.text(0, 300, estampa.frase.texto, { ...estiloTexto(40), wordWrap: { width: 600 }, align: 'center' }).setOrigin(0.5));
-    const leer = new BotonLeer(this, 290, -380, estampa.frase.texto);
+    tarjeta.add(this.add.text(0, 300, textoDeTrozos(estampa.frase), { ...estiloTexto(40), wordWrap: { width: 600 }, align: 'center' }).setOrigin(0.5));
+    const leer = new BotonLeer(this, 290, -380, estampa.frase);
     tarjeta.add(leer);
     tarjeta.add(new Boton(this, 0, 400, { ancho: 320, alto: 110, texto: '¡Genial!', tamano: 52, color: 0xe08a1e, alPulsar: () => capa.destroy() }));
     tarjeta.setScale(0.2).setAlpha(0);

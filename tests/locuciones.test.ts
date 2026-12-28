@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EcoDelMago, fragmentoDeLocucion } from '../src/audio/eco';
-import { idLocucion, locucionesDe, locucionesDeGrado, locucionesDeIsla, normalizarTexto } from '../src/contenido/locuciones';
+import { idLocucion, locucionesDe, textoDeTrozos, listaDeTrozos, locucionesDeGrado, locucionesDeIsla, normalizarTexto } from '../src/contenido/locuciones';
 import type { Grado, Grimorio, Habilidad, Isla, Locucion } from '../src/contenido/tipos';
 import { validarGrimorio } from '../src/contenido/validar';
 import grimorio0 from '../src/contenido/grimorios/grimorio-0.json';
@@ -99,15 +99,53 @@ describe('Locuciones del Grimorio', () => {
   });
 });
 
+describe('Textos por Trozos', () => {
+  const trozos: Locucion[] = [{ texto: 'Miss Bell dijo:', idioma: 'es' }, { texto: 'Welcome!', idioma: 'en' }];
+  const conTrozos = (frase: unknown) => {
+    const g = structuredClone(grimorio0) as unknown as Grimorio;
+    const isla = g.islas.find((i) => i.rincon && i.capitulo)!;
+    (isla.rincon!.estampas[0] as { frase: unknown }).frase = frase;
+    (isla.capitulo!.paginas[0] as { frase: unknown }).frase = frase;
+    return { g, isla: isla.id };
+  };
+
+  it('un texto es una Locución o una secuencia de Trozos; se muestra en una sola línea', () => {
+    expect(listaDeTrozos({ texto: 'Hola', idioma: 'es' })).toEqual([{ texto: 'Hola', idioma: 'es' }]);
+    expect(listaDeTrozos(trozos)).toBe(trozos);
+    expect(textoDeTrozos(trozos)).toBe('Miss Bell dijo: Welcome!');
+    expect(textoDeTrozos({ texto: ' Hola  ', idioma: 'es' })).toBe('Hola');
+  });
+
+  it('las Estampas y páginas de Capítulo aceptan frases por trozos y se recogen trozo a trozo', () => {
+    const { g, isla } = conTrozos(trozos);
+    const r = validarGrimorio(g);
+    if (!r.ok) throw new Error(r.errores.join('; '));
+    const i = r.grimorio.islas.find((x) => x.id === isla)!;
+    expect(i.rincon!.estampas[0]!.frase).toEqual(trozos);
+    expect(i.capitulo!.paginas[0]!.frase).toEqual(trozos);
+    const ids = locucionesDe(r.grimorio).map(idLocucion);
+    for (const t of trozos) expect(ids).toContain(idLocucion(t));
+  });
+
+  it.each([
+    ['sin trozos', [], /frase: debe tener al menos un trozo/],
+    ['un trozo sin idioma', [{ texto: 'Hi' }], /frase\[0\]\.idioma/],
+  ])('rechaza una frase %s', (_, frase, error) => {
+    const r = validarGrimorio(conTrozos(frase).g);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errores.join(' ')).toMatch(error);
+  });
+});
+
 describe('EcoDelMago con Locuciones', () => {
   (globalThis as Record<string, unknown>).SpeechSynthesisUtterance ??= class {
     lang = ''; voice: unknown; onend = () => {}; onerror = () => {};
     constructor(public text: string) {}
   };
   const hello: Locucion = { texto: 'Hello, how are you?', idioma: 'en' };
-  type Frase = { text: string; lang: string; voice?: { lang: string }; onend: () => void };
-  const vozCon = (voces: { lang: string; name: string }[], dichas: Frase[]) =>
-    ({ getVoices: () => voces, speak: (u: Frase) => { dichas.push(u); u.onend(); }, cancel() {} }) as unknown as SpeechSynthesis;
+  type Trozos = { text: string; lang: string; voice?: { lang: string }; onend: () => void };
+  const vozCon = (voces: { lang: string; name: string }[], dichas: Trozos[]) =>
+    ({ getVoices: () => voces, speak: (u: Trozos) => { dichas.push(u); u.onend(); }, cancel() {} }) as unknown as SpeechSynthesis;
 
   it('reproduce el clip pregrabado de la Locución si está cargado', async () => {
     const pedidos: string[] = [];
@@ -126,7 +164,7 @@ describe('EcoDelMago con Locuciones', () => {
   });
 
   it('sin clip, habla con una voz del navegador del idioma de la Locución', async () => {
-    const dichas: Frase[] = [];
+    const dichas: Trozos[] = [];
     const voz = vozCon([{ lang: 'es-ES', name: 'Jorge' }, { lang: 'en-GB', name: 'Daniel' }, { lang: 'en-US', name: 'Samantha' }], dichas);
     const eco = new EcoDelMago({} as AudioContext, () => undefined, voz);
     expect(await eco.decir(hello)).toBe('sintetica');
@@ -134,10 +172,34 @@ describe('EcoDelMago con Locuciones', () => {
   });
 
   it('si no hay voz de ese idioma no habla con otra: el llamador puede mostrar el texto', async () => {
-    const dichas: Frase[] = [];
+    const dichas: Trozos[] = [];
     const eco = new EcoDelMago({} as AudioContext, () => undefined, vozCon([{ lang: 'es-ES', name: 'Jorge' }], dichas));
     expect(await eco.decir(hello)).toBe('sin-voz');
     expect(dichas).toEqual([]);
     expect(await new EcoDelMago({} as AudioContext, () => undefined, undefined).decir(hello)).toBe('sin-voz');
+  });
+
+  it('dice un texto por Trozos encadenando el clip de cada Trozo', async () => {
+    const pedidos: string[] = [];
+    const contexto = {
+      currentTime: 0,
+      destination: {},
+      createBufferSource: () => {
+        const f = { buffer: null, onended: () => {}, connect() {}, start: () => queueMicrotask(() => f.onended()) };
+        return f;
+      },
+    } as unknown as AudioContext;
+    const eco = new EcoDelMago(contexto, (id) => { pedidos.push(id); return { duration: 1 } as AudioBuffer; }, undefined);
+    const trozos: Locucion[] = [{ texto: '¿Qué significa', idioma: 'es' }, hello];
+    expect(await eco.decir(trozos)).toBe('pregrabada');
+    expect(pedidos).toEqual(trozos.map(fragmentoDeLocucion));
+  });
+
+  it('sin clips, dice cada trozo seguido con la voz de su idioma', async () => {
+    const dichas: Trozos[] = [];
+    const voz = vozCon([{ lang: 'es-ES', name: 'Jorge' }, { lang: 'en-US', name: 'Samantha' }], dichas);
+    const eco = new EcoDelMago({} as AudioContext, () => undefined, voz);
+    expect(await eco.decir([{ texto: '¿Qué significa', idioma: 'es' }, hello])).toBe('sintetica');
+    expect(dichas.map((d) => [d.text, d.lang])).toEqual([['¿Qué significa', 'es-ES'], ['Hello, how are you?', 'en-US']]);
   });
 });

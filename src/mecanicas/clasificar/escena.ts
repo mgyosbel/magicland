@@ -26,7 +26,7 @@ export class VistaClasificar extends Phaser.GameObjects.Container implements Vis
     super(escena, x, y);
     this.add(panel(escena, 0, -40, ANCHO_PANEL, 600));
     this.palabra = this.pintarTexto(segmentosIniciales(reto), reto.resaltarTonica === true);
-    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, -270, reto.texto));
+    this.add(new BotonLeer(escena, ANCHO_PANEL / 2 - 90, -270, { texto: reto.texto, idioma: reto.idioma }));
 
     const n = reto.columnas.length;
     const hueco = 30;

@@ -56,4 +56,26 @@ export const GRADOS_MUESTRA: Grado[] = [
       ],
     },
   },
+  {
+    numero: 3,
+    descripcion: 'Inglés: enunciado mixto y opciones en inglés, sin emojis.',
+    mecanica: 'elegir',
+    parametros: {
+      modo: 'unica',
+      preguntas: [
+        {
+          enunciado: [{ texto: '¿Cómo se dice', idioma: 'es' }, { texto: 'gato', idioma: 'es' }, { texto: 'in English?', idioma: 'en' }],
+          opciones: [
+            { texto: 'cat', idioma: 'en', correcta: true },
+            { texto: 'dog', idioma: 'en' },
+            { texto: 'bird', idioma: 'en' },
+          ],
+        },
+        {
+          enunciado: [{ texto: '¿Qué significa', idioma: 'es' }, { texto: 'Hello?', idioma: 'en' }],
+          opciones: [{ texto: 'Hola', correcta: true }, { texto: 'Adiós' }, { texto: 'Gracias' }],
+        },
+      ],
+    },
+  },
 ];
