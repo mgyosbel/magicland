@@ -1,15 +1,15 @@
 import type { Grado } from '../../contenido';
 
-const AGUA = { nombre: 'agua', articulo: 'el', emoji: '💧' };
-const HIELO = { nombre: 'hielo', articulo: 'el', emoji: '🧊' };
-const VAPOR = { nombre: 'vapor', articulo: 'el', emoji: '☁️' };
-const NIEVE = { nombre: 'nieve', articulo: 'la', emoji: '❄️' };
+const AGUA = { nombre: 'agua', articulo: 'el' };
+const HIELO = { nombre: 'hielo', articulo: 'el' };
+const VAPOR = { nombre: 'vapor', articulo: 'el' };
+const NIEVE = { nombre: 'nieve', articulo: 'la' };
 
 /** Unos pocos casos para probar `frio-calor` (?prueba=frio-calor) antes de que el Observatorio tenga los suyos en el Grimorio. */
 export const GRADOS_MUESTRA: Grado[] = [
   {
     numero: 1,
-    descripcion: 'Usa el frío ❄️ o el calor 🔥 para cambiar el estado.',
+    descripcion: 'Usa el frío o el calor para cambiar el estado.',
     mecanica: 'frio-calor',
     parametros: {
       modo: 'convertir',

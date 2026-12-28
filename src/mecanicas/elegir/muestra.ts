@@ -12,17 +12,17 @@ export const GRADOS_MUESTRA: Grado[] = [
         {
           enunciado: '¿Qué astro nos da luz durante el día?',
           opciones: [
-            { texto: 'El Sol', emoji: '☀️', correcta: true },
-            { texto: 'La Luna', emoji: '🌙' },
-            { texto: 'Una nube', emoji: '☁️' },
+            { texto: 'El Sol', correcta: true },
+            { texto: 'La Luna' },
+            { texto: 'Una nube' },
           ],
         },
         {
           enunciado: '¿Dónde vive el pez?',
           opciones: [
-            { texto: 'En el agua', emoji: '🌊', correcta: true },
-            { texto: 'En un árbol', emoji: '🌳' },
-            { texto: 'En una cueva', emoji: '🪨' },
+            { texto: 'En el agua', correcta: true },
+            { texto: 'En un árbol' },
+            { texto: 'En una cueva' },
           ],
         },
       ],
@@ -38,19 +38,19 @@ export const GRADOS_MUESTRA: Grado[] = [
         {
           enunciado: '¿Cuáles son animales con plumas?',
           opciones: [
-            { texto: 'Búho', emoji: '🦉', correcta: true },
-            { texto: 'Gato', emoji: '🐱' },
-            { texto: 'Loro', emoji: '🦜', correcta: true },
-            { texto: 'Pez', emoji: '🐟' },
+            { texto: 'Búho', correcta: true },
+            { texto: 'Gato' },
+            { texto: 'Loro', correcta: true },
+            { texto: 'Pez' },
           ],
         },
         {
           enunciado: '¿Cuáles son frías?',
           opciones: [
-            { texto: 'Nieve', emoji: '❄️', correcta: true },
-            { texto: 'Fuego', emoji: '🔥' },
-            { texto: 'Helado', emoji: '🍦', correcta: true },
-            { texto: 'Sol', emoji: '☀️' },
+            { texto: 'Nieve', correcta: true },
+            { texto: 'Fuego' },
+            { texto: 'Helado', correcta: true },
+            { texto: 'Sol' },
           ],
         },
       ],
@@ -58,7 +58,7 @@ export const GRADOS_MUESTRA: Grado[] = [
   },
   {
     numero: 3,
-    descripcion: 'Inglés: enunciado mixto y opciones en inglés, sin emojis.',
+    descripcion: 'Inglés: enunciado mixto y opciones en inglés.',
     mecanica: 'elegir',
     parametros: {
       modo: 'unica',
