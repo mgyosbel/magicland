@@ -67,6 +67,8 @@ export interface DatosPrologo {
 
 export interface DatosPruebaMecanica {
   tipo?: 'suma' | 'resta' | 'clasificar' | 'corregir' | 'elegir' | 'frio-calor';
+  /** Id de una Habilidad del Grimorio 0 cuyos Grados se prueban (?habilidad=ingles.greetings). */
+  habilidad?: string;
 }
 
 export type Destino =
@@ -113,6 +115,8 @@ export function siguiente(pedido: Destino | undefined): Destino {
 export function destinoPedido(parametros: URLSearchParams): Destino | null {
   const prueba = parametros.get('prueba');
   if (prueba === 'suma' || prueba === 'resta' || prueba === 'clasificar' || prueba === 'corregir' || prueba === 'elegir' || prueba === 'frio-calor') return { escena: 'PruebaMecanica', datos: { tipo: prueba } };
+  const habilidad = parametros.get('habilidad');
+  if (habilidad) return { escena: 'PruebaMecanica', datos: { habilidad } };
   if (parametros.has('personalizar')) return destinos.personalizacion();
   if (parametros.has('prologo')) return destinos.prologo();
   if (parametros.has('libro')) return destinos.libro();

@@ -1,6 +1,522 @@
 {
   "version": 1,
   "locuciones": {
+    "en-angry-73c8226d": {
+      "idioma": "en",
+      "texto": "Angry"
+    },
+    "en-angry-960e0716": {
+      "idioma": "en",
+      "texto": "Angry?"
+    },
+    "en-apple-99055270": {
+      "idioma": "en",
+      "texto": "Apple"
+    },
+    "en-apple-e05784d0": {
+      "idioma": "en",
+      "texto": "apple"
+    },
+    "en-are-you-happy-7df707a4": {
+      "idioma": "en",
+      "texto": "Are you happy?"
+    },
+    "en-are-you-tired-e04eebcc": {
+      "idioma": "en",
+      "texto": "Are you tired?"
+    },
+    "en-bag-626c7416": {
+      "idioma": "en",
+      "texto": "bag"
+    },
+    "en-ball-6ccca855": {
+      "idioma": "en",
+      "texto": "ball"
+    },
+    "en-ball-8227a17e": {
+      "idioma": "en",
+      "texto": "Ball?"
+    },
+    "en-ball-d3ac3f75": {
+      "idioma": "en",
+      "texto": "Ball"
+    },
+    "en-bath-689077e1": {
+      "idioma": "en",
+      "texto": "bath"
+    },
+    "en-beach-deb2736b": {
+      "idioma": "en",
+      "texto": "beach"
+    },
+    "en-bed-5161cbf7": {
+      "idioma": "en",
+      "texto": "bed"
+    },
+    "en-bed-ce4e9578": {
+      "idioma": "en",
+      "texto": "Bed?"
+    },
+    "en-blue-eeb3e68c": {
+      "idioma": "en",
+      "texto": "Blue"
+    },
+    "en-book-46df6715": {
+      "idioma": "en",
+      "texto": "book"
+    },
+    "en-book-8da9e9be": {
+      "idioma": "en",
+      "texto": "Book?"
+    },
+    "en-boots-ff896e51": {
+      "idioma": "en",
+      "texto": "boots"
+    },
+    "en-bye-bye-7057c8f0": {
+      "idioma": "en",
+      "texto": "Bye bye"
+    },
+    "en-bye-bye-ab312103": {
+      "idioma": "en",
+      "texto": "Bye bye!"
+    },
+    "en-cat-30b48ac4": {
+      "idioma": "en",
+      "texto": "Cat"
+    },
+    "en-chair-0e648216": {
+      "idioma": "en",
+      "texto": "Chair?"
+    },
+    "en-chair-971396cd": {
+      "idioma": "en",
+      "texto": "chair"
+    },
+    "en-classroom-122eef7b": {
+      "idioma": "en",
+      "texto": "classroom"
+    },
+    "en-coat-14fbe347": {
+      "idioma": "en",
+      "texto": "coat"
+    },
+    "en-cold-2716431a": {
+      "idioma": "en",
+      "texto": "cold"
+    },
+    "en-cold-52c724df": {
+      "idioma": "en",
+      "texto": "Cold?"
+    },
+    "en-crayon-a9e4a096": {
+      "idioma": "en",
+      "texto": "crayon"
+    },
+    "en-cup-24e614ac": {
+      "idioma": "en",
+      "texto": "Cup"
+    },
+    "en-cup-a9326369": {
+      "idioma": "en",
+      "texto": "Cup?"
+    },
+    "en-cup-c25b7d0c": {
+      "idioma": "en",
+      "texto": "cup"
+    },
+    "en-desk-d21a9c09": {
+      "idioma": "en",
+      "texto": "desk"
+    },
+    "en-do-you-want-to-play-8c648dce": {
+      "idioma": "en",
+      "texto": "Do you want to play?"
+    },
+    "en-dog-9087ea4a": {
+      "idioma": "en",
+      "texto": "Dog"
+    },
+    "en-door-2db5c920": {
+      "idioma": "en",
+      "texto": "door"
+    },
+    "en-friend-94b8d0a8": {
+      "idioma": "en",
+      "texto": "Friend"
+    },
+    "en-friend-b5f05db5": {
+      "idioma": "en",
+      "texto": "Friend?"
+    },
+    "en-gloves-a4233176": {
+      "idioma": "en",
+      "texto": "gloves"
+    },
+    "en-good-afternoon-5437f295": {
+      "idioma": "en",
+      "texto": "Good afternoon"
+    },
+    "en-good-morning-596b0ec9": {
+      "idioma": "en",
+      "texto": "Good morning"
+    },
+    "en-good-morning-aa8875a5": {
+      "idioma": "en",
+      "texto": "Good morning."
+    },
+    "en-good-morning-ab887738": {
+      "idioma": "en",
+      "texto": "Good morning!"
+    },
+    "en-good-morning-b9888d42": {
+      "idioma": "en",
+      "texto": "Good morning?"
+    },
+    "en-good-night-42ba7657": {
+      "idioma": "en",
+      "texto": "Good night"
+    },
+    "en-good-night-738865b8": {
+      "idioma": "en",
+      "texto": "Good night?"
+    },
+    "en-good-night-81887bc2": {
+      "idioma": "en",
+      "texto": "Good night!"
+    },
+    "en-good-night-8488807b": {
+      "idioma": "en",
+      "texto": "Good night."
+    },
+    "en-goodbye-0a572e27": {
+      "idioma": "en",
+      "texto": "Goodbye."
+    },
+    "en-goodbye-9dcf4db3": {
+      "idioma": "en",
+      "texto": "Goodbye"
+    },
+    "en-goodbye-f9571364": {
+      "idioma": "en",
+      "texto": "Goodbye?"
+    },
+    "en-goodbye-ff571cd6": {
+      "idioma": "en",
+      "texto": "Goodbye!"
+    },
+    "en-happy-35d848ce": {
+      "idioma": "en",
+      "texto": "Happy"
+    },
+    "en-happy-b47ad363": {
+      "idioma": "en",
+      "texto": "Happy?"
+    },
+    "en-hat-dddd09d6": {
+      "idioma": "en",
+      "texto": "Hat?"
+    },
+    "en-hat-f2d4cc0d": {
+      "idioma": "en",
+      "texto": "hat"
+    },
+    "en-hello-8a461008": {
+      "idioma": "en",
+      "texto": "Hello"
+    },
+    "en-hello-d54b708b": {
+      "idioma": "en",
+      "texto": "Hello!"
+    },
+    "en-hello-e34b8695": {
+      "idioma": "en",
+      "texto": "Hello?"
+    },
+    "en-help-c58ddb03": {
+      "idioma": "en",
+      "texto": "Help"
+    },
+    "en-hi-8da8d433": {
+      "idioma": "en",
+      "texto": "Hi"
+    },
+    "en-hooray-d90c4b09": {
+      "idioma": "en",
+      "texto": "Hooray!"
+    },
+    "en-hot-ded02f63": {
+      "idioma": "en",
+      "texto": "hot"
+    },
+    "en-how-are-you-d54edcc8": {
+      "idioma": "en",
+      "texto": "How are you?"
+    },
+    "en-how-old-are-you-29ce6fcb": {
+      "idioma": "en",
+      "texto": "How old are you?"
+    },
+    "en-i-am-fine-8a036f29": {
+      "idioma": "en",
+      "texto": "I am fine."
+    },
+    "en-i-am-fine-b39731fd": {
+      "idioma": "en",
+      "texto": "I am fine"
+    },
+    "en-i-am-fine-thank-you-3126f95e": {
+      "idioma": "en",
+      "texto": "I am fine, thank you."
+    },
+    "en-i-am-great-7cce2e9e": {
+      "idioma": "en",
+      "texto": "I am great"
+    },
+    "en-i-am-happy-00b4db5d": {
+      "idioma": "en",
+      "texto": "I am happy."
+    },
+    "en-i-am-happy-65718561": {
+      "idioma": "en",
+      "texto": "I am happy"
+    },
+    "en-i-am-sad-3d607a97": {
+      "idioma": "en",
+      "texto": "I am sad"
+    },
+    "en-i-am-sad-57e1313b": {
+      "idioma": "en",
+      "texto": "I am sad."
+    },
+    "en-i-am-seven-10eae380": {
+      "idioma": "en",
+      "texto": "I am seven."
+    },
+    "en-ice-4ab11957": {
+      "idioma": "en",
+      "texto": "ice"
+    },
+    "en-ice-63aa95d8": {
+      "idioma": "en",
+      "texto": "Ice?"
+    },
+    "en-ice-cream-56d34625": {
+      "idioma": "en",
+      "texto": "ice cream"
+    },
+    "en-kitchen-028e78a8": {
+      "idioma": "en",
+      "texto": "kitchen"
+    },
+    "en-mom-798023af": {
+      "idioma": "en",
+      "texto": "Mom"
+    },
+    "en-my-friend-is-leo-70a7046c": {
+      "idioma": "en",
+      "texto": "My friend is Leo."
+    },
+    "en-my-name-is-luna-9e5c0dff": {
+      "idioma": "en",
+      "texto": "My name is Luna."
+    },
+    "en-oh-no-can-i-help-you-20abfe19": {
+      "idioma": "en",
+      "texto": "Oh no! Can I help you?"
+    },
+    "en-pencil-6194e1ce": {
+      "idioma": "en",
+      "texto": "Pencil?"
+    },
+    "en-pencil-b3e0aa65": {
+      "idioma": "en",
+      "texto": "pencil"
+    },
+    "en-pillow-a5f9fa41": {
+      "idioma": "en",
+      "texto": "pillow"
+    },
+    "en-play-together-34f2eb4c": {
+      "idioma": "en",
+      "texto": "Play together"
+    },
+    "en-please-81951580": {
+      "idioma": "en",
+      "texto": "Please."
+    },
+    "en-please-92953043": {
+      "idioma": "en",
+      "texto": "Please?"
+    },
+    "en-please-a8fa04ae": {
+      "idioma": "en",
+      "texto": "Please"
+    },
+    "en-push-c8b457b4": {
+      "idioma": "en",
+      "texto": "Push"
+    },
+    "en-red-0620f767": {
+      "idioma": "en",
+      "texto": "Red"
+    },
+    "en-ruler-d4580154": {
+      "idioma": "en",
+      "texto": "ruler"
+    },
+    "en-sad-510c3ac4": {
+      "idioma": "en",
+      "texto": "Sad"
+    },
+    "en-sad-9140d921": {
+      "idioma": "en",
+      "texto": "Sad?"
+    },
+    "en-sandals-63e79df4": {
+      "idioma": "en",
+      "texto": "sandals"
+    },
+    "en-scared-99538ee1": {
+      "idioma": "en",
+      "texto": "Scared?"
+    },
+    "en-scarf-6c1a9e21": {
+      "idioma": "en",
+      "texto": "scarf"
+    },
+    "en-scarf-f8ae77da": {
+      "idioma": "en",
+      "texto": "Scarf?"
+    },
+    "en-see-you-d9df7258": {
+      "idioma": "en",
+      "texto": "See you"
+    },
+    "en-share-e5e773fb": {
+      "idioma": "en",
+      "texto": "Share"
+    },
+    "en-snow-6ccedb7b": {
+      "idioma": "en",
+      "texto": "snow"
+    },
+    "en-snow-b35f672c": {
+      "idioma": "en",
+      "texto": "Snow?"
+    },
+    "en-snow-ecfb279b": {
+      "idioma": "en",
+      "texto": "Snow"
+    },
+    "en-snowflake-40e1bc4c": {
+      "idioma": "en",
+      "texto": "snowflake"
+    },
+    "en-snowman-31dfbeb5": {
+      "idioma": "en",
+      "texto": "snowman"
+    },
+    "en-snowman-b5c48ede": {
+      "idioma": "en",
+      "texto": "Snowman?"
+    },
+    "en-sofa-f1df7af7": {
+      "idioma": "en",
+      "texto": "sofa"
+    },
+    "en-sorry-11d4988d": {
+      "idioma": "en",
+      "texto": "Sorry"
+    },
+    "en-sorry-b4ac4899": {
+      "idioma": "en",
+      "texto": "Sorry."
+    },
+    "en-sorry-c3ac6036": {
+      "idioma": "en",
+      "texto": "Sorry?"
+    },
+    "en-summer-f1a5d3e5": {
+      "idioma": "en",
+      "texto": "summer"
+    },
+    "en-sun-e863849e": {
+      "idioma": "en",
+      "texto": "sun"
+    },
+    "en-sun-hat-ad50da53": {
+      "idioma": "en",
+      "texto": "sun hat"
+    },
+    "en-table-3cdf0494": {
+      "idioma": "en",
+      "texto": "Table"
+    },
+    "en-table-843136f4": {
+      "idioma": "en",
+      "texto": "table"
+    },
+    "en-teacher-a6a55ace": {
+      "idioma": "en",
+      "texto": "Teacher"
+    },
+    "en-teacher-f3c5752e": {
+      "idioma": "en",
+      "texto": "teacher"
+    },
+    "en-thank-you-619bb32c": {
+      "idioma": "en",
+      "texto": "Thank you?"
+    },
+    "en-thank-you-729bcdef": {
+      "idioma": "en",
+      "texto": "Thank you."
+    },
+    "en-thank-you-779bd5ce": {
+      "idioma": "en",
+      "texto": "Thank you!"
+    },
+    "en-thank-you-bfad2b9b": {
+      "idioma": "en",
+      "texto": "Thank you"
+    },
+    "en-tired-9c68f52b": {
+      "idioma": "en",
+      "texto": "Tired?"
+    },
+    "en-what-is-your-name-54a327cd": {
+      "idioma": "en",
+      "texto": "What is your name?"
+    },
+    "en-who-is-your-friend-b9e8aed2": {
+      "idioma": "en",
+      "texto": "Who is your friend?"
+    },
+    "en-window-cff5dbec": {
+      "idioma": "en",
+      "texto": "window"
+    },
+    "en-winter-ffe00e49": {
+      "idioma": "en",
+      "texto": "winter"
+    },
+    "en-yes-i-am-happy-85c9e8a5": {
+      "idioma": "en",
+      "texto": "Yes, I am happy!"
+    },
+    "en-yes-i-am-tired-3390f130": {
+      "idioma": "en",
+      "texto": "Yes, I am tired."
+    },
+    "en-yes-let-s-play-ac592b7b": {
+      "idioma": "en",
+      "texto": "Yes, let's play!"
+    },
+    "en-you-are-welcome-7a886e15": {
+      "idioma": "en",
+      "texto": "You are welcome."
+    },
     "es-100-c611a208": {
       "idioma": "es",
       "texto": "100"
@@ -41,6 +557,10 @@
       "idioma": "es",
       "texto": "abecedario"
     },
+    "es-abrigo-4c4b1e7d": {
+      "idioma": "es",
+      "texto": "abrigo"
+    },
     "es-abuela-f60b3293": {
       "idioma": "es",
       "texto": "abuela"
@@ -48,6 +568,10 @@
     "es-abuelo-040b489d": {
       "idioma": "es",
       "texto": "abuelo"
+    },
+    "es-adios-86d16f7a": {
+      "idioma": "es",
+      "texto": "Adiós"
     },
     "es-agosto-a5f5832a": {
       "idioma": "es",
@@ -132,6 +656,10 @@
     "es-amanece-8c3e9887": {
       "idioma": "es",
       "texto": "amanece"
+    },
+    "es-amigo-a-e7281734": {
+      "idioma": "es",
+      "texto": "amigo/a"
     },
     "es-andromeda-576c2fb3": {
       "idioma": "es",
@@ -253,9 +781,25 @@
       "idioma": "es",
       "texto": "brújula"
     },
+    "es-buenas-noches-c6da5359": {
+      "idioma": "es",
+      "texto": "Buenas noches"
+    },
+    "es-buenas-tardes-7a943d90": {
+      "idioma": "es",
+      "texto": "Buenas tardes"
+    },
     "es-bueno-ea57fd50": {
       "idioma": "es",
       "texto": "bueno"
+    },
+    "es-buenos-dias-22c4bc8d": {
+      "idioma": "es",
+      "texto": "Buenos días"
+    },
+    "es-bufanda-d088b992": {
+      "idioma": "es",
+      "texto": "bufanda"
     },
     "es-buhito-abre-los-ojos-ve-9798b3fe": {
       "idioma": "es",
@@ -309,6 +853,10 @@
       "idioma": "es",
       "texto": "caliente"
     },
+    "es-calor-a2655a12": {
+      "idioma": "es",
+      "texto": "calor"
+    },
     "es-calor-fca85572": {
       "idioma": "es",
       "texto": "Calor"
@@ -332,6 +880,10 @@
     "es-canoa-68f02099": {
       "idioma": "es",
       "texto": "canoa"
+    },
+    "es-cansado-a-6579bfa8": {
+      "idioma": "es",
+      "texto": "cansado/a"
     },
     "es-capa-ba88d292": {
       "idioma": "es",
@@ -417,6 +969,46 @@
       "idioma": "es",
       "texto": "collar"
     },
+    "es-como-se-dice-abrigo-en-i-38a83e1d": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice abrigo en inglés?"
+    },
+    "es-como-se-dice-botas-en-in-850899b8": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice botas en inglés?"
+    },
+    "es-como-se-dice-copo-de-nie-c36ac69a": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice copo de nieve en inglés?"
+    },
+    "es-como-se-dice-guantes-en-16290c00": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice guantes en inglés?"
+    },
+    "es-como-se-dice-invierno-en-b8705a5b": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice invierno en inglés?"
+    },
+    "es-como-se-dice-manzana-en-6000662d": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice manzana en inglés?"
+    },
+    "es-como-se-dice-mesa-en-ing-c5eb51f7": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice mesa en inglés?"
+    },
+    "es-como-se-dice-mochila-en-d8c13cbc": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice mochila en inglés?"
+    },
+    "es-como-se-dice-puerta-en-i-48055602": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice puerta en inglés?"
+    },
+    "es-como-se-dice-ventana-en-a02c135a": {
+      "idioma": "es",
+      "texto": "¿Cómo se dice ventana en inglés?"
+    },
     "es-como-se-llama-el-giro-de-35ebdac1": {
       "idioma": "es",
       "texto": "¿Cómo se llama el giro de la Tierra sobre sí misma?"
@@ -432,6 +1024,10 @@
     "es-como-se-llama-quien-viaj-73c12913": {
       "idioma": "es",
       "texto": "¿Cómo se llama quien viaja al espacio?"
+    },
+    "es-con-miedo-da96acc7": {
+      "idioma": "es",
+      "texto": "con miedo"
     },
     "es-condor-a79753ab": {
       "idioma": "es",
@@ -537,6 +1133,10 @@
       "idioma": "es",
       "texto": "Convierte la roca en lava."
     },
+    "es-copo-de-nieve-57973784": {
+      "idioma": "es",
+      "texto": "copo de nieve"
+    },
     "es-corazon-656293d4": {
       "idioma": "es",
       "texto": "corazón"
@@ -589,6 +1189,14 @@
       "idioma": "es",
       "texto": "¿Cuál es el planeta más grande?"
     },
+    "es-cuales-dices-al-saludar-7052186c": {
+      "idioma": "es",
+      "texto": "¿Cuáles dices al saludar por la mañana, la tarde o la noche?"
+    },
+    "es-cuales-dices-cuando-esta-d716633a": {
+      "idioma": "es",
+      "texto": "¿Cuáles dices cuando estás bien?"
+    },
     "es-cuales-son-anfibios-b6a1ce90": {
       "idioma": "es",
       "texto": "¿Cuáles son anfibios?"
@@ -600,6 +1208,10 @@
     "es-cuales-son-aves-9fcab20a": {
       "idioma": "es",
       "texto": "¿Cuáles son aves?"
+    },
+    "es-cuales-son-despedidas-adf7fa4b": {
+      "idioma": "es",
+      "texto": "¿Cuáles son despedidas?"
     },
     "es-cuales-son-estaciones-de-64c8d5e0": {
       "idioma": "es",
@@ -633,9 +1245,17 @@
       "idioma": "es",
       "texto": "¿Cuáles son moluscos?"
     },
+    "es-cuales-son-palabras-amab-4098b5d6": {
+      "idioma": "es",
+      "texto": "¿Cuáles son palabras amables?"
+    },
     "es-cuales-son-peces-382c2d9b": {
       "idioma": "es",
       "texto": "¿Cuáles son peces?"
+    },
+    "es-cuales-son-personas-218cca5c": {
+      "idioma": "es",
+      "texto": "¿Cuáles son personas?"
     },
     "es-cuales-son-planetas-a4a45d0d": {
       "idioma": "es",
@@ -649,9 +1269,17 @@
       "idioma": "es",
       "texto": "¿Cuáles son reptiles?"
     },
+    "es-cuales-son-saludos-821daf92": {
+      "idioma": "es",
+      "texto": "¿Cuáles son saludos?"
+    },
     "es-cuales-son-satelites-f5b92300": {
       "idioma": "es",
       "texto": "¿Cuáles son satélites?"
+    },
+    "es-cuales-son-sentimientos-2e465f35": {
+      "idioma": "es",
+      "texto": "¿Cuáles son sentimientos?"
     },
     "es-cuales-son-vertebrados-c51f952c": {
       "idioma": "es",
@@ -1493,6 +2121,10 @@
       "idioma": "es",
       "texto": "Enero"
     },
+    "es-enfadado-a-4e15f885": {
+      "idioma": "es",
+      "texto": "enfadado/a"
+    },
     "es-es-de-noche-eeff5c37": {
       "idioma": "es",
       "texto": "Es de noche"
@@ -1617,6 +2249,10 @@
       "idioma": "es",
       "texto": "Febrero"
     },
+    "es-feliz-34455edf": {
+      "idioma": "es",
+      "texto": "feliz"
+    },
     "es-fin-f8c56fb6": {
       "idioma": "es",
       "texto": "fin"
@@ -1697,6 +2333,10 @@
       "idioma": "es",
       "texto": "golondrina"
     },
+    "es-gorro-2547abd0": {
+      "idioma": "es",
+      "texto": "gorro"
+    },
     "es-gotitas-de-agua-c7fd8c27": {
       "idioma": "es",
       "texto": "Gotitas de agua"
@@ -1705,6 +2345,10 @@
       "idioma": "es",
       "texto": "¡Gracias a ti, el bosque brilla! Pero el Gran Reloj aún necesita la luz de otras Islas para llegar a la Fiesta del Solsticio."
     },
+    "es-gracias-e713d8af": {
+      "idioma": "es",
+      "texto": "Gracias"
+    },
     "es-gris-6b027160": {
       "idioma": "es",
       "texto": "gris"
@@ -1712,6 +2356,10 @@
     "es-grua-e5ef2250": {
       "idioma": "es",
       "texto": "grúa"
+    },
+    "es-guantes-57a342b6": {
+      "idioma": "es",
+      "texto": "guantes"
     },
     "es-guardar-comida-a24c9714": {
       "idioma": "es",
@@ -1753,6 +2401,10 @@
       "idioma": "es",
       "texto": "helicóptero"
     },
+    "es-hermano-a-6c1ebf11": {
+      "idioma": "es",
+      "texto": "hermano/a"
+    },
     "es-hibernar-a6e88bc0": {
       "idioma": "es",
       "texto": "Hibernar"
@@ -1776,6 +2428,10 @@
     "es-hoja-f72f2dc1": {
       "idioma": "es",
       "texto": "hoja"
+    },
+    "es-hola-52f39e6b": {
+      "idioma": "es",
+      "texto": "Hola"
     },
     "es-hoy-como-moras-f1926275": {
       "idioma": "es",
@@ -2293,6 +2949,10 @@
       "idioma": "es",
       "texto": "león"
     },
+    "es-libro-9cae693b": {
+      "idioma": "es",
+      "texto": "libro"
+    },
     "es-limon-9ab04cff": {
       "idioma": "es",
       "texto": "limón"
@@ -2344,6 +3004,10 @@
     "es-llueve-en-el-bosque-el-s-0cf8effa": {
       "idioma": "es",
       "texto": "Llueve en el Bosque. El Sapo salta en el Charco."
+    },
+    "es-lluvia-14b3ce34": {
+      "idioma": "es",
+      "texto": "lluvia"
     },
     "es-lluvia-fb17ed14": {
       "idioma": "es",
@@ -2445,6 +3109,10 @@
       "idioma": "es",
       "texto": "luna"
     },
+    "es-luna-dice-25a7d110": {
+      "idioma": "es",
+      "texto": "Luna dice:"
+    },
     "es-lunes-f1122d34": {
       "idioma": "es",
       "texto": "Lunes"
@@ -2456,6 +3124,10 @@
     "es-luz-ace1cd2c": {
       "idioma": "es",
       "texto": "luz"
+    },
+    "es-maestro-a-e3b9fb22": {
+      "idioma": "es",
+      "texto": "maestro/a"
     },
     "es-magico-1ca5a242": {
       "idioma": "es",
@@ -2633,6 +3305,10 @@
       "idioma": "es",
       "texto": "Muchos tienen alas"
     },
+    "es-muneco-de-nieve-28951f6a": {
+      "idioma": "es",
+      "texto": "muñeco de nieve"
+    },
     "es-murcielago-9ce15ada": {
       "idioma": "es",
       "texto": "murciélago"
@@ -2716,6 +3392,10 @@
     "es-nosotros-vivimos-en-una-3d2fe532": {
       "idioma": "es",
       "texto": "Nosotros vivimos en una"
+    },
+    "es-nube-23cd3a69": {
+      "idioma": "es",
+      "texto": "nube"
     },
     "es-nuestra-galaxia-86dee9ba": {
       "idioma": "es",
@@ -2813,6 +3493,10 @@
       "idioma": "es",
       "texto": "pelota"
     },
+    "es-perdon-31c84ff4": {
+      "idioma": "es",
+      "texto": "Perdón"
+    },
     "es-pez-272348e0": {
       "idioma": "es",
       "texto": "pez"
@@ -2868,6 +3552,10 @@
     "es-por-el-viaje-de-la-tierr-4a237b5a": {
       "idioma": "es",
       "texto": "Por el viaje de la Tierra alrededor del Sol"
+    },
+    "es-por-favor-c935185e": {
+      "idioma": "es",
+      "texto": "Por favor"
     },
     "es-por-que-hay-dia-y-noche-00337aa1": {
       "idioma": "es",
@@ -3193,6 +3881,10 @@
       "idioma": "es",
       "texto": "¿Qué hacen algunos animales para pasar el invierno?"
     },
+    "es-que-hacen-los-buenos-ami-39c24eae": {
+      "idioma": "es",
+      "texto": "¿Qué hacen los buenos amigos?"
+    },
     "es-que-haces-en-verano-6e4e55a7": {
       "idioma": "es",
       "texto": "¿Qué haces en verano?"
@@ -3368,6 +4060,10 @@
     "es-que-sale-de-la-olla-cuan-8bf13a14": {
       "idioma": "es",
       "texto": "¿Qué sale de la olla cuando el agua hierve?"
+    },
+    "es-que-significa-05b157a1": {
+      "idioma": "es",
+      "texto": "¿Qué significa"
     },
     "es-que-son-las-estrellas-qu-50461d77": {
       "idioma": "es",
@@ -3581,6 +4277,10 @@
       "idioma": "es",
       "texto": "Siete"
     },
+    "es-silla-f0bde20c": {
+      "idioma": "es",
+      "texto": "silla"
+    },
     "es-sillon-7b12bda7": {
       "idioma": "es",
       "texto": "sillón"
@@ -3628,6 +4328,18 @@
     "es-tambor-6d6b442c": {
       "idioma": "es",
       "texto": "tambor"
+    },
+    "es-taza-d525147b": {
+      "idioma": "es",
+      "texto": "taza"
+    },
+    "es-te-dicen-3c70648d": {
+      "idioma": "es",
+      "texto": "Te dicen:"
+    },
+    "es-te-preguntan-bf60f3e8": {
+      "idioma": "es",
+      "texto": "Te preguntan:"
     },
     "es-te-vas-a-dormir-porque-e-5151cedc": {
       "idioma": "es",
@@ -3756,6 +4468,14 @@
     "es-tres-afea2db7": {
       "idioma": "es",
       "texto": "Tres"
+    },
+    "es-trineo-057b9584": {
+      "idioma": "es",
+      "texto": "trineo"
+    },
+    "es-triste-7f0f7f60": {
+      "idioma": "es",
+      "texto": "triste"
     },
     "es-trocitos-de-algodon-f80865c4": {
       "idioma": "es",
