@@ -8540,8 +8540,8 @@
           "abierto": "rincones/bosque/rincon-abierto.webp"
         },
         "posicion": {
-          "x": 0.215,
-          "y": 0.22
+          "x": 0.2161,
+          "y": 0.225
         },
         "llave": {
           "precio": {
@@ -8740,6 +8740,10 @@
           "posicion": {
             "x": 0.7,
             "y": 0.66
+          },
+          "etiqueta": {
+            "x": 0,
+            "y": -14
           }
         },
         {
@@ -8758,7 +8762,7 @@
           "habilidad": "ciencias.animales",
           "parada": "madriguera",
           "posicion": {
-            "x": 0.33,
+            "x": 0.338,
             "y": 0.395
           }
         },
@@ -8834,8 +8838,8 @@
           "abierto": "rincones/observatorio/rincon-abierto.webp"
         },
         "posicion": {
-          "x": 0.205,
-          "y": 0.19
+          "x": 0.217,
+          "y": 0.225
         },
         "llave": {
           "precio": {

@@ -4,7 +4,7 @@ import { posicionRepaso, type Isla } from '../src/contenido';
 import { cargarGrimorioBase } from '../src/partida';
 
 // Cajas aproximadas (píxeles sobre 1920×1080) de lo que dibuja src/escenas/Isla.ts, medidas en el navegador.
-// Rincón, Jefe y Desafío de Repaso no pueden tapar nada; las Paradas entre sí quedan fuera (su arte ya está compuesto).
+// Rincón, Jefe, Desafío de Repaso, botones y Marcador no pueden tapar nada; las Paradas entre sí quedan fuera (su arte ya está compuesto).
 const ANCHO = 1920;
 const ALTO = 1080;
 const MARGEN = 8;
@@ -41,6 +41,34 @@ function caja(nombre: string, cx: number, cy: number, w: number, h: number): Caj
   return { nombre, izq: cx - w / 2, der: cx + w / 2, arriba: cy - h / 2, abajo: cy + h / 2 };
 }
 
+/** Líneas que ocupa `texto` partido por palabras en un ancho dado (ancho de letra estimado con `anchoTexto`). */
+function lineas(texto: string, tamano: number, ancho: number): number {
+  let n = 1;
+  let actual = 0;
+  const espacio = anchoTexto(' ', tamano);
+  for (const palabra of texto.split(' ')) {
+    const w = anchoTexto(palabra, tamano);
+    if (actual > 0 && actual + espacio + w > ancho) {
+      n++;
+      actual = w;
+    } else actual += (actual > 0 ? espacio : 0) + w;
+  }
+  return n;
+}
+
+// Botones Libro/Volar/Baúl (x 150; y 190/310/430; 240×96 con su sombra) y Marcador (src/escenas/ui/Marcador.ts).
+const FIJOS: Caja[] = [
+  { nombre: 'Botones Libro/Volar/Baúl', izq: 30, der: 270, arriba: 142, abajo: 486 },
+  { nombre: 'Título de la Isla', izq: 30, der: 630, arriba: 15, abajo: 125 },
+  { nombre: 'Marcador', izq: ANCHO - 790, der: ANCHO - 30, arriba: 15, abajo: 125 },
+];
+
+/** Cuervo Guía (x ANCHO-140, y ALTO+22) con su bocadillo de 600 px (texto de 40 px en 540 px, ~42 px por línea) a la izquierda, centrado 190 px por encima. */
+function cajaCuervo(bienvenida: string): Caja {
+  const alto = Math.max(120, lineas(bienvenida, 40, 540) * 42 + 50);
+  return { nombre: 'Cuervo Guía', izq: 1040, der: ANCHO, arriba: ALTO + 22 - 190 - alto / 2 - 6, abajo: ALTO };
+}
+
 const px = (p: { x: number; y: number }) => ({ x: p.x * ANCHO, y: p.y * ALTO });
 
 function elementos(isla: Isla): Elemento[] {
@@ -60,12 +88,13 @@ function elementos(isla: Isla): Elemento[] {
   const { jefe } = isla;
   if (jefe.posicion) {
     const { x, y } = px(jefe.posicion);
-    const cajas = [caja(`Jefe ${jefe.nombre}`, x, y, 220, 220), caja(`Etiqueta ${jefe.nombre}`, x, y + 120, anchoTexto(`${jefe.nombre} ★`, 30) + 36, 50)];
+    // Sin `altura`, la puerta del Jefe está pintada en el fondo y su caja es el halo: puede asomar bajo el Marcador.
+    const cajas = [caja(`${jefe.altura ? 'Jefe' : 'Halo del Jefe'} ${jefe.nombre}`, x, y, 220, 220), caja(`Etiqueta ${jefe.nombre}`, x, y + 120, anchoTexto(`${jefe.nombre} ★`, 30) + 36, 50)];
     if (jefe.altura) cajas.push(caja(`Puerta ${jefe.nombre}`, x, y + 60 - jefe.altura / 2, jefe.altura * proporcion(jefe.arte), jefe.altura));
     lista.push({ libre: false, cajas });
   }
-  // Cuervo Guía con su burbuja de bienvenida, abajo a la derecha.
-  lista.push({ libre: false, cajas: [{ nombre: 'Cuervo Guía', izq: 1040, der: ANCHO, arriba: 815, abajo: ALTO }] });
+  lista.push({ libre: false, cajas: [cajaCuervo(isla.bienvenida), cajaCuervo('¡Has dominado todo lo que hay aquí!')] });
+  lista.push({ libre: false, cajas: FIJOS });
   const r = px(posicionRepaso(isla));
   lista.push({
     libre: false,
@@ -79,7 +108,7 @@ function elementos(isla: Isla): Elemento[] {
       libre: false,
       cajas: [
         caja(`Rincón ${isla.rincon.nombre}`, x, y, ancho, 220),
-        caja(`Etiqueta ${isla.rincon.nombre}`, x, y + 135, Math.min(274, anchoTexto(isla.rincon.nombre, 28) + 70), lineas * 34 + 12),
+        caja(`Etiqueta ${isla.rincon.nombre}`, x, y + 135, Math.min(272, anchoTexto(isla.rincon.nombre, 28) + 70), lineas * 34 + 12), // wordWrap 240 + relleno 16·2
       ],
     });
   }
@@ -91,7 +120,7 @@ const separadas = (a: Caja, b: Caja): boolean =>
 
 describe('mapa de cada Isla del Juego Base', () => {
   for (const isla of cargarGrimorioBase().islas) {
-    it(`${isla.nombre}: Rincón, Jefe, Desafío de Repaso, Cuervo y etiquetas no tapan nada`, () => {
+    it(`${isla.nombre}: Rincón, Jefe, Desafío de Repaso, Cuervo, botones, Marcador y etiquetas no tapan nada`, () => {
       const lista = elementos(isla);
       const solapes: string[] = [];
       lista.forEach((e, i) =>
@@ -100,6 +129,7 @@ describe('mapa de cada Isla del Juego Base', () => {
             for (const b of f.cajas) {
               // Entre Paradas, sus sprites pueden tocarse (el arte ya está compuesto), pero no las etiquetas.
               if (e.libre && f.libre && !a.nombre.startsWith('Etiqueta') && !b.nombre.startsWith('Etiqueta')) continue;
+              if ((e.cajas === FIJOS && b.nombre.startsWith('Halo')) || (f.cajas === FIJOS && a.nombre.startsWith('Halo'))) continue;
               if (!separadas(a, b)) solapes.push(`${a.nombre} ↔ ${b.nombre}`);
             }
         }),
