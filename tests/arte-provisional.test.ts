@@ -7,6 +7,27 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
+  '#258': [
+    'torre/fondo-isla-torre.webp',
+    'torre/puerta-campana.webp',
+    'torre/mercadillo.webp',
+    'torre/casita-viajera.webp',
+    'torre/perchero-nevado.webp',
+    'torre/muneco-de-nieve.webp',
+    'torre/banco-amigos.webp',
+    'torre/balcon-farolillos.webp',
+    'torre/eco-enredado.webp',
+    'accesorios/capa-eco-chica.webp',
+    'accesorios/capa-eco-chico.webp',
+    'accesorios/gorro-pompon-viajero-chica.webp',
+    'accesorios/gorro-pompon-viajero-chico.webp',
+    'criaturas/cria-erizito.webp',
+    'criaturas/cria-ardillita-roja.webp',
+    'criaturas/cria-foquita.webp',
+    'criaturas/cria-renito.webp',
+    'criaturas/huevo-torre.webp',
+    'criaturas/huevo-torre-agrietado.webp',
+  ],
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */

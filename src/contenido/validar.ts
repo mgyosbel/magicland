@@ -1,4 +1,5 @@
 import {
+  DESPLAZAMIENTO_ETIQUETA_MAX,
   IDIOMAS,
   MATERIAS,
   RANURAS,
@@ -15,6 +16,7 @@ import {
   type Posicion,
   type Precio,
   type Capitulo,
+  type DesplazamientoEtiqueta,
   type Rincon,
   type Umbrales,
 } from './tipos';
@@ -285,6 +287,7 @@ class Validador {
       parada: this.texto(o, 'parada', ruta),
     };
     if (o.posicion !== undefined) mision.posicion = this.posicion(o.posicion, `${ruta}.posicion`);
+    if (o.etiqueta !== undefined) mision.etiqueta = this.desplazamientoEtiqueta(o.etiqueta, `${ruta}.etiqueta`);
     return mision;
   }
 
@@ -294,6 +297,17 @@ class Validador {
     const parada: Parada = { id: this.texto(o, 'id', ruta), arte: this.texto(o, 'arte', ruta), altura: this.entero(o, 'altura', ruta, 1) };
     if (o.orientable !== undefined) parada.orientable = o.orientable === true;
     return parada;
+  }
+
+  private desplazamientoEtiqueta(valor: unknown, ruta: string): DesplazamientoEtiqueta {
+    const o = this.objeto(valor, ruta) ?? {};
+    const coord = (c: 'x' | 'y'): number => {
+      const v = o[c];
+      if (typeof v === 'number' && Number.isInteger(v) && Math.abs(v) <= DESPLAZAMIENTO_ETIQUETA_MAX) return v;
+      this.error(`${ruta}.${c}`, `debe ser un entero entre -${DESPLAZAMIENTO_ETIQUETA_MAX} y ${DESPLAZAMIENTO_ETIQUETA_MAX} (píxeles)`);
+      return 0;
+    };
+    return { x: coord('x'), y: coord('y') };
   }
 
   private posicion(valor: unknown, ruta: string): Posicion {
