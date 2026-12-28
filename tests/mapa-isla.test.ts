@@ -54,7 +54,7 @@ function elementos(isla: Isla): Elemento[] {
     const etiqueta = anchoTexto(m.nombre, 24) + 180;
     lista.push({
       libre: true,
-      cajas: [caja(`Parada ${m.nombre}`, x, y + 18 - altura / 2, altura * proporcion(parada.arte), altura), caja(`Etiqueta ${m.nombre}`, x + 12, y + 62, etiqueta, 56)],
+      cajas: [caja(`Parada ${m.nombre}`, x, y + 18 - altura / 2, altura * proporcion(parada.arte), altura), caja(`Etiqueta ${m.nombre}`, x + 12 + (m.etiqueta?.x ?? 0), y + 62 + (m.etiqueta?.y ?? 0), etiqueta, 56)],
     });
   }
   const { jefe } = isla;

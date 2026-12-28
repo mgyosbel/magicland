@@ -135,7 +135,7 @@ export class EscenaIsla extends Phaser.Scene {
 
     const insignia =
       estado.tipo === 'dominada' ? '★' : estado.tipo === 'jugable' ? `G${estado.grado}` : estado.tipo === 'sellada' ? '🔒' : '…';
-    const etiqueta = this.add.container(x, y + 62).setDepth(15);
+    const etiqueta = this.add.container(x + (m.etiqueta?.x ?? 0), y + 62 + (m.etiqueta?.y ?? 0)).setDepth(15);
     const nombre = this.add.text(0, 0, m.nombre, estiloTexto(30)).setOrigin(0.5);
     const chapa = this.add.text(nombre.width / 2 + 34, 0, insignia, estiloTexto(30, estado.tipo === 'dominada' ? '#ffd45e' : '#d8ff7a')).setOrigin(0.5);
     const ancho = Math.round(nombre.width + 110);

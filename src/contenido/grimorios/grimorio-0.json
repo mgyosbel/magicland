@@ -8096,8 +8096,12 @@
           "habilidad": "mates.dictado-numeros",
           "parada": "cofre",
           "posicion": {
-            "x": 0.105,
-            "y": 0.76
+            "x": 0.095,
+            "y": 0.756
+          },
+          "etiqueta": {
+            "x": 20,
+            "y": 0
           }
         },
         {
@@ -8106,8 +8110,8 @@
           "habilidad": "mates.suma-3-cifras",
           "parada": "puente",
           "posicion": {
-            "x": 0.367,
-            "y": 0.771
+            "x": 0.359,
+            "y": 0.632
           }
         },
         {
@@ -8116,8 +8120,12 @@
           "habilidad": "mates.resta-3-cifras",
           "parada": "puerta",
           "posicion": {
-            "x": 0.7,
-            "y": 0.433
+            "x": 0.745,
+            "y": 0.428
+          },
+          "etiqueta": {
+            "x": -132,
+            "y": 20
           }
         },
         {
@@ -8126,8 +8134,8 @@
           "habilidad": "mates.suma-3-cifras",
           "parada": "braquiosaurio",
           "posicion": {
-            "x": 0.366,
-            "y": 0.581
+            "x": 0.365,
+            "y": 0.445
           }
         },
         {
@@ -8136,7 +8144,7 @@
           "habilidad": "mates.resta-3-cifras",
           "parada": "triceratops",
           "posicion": {
-            "x": 0.87,
+            "x": 0.847,
             "y": 0.534
           }
         },
@@ -8146,8 +8154,12 @@
           "habilidad": "mates.tablas",
           "parada": "nido",
           "posicion": {
-            "x": 0.53,
-            "y": 0.497
+            "x": 0.5,
+            "y": 0.385
+          },
+          "etiqueta": {
+            "x": 60,
+            "y": 0
           }
         },
         {
@@ -8156,8 +8168,12 @@
           "habilidad": "mates.multiplicacion-2x1",
           "parada": "volcan",
           "posicion": {
-            "x": 0.631,
-            "y": 0.22
+            "x": 0.63,
+            "y": 0.3
+          },
+          "etiqueta": {
+            "x": 0,
+            "y": -124
           }
         }
       ],

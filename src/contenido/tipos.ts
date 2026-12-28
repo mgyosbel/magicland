@@ -68,7 +68,17 @@ export interface Mision {
   /** Id de una Parada de su Isla. */
   parada: string;
   posicion?: Posicion;
+  /** Desplazamiento en píxeles (sobre 1920×1080) de la etiqueta respecto a su sitio, para que no pise otras Paradas. */
+  etiqueta?: DesplazamientoEtiqueta;
 }
+
+export interface DesplazamientoEtiqueta {
+  x: number;
+  y: number;
+}
+
+/** Desplazamiento máximo (en píxeles, por eje) de la etiqueta de una Misión. */
+export const DESPLAZAMIENTO_ETIQUETA_MAX = 300;
 
 /** Cuántos Retos aporta una Habilidad al combate del Jefe (siempre en su Grado máximo). */
 export interface RetosJefe {

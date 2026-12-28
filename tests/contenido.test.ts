@@ -141,11 +141,22 @@ describe('validarGrimorio', () => {
 
   it('valida posiciones relativas de Misiones y Jefe', () => {
     const g = valido(grimorio0);
-    expect(g.islas[0]?.misiones[0]?.posicion).toEqual({ x: 0.105, y: 0.76 });
+    expect(g.islas[0]?.misiones[0]?.posicion).toEqual({ x: 0.095, y: 0.756 });
     const d = copia();
     d.islas[0].misiones[0].posicion = { x: 1.5, y: 0.2 };
     const r = validarGrimorio(d);
     expect(!r.ok && r.errores).toEqual(['islas[0].misiones[0].posicion.x: debe ser un número entre 0 y 1 (proporción del fondo)']);
+  });
+
+  it('valida el desplazamiento opcional de la etiqueta de una Misión (píxeles enteros, ±300)', () => {
+    expect(valido(grimorio0).islas[0]?.misiones[0]?.etiqueta).toEqual({ x: 20, y: 0 });
+    const d = copia();
+    d.islas[0].misiones[0].etiqueta = { x: 301, y: 1.5 };
+    const r = validarGrimorio(d);
+    expect(!r.ok && r.errores).toEqual([
+      'islas[0].misiones[0].etiqueta.x: debe ser un entero entre -300 y 300 (píxeles)',
+      'islas[0].misiones[0].etiqueta.y: debe ser un entero entre -300 y 300 (píxeles)',
+    ]);
   });
 
   it('el Desafío de Repaso toma su posición del Grimorio o (0.82, 0.30) por defecto', () => {
