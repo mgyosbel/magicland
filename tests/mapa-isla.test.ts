@@ -50,7 +50,8 @@ function elementos(isla: Isla): Elemento[] {
     const { x, y } = px(m.posicion);
     const parada = isla.paradas.find((p) => p.id === m.parada)!;
     const altura = parada.altura;
-    const etiqueta = anchoTexto(m.nombre, 30) + 140;
+    // Medido: ~12 px por letra (Baloo 30 px) más la chapa del Grado y los márgenes.
+    const etiqueta = anchoTexto(m.nombre, 24) + 180;
     lista.push({
       libre: true,
       cajas: [caja(`Parada ${m.nombre}`, x, y + 18 - altura / 2, altura * proporcion(parada.arte), altura), caja(`Etiqueta ${m.nombre}`, x + 12, y + 62, etiqueta, 56)],
@@ -63,6 +64,8 @@ function elementos(isla: Isla): Elemento[] {
     if (jefe.altura) cajas.push(caja(`Puerta ${jefe.nombre}`, x, y + 60 - jefe.altura / 2, jefe.altura * proporcion(jefe.arte), jefe.altura));
     lista.push({ libre: false, cajas });
   }
+  // Cuervo Guía con su burbuja de bienvenida, abajo a la derecha.
+  lista.push({ libre: false, cajas: [{ nombre: 'Cuervo Guía', izq: 1040, der: ANCHO, arriba: 815, abajo: ALTO }] });
   const r = px(posicionRepaso(isla));
   lista.push({
     libre: false,
@@ -88,16 +91,28 @@ const separadas = (a: Caja, b: Caja): boolean =>
 
 describe('mapa de cada Isla del Juego Base', () => {
   for (const isla of cargarGrimorioBase().islas) {
-    it(`${isla.nombre}: Rincón, Jefe y Desafío de Repaso no tapan nada (Paradas con sus etiquetas incluidas)`, () => {
+    it(`${isla.nombre}: Rincón, Jefe, Desafío de Repaso, Cuervo y etiquetas no tapan nada`, () => {
       const lista = elementos(isla);
       const solapes: string[] = [];
       lista.forEach((e, i) =>
         lista.slice(i + 1).forEach((f) => {
-          if (e.libre && f.libre) return;
-          for (const a of e.cajas) for (const b of f.cajas) if (!separadas(a, b)) solapes.push(`${a.nombre} ↔ ${b.nombre}`);
+          for (const a of e.cajas)
+            for (const b of f.cajas) {
+              // Entre Paradas, sus sprites pueden tocarse (el arte ya está compuesto), pero no las etiquetas.
+              if (e.libre && f.libre && !a.nombre.startsWith('Etiqueta') && !b.nombre.startsWith('Etiqueta')) continue;
+              if (!separadas(a, b)) solapes.push(`${a.nombre} ↔ ${b.nombre}`);
+            }
         }),
       );
-      expect(solapes).toEqual([]);
+      expect(solapes.join('\n')).toBe('');
+    });
+
+    it(`${isla.nombre}: las etiquetas quedan dentro de la pantalla`, () => {
+      const fuera = elementos(isla)
+        .flatMap((e) => e.cajas)
+        .filter((c) => c.nombre.startsWith('Etiqueta') && (c.izq < 0 || c.der > ANCHO || c.arriba < 0 || c.abajo > ALTO))
+        .map((c) => c.nombre);
+      expect(fuera.join('\n')).toBe('');
     });
   }
 });

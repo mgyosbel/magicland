@@ -190,7 +190,7 @@ Premio: Accesorio único <b>A-1</b>.</div>
 <div class="card"><span class="id">C-4</span><b>Renito</b> (<code>cria-renito</code>): una cría de reno con un cascabel, de las tierras del norte.</div>
 <div class="card"><span class="id">C-5</span><b>Huevo del Portal</b>: 30 Estrellas Doradas. Cascarón lila con letras doradas pintadas.</div>
 <h2>6. Accesorios</h2>
-<div class="card"><span class="id">A-1</span><b>Bufanda del Eco</b> (<code>bufanda-eco</code>), premio único del Jefe: bufanda lila con letras doradas bordadas que brillan.</div>
+<div class="card"><span class="id">A-1</span><b>Capa del Eco</b> (<code>capa-eco</code>), premio único del Jefe: capa lila con letras doradas bordadas que brillan y cuello alto.</div>
 <div class="card"><span class="id">A-2</span><b>Gorro de Pompón Viajero</b> (<code>gorro-pompon-viajero</code>), en la Tienda del Club por <b>25 Estrellas Doradas</b>: gorro de lana azul con pompón blanco.</div>
 """)
 A("<h2>7. Rincón Secreto: «La Biblioteca de los Ecos»</h2><p>Llave Mágica: 40 Estrellas Doradas (a la venta tras vencer al Jefe). Tras una puerta en la base de la torre hay una biblioteca redonda. Cada Estampa tiene una frase partida en trozos; cada trozo es una Locución en su idioma y se dicen seguidos.</p>")
@@ -222,7 +222,7 @@ arte = [
  "torre/eco-enredado.webp — Jefe (J-1)",
  "Criaturas C-1 a C-4: Erizito, Ardillita Roja, Foquita, Renito (rutas que construye el código; provisionales en ARTE_PROVISIONAL)",
  "Huevo del Portal (C-5)",
- "Accesorios bufanda-eco (A-1) y gorro-pompon-viajero (A-2)",
+ "Accesorios capa-eco (A-1) y gorro-pompon-viajero (A-2)",
  "Miss Bell (guardiana) — si se muestra en diálogos",
  "rincones/torre/rincon-sellado.webp, rincon-abierto.webp, llave.webp",
  "rincones/torre/estampa-1 … 6.webp","capitulos/torre/pagina-1 … 6.webp",

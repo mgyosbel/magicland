@@ -8096,8 +8096,8 @@
           "habilidad": "mates.dictado-numeros",
           "parada": "cofre",
           "posicion": {
-            "x": 0.095,
-            "y": 0.756
+            "x": 0.105,
+            "y": 0.76
           }
         },
         {
@@ -8106,8 +8106,8 @@
           "habilidad": "mates.suma-3-cifras",
           "parada": "puente",
           "posicion": {
-            "x": 0.359,
-            "y": 0.612
+            "x": 0.367,
+            "y": 0.771
           }
         },
         {
@@ -8116,8 +8116,8 @@
           "habilidad": "mates.resta-3-cifras",
           "parada": "puerta",
           "posicion": {
-            "x": 0.745,
-            "y": 0.428
+            "x": 0.7,
+            "y": 0.433
           }
         },
         {
@@ -8126,8 +8126,8 @@
           "habilidad": "mates.suma-3-cifras",
           "parada": "braquiosaurio",
           "posicion": {
-            "x": 0.365,
-            "y": 0.445
+            "x": 0.366,
+            "y": 0.581
           }
         },
         {
@@ -8136,7 +8136,7 @@
           "habilidad": "mates.resta-3-cifras",
           "parada": "triceratops",
           "posicion": {
-            "x": 0.847,
+            "x": 0.87,
             "y": 0.534
           }
         },
@@ -8146,8 +8146,8 @@
           "habilidad": "mates.tablas",
           "parada": "nido",
           "posicion": {
-            "x": 0.5,
-            "y": 0.385
+            "x": 0.53,
+            "y": 0.497
           }
         },
         {
@@ -8156,8 +8156,8 @@
           "habilidad": "mates.multiplicacion-2x1",
           "parada": "volcan",
           "posicion": {
-            "x": 0.63,
-            "y": 0.3
+            "x": 0.631,
+            "y": 0.22
           }
         }
       ],
@@ -8394,7 +8394,7 @@
           "habilidad": "lengua.mayusculas",
           "parada": "cartel",
           "posicion": {
-            "x": 0.095,
+            "x": 0.1,
             "y": 0.756
           }
         },
@@ -8692,7 +8692,7 @@
           "habilidad": "ciencias.estados-materia",
           "parada": "caldero-helado",
           "posicion": {
-            "x": 0.095,
+            "x": 0.125,
             "y": 0.756
           }
         },
@@ -8712,8 +8712,8 @@
           "habilidad": "ciencias.universo",
           "parada": "planetario",
           "posicion": {
-            "x": 0.5,
-            "y": 0.6
+            "x": 0.485,
+            "y": 0.61
           }
         },
         {
@@ -8743,7 +8743,7 @@
           "parada": "madriguera",
           "posicion": {
             "x": 0.33,
-            "y": 0.44
+            "y": 0.395
           }
         },
         {
@@ -8986,8 +8986,8 @@
           "habilidad": "ingles.greetings",
           "parada": "puerta-campana",
           "posicion": {
-            "x": 0.12,
-            "y": 0.756
+            "x": 0.17,
+            "y": 0.84
           }
         },
         {
@@ -8996,8 +8996,8 @@
           "habilidad": "ingles.everyday-things",
           "parada": "mercadillo",
           "posicion": {
-            "x": 0.3,
-            "y": 0.68
+            "x": 0.42,
+            "y": 0.655
           }
         },
         {
@@ -9006,8 +9006,8 @@
           "habilidad": "ingles.everyday-things",
           "parada": "casita-viajera",
           "posicion": {
-            "x": 0.5,
-            "y": 0.6
+            "x": 0.72,
+            "y": 0.645
           }
         },
         {
@@ -9016,8 +9016,8 @@
           "habilidad": "ingles.winter-words",
           "parada": "perchero-nevado",
           "posicion": {
-            "x": 0.7,
-            "y": 0.66
+            "x": 0.87,
+            "y": 0.445
           }
         },
         {
@@ -9026,8 +9026,8 @@
           "habilidad": "ingles.winter-words",
           "parada": "muneco-de-nieve",
           "posicion": {
-            "x": 0.85,
-            "y": 0.55
+            "x": 0.62,
+            "y": 0.42
           }
         },
         {
@@ -9036,7 +9036,7 @@
           "habilidad": "ingles.friends-feelings",
           "parada": "banco-amigos",
           "posicion": {
-            "x": 0.67,
+            "x": 0.3,
             "y": 0.44
           }
         },
@@ -9046,8 +9046,8 @@
           "habilidad": "ingles.friends-feelings",
           "parada": "balcon-farolillos",
           "posicion": {
-            "x": 0.33,
-            "y": 0.44
+            "x": 0.28,
+            "y": 0.25
           }
         }
       ],
@@ -9072,7 +9072,7 @@
           }
         ],
         "aciertos": 6,
-        "accesorio": "bufanda-eco",
+        "accesorio": "capa-eco",
         "arte": "provisional/torre/eco-enredado.webp",
         "altura": 200,
         "posicion": {
@@ -9102,6 +9102,12 @@
         "nombre": "Huevo del Portal",
         "precio": {
           "doradas": 30
+        }
+      },
+      "repaso": {
+        "posicion": {
+          "x": 0.82,
+          "y": 0.2
         }
       }
     }
@@ -9259,8 +9265,8 @@
       }
     },
     {
-      "id": "bufanda-eco",
-      "nombre": "Bufanda del Eco",
+      "id": "capa-eco",
+      "nombre": "Capa del Eco",
       "ranura": "capa"
     },
     {

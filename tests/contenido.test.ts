@@ -141,7 +141,7 @@ describe('validarGrimorio', () => {
 
   it('valida posiciones relativas de Misiones y Jefe', () => {
     const g = valido(grimorio0);
-    expect(g.islas[0]?.misiones[0]?.posicion).toEqual({ x: 0.095, y: 0.756 });
+    expect(g.islas[0]?.misiones[0]?.posicion).toEqual({ x: 0.105, y: 0.76 });
     const d = copia();
     d.islas[0].misiones[0].posicion = { x: 1.5, y: 0.2 };
     const r = validarGrimorio(d);
@@ -177,7 +177,7 @@ describe('validarGrimorio', () => {
       expect(precio).toBeGreaterThanOrEqual(10);
       expect(precio).toBeLessThanOrEqual(40);
     }
-    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga', 'capa-reloj-helado', 'bufanda-eco']);
+    expect(g.accesorios.filter((a) => !a.precio).map((a) => a.id)).toEqual(['capa-escamas-estelares', 'varita-luciernaga', 'capa-reloj-helado', 'capa-eco']);
     const ranuras = Object.fromEntries(g.accesorios.map((a) => [a.id, a.ranura]));
     expect(ranuras).toEqual({
       'farol-bicicleta': 'bicicleta',
@@ -200,7 +200,7 @@ describe('validarGrimorio', () => {
       'sombrero-astronomo': 'sombrero',
       'capa-planetas': 'capa',
       'cometa-bicicleta': 'bicicleta',
-      'bufanda-eco': 'capa',
+      'capa-eco': 'capa',
       'gorro-pompon-viajero': 'sombrero',
     });
   });
@@ -211,7 +211,7 @@ describe('validarGrimorio', () => {
     expect(torre.misiones.every((m) => m.habilidad.startsWith('ingles.'))).toBe(true);
     expect(torre.jefe.retos.map((r) => r.cantidad)).toEqual([2, 2, 2, 2]);
     expect(torre.jefe.aciertos).toBe(6);
-    expect(torre.jefe.accesorio).toBe('bufanda-eco');
+    expect(torre.jefe.accesorio).toBe('capa-eco');
     expect(torre.criaturas?.map((c) => c.nombre)).toEqual(['Erizito', 'Ardillita Roja', 'Foquita', 'Renito']);
     expect(torre.huevo?.precio).toEqual({ doradas: 30 });
   });

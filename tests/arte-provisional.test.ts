@@ -7,8 +7,7 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
-  // TODO: número del issue de `arte` de la Torre (lo crea el orquestador).
-  '#arte-torre': [
+  '#258': [
     'torre/fondo-isla-torre.webp',
     'torre/puerta-campana.webp',
     'torre/mercadillo.webp',
@@ -18,8 +17,8 @@ const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
     'torre/banco-amigos.webp',
     'torre/balcon-farolillos.webp',
     'torre/eco-enredado.webp',
-    'accesorios/bufanda-eco-chica.webp',
-    'accesorios/bufanda-eco-chico.webp',
+    'accesorios/capa-eco-chica.webp',
+    'accesorios/capa-eco-chico.webp',
     'accesorios/gorro-pompon-viajero-chica.webp',
     'accesorios/gorro-pompon-viajero-chico.webp',
     'criaturas/cria-erizito.webp',
