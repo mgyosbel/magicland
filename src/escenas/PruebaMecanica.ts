@@ -28,9 +28,10 @@ const MUESTRAS: Partial<Record<Tipo, { nombre: string; grados: Grado[] }>> = {
 const ISLA = grimorio0.islas[0] as Isla;
 const ELOGIOS = ['¡Hechizo perfecto!', '¡Lo has conseguido!', '¡Qué magia tan precisa!', '¡Brillante!'];
 
-/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta, ?prueba=clasificar, ?prueba=corregir, ?prueba=elegir o ?prueba=frio-calor. */
+/** Escena aislada para probar una Mecánica: ?prueba=suma, ?prueba=resta, ?prueba=clasificar, ?prueba=corregir, ?prueba=elegir o ?prueba=frio-calor; o los Grados de una Habilidad del Grimorio: ?habilidad=ingles.greetings. */
 export class PruebaMecanica extends Phaser.Scene {
   private tipo: Tipo = 'suma';
+  private delGrimorio?: { nombre: string; grados: Grado[] };
   private grado = 1;
   private semilla = Date.now();
   private vista?: VistaDeReto;
@@ -47,12 +48,14 @@ export class PruebaMecanica extends Phaser.Scene {
 
   init(datos: DatosPruebaMecanica): void {
     this.tipo = datos.tipo ?? 'suma';
+    const h = datos.habilidad ? grimorio0.habilidades.find((x) => x.id === datos.habilidad) : undefined;
+    this.delGrimorio = h && { nombre: h.nombre, grados: h.grados as Grado[] };
   }
 
   preload(): void {
     cargarArte(this, ['cuervo']);
     cargarArteIsla(this, ISLA);
-    cargarLocuciones(this, (MUESTRAS[this.tipo]?.grados ?? []).flatMap(locucionesDeGrado));
+    cargarLocuciones(this, ((this.delGrimorio ?? MUESTRAS[this.tipo])?.grados ?? []).flatMap(locucionesDeGrado));
   }
 
   create(): void {
@@ -60,11 +63,13 @@ export class PruebaMecanica extends Phaser.Scene {
     this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO, ALTO, 0x0b0620, 0.55);
 
     const habilidad =
+      this.delGrimorio ??
       MUESTRAS[this.tipo] ??
       grimorio0.habilidades.find((h) => h.grados[0]?.mecanica === `${this.tipo}-vertical`)!;
-    this.add.text(60, 50, habilidad.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0, 0.5);
+    const titulo = this.add.text(60, 50, habilidad.nombre, estiloTexto(56, '#ffd45e')).setOrigin(0, 0.5);
+    const inicioGrados = Math.max(550, titulo.x + titulo.width + 90);
     habilidad.grados.forEach((g, i) => {
-      const b = new Boton(this, 120 + i * 130 + 430, 50, {
+      const b = new Boton(this, inicioGrados + i * 130, 50, {
         ancho: 110, alto: 80, texto: `G${g.numero}`, tamano: 44, color: 0x4b2f8f,
         alPulsar: () => { this.grado = g.numero; this.nuevoReto(habilidad.grados as Grado[]); },
       });

@@ -6465,6 +6465,1579 @@
           }
         }
       ]
+    },
+    {
+      "id": "ingles.greetings",
+      "nombre": "Greetings (Saludos)",
+      "materia": "ingles",
+      "efecto": "Saludar, despedirse y las palabras amables.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Qué significa en español?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Hello?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Hola",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Adiós"
+                  },
+                  {
+                    "texto": "Gracias"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Goodbye?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Adiós",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hola"
+                  },
+                  {
+                    "texto": "Por favor"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Good morning?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Buenos días",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Buenas noches"
+                  },
+                  {
+                    "texto": "Buenas tardes"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Good night?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Buenas noches",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Buenos días"
+                  },
+                  {
+                    "texto": "Hola"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Thank you?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Gracias",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Perdón"
+                  },
+                  {
+                    "texto": "Hola"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Please?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Por favor",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Gracias"
+                  },
+                  {
+                    "texto": "Adiós"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Sorry?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Perdón",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Gracias"
+                  },
+                  {
+                    "texto": "Hola"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Responde en inglés",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te dicen:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Hello!",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Hello!",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Goodbye!",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Good night!",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "What is your name?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "My name is Luna.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am fine.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Thank you.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "How are you?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "I am fine, thank you.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "My name is Luna.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Goodbye.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te dicen:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Thank you!",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "You are welcome.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Good morning.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Sorry.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "How old are you?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "I am seven.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am fine.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "My name is Luna.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te dicen:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Goodbye!",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Bye bye!",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hello!",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Good morning!",
+                    "idioma": "en"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige todas las de un grupo",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "multiple",
+            "preguntas": [
+              {
+                "enunciado": "¿Cuáles son saludos?",
+                "opciones": [
+                  {
+                    "texto": "Hello",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Good morning",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Cat",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Hi",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Blue",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son despedidas?",
+                "opciones": [
+                  {
+                    "texto": "Goodbye",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Bye bye",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hello",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "See you",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hi",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son palabras amables?",
+                "opciones": [
+                  {
+                    "texto": "Please",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Thank you",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Dog",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Sorry",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Red",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles dices al saludar por la mañana, la tarde o la noche?",
+                "opciones": [
+                  {
+                    "texto": "Good morning",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Good night",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Apple",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Good afternoon",
+                    "idioma": "en",
+                    "correcta": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingles.everyday-things",
+      "nombre": "Everyday things (Cosas de cada día)",
+      "materia": "ingles",
+      "efecto": "Objetos de casa y del cole.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Qué significa en español?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Book?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "libro",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "mesa"
+                  },
+                  {
+                    "texto": "pelota"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Pencil?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "lápiz",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "silla"
+                  },
+                  {
+                    "texto": "taza"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Bed?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "cama",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "puerta"
+                  },
+                  {
+                    "texto": "libro"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Chair?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "silla",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "ventana"
+                  },
+                  {
+                    "texto": "lápiz"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Cup?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "taza",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "cama"
+                  },
+                  {
+                    "texto": "mochila"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Ball?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "pelota",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "mesa"
+                  },
+                  {
+                    "texto": "puerta"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Cómo se dice en inglés?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": "¿Cómo se dice mesa en inglés?",
+                "opciones": [
+                  {
+                    "texto": "table",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "door",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "bag",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice puerta en inglés?",
+                "opciones": [
+                  {
+                    "texto": "door",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "window",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "cup",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice ventana en inglés?",
+                "opciones": [
+                  {
+                    "texto": "window",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "chair",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "ball",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice mochila en inglés?",
+                "opciones": [
+                  {
+                    "texto": "bag",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "bed",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "book",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice manzana en inglés?",
+                "opciones": [
+                  {
+                    "texto": "apple",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "pencil",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "table",
+                    "idioma": "en"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Ordena las palabras en dos columnas",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Casa",
+              "Cole"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "bed",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "sofa",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "bath",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "kitchen",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "cup",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "pillow",
+                "idioma": "en",
+                "columna": "Casa"
+              },
+              {
+                "texto": "pencil",
+                "idioma": "en",
+                "columna": "Cole"
+              },
+              {
+                "texto": "teacher",
+                "idioma": "en",
+                "columna": "Cole"
+              },
+              {
+                "texto": "classroom",
+                "idioma": "en",
+                "columna": "Cole"
+              },
+              {
+                "texto": "crayon",
+                "idioma": "en",
+                "columna": "Cole"
+              },
+              {
+                "texto": "desk",
+                "idioma": "en",
+                "columna": "Cole"
+              },
+              {
+                "texto": "ruler",
+                "idioma": "en",
+                "columna": "Cole"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingles.winter-words",
+      "nombre": "Winter words (Palabras de invierno)",
+      "materia": "ingles",
+      "efecto": "Ropa y cosas del invierno.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Qué significa en español?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Snow?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "nieve",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "sol"
+                  },
+                  {
+                    "texto": "lluvia"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Cold?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "frío",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "calor"
+                  },
+                  {
+                    "texto": "viento"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Hat?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "gorro",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "bufanda"
+                  },
+                  {
+                    "texto": "guantes"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Snowman?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "muñeco de nieve",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "copo de nieve"
+                  },
+                  {
+                    "texto": "trineo"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Scarf?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "bufanda",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "abrigo"
+                  },
+                  {
+                    "texto": "bota"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Ice?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "hielo",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "agua"
+                  },
+                  {
+                    "texto": "nube"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "¿Cómo se dice en inglés?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": "¿Cómo se dice abrigo en inglés?",
+                "opciones": [
+                  {
+                    "texto": "coat",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "hat",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "boots",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice guantes en inglés?",
+                "opciones": [
+                  {
+                    "texto": "gloves",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "scarf",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "snow",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice copo de nieve en inglés?",
+                "opciones": [
+                  {
+                    "texto": "snowflake",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "snowman",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "ice",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice botas en inglés?",
+                "opciones": [
+                  {
+                    "texto": "boots",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "coat",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "cold",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cómo se dice invierno en inglés?",
+                "opciones": [
+                  {
+                    "texto": "winter",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "summer",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "snow",
+                    "idioma": "en"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Ordena las palabras en dos columnas",
+          "mecanica": "clasificar",
+          "parametros": {
+            "columnas": [
+              "Invierno",
+              "Verano"
+            ],
+            "pista": "ninguna",
+            "retos": [
+              {
+                "texto": "snow",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "scarf",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "ice",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "snowman",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "gloves",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "coat",
+                "idioma": "en",
+                "columna": "Invierno"
+              },
+              {
+                "texto": "sun",
+                "idioma": "en",
+                "columna": "Verano"
+              },
+              {
+                "texto": "beach",
+                "idioma": "en",
+                "columna": "Verano"
+              },
+              {
+                "texto": "sun hat",
+                "idioma": "en",
+                "columna": "Verano"
+              },
+              {
+                "texto": "ice cream",
+                "idioma": "en",
+                "columna": "Verano"
+              },
+              {
+                "texto": "sandals",
+                "idioma": "en",
+                "columna": "Verano"
+              },
+              {
+                "texto": "hot",
+                "idioma": "en",
+                "columna": "Verano"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingles.friends-feelings",
+      "nombre": "Friends & feelings (Amigos y sentimientos)",
+      "materia": "ingles",
+      "efecto": "Emociones, amigos y conversar.",
+      "prerrequisitos": [],
+      "grados": [
+        {
+          "numero": 1,
+          "descripcion": "¿Qué significa en español?",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Happy?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "feliz",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "triste"
+                  },
+                  {
+                    "texto": "cansado/a"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Sad?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "triste",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "feliz"
+                  },
+                  {
+                    "texto": "enfadado/a"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Friend?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "amigo/a",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "hermano/a"
+                  },
+                  {
+                    "texto": "maestro/a"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Tired?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "cansado/a",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "feliz"
+                  },
+                  {
+                    "texto": "con miedo"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Angry?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "enfadado/a",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "feliz"
+                  },
+                  {
+                    "texto": "cansado/a"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "¿Qué significa",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Scared?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "con miedo",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "feliz"
+                  },
+                  {
+                    "texto": "triste"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 2,
+          "descripcion": "Responde en inglés",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "unica",
+            "preguntas": [
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Are you happy?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Yes, I am happy!",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "My name is Luna.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Goodbye!",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Are you tired?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Yes, I am tired.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am seven.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Thank you.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Do you want to play?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Yes, let's play!",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Good night.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "I am sad.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Luna dice:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "I am sad.",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "Oh no! Can I help you?",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Hooray!",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Good morning.",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": [
+                  {
+                    "texto": "Te preguntan:",
+                    "idioma": "es"
+                  },
+                  {
+                    "texto": "Who is your friend?",
+                    "idioma": "en"
+                  }
+                ],
+                "opciones": [
+                  {
+                    "texto": "My friend is Leo.",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am happy.",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Please.",
+                    "idioma": "en"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "numero": 3,
+          "descripcion": "Elige todas las de un grupo",
+          "mecanica": "elegir",
+          "parametros": {
+            "modo": "multiple",
+            "preguntas": [
+              {
+                "enunciado": "¿Cuáles son sentimientos?",
+                "opciones": [
+                  {
+                    "texto": "Happy",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Sad",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Table",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Angry",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Snow",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles son personas?",
+                "opciones": [
+                  {
+                    "texto": "Friend",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Mom",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Ball",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Teacher",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Cup",
+                    "idioma": "en"
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Qué hacen los buenos amigos?",
+                "opciones": [
+                  {
+                    "texto": "Share",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Help",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "Push",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "Play together",
+                    "idioma": "en",
+                    "correcta": true
+                  }
+                ]
+              },
+              {
+                "enunciado": "¿Cuáles dices cuando estás bien?",
+                "opciones": [
+                  {
+                    "texto": "I am happy",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am fine",
+                    "idioma": "en",
+                    "correcta": true
+                  },
+                  {
+                    "texto": "I am sad",
+                    "idioma": "en"
+                  },
+                  {
+                    "texto": "I am great",
+                    "idioma": "en",
+                    "correcta": true
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "islas": [
