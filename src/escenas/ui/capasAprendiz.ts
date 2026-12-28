@@ -8,6 +8,9 @@ export type Equipados = Partial<Record<Ranura, string>>;
 /** Sombreros cuyo arte trae parte trasera del ala (se dibuja detrás de la cabeza). */
 export const SOMBREROS_CON_ALA: ReadonlySet<string> = new Set<string>(['sombrero-luciernagas', 'sombrero-luna-creciente', 'sombrero-cresta-dino', 'sombrero-buho', 'sombrero-astronomo']);
 
+/** Sombreros sin ala (gorros): con ellos no se dibuja el ala del sombrero base detrás de la cabeza. */
+export const SOMBREROS_SIN_ALA: ReadonlySet<string> = new Set<string>(['gorro-pompon-viajero']);
+
 const CARPETA = 'accesorios';
 
 export const claveAccesorio = (id: string, genero: Genero): string => `accesorio-${id}-${genero}`;
@@ -42,7 +45,7 @@ export interface CapaAprendiz {
 
 /**
  * Orden de las capas del Aprendiz, de atrás adelante:
- * ala → (ala del sombrero) → piel → cuerpo → capa → pelo ↔ sombrero → varita → ojos.
+ * ala (salvo con un sombrero sin ala) → (ala del sombrero) → piel → cuerpo → capa → pelo ↔ sombrero → varita → ojos.
  * Un Accesorio sin textura cargada se ignora y queda el aspecto base.
  */
 export function capasAprendiz(
@@ -61,7 +64,8 @@ export function capasAprendiz(
   const capa = accesorio('capa');
   const varita = accesorio('varita');
 
-  const capas: CapaAprendiz[] = [{ tipo: 'ala', clave: `aprendiz-ala-${genero}` }];
+  const sinAla = sombrero !== undefined && SOMBREROS_SIN_ALA.has(equipados.sombrero!);
+  const capas: CapaAprendiz[] = sinAla ? [] : [{ tipo: 'ala', clave: `aprendiz-ala-${genero}` }];
   if (alaSombrero && hayTextura(alaSombrero)) capas.push({ tipo: 'ala-sombrero', clave: alaSombrero });
   if (peloDetras) capas.push({ tipo: 'pelo' });
   capas.push({ tipo: 'piel', clave: `aprendiz-piel-${genero}` }, { tipo: 'cuerpo', clave: `aprendiz-cuerpo-${genero}` });

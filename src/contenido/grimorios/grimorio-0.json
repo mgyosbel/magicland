@@ -8955,43 +8955,43 @@
       "tema": {
         "colorPrincipal": "#2ED3B7",
         "colorAcento": "#f2c94c",
-        "fondo": "provisional/torre/fondo-isla-torre.webp"
+        "fondo": "torre/fondo-isla-torre.webp"
       },
       "bienvenida": "¡Te damos la bienvenida a la Torre del Portal Inglés! Toca una parada que brille.",
       "paradas": [
         {
           "id": "puerta-campana",
-          "arte": "provisional/torre/puerta-campana.webp",
+          "arte": "torre/puerta-campana.webp",
           "altura": 150
         },
         {
           "id": "mercadillo",
-          "arte": "provisional/torre/mercadillo.webp",
+          "arte": "torre/mercadillo.webp",
           "altura": 130
         },
         {
           "id": "casita-viajera",
-          "arte": "provisional/torre/casita-viajera.webp",
+          "arte": "torre/casita-viajera.webp",
           "altura": 150
         },
         {
           "id": "perchero-nevado",
-          "arte": "provisional/torre/perchero-nevado.webp",
+          "arte": "torre/perchero-nevado.webp",
           "altura": 160
         },
         {
           "id": "muneco-de-nieve",
-          "arte": "provisional/torre/muneco-de-nieve.webp",
+          "arte": "torre/muneco-de-nieve.webp",
           "altura": 140
         },
         {
           "id": "banco-amigos",
-          "arte": "provisional/torre/banco-amigos.webp",
+          "arte": "torre/banco-amigos.webp",
           "altura": 120
         },
         {
           "id": "balcon-farolillos",
-          "arte": "provisional/torre/balcon-farolillos.webp",
+          "arte": "torre/balcon-farolillos.webp",
           "altura": 150
         }
       ],
@@ -9002,8 +9002,8 @@
           "habilidad": "ingles.greetings",
           "parada": "puerta-campana",
           "posicion": {
-            "x": 0.17,
-            "y": 0.84
+            "x": 0.2,
+            "y": 0.8
           }
         },
         {
@@ -9012,8 +9012,8 @@
           "habilidad": "ingles.everyday-things",
           "parada": "mercadillo",
           "posicion": {
-            "x": 0.42,
-            "y": 0.655
+            "x": 0.52,
+            "y": 0.62
           }
         },
         {
@@ -9023,7 +9023,11 @@
           "parada": "casita-viajera",
           "posicion": {
             "x": 0.72,
-            "y": 0.645
+            "y": 0.55
+          },
+          "etiqueta": {
+            "x": -30,
+            "y": 0
           }
         },
         {
@@ -9033,7 +9037,7 @@
           "parada": "perchero-nevado",
           "posicion": {
             "x": 0.87,
-            "y": 0.445
+            "y": 0.66
           }
         },
         {
@@ -9042,8 +9046,8 @@
           "habilidad": "ingles.winter-words",
           "parada": "muneco-de-nieve",
           "posicion": {
-            "x": 0.62,
-            "y": 0.42
+            "x": 0.31,
+            "y": 0.5
           }
         },
         {
@@ -9052,8 +9056,12 @@
           "habilidad": "ingles.friends-feelings",
           "parada": "banco-amigos",
           "posicion": {
-            "x": 0.3,
-            "y": 0.44
+            "x": 0.13,
+            "y": 0.62
+          },
+          "etiqueta": {
+            "x": 0,
+            "y": -40
           }
         },
         {
@@ -9062,8 +9070,12 @@
           "habilidad": "ingles.friends-feelings",
           "parada": "balcon-farolillos",
           "posicion": {
-            "x": 0.28,
-            "y": 0.25
+            "x": 0.45,
+            "y": 0.385
+          },
+          "etiqueta": {
+            "x": 40,
+            "y": 0
           }
         }
       ],
@@ -9089,11 +9101,11 @@
         ],
         "aciertos": 6,
         "accesorio": "capa-eco",
-        "arte": "provisional/torre/eco-enredado.webp",
+        "arte": "torre/eco-enredado.webp",
         "altura": 200,
         "posicion": {
-          "x": 0.5,
-          "y": 0.2
+          "x": 0.6,
+          "y": 0.27
         }
       },
       "criaturas": [
@@ -9122,8 +9134,8 @@
       },
       "repaso": {
         "posicion": {
-          "x": 0.82,
-          "y": 0.2
+          "x": 0.88,
+          "y": 0.22
         }
       }
     }
