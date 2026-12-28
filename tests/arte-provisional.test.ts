@@ -7,6 +7,23 @@ import { archivoAccesorio, SOMBREROS_CON_ALA } from '../src/escenas/ui/capasApre
 
 /** Rutas finales (relativas a public/arte/) que entregan los issues de `arte` abiertos. */
 const RUTAS_FINALES_PENDIENTES: Record<string, string[]> = {
+  '#261': [
+    'rincones/torre/rincon-sellado.webp',
+    'rincones/torre/rincon-abierto.webp',
+    'rincones/torre/llave.webp',
+    'rincones/torre/estampa-1.webp',
+    'rincones/torre/estampa-2.webp',
+    'rincones/torre/estampa-3.webp',
+    'rincones/torre/estampa-4.webp',
+    'rincones/torre/estampa-5.webp',
+    'rincones/torre/estampa-6.webp',
+    'capitulos/torre/pagina-1.webp',
+    'capitulos/torre/pagina-2.webp',
+    'capitulos/torre/pagina-3.webp',
+    'capitulos/torre/pagina-4.webp',
+    'capitulos/torre/pagina-5.webp',
+    'capitulos/torre/pagina-6.webp',
+  ],
 };
 
 /** Todo el arte (ruta en public/) que usa el Juego Base. */
