@@ -205,6 +205,10 @@
       "idioma": "en",
       "texto": "Goodbye!"
     },
+    "en-goodbye-portal-tower-01f26b4f": {
+      "idioma": "en",
+      "texto": "Goodbye, Portal Tower!"
+    },
     "en-happy-35d848ce": {
       "idioma": "en",
       "texto": "Happy"
@@ -232,6 +236,14 @@
     "en-hello-e34b8695": {
       "idioma": "en",
       "texto": "Hello?"
+    },
+    "en-hello-friends-cd263e54": {
+      "idioma": "en",
+      "texto": "Hello, friends!"
+    },
+    "en-hello-letters-0d9016d4": {
+      "idioma": "en",
+      "texto": "Hello, letters!"
     },
     "en-help-c58ddb03": {
       "idioma": "en",
@@ -481,9 +493,17 @@
       "idioma": "en",
       "texto": "Thank you"
     },
+    "en-thank-you-friend-538d4c56": {
+      "idioma": "en",
+      "texto": "Thank you, friend!"
+    },
     "en-tired-9c68f52b": {
       "idioma": "en",
       "texto": "Tired?"
+    },
+    "en-well-done-thank-you-d7edad97": {
+      "idioma": "en",
+      "texto": "Well done! Thank you!"
     },
     "en-what-is-your-name-54a327cd": {
       "idioma": "en",
@@ -616,6 +636,10 @@
     "es-ahora-miro-las-estrellas-dd5f794e": {
       "idioma": "es",
       "texto": "Ahora miro las estrellas."
+    },
+    "es-ahora-todos-pueden-ir-ju-bcf20d68": {
+      "idioma": "es",
+      "texto": "Ahora todos pueden ir juntos a la Fiesta del Solsticio."
     },
     "es-aire-15413892": {
       "idioma": "es",
@@ -1025,9 +1049,17 @@
       "idioma": "es",
       "texto": "¿Cómo se llama quien viaja al espacio?"
     },
+    "es-con-gorros-bufandas-y-gu-51ea9be9": {
+      "idioma": "es",
+      "texto": "Con gorros, bufandas y guantes, cruzan el Portal hacia el Archipiélago."
+    },
     "es-con-miedo-da96acc7": {
       "idioma": "es",
       "texto": "con miedo"
+    },
+    "es-con-tu-amuleto-traductor-029b4bb6": {
+      "idioma": "es",
+      "texto": "con tu Amuleto Traductor, y las letras te escuchan."
     },
     "es-condor-a79753ab": {
       "idioma": "es",
@@ -1429,6 +1461,10 @@
       "idioma": "es",
       "texto": "Detrás de la cascada, encuentras una cueva escondida."
     },
+    "es-detras-de-una-puertecita-03f5767f": {
+      "idioma": "es",
+      "texto": "Detrás de una puertecita de la torre hay una biblioteca redonda llena de libros."
+    },
     "es-dia-c96743e6": {
       "idioma": "es",
       "texto": "día"
@@ -1656,6 +1692,10 @@
     "es-el-dia-y-la-noche-c0811f04": {
       "idioma": "es",
       "texto": "El día y la noche"
+    },
+    "es-el-eco-enredado-se-desha-4b1de619": {
+      "idioma": "es",
+      "texto": "El Eco Enredado se deshace en nieve dorada, y los carteles de la torre vuelven a su sitio."
     },
     "es-el-erizo-933ae0e5": {
       "idioma": "es",
@@ -1997,6 +2037,10 @@
       "idioma": "es",
       "texto": "En diciembre"
     },
+    "es-en-el-balcon-los-farolil-b5da2001": {
+      "idioma": "es",
+      "texto": "En el balcón, los farolillos se encienden uno a uno, de todos los colores."
+    },
     "es-en-el-congelador-17877ad9": {
       "idioma": "es",
       "texto": "En el congelador"
@@ -2104,6 +2148,10 @@
     "es-en-un-cohete-56a81129": {
       "idioma": "es",
       "texto": "En un cohete"
+    },
+    "es-en-un-estante-un-librito-e6ef2d0f": {
+      "idioma": "es",
+      "texto": "En un estante, un librito llamado Pip no puede hablar: sus letras se escapan."
     },
     "es-en-verano-533d0fe5": {
       "idioma": "es",
@@ -2913,6 +2961,10 @@
       "idioma": "es",
       "texto": "Las letras brillan como estrellas y la luz de Lumi vuelve a encenderse."
     },
+    "es-las-letras-vuelan-por-la-fd44329a": {
+      "idioma": "es",
+      "texto": "Las letras vuelan por la sala como mariposas de papel."
+    },
     "es-las-luciernagas-brillan-4129c41c": {
       "idioma": "es",
       "texto": "Las luciérnagas brillan."
@@ -3052,6 +3104,10 @@
     "es-los-planetas-del-planeta-835a5d74": {
       "idioma": "es",
       "texto": "Los planetas del planetario vuelven a girar, cada uno en su camino alrededor del Sol."
+    },
+    "es-los-visitantes-de-otros-2996227a": {
+      "idioma": "es",
+      "texto": "Los visitantes de otros reinos leen los carteles y sonríen:"
     },
     "es-lucecita-durmio-en-una-f-898041a8": {
       "idioma": "es",
@@ -3280,6 +3336,10 @@
     "es-mira-el-cielo-hay-muchas-ca9584cc": {
       "idioma": "es",
       "texto": "Mira el Cielo. Hay muchas Estrellas y una Luciérnaga."
+    },
+    "es-miss-bell-tintinea-feliz-1269dd2c": {
+      "idioma": "es",
+      "texto": "Miss Bell tintinea feliz:"
     },
     "es-mochila-1bee8ea2": {
       "idioma": "es",
@@ -3516,6 +3576,10 @@
     "es-pina-de4aa081": {
       "idioma": "es",
       "texto": "piña"
+    },
+    "es-pip-abre-sus-tapas-y-dic-7744bea8": {
+      "idioma": "es",
+      "texto": "Pip abre sus tapas y dice:"
     },
     "es-plana-como-un-plato-b3614648": {
       "idioma": "es",
@@ -4489,6 +4553,10 @@
       "idioma": "es",
       "texto": "tu cumpleaños vuelve cada año"
     },
+    "es-tu-dices-eead211a": {
+      "idioma": "es",
+      "texto": "Tú dices"
+    },
     "es-tu-lado-de-la-tierra-no-056fdc40": {
       "idioma": "es",
       "texto": "Tu lado de la Tierra no mira al Sol. ¿Qué haces?"
@@ -4628,6 +4696,10 @@
     "es-una-0d17305d": {
       "idioma": "es",
       "texto": "Una"
+    },
+    "es-una-a-una-las-letras-vue-99d0f3db": {
+      "idioma": "es",
+      "texto": "Una a una, las letras vuelven a las páginas de Pip."
     },
     "es-una-bola-gigante-de-gas-5030afd9": {
       "idioma": "es",

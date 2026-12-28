@@ -9132,6 +9132,155 @@
           "doradas": 30
         }
       },
+      "rincon": {
+        "id": "rincon-torre",
+        "nombre": "La Biblioteca de los Ecos",
+        "arte": {
+          "sellado": "provisional/rincones/torre/rincon-sellado.webp",
+          "abierto": "provisional/rincones/torre/rincon-abierto.webp"
+        },
+        "posicion": {
+          "x": 0.1,
+          "y": 0.54
+        },
+        "llave": {
+          "precio": {
+            "doradas": 40
+          },
+          "arte": "provisional/rincones/torre/llave.webp"
+        },
+        "estampas": [
+          {
+            "id": "rincon-torre-estampa-1",
+            "arte": "provisional/rincones/torre/estampa-1.webp",
+            "frase": {
+              "texto": "Detrás de una puertecita de la torre hay una biblioteca redonda llena de libros.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-torre-estampa-2",
+            "arte": "provisional/rincones/torre/estampa-2.webp",
+            "frase": {
+              "texto": "En un estante, un librito llamado Pip no puede hablar: sus letras se escapan.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-torre-estampa-3",
+            "arte": "provisional/rincones/torre/estampa-3.webp",
+            "frase": {
+              "texto": "Las letras vuelan por la sala como mariposas de papel.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-torre-estampa-4",
+            "arte": "provisional/rincones/torre/estampa-4.webp",
+            "frase": [
+              {
+                "texto": "Tú dices",
+                "idioma": "es"
+              },
+              {
+                "texto": "Hello, letters!",
+                "idioma": "en"
+              },
+              {
+                "texto": "con tu Amuleto Traductor, y las letras te escuchan.",
+                "idioma": "es"
+              }
+            ]
+          },
+          {
+            "id": "rincon-torre-estampa-5",
+            "arte": "provisional/rincones/torre/estampa-5.webp",
+            "frase": {
+              "texto": "Una a una, las letras vuelven a las páginas de Pip.",
+              "idioma": "es"
+            }
+          },
+          {
+            "id": "rincon-torre-estampa-6",
+            "arte": "provisional/rincones/torre/estampa-6.webp",
+            "frase": [
+              {
+                "texto": "Pip abre sus tapas y dice:",
+                "idioma": "es"
+              },
+              {
+                "texto": "Thank you, friend!",
+                "idioma": "en"
+              }
+            ]
+          }
+        ]
+      },
+      "capitulo": {
+        "titulo": "El Portal se Abre",
+        "paginas": [
+          {
+            "arte": "provisional/capitulos/torre/pagina-1.webp",
+            "frase": {
+              "texto": "El Eco Enredado se deshace en nieve dorada, y los carteles de la torre vuelven a su sitio.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/torre/pagina-2.webp",
+            "frase": [
+              {
+                "texto": "Miss Bell tintinea feliz:",
+                "idioma": "es"
+              },
+              {
+                "texto": "Well done! Thank you!",
+                "idioma": "en"
+              }
+            ]
+          },
+          {
+            "arte": "provisional/capitulos/torre/pagina-3.webp",
+            "frase": [
+              {
+                "texto": "Los visitantes de otros reinos leen los carteles y sonríen:",
+                "idioma": "es"
+              },
+              {
+                "texto": "Hello, friends!",
+                "idioma": "en"
+              }
+            ]
+          },
+          {
+            "arte": "provisional/capitulos/torre/pagina-4.webp",
+            "frase": {
+              "texto": "Con gorros, bufandas y guantes, cruzan el Portal hacia el Archipiélago.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/torre/pagina-5.webp",
+            "frase": {
+              "texto": "En el balcón, los farolillos se encienden uno a uno, de todos los colores.",
+              "idioma": "es"
+            }
+          },
+          {
+            "arte": "provisional/capitulos/torre/pagina-6.webp",
+            "frase": [
+              {
+                "texto": "Ahora todos pueden ir juntos a la Fiesta del Solsticio.",
+                "idioma": "es"
+              },
+              {
+                "texto": "Goodbye, Portal Tower!",
+                "idioma": "en"
+              }
+            ]
+          }
+        ]
+      },
       "repaso": {
         "posicion": {
           "x": 0.88,

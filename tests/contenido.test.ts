@@ -250,6 +250,17 @@ describe('validarGrimorio', () => {
     }
   });
 
+  it('el Rincón y el Capítulo de la Torre mezclan Trozos en español y en inglés', () => {
+    const torre = valido(grimorio0).islas.find((i) => i.id === 'isla-torre')!;
+    expect(torre.rincon?.llave.precio).toEqual({ doradas: 40 });
+    expect(torre.rincon?.estampas).toHaveLength(6);
+    for (const archivo of [torre.rincon!.arte.sellado, torre.rincon!.arte.abierto, torre.rincon!.llave.arte, ...torre.rincon!.estampas.map((e) => e.arte)])
+      expect(existsSync(`public/arte/${archivo}`), archivo).toBe(true);
+    const idiomas = (frase: Parameters<typeof listaDeTrozos>[0]) => listaDeTrozos(frase).map((t) => t.idioma);
+    expect(torre.rincon!.estampas.map((e) => idiomas(e.frase))).toEqual([['es'], ['es'], ['es'], ['es', 'en', 'es'], ['es'], ['es', 'en']]);
+    expect(torre.capitulo!.paginas.map((p) => idiomas(p.frase))).toEqual([['es'], ['es', 'en'], ['es', 'en'], ['es'], ['es'], ['es', 'en']]);
+  });
+
   it('cada Isla del Grimorio 0 con Capítulo tiene de 6 a 8 páginas', () => {
     for (const isla of valido(grimorio0).islas.filter((i) => i.capitulo)) {
       const c = isla.capitulo!;
@@ -258,7 +269,7 @@ describe('validarGrimorio', () => {
       expect(c.paginas.length, isla.id).toBeLessThanOrEqual(8);
       for (const p of c.paginas) {
         expect(existsSync(`public/arte/${p.arte}`), p.arte).toBe(true);
-        expect(listaDeTrozos(p.frase).map((t) => t.idioma)).toEqual(['es']);
+        expect(listaDeTrozos(p.frase)[0]?.idioma, 'empieza en español').toBe('es');
         expect(textoDeTrozos(p.frase), 'sin género del Aprendiz').not.toMatch(/aprendiz/i);
         expect(textoDeTrozos(p.frase), 'solo tiempos simples').not.toMatch(/\b(he|has|ha|hemos|han|había|habían)\s+\p{L}+(ado|ido)\b/iu);
       }
